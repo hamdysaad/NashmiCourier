@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_loyalty.xml"
+    app:startDestination="@id/myPointsFragment">
+
+    <fragment
+        android:id="@+id/myPointsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.MyPointsFragment"
+        android:label="@string/my_points"
+        tools:layout="@layout/fragment_my_points">
+        <action
+            android:id="@+id/action_myPointsFragment_to_badgesFragment"
+            app:destination="@id/badgesFragment"
+            app:enterAnim="@anim/anim_slide_in_right_new"
+            app:exitAnim="@anim/anim_slide_out_left_new"
+            app:popEnterAnim="@anim/anim_slide_in_left_new"
+            app:popExitAnim="@anim/anim_slide_out_right_new" />
+        <!--        <action-->
+        <!--            android:id="@+id/action_myPointsFragment_to_pointsHistoryFragment"-->
+        <!--            app:destination="@id/pointsHistoryFragment"-->
+        <!--            app:enterAnim="@anim/anim_slide_in_right_new"-->
+        <!--            app:exitAnim="@anim/anim_slide_out_left_new"-->
+        <!--            app:popEnterAnim="@anim/anim_slide_in_left_new"-->
+        <!--            app:popExitAnim="@anim/anim_slide_out_right_new" />-->
+
+        <!--        <action-->
+        <!--            android:id="@+id/action_myPointsFragment_to_redeemPointsFragment"-->
+        <!--            app:destination="@id/redeemPointsFragment"-->
+        <!--            app:enterAnim="@anim/anim_slide_in_right_new"-->
+        <!--            app:exitAnim="@anim/anim_slide_out_left_new"-->
+        <!--            app:popEnterAnim="@anim/anim_slide_in_left_new"-->
+        <!--            app:popExitAnim="@anim/anim_slide_out_right_new" />-->
+    </fragment>
+    <fragment
+        android:id="@+id/badgesFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.badges.BadgesFragment"
+        android:label="@string/badges"
+        tools:layout="@layout/fragment_loyalty_badges" />
+
+</navigation>

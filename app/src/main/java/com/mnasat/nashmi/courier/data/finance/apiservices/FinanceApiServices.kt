@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.data.finance.apiservices
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.my_points.LoyaltyPointsResponseDto
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import kotlinx.coroutines.Deferred
@@ -39,6 +40,9 @@ interface FinanceApiServices {
 
     @HTTP(method = "DELETE", path = ApiUrlsConstants.DELETE_BANK_ACCOUNT, hasBody = true)
     suspend fun deleteBankAccount(@Body request: SetBankAccAsPrimaryModel): MakeBankAsPrimaryResponse
+
+    @GET("loyalty/api/1/CourierPointProgramPolicy/Balance")
+    suspend fun getMyPoints(): LoyaltyPointsResponseDto
 
 
 }

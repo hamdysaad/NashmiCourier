@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.data.datasource.remote.orders.OrdersRemoteDataS
 import com.mnasat.nashmi.courier.data.datasource.remote.profile.CourierProfileRelatedDataSource
 import com.mnasat.nashmi.courier.data.datasource.remote.profile.CourierProfileRelatedDataSourceImpl
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.data_source.BankAccountRemoteDataSource
+import com.mnasat.nashmi.courier.data.finance.loyalty.data_source.LoyaltyRemoteDataSource
 import com.mnasat.nashmi.courier.data.finance.wallet.data_source.WalletRemoteDataSource
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftDataSource
 import org.koin.dsl.module
@@ -25,5 +26,7 @@ val dataSourceModule = module {
         )
     }
     //factory { BankAccountRemoteDataSource(get()) }
+    //Loyalty
+    factory { LoyaltyRemoteDataSource(get()) }
 
 }

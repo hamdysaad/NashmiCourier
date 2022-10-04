@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
 import com.mnasat.nashmi.courier.presentation.customerProfile.RateViewModel
 import com.mnasat.nashmi.courier.presentation.faq.FaqViewModel
+import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.MyPointsViewModel
 import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
@@ -59,4 +60,5 @@ val viewModelModule = module {
     viewModel { HistoryOrderDetailsViewModel(get(), get()) }
     viewModel { SideMenuViewModel(get()) }
     viewModel { GetCourierLoginAndSignupViewModel(get()) }
+    viewModel { MyPointsViewModel(get()) }
 }

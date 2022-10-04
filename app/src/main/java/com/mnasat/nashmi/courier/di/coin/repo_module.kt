@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.di.coin
 
 import com.mnasat.nashmi.courier.clean.data.repositories.OrderProcessRepoImpl
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.repository.BankAccountRepositoryImpl
+import com.mnasat.nashmi.courier.data.finance.loyalty.repository.LoyaltyRepositoryImpl
 import com.mnasat.nashmi.courier.data.finance.wallet.repository.WalletRepositoryImpl
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
 import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
@@ -11,6 +12,7 @@ import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelated
 import com.mnasat.nashmi.courier.data.repositories.repositries.*
 import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.repository.BankAccountRepository
+import com.mnasat.nashmi.courier.domain.finance.loyalty.repository.LoyaltyRepository
 import com.mnasat.nashmi.courier.domain.finance.wallet.repository.WalletRepository
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import kotlinx.coroutines.Dispatchers
@@ -50,8 +52,12 @@ val repoModule = module {
     }
 
     single<CourierProfileRelatedRepository> { CourierProfileRelatedRepositoryImpl(get(), Dispatchers.IO) }
-//Finance
+    //Finance
     factory<BankAccountRepository> {
         return@factory BankAccountRepositoryImpl(get())
+    }
+    //Loyalty
+    factory<LoyaltyRepository> {
+        return@factory LoyaltyRepositoryImpl(get())
     }
 }

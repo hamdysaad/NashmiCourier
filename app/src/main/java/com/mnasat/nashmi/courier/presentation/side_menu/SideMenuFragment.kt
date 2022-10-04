@@ -24,6 +24,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
+import com.mnasat.nashmi.courier.presentation.finance.loyalty.LoyaltyActivity
 import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
 import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
@@ -31,6 +32,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsP
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
+import com.mnasat.nashmi.courier.presentation.side_menu.listeners.SideMenuListeners
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import dagger.hilt.android.AndroidEntryPoint
@@ -40,7 +42,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
 @AndroidEntryPoint
-class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
+class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), SideMenuListeners {
 
 
     private var isFinanceCollapsed: Boolean = true
@@ -223,7 +225,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     }
 
     private fun initMenuItems() {
-
+        binding.event = this
         GeneralConfig.instance?.let { config ->
             with(binding.flFrag) {
 
@@ -418,6 +420,10 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
             ShgardiAnimationUtils.rotateDown(binding.flFrag.ivDownArrow2, 180f)
             isSupportCollapsed = false
         }
+    }
+
+    override fun openMyPoints() {
+        startActivity(Intent(requireActivity(), LoyaltyActivity::class.java))
     }
 
 

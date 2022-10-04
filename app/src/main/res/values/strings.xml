@@ -646,5 +646,11 @@ Ask the customer to confirm receiving the order</string>
     <item name="tab_id_three" type="id"/>
 
     <string name="confirm_order_was_ready">The order was ready when you arrive at the store?</string>
+    <string name="my_points">My points</string>
+    <string name="current_delivery_rate">Current delivery rate</string>
+    <string name="hund_preentage">100%</string>
+    <string name="badges">Badges</string>
+    <string name="history">History</string>
+    <string name="redeem">Redeem</string>
 </resources>
 

@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.di.coin
 
 
+import base.shgardi.basestructure.app_base.koin.io
 import base.shgardi.basestructure.domain.usecaes.authentication.profile.GetUserProfileUseCase
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.reating.GetUserReviewsUseCase
@@ -13,6 +14,7 @@ import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverCityAre
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.BankAccountUseCase
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.DeleteBankAccountUseCase
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.SetBankAccountPrimaryUseCase
+import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetMyPointsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.citc.GetMCITCDriverStatus
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
@@ -58,4 +60,6 @@ val useCasesModule = module {
     factory { SetDriverConnectionStatusUseCase(get(),get(),Dispatchers.IO) }
     factory { GetLocaleUserUseCase(get(), Dispatchers.IO) }
     factory { SetOrderIsReadyUseCase(get()) }
+    factory { GetMyPointsUseCase(get(), io()) }
+
 }
