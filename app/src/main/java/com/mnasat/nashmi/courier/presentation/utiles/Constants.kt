@@ -15,6 +15,7 @@ const val ARABIC_SAUDIA = "ar-SA"
 var orderingURL = App.appInstance?.getBaseUrl()?.plus("ordering/")
 var identityURL = App.appInstance?.getBaseUrl()?.plus("identity/")
 var complaintURL = App.appInstance?.getBaseUrl()?.plus("complaint/")
+var LoyaltyURL = App.appInstance?.getBaseUrl()?.plus("loyalty/")
 
 //Backend Constants
 const val USER_TYPE: String = "Driver"

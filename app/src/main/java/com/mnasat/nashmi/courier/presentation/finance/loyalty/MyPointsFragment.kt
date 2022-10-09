@@ -7,6 +7,7 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.navigateSafe
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentMyPointsBinding
+import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.my_points.LoyaltyPointsModel
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.listeners.MyPointsListeners
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.MyPointsViewModel
@@ -32,10 +33,16 @@ class MyPointsFragment : CourierAppBaseAFragment<FragmentMyPointsBinding>(), MyP
                     Status.LOADING -> showDialogLoading()
                     Status.SUCCESS -> {
                         hideDialogLoading()
-//                        updateViews(it.data?.totalBalance, it.data?.totalValue)
+                        updateUiState(it.data)
                     }
                     Status.ERROR -> {
                         hideDialogLoading()
+                        updateUiState(
+                            LoyaltyPointsModel(
+                                totalBalance = 0,
+                                deliveryRate = 30
+                            )
+                        )
                         showErrorMsgDialog(it.message)
                     }
                 }
@@ -43,12 +50,26 @@ class MyPointsFragment : CourierAppBaseAFragment<FragmentMyPointsBinding>(), MyP
         }
     }
 
+    private fun updateUiState(loyaltyPointsModel: LoyaltyPointsModel?) {
+        viewModel.loyaltyPointsModel = loyaltyPointsModel ?: LoyaltyPointsModel()
+        binding.myPointsUiState = viewModel.loyaltyPointsModel
+
+    }
+
     override fun openPointsHistory() {
-        navigateSafe(MyPointsFragmentDirections.actionMyPointsFragmentToPointsHistoryFragment("850"))
+        navigateSafe(
+            MyPointsFragmentDirections.actionMyPointsFragmentToPointsHistoryFragment(
+                viewModel.loyaltyPointsModel.totalBalance.toString()
+            )
+        )
     }
 
     override fun openRedeemPoints() {
-        navigateSafe(MyPointsFragmentDirections.actionMyPointsFragmentToRedeemPointsFragment("10"))
+        navigateSafe(
+            MyPointsFragmentDirections.actionMyPointsFragmentToRedeemPointsFragment(
+                viewModel.loyaltyPointsModel.totalBalance.toString()
+            )
+        )
     }
 
     override fun openBadges() {

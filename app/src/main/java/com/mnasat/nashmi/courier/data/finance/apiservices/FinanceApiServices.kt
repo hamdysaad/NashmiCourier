@@ -5,7 +5,8 @@ import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResp
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.badges.BadgesResponse
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.my_points.LoyaltyPointsResponseDto
-import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.GetLoyaltySegmentResponse
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.AvailablePointsResponse
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemOptionsResponse
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPointRequest
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPointResponse
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
@@ -14,6 +15,8 @@ import kotlinx.coroutines.Deferred
 import retrofit2.Response
 import retrofit2.http.*
 import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryResponse
+import com.mnasat.nashmi.data.finance.loyalty.dto.points_history.ExpiredPointsHistoryResponse
+import com.mnasat.nashmi.data.finance.loyalty.dto.points_history.UsedPointsHistoryResponse
 
 interface FinanceApiServices {
 
@@ -52,10 +55,19 @@ interface FinanceApiServices {
     @POST("loyalty/api/1/PointProgramPolicy/Request")
     suspend fun redeemLoyaltyPoint(@Body request: RedeemPointRequest): RedeemPointResponse
 
-    @GET("loyalty/api/1/PointProgramPolicy/PointToMoneySetting")
-    suspend fun getLoyaltyPointsSegments(): GetLoyaltySegmentResponse
+    @GET("loyalty/api/1/CourierRedeemOption/RedeemOptions")
+    suspend fun getLoyaltyPointsSegments(): RedeemOptionsResponse
 
-    @GET("loyalty/api/1/CourierPointProgramPolicy/CourierCategoryCurrent")
+    @POST("loyalty/api/1/CourierPointProgramPolicy/CourierCategoryCurrent")
     suspend fun getBadges(): BadgesResponse
+
+    @GET("loyalty/api/1/CourierPointProgramPolicy/CourierPointsSource")
+    suspend fun getAvailablePoints(@Query("PageIndex") pageIndex: Int): AvailablePointsResponse
+
+    @GET("loyalty/api/1/CourierPointProgramPolicy/ExchangeRequests")
+    suspend fun getUsedPoints(@Query("PageIndex") pageIndex: Int): UsedPointsHistoryResponse
+
+    @GET("loyalty/api/1/CourierPointProgramPolicy/CourierPointsExpired")
+    suspend fun getExpiredPoints(@Query("PageIndex") pageIndex: Int): ExpiredPointsHistoryResponse
 
 }

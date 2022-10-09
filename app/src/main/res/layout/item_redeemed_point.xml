@@ -5,17 +5,17 @@
 
     <data>
 
-        <!--        <variable-->
-        <!--            name="uiState"-->
-        <!--            type="com.mnasat.nashmi.presentation.finance.loyalty.points_history.ui_state.UsedPointsItemUiState" />-->
+        <variable
+            name="uiState"
+            type="com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.UsedPointsItemUiState" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/_6sdp"
-        android:elevation="2dp"
-        android:background="@drawable/cornered_white_bg">
+        android:background="@drawable/cornered_white_bg"
+        android:elevation="2dp">
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/ic_loyalty_earned_car"
@@ -33,10 +33,10 @@
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/_12sdp"
             android:text="@string/redeemed"
-            android:textStyle="bold"
             android:textAlignment="viewStart"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium"
             android:textColor="@color/taupe_4"
+            android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@+id/ic_loyalty_earned_car"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -48,11 +48,12 @@
             android:textAlignment="viewStart"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium"
             android:textColor="@color/taupe_4"
+            android:text="@{uiState.points(context)}"
             app:layout_constraintEnd_toEndOf="@id/guideline"
             app:layout_constraintStart_toEndOf="@id/tv_redeem"
             app:layout_constraintTop_toTopOf="@+id/tv_redeem"
             tools:text="1000 PTS" />
-        <!--        android:text="@{uiState.points(context)}"-->
+
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tv_order_date"
@@ -63,12 +64,13 @@
             android:textAlignment="viewStart"
             android:textAppearance="@style/TextAppearance.AppCompat.Small"
             android:textColor="@color/dimgray_2"
+            android:text="@{uiState.orderDate()}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@id/guideline"
             app:layout_constraintStart_toStartOf="@id/tv_redeem"
             app:layout_constraintTop_toBottomOf="@+id/tv_points_value"
             tools:text="28/12/2022" />
-        <!--        android:text="@{uiState.orderDate()}"-->
+
 
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/guideline"
@@ -83,16 +85,17 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_2sdp"
             android:layout_marginEnd="@dimen/_2sdp"
-            android:textColor="@color/maya_blue"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/maya_blue"
             android:textStyle="bold"
+            android:text="@{uiState.orderValue()}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/guideline"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="1800 PTS" />
 
-        <!--        android:text="@{uiState.orderValue()}"-->
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

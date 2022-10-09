@@ -690,6 +690,8 @@
     <string name="redeemed_point_success">تم تحويل المبلغ بنجاح\n لرصيد محفظتك</string>
     <string name="redeemed_point_failure">خطأ في تحويل المبلغ\n من فضلك حاول مره اخرى</string>
     <string name="current_level">Current level</string>
+    <string name="points">نقطة</string>
+    <string name="emptyAvailablePointsTitle">ليس لديك نقاط مكتسبه</string>
 
 
 </resources>

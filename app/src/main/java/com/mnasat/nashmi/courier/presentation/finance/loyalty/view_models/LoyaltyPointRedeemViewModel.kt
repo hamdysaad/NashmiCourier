@@ -4,8 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentsModel
+import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemOptionsModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemPointModel
-import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetPointsSegmentsUseCase
+import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetRedeemOptionsUseCase
 import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.RedeemPointsUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +15,7 @@ import kotlinx.coroutines.flow.onEach
 
 class LoyaltyPointRedeemViewModel(
     private val redeemPointsUseCase: RedeemPointsUseCase,
-    private val getPointsSegmentsUseCase: GetPointsSegmentsUseCase
+    private val getRedeemOptionsUseCase: GetRedeemOptionsUseCase
 ) : ViewModel() {
 
 
@@ -22,7 +23,7 @@ class LoyaltyPointRedeemViewModel(
         MutableStateFlow<Resource<RedeemPointModel>>(Resource.empty())
 
     val pointsSegmentsFlowState =
-        MutableStateFlow<Resource<LoyaltySegmentsModel?>>(Resource.empty())
+        MutableStateFlow<Resource<List<RedeemOptionsModel>?>>(Resource.empty())
 
 
     fun redeemPoints(segmentId: String) {
@@ -32,7 +33,7 @@ class LoyaltyPointRedeemViewModel(
     }
 
     fun getPointsSegments(pointsCount: String) {
-        getPointsSegmentsUseCase.invoke(pointsCount).onEach {
+        getRedeemOptionsUseCase.invoke(pointsCount).onEach {
             pointsSegmentsFlowState.emit(it)
         }.launchIn(viewModelScope)
     }

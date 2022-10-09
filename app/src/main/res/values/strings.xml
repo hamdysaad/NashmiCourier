@@ -672,6 +672,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="cash">Cash</string>
     <string name="redeem_with_cash">You can redeem available points with cash into your wallet .</string>
     <string name="redeem_with_cash_back">You can redeem available points with a cashback voucher.</string>
+    <string name="points">Points</string>
+    <string name="emptyAvailablePointsTitle">You don\'t have Earned points</string>
 
 </resources>
 

@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.di.coin
 
 
 import base.shgardi.basestructure.app_base.koin.io
-import base.shgardi.basestructure.domain.usecaes.authentication.profile.GetUserProfileUseCase
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.reating.GetUserReviewsUseCase
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
@@ -14,10 +13,7 @@ import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverCityAre
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.BankAccountUseCase
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.DeleteBankAccountUseCase
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.SetBankAccountPrimaryUseCase
-import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.BadgesUseCase
-import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetMyPointsUseCase
-import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetPointsSegmentsUseCase
-import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.RedeemPointsUseCase
+import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.*
 import com.mnasat.nashmi.courier.domain.usecases.citc.GetMCITCDriverStatus
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
@@ -29,6 +25,7 @@ import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardsUseCas
 import com.mnasat.nashmi.courier.domain.usecases.rewards.RewardPopupVisibilityUseCase
 import com.mnasat.nashmi.courier.domain.usecases.wallet.GetChargeWalletConfiguration
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.GetLocaleUserUseCase
+import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetUsedPointsUseCase
 import kotlinx.coroutines.Dispatchers
 import org.koin.dsl.module
 
@@ -65,7 +62,11 @@ val useCasesModule = module {
     factory { SetOrderIsReadyUseCase(get()) }
     factory { GetMyPointsUseCase(get(), io()) }
     factory { RedeemPointsUseCase(get()) }
-    factory { GetPointsSegmentsUseCase(get()) }
+    factory { GetRedeemOptionsUseCase(get()) }
     factory { BadgesUseCase(get()) }
+    factory { GetAvailablePointsUseCase(get()) }
+    factory { GetUsedPointsUseCase(get()) }
+    factory { GetExpiredPointsUseCase(get()) }
+
 
 }
