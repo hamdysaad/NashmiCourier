@@ -32,6 +32,8 @@
             app:exitAnim="@anim/anim_slide_out_left_new"
             app:popEnterAnim="@anim/anim_slide_in_left_new"
             app:popExitAnim="@anim/anim_slide_out_right_new" />
+
+
     </fragment>
     <fragment
         android:id="@+id/badgesFragment"
@@ -53,8 +55,10 @@
         android:label="@string/redeem"
         tools:layout="@layout/fragment_redeem_points">
         <action
-            android:id="@+id/action_redeemPointsFragment_to_redeemDialog"
-            app:destination="@id/redeemDialog" />
+            android:id="@+id/action_redeemPointsOptionsFragment"
+            app:destination="@id/redeem_options" />
+
+
         <argument
             android:name="points_count"
             app:argType="string" />
@@ -67,4 +71,23 @@
             android:name="type"
             app:argType="integer" />
     </dialog>
+
+    <dialog
+        android:id="@+id/redeemWithPhoneDialog"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs.RedeemWithPhoneDialog"
+        tools:layout="@layout/redeem_with_phone_dialog">
+    </dialog>
+
+    <fragment
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.RedeemPointOptionsFragment"
+        android:label="@string/redeem"
+        android:id="@+id/redeem_options"
+        tools:layout="@layout/fragment_redeem_point_options"
+        >
+        <action
+            android:id="@+id/action_redeemPointsFragment_to_voucher"
+            app:destination="@id/redeemWithPhoneDialog" />
+
+    </fragment>
+
 </navigation>

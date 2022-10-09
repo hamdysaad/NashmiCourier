@@ -339,8 +339,8 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="230" />
-                            <option name="y" value="368" />
+                            <option name="x" value="564" />
+                            <option name="y" value="409" />
                           </Point>
                         </option>
                       </LayoutPositions>
@@ -351,8 +351,8 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="12" />
-                            <option name="y" value="76" />
+                            <option name="x" value="115" />
+                            <option name="y" value="171" />
                           </Point>
                         </option>
                         <option name="myPositions">
@@ -382,8 +382,8 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="230" />
-                            <option name="y" value="12" />
+                            <option name="x" value="406" />
+                            <option name="y" value="69" />
                           </Point>
                         </option>
                       </LayoutPositions>
@@ -406,13 +406,51 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="230" />
-                            <option name="y" value="724" />
+                            <option name="x" value="157" />
+                            <option name="y" value="-196" />
                           </Point>
                         </option>
                         <option name="myPositions">
                           <map>
-                            <entry key="action_redeemPointsFragment_to_redeemDialog">
+                            <entry key="action_redeemPointsOptionsFragment">
+                              <value>
+                                <LayoutPositions />
+                              </value>
+                            </entry>
+                          </map>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
+                  <entry key="redeemWithPhoneDialog">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="-82" />
+                            <option name="y" value="183" />
+                          </Point>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
+                  <entry key="redeem_options">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="-192" />
+                            <option name="y" value="-131" />
+                          </Point>
+                        </option>
+                        <option name="myPositions">
+                          <map>
+                            <entry key="action_redeemPointsFragment_to_cash">
+                              <value>
+                                <LayoutPositions />
+                              </value>
+                            </entry>
+                            <entry key="action_redeemPointsFragment_to_voucher">
                               <value>
                                 <LayoutPositions />
                               </value>

@@ -98,4 +98,10 @@
         <item name="android:background">@drawable/rounded_top_only_white</item>
     </style>
 
+    <style name="PauseBottomDialog" parent="Theme.MaterialComponents.Light.Dialog">
+        <item name="android:windowBackground">@drawable/top_cornered_white</item>
+        <item name="android:windowMinWidthMajor">100%</item>
+        <item name="android:windowMinWidthMinor">100%</item>
+
+    </style>
 </resources>

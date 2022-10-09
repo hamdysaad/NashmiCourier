@@ -665,6 +665,13 @@ Ask the customer to confirm receiving the order</string>
     <string name="redeemed_point_success">The amount is transferred successfully to your wallet</string>
     <string name="redeemed_point_failure">Error transferring points\n please try again</string>
     <string name="current_level">Current level</string>
+    <string name="cash_back">Cashback</string>
+    <string name="get_cashback">Get a cashback voucher from Shgardi </string>
+    <string name="enter_benfit">Enter beneficiary phone number</string>
+    <string name="redeem_point">Redeem Points</string>
+    <string name="cash">Cash</string>
+    <string name="redeem_with_cash">You can redeem available points with cash into your wallet .</string>
+    <string name="redeem_with_cash_back">You can redeem available points with a cashback voucher.</string>
 
 </resources>
 

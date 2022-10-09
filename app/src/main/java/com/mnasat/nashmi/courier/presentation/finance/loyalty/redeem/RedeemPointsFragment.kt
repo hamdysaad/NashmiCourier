@@ -108,19 +108,19 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
     }
 
     override fun openRedeemSuccessDialog() {
-        navigateSafe(
-            RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
-                REDEEM_DIALOG_SUCCESS
-            )
-        )
+//        navigateSafe(
+//            RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
+//                REDEEM_DIALOG_SUCCESS
+//            )
+//        )
     }
 
     override fun openRedeemFailureDialog() {
-        navigateSafe(
-            RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
-                REDEEM_DIALOG_FAILURE
-            )
-        )
+//        navigateSafe(
+//            RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
+//                REDEEM_DIALOG_FAILURE
+//            )
+//        )
     }
 
 }
