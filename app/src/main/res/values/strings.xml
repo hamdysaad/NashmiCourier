@@ -652,5 +652,19 @@ Ask the customer to confirm receiving the order</string>
     <string name="badges">Badges</string>
     <string name="history">History</string>
     <string name="redeem">Redeem</string>
+    <string name="earned_points">Earned</string>
+    <string name="used_points">Used</string>
+    <string name="expired_points">Expired</string>
+    <string name="pts">PTS</string>
+    <string name="point_expired">Expired Points</string>
+    <string name="redeemed">Redeemed</string>
+    <string name="available_points">Available points</string>
+    <string name="available_exchange">Available to exchange</string>
+    <string name="earn_to_lock">Earn to Unlock</string>
+    <string name="redeem_now">Redeem Now</string>
+    <string name="redeemed_point_success">The amount is transferred successfully to your wallet</string>
+    <string name="redeemed_point_failure">Error transferring points\n please try again</string>
+    <string name="current_level">Current level</string>
+
 </resources>
 

@@ -17,26 +17,54 @@
             app:exitAnim="@anim/anim_slide_out_left_new"
             app:popEnterAnim="@anim/anim_slide_in_left_new"
             app:popExitAnim="@anim/anim_slide_out_right_new" />
-        <!--        <action-->
-        <!--            android:id="@+id/action_myPointsFragment_to_pointsHistoryFragment"-->
-        <!--            app:destination="@id/pointsHistoryFragment"-->
-        <!--            app:enterAnim="@anim/anim_slide_in_right_new"-->
-        <!--            app:exitAnim="@anim/anim_slide_out_left_new"-->
-        <!--            app:popEnterAnim="@anim/anim_slide_in_left_new"-->
-        <!--            app:popExitAnim="@anim/anim_slide_out_right_new" />-->
+        <action
+            android:id="@+id/action_myPointsFragment_to_pointsHistoryFragment"
+            app:destination="@id/pointsHistoryFragment"
+            app:enterAnim="@anim/anim_slide_in_right_new"
+            app:exitAnim="@anim/anim_slide_out_left_new"
+            app:popEnterAnim="@anim/anim_slide_in_left_new"
+            app:popExitAnim="@anim/anim_slide_out_right_new" />
 
-        <!--        <action-->
-        <!--            android:id="@+id/action_myPointsFragment_to_redeemPointsFragment"-->
-        <!--            app:destination="@id/redeemPointsFragment"-->
-        <!--            app:enterAnim="@anim/anim_slide_in_right_new"-->
-        <!--            app:exitAnim="@anim/anim_slide_out_left_new"-->
-        <!--            app:popEnterAnim="@anim/anim_slide_in_left_new"-->
-        <!--            app:popExitAnim="@anim/anim_slide_out_right_new" />-->
+        <action
+            android:id="@+id/action_myPointsFragment_to_redeemPointsFragment"
+            app:destination="@id/redeemPointsFragment"
+            app:enterAnim="@anim/anim_slide_in_right_new"
+            app:exitAnim="@anim/anim_slide_out_left_new"
+            app:popEnterAnim="@anim/anim_slide_in_left_new"
+            app:popExitAnim="@anim/anim_slide_out_right_new" />
     </fragment>
     <fragment
         android:id="@+id/badgesFragment"
         android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.badges.BadgesFragment"
         android:label="@string/badges"
         tools:layout="@layout/fragment_loyalty_badges" />
-
+    <fragment
+        android:id="@+id/pointsHistoryFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.PointsHistoryFragment"
+        android:label="@string/history"
+        tools:layout="@layout/fragment_points_history">
+        <argument
+            android:name="points_count"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/redeemPointsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.RedeemPointsFragment"
+        android:label="@string/redeem"
+        tools:layout="@layout/fragment_redeem_points">
+        <action
+            android:id="@+id/action_redeemPointsFragment_to_redeemDialog"
+            app:destination="@id/redeemDialog" />
+        <argument
+            android:name="points_count"
+            app:argType="string" />
+    </fragment>
+    <dialog
+        android:id="@+id/redeemDialog"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs.RedeemDialog"
+        tools:layout="@layout/redeem_dialog">
+        <argument
+            android:name="type"
+            app:argType="integer" />
+    </dialog>
 </navigation>

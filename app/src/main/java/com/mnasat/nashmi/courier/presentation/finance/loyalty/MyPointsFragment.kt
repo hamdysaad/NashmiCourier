@@ -21,7 +21,7 @@ class MyPointsFragment : CourierAppBaseAFragment<FragmentMyPointsBinding>(), MyP
 
     override fun initUI(savedInstanceState: Bundle?) {
         binding.eventListener = this
-//        viewModel.getMyPoints()
+        viewModel.getMyPoints()
         setUpObserves()
     }
 
@@ -44,11 +44,11 @@ class MyPointsFragment : CourierAppBaseAFragment<FragmentMyPointsBinding>(), MyP
     }
 
     override fun openPointsHistory() {
-
+        navigateSafe(MyPointsFragmentDirections.actionMyPointsFragmentToPointsHistoryFragment("850"))
     }
 
     override fun openRedeemPoints() {
-        TODO("Not yet implemented")
+        navigateSafe(MyPointsFragmentDirections.actionMyPointsFragmentToRedeemPointsFragment("10"))
     }
 
     override fun openBadges() {

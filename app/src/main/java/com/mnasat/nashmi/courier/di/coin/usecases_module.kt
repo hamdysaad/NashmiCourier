@@ -14,7 +14,10 @@ import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverCityAre
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.BankAccountUseCase
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.DeleteBankAccountUseCase
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.SetBankAccountPrimaryUseCase
+import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.BadgesUseCase
 import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetMyPointsUseCase
+import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetPointsSegmentsUseCase
+import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.RedeemPointsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.citc.GetMCITCDriverStatus
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
@@ -61,5 +64,8 @@ val useCasesModule = module {
     factory { GetLocaleUserUseCase(get(), Dispatchers.IO) }
     factory { SetOrderIsReadyUseCase(get()) }
     factory { GetMyPointsUseCase(get(), io()) }
+    factory { RedeemPointsUseCase(get()) }
+    factory { GetPointsSegmentsUseCase(get()) }
+    factory { BadgesUseCase(get()) }
 
 }

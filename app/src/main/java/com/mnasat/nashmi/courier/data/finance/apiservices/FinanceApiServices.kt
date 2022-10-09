@@ -3,7 +3,11 @@ package com.mnasat.nashmi.courier.data.finance.apiservices
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.badges.BadgesResponse
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.my_points.LoyaltyPointsResponseDto
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.GetLoyaltySegmentResponse
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPointRequest
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPointResponse
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import kotlinx.coroutines.Deferred
@@ -23,6 +27,7 @@ interface FinanceApiServices {
     /// get available wallet range
     @GET(ApiUrlsConstants.NPAY_SERVICE.plus(ApiUrlsConstants.WALLET_CONFIGURATIONS))
     fun getWalletChargingConfigurationsAsync(): Deferred<Response<GetWalletConfigurationResponse>>
+
     @GET("/nwallet/api/1/NWallet/TransactionsByYearMonth")
     suspend fun getWalletTransaction(
         @Query("PageIndex") PageIndex: Int,
@@ -44,5 +49,13 @@ interface FinanceApiServices {
     @GET("loyalty/api/1/CourierPointProgramPolicy/Balance")
     suspend fun getMyPoints(): LoyaltyPointsResponseDto
 
+    @POST("loyalty/api/1/PointProgramPolicy/Request")
+    suspend fun redeemLoyaltyPoint(@Body request: RedeemPointRequest): RedeemPointResponse
+
+    @GET("loyalty/api/1/PointProgramPolicy/PointToMoneySetting")
+    suspend fun getLoyaltyPointsSegments(): GetLoyaltySegmentResponse
+
+    @GET("loyalty/api/1/CourierPointProgramPolicy/CourierCategoryCurrent")
+    suspend fun getBadges(): BadgesResponse
 
 }

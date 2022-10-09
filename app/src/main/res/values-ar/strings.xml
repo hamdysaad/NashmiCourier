@@ -677,6 +677,19 @@
     <string name="badges">الشارات</string>
     <string name="history">السجل</string>
     <string name="redeem">استرداد</string>
+    <string name="earned_points"> المكتسبة</string>
+    <string name="used_points">المستخدم</string>
+    <string name="expired_points">انتهت</string>
+    <string name="pts">نقطة</string>
+    <string name="point_expired">النقاط المنتهية</string>
+    <string name="redeemed">استخدمت</string>
+    <string name="available_points">النقاط المتاحه</string>
+    <string name="available_exchange"> المتاح للاستبدال </string>
+    <string name="earn_to_lock">اربح للمزيد</string>
+    <string name="redeem_now">استرد الآن</string>
+    <string name="redeemed_point_success">تم تحويل المبلغ بنجاح\n لرصيد محفظتك</string>
+    <string name="redeemed_point_failure">خطأ في تحويل المبلغ\n من فضلك حاول مره اخرى</string>
+    <string name="current_level">Current level</string>
 
 
 </resources>

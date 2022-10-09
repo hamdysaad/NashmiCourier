@@ -297,6 +297,7 @@ dependencies {
 
     //indicator
     implementation("com.tbuonomo:dotsindicator:4.3")
+    implementation("com.todkars:shimmer-recyclerview:0.4.1")
 
 
 }
