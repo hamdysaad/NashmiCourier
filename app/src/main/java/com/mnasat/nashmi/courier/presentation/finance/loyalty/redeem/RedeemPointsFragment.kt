@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem
 
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.fragment.app.setFragmentResultListener
 import androidx.lifecycle.lifecycleScope
@@ -48,8 +49,8 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
                     Status.LOADING -> binding.rcAvailableSegments.showShimmer()
                     Status.SUCCESS -> {
                         binding.rcAvailableSegments.hideShimmer()
-                        updateActiveSegmentPoints(it.data?.activeSegments)
-                        updateLockedSegmentPoints(it.data?.notActiveSegments)
+                        updateActiveSegmentPoints(it.data?.get(0)?.courierRedeemOptionSegments?.activeSegments)
+                        updateLockedSegmentPoints(it.data?.get(0)?.courierRedeemOptionSegments?.notActiveSegments)
                         myPointsViewModel.needToRefreshPoint = true
                     }
                     Status.ERROR -> {

@@ -13,6 +13,7 @@ class PointsHistoryFragment :
     private val args: PointsHistoryFragmentArgs by navArgs()
 
     private fun setUpViews() {
+        updateAvailablePoints()
         binding.pager.isUserInputEnabled = false
         binding.pager.let { viewPager2 ->
             val viewPagerStateAdapter = ViewPagerStateAdapter(this)
@@ -31,6 +32,9 @@ class PointsHistoryFragment :
         }
     }
 
+    private fun updateAvailablePoints() {
+        binding.tvMyPoints.text = args.pointsCount.plus(" ${getString(R.string.points)}")
+    }
 
     override val layoutRes: Int
         get() = R.layout.fragment_points_history

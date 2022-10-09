@@ -65,9 +65,9 @@
                     android:stateListAnimator="@null"
                     android:text="@string/current_level"
                     android:textAllCaps="false"
-                    android:visibility="gone"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     android:textColor="@color/usc_gold"
+                    android:visibility="gone"
                     app:backgroundTint="@color/light_yellow_op"
                     app:icon="@drawable/ic_stared"
                     app:iconGravity="textStart"
@@ -115,10 +115,11 @@
                     android:layout_width="@dimen/_60sdp"
                     android:layout_height="@dimen/_70sdp"
                     android:layout_margin="@dimen/_8sdp"
-                    android:src="@drawable/ic_gold_level"
+                    tools:src="@drawable/ic_gold_level"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
+                    app:recommendedLoadImage="@{uiState.updateBadgeImage}"
                     tools:ignore="ImageContrastCheck" />
 
 

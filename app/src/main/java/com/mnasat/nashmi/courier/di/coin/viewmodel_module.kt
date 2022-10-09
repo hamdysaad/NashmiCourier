@@ -40,7 +40,7 @@ val viewModelModule = module {
     viewModel { RunningOrderViewModel(get(), get(), get(), get()) }
     viewModel { SharedViewModel() }
     viewModel { IssueInvoiceViewModel(get(), get()) }
-    viewModel { OrderPanelViewModel(get(), get(), get(),get(),get()) }
+    viewModel { OrderPanelViewModel(get(), get(), get(), get(), get()) }
     viewModel { MainFragmentViewModel(get(), get(), get()) }
     viewModel { OrderDetailsViewModel(get(), get(), get(), get(), get(), get()) }
     viewModel { HomeViewModel(get()) }
@@ -49,19 +49,32 @@ val viewModelModule = module {
     viewModel { CurrencyViewModel(get()) }
     viewModel { PremiumProgramVM(get()) }
     viewModel { SuggestAndComplainViewModel(get()) }
-    viewModel { BankAccountViewModel(get(),get(),get(),get()) }
+    viewModel { BankAccountViewModel(get(), get(), get(), get()) }
     viewModel { MapOrderDetailsViewModel(get(), get()) }
     viewModel { InvoiceOrderViewModel(get()) }
     viewModel { ProfileViewModel(get(), get()) }
     viewModel { CourierProfileViewModel(get()) }
-    viewModel { NewOrderProcessViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get(),get()) }
+    viewModel {
+        NewOrderProcessViewModel(
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get()
+        )
+    }
     viewModel { RateViewModel(get()) }
     viewModel { RewardViewModel(get(), get(), get()) }
     viewModel { OrdersHistoryViewModel(get()) }
     viewModel { HistoryOrderDetailsViewModel(get(), get()) }
     viewModel { SideMenuViewModel(get()) }
     viewModel { GetCourierLoginAndSignupViewModel(get()) }
-    viewModel { MyPointsViewModel(get(),get()) }
-    viewModel { LoyaltyPointRedeemViewModel(get(),get()) }
+    viewModel { MyPointsViewModel(get(), get(), get(), get(), get()) }
+    viewModel { LoyaltyPointRedeemViewModel(get(), get()) }
 
 }

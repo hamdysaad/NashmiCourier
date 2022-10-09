@@ -8,6 +8,10 @@
         <variable
             name="eventListener"
             type="com.mnasat.nashmi.courier.presentation.finance.loyalty.listeners.MyPointsListeners" />
+
+        <variable
+            name="myPointsUiState"
+            type="com.mnasat.nashmi.courier.domain.finance.loyalty.entity.my_points.LoyaltyPointsModel" />
     </data>
 
 
@@ -35,7 +39,7 @@
                 android:layout_marginStart="@dimen/_8sdp"
                 android:layout_marginTop="@dimen/_14sdp"
                 android:layout_marginEnd="@dimen/_8sdp"
-                android:text="Bronze level"
+                android:text="@{myPointsUiState.categoryName}"
                 android:textAlignment="center"
                 android:textAppearance="@style/TextAppearance.AppCompat.Medium"
                 android:textColor="@color/black"
@@ -62,14 +66,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_4sdp"
                 android:layout_marginEnd="@dimen/_8sdp"
-                android:text="8520 Points"
+                android:text="@{myPointsUiState.myPoints.concat(` `).concat(@string/points)}"
                 android:textAlignment="center"
                 android:textAppearance="@style/TextAppearance.AppCompat.Display1"
                 android:textColor="@color/black"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="@+id/view8"
                 app:layout_constraintStart_toStartOf="@id/view8"
-                app:layout_constraintTop_toBottomOf="@id/ic_level" />
+                app:layout_constraintTop_toBottomOf="@id/ic_level"
+                tools:text="8520 Points" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/delivery_rate_container"
@@ -94,10 +99,12 @@
                     android:id="@+id/tv_rate_level_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sliver"
+                    android:includeFontPadding="false"
+                    android:text="@{myPointsUiState.categoryName}"
                     android:textAppearance="@style/TextAppearance.AppCompat.Medium"
                     android:textColor="@color/black"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    tools:text="Sliver" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tv_rate_level_count"
@@ -107,6 +114,7 @@
                     android:textAppearance="@style/TextAppearance.AppCompat.Medium"
                     android:textColor="@color/manatee"
                     android:textStyle="bold"
+                    android:visibility="gone"
                     tools:ignore="TextContrastCheck" />
 
                 <androidx.constraintlayout.helper.widget.Flow
@@ -139,7 +147,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_3sdp"
                     android:layout_marginBottom="@dimen/_20sdp"
-                    android:progress="30"
+                    android:progress="@{myPointsUiState.deliveryRate}"
                     app:indicatorColor="@color/light_yellow_only"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@id/flow_rate_level"
@@ -147,17 +155,19 @@
                     app:layout_constraintTop_toBottomOf="@id/tv_current_delivery_rate"
                     app:trackColor="@color/cosmic_color"
                     app:trackCornerRadius="@dimen/_4sdp"
-                    app:trackThickness="@dimen/_6sdp" />
+                    app:trackThickness="@dimen/_6sdp"
+                    tools:progress="30" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/start_preentage"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="30%"
+                    android:text="@{myPointsUiState.updateDeliveryRate(),default=`0%`}"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     android:textColor="@color/black"
                     app:layout_constraintStart_toStartOf="@+id/progress"
-                    app:layout_constraintTop_toBottomOf="@id/progress" />
+                    app:layout_constraintTop_toBottomOf="@id/progress"
+                    tools:text="30%" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/hund_preentage"
@@ -222,8 +232,8 @@
                 app:flow_horizontalStyle="packed"
                 app:flow_maxElementsWrap="2"
                 app:flow_verticalGap="@dimen/_6sdp"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:flow_wrapMode="chain"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="@id/view8"
                 app:layout_constraintStart_toStartOf="@id/view8"
                 app:layout_constraintTop_toBottomOf="@id/delivery_rate_container" />

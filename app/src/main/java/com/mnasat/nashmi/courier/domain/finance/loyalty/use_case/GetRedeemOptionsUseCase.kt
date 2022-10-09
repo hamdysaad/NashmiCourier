@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import javax.inject.Inject
 
-class GetPointsSegmentsUseCase @Inject constructor(private val loyaltyRepository: LoyaltyRepository) {
+class GetRedeemOptionsUseCase @Inject constructor(private val loyaltyRepository: LoyaltyRepository) {
 
     fun invoke(balance : String, dispatcher: CoroutineDispatcher = Dispatchers.IO) = flow {
         emit(Resource.loading())

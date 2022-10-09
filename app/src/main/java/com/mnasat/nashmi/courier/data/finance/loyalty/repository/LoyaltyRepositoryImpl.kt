@@ -1,13 +1,14 @@
 package com.mnasat.nashmi.courier.data.finance.loyalty.repository
 
 import base.shgardi.basestructure.data_layer.Resource
+import com.mnasat.nashmi.courier.data.finance.loyalty.*
 import com.mnasat.nashmi.courier.data.finance.loyalty.data_source.LoyaltyRemoteDataSource
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPointRequest
-import com.mnasat.nashmi.courier.data.finance.loyalty.mapBadgesItemModel
-import com.mnasat.nashmi.courier.data.finance.loyalty.mapToSegmentsModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.badges.BadgeItemModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.my_points.LoyaltyPointsModel
+import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.points_history.PointHistoryItemModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentsModel
+import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemOptionsModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemPointModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.repository.LoyaltyRepository
 
@@ -18,7 +19,7 @@ class LoyaltyRepositoryImpl(private val loyaltyRemoteDataSource: LoyaltyRemoteDa
         return loyaltyRemoteDataSource.getMyPoints().map { data ->
             LoyaltyPointsModel(
                 totalBalance = data?.response?.totalBalance ?: 0,
-                deliveryRate = data?.response?.deliveryRate ?: 0f,
+                deliveryRate = data?.response?.deliveryRate ?: 0,
                 categoryName = data?.response?.categoryName,
             )
         }
@@ -37,9 +38,28 @@ class LoyaltyRepositoryImpl(private val loyaltyRemoteDataSource: LoyaltyRemoteDa
         }
     }
 
-    override suspend fun getLoyaltySegments(balance: String): Resource<LoyaltySegmentsModel?> {
-        return loyaltyRemoteDataSource.getLoyaltySegments().map {
-            it?.mapToSegmentsModel(balance)
+    override suspend fun getLoyaltySegments(balance: String): Resource<List<RedeemOptionsModel>> {
+        return loyaltyRemoteDataSource.getLoyaltySegments().map { redeemOptionsResponse ->
+            mapToSegmentsModel(redeemOptionsResponse, balance)
         }
     }
+
+    override suspend fun getAvailablePoints(pageIndex: Int): Resource<List<PointHistoryItemModel>> {
+        return loyaltyRemoteDataSource.getAvailablePoints(pageIndex).map { data ->
+            mapUserAvailablePointsHistoryResult(data?.response?.items)
+        }
+    }
+
+    override suspend fun getUsedPoints(pageIndex: Int): Resource<List<PointHistoryItemModel>> {
+        return loyaltyRemoteDataSource.getUsedPoints(pageIndex).map { response ->
+            mapUserUsedPointsHistoryResult(response)
+        }
+    }
+
+    override suspend fun getExpiredPoints(pageIndex: Int): Resource<List<PointHistoryItemModel>> {
+        return loyaltyRemoteDataSource.getExpiredPoints(pageIndex).map { response ->
+            mapUserExpiredPointsHistoryResult(response)
+        }
+    }
+
 }
