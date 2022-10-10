@@ -581,5 +581,9 @@ Ask the customer to confirm receiving the order</string>
     <item name="tab_id_three" type="id"/>
 
     <string name="confirm_order_was_ready">The order was ready when you arrive at the store?</string>
+    <string name="title_enable_notifications">Enable notifications</string>
+    <string name="message_enable_notifications">Please enable the notifications Shgardi would like to send you notifications</string>
+    <string name="btn_settings">Settings</string>
+    <string name="btn_not_now">Not Now</string>
 </resources>
 

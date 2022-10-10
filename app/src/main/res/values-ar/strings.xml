@@ -55,7 +55,7 @@
     <string name="pending_transfer">التحويل قيد الانتظار</string>
     <string name="questions_and_answers">أسئلة واجوبة</string>
     <string name="something_went_wrong">حدث خطا ما</string>
-    <string name="settings">الأعدادات</string>
+    <string name="settings">الإعدادات</string>
     <string name="my_orders">سجل طلباتى</string>
     <string name="personal_profile">الملف الشخصى</string>
     <string name="accept">قبول</string>
@@ -602,6 +602,11 @@
     <string name="confirm_order_was_ready">كان الطلب جاهزًا عند وصولك إلى المتجر؟</string>
 
     <string name="anErrorOccured_try_again">لقد حدث خطأ، حاول مرة أخري</string>
+
+    <string name="title_enable_notifications">تفعيل الإشعارات</string>
+    <string name="message_enable_notifications">يرجى تفعيل الإشعارات يود شقردي أن يرسل لك إشعارات.</string>
+    <string name="btn_settings">الإعدادات</string>
+    <string name="btn_not_now">ليس الان</string>
 
 
 </resources>
