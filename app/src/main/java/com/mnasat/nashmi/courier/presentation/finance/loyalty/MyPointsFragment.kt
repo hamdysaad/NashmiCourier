@@ -66,9 +66,7 @@ class MyPointsFragment : CourierAppBaseAFragment<FragmentMyPointsBinding>(), MyP
 
     override fun openRedeemPoints() {
         navigateSafe(
-            MyPointsFragmentDirections.actionMyPointsFragmentToRedeemPointsFragment(
-                viewModel.loyaltyPointsModel.totalBalance.toString()
-            )
+            MyPointsFragmentDirections.actionMyPointsFragmentToRedeemOptions()
         )
     }
 

@@ -26,12 +26,8 @@
             app:popExitAnim="@anim/anim_slide_out_right_new" />
 
         <action
-            android:id="@+id/action_myPointsFragment_to_redeemPointsFragment"
-            app:destination="@id/redeemPointsFragment"
-            app:enterAnim="@anim/anim_slide_in_right_new"
-            app:exitAnim="@anim/anim_slide_out_left_new"
-            app:popEnterAnim="@anim/anim_slide_in_left_new"
-            app:popExitAnim="@anim/anim_slide_out_right_new" />
+            android:id="@+id/action_myPointsFragment_to_redeem_options"
+            app:destination="@id/redeem_options" />
 
 
     </fragment>
@@ -54,9 +50,6 @@
         android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.RedeemPointsFragment"
         android:label="@string/redeem"
         tools:layout="@layout/fragment_redeem_points">
-        <action
-            android:id="@+id/action_redeemPointsOptionsFragment"
-            app:destination="@id/redeem_options" />
 
 
         <argument
@@ -87,6 +80,10 @@
         <action
             android:id="@+id/action_redeemPointsFragment_to_voucher"
             app:destination="@id/redeemWithPhoneDialog" />
+
+        <action
+            android:id="@+id/action_redeem_options_to_redeemPointsFragment"
+            app:destination="@id/redeemPointsFragment" />
 
     </fragment>
 

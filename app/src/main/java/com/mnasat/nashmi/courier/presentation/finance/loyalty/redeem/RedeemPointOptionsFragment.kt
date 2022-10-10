@@ -25,7 +25,8 @@ class RedeemPointOptionsFragment : CourierAppBaseAFragment<FragmentRedeemPointOp
             navigateSafe(RedeemPointOptionsFragmentDirections.actionRedeemPointsFragmentToVoucher())
         }
 
-        binding.cashBackContainer.setOnClickListener {
+        binding.cashContainer.setOnClickListener {
+
         }
 
     }

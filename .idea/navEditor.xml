@@ -367,7 +367,7 @@
                                 <LayoutPositions />
                               </value>
                             </entry>
-                            <entry key="action_myPointsFragment_to_redeemPointsFragment">
+                            <entry key="action_myPointsFragment_to_redeem_options">
                               <value>
                                 <LayoutPositions />
                               </value>
@@ -427,8 +427,8 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="-82" />
-                            <option name="y" value="183" />
+                            <option name="x" value="-328" />
+                            <option name="y" value="190" />
                           </Point>
                         </option>
                       </LayoutPositions>
@@ -445,11 +445,6 @@
                         </option>
                         <option name="myPositions">
                           <map>
-                            <entry key="action_redeemPointsFragment_to_cash">
-                              <value>
-                                <LayoutPositions />
-                              </value>
-                            </entry>
                             <entry key="action_redeemPointsFragment_to_voucher">
                               <value>
                                 <LayoutPositions />

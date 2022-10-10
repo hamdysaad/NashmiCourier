@@ -13,13 +13,20 @@ import com.mnasat.nashmi.courier.presentation.dialog.BaseDialog
 class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
 
     private val args: RedeemDialogArgs by navArgs()
-    var selectedCountry  : String = COUNTRY_CODE_SAUDI
-
+    var countryUiState : CountryUiState = CountryUiState.createKSAObject()
 
     override fun setUpViews() {
+
+        binding.countryUiState = countryUiState
+
         binding.tvCountryCodeNumber.setOnClickListener {
             showCountrySelectedCountry()
         }
+
+        binding.close.setOnClickListener {
+            dismiss()
+        }
+
     }
 
     override fun getLayoutId(): Int = R.layout.redeem_with_phone_dialog
@@ -43,14 +50,16 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
             this.requireContext(),
             object : SelectCountryCodeDialog.CountryCodeListener {
                 override fun onChooseKSA() {
-                    selectedCountry = CountryUiState.createKSAObject().countryCode
+                    countryUiState = CountryUiState.createKSAObject()
+                    binding.countryUiState = countryUiState
                 }
 
                 override fun onChooseEG() {
-                    selectedCountry = CountryUiState.createEGObject().countryCode
+                    countryUiState = CountryUiState.createEGObject()
+                    binding.countryUiState = countryUiState
                 }
             },
-         ""
+            countryUiState.countryCode
         )
     }
 
