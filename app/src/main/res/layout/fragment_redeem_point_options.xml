@@ -1,143 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout >
+<layout>
 
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/white_smoke"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:padding="15dp"
-    tools:context=".presentation.finance.loyalty.redeem.RedeemPointOptionsFragment">
-
-
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:id="@+id/redeem"
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        android:background="@drawable/curved_orange_yellow_10_bg"
-        android:minHeight="@dimen/_100sdp"
-        android:gravity="center_vertical"
-        android:orientation="vertical"
-        android:padding="10dp"
-        >
+        android:layout_height="match_parent"
+        android:background="@color/white_smoke"
+        tools:context=".presentation.finance.loyalty.redeem.RedeemPointOptionsFragment">
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:layout_width="wrap_content"
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/available_points_container"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/redeem_point"
-            android:textColor="@color/black"
-            />
+            android:layout_margin="@dimen/_10sdp"
+            android:background="@drawable/bg_rounded_light_yellow_5"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tv_available_points"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:text="@string/redeem_point"
+                android:textAlignment="viewStart"
+                android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                android:textColor="@color/taupe_4"
+                app:layout_constraintEnd_toStartOf="@+id/ic_available_points"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tv_my_points"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_20sdp"
+                android:textAlignment="viewStart"
+                android:textAppearance="@style/TextAppearance.AppCompat.Display1"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/ic_available_points"
+                app:layout_constraintStart_toStartOf="@id/tv_available_points"
+                app:layout_constraintTop_toBottomOf="@id/tv_available_points"
+                tools:text="8520 Points" />
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:layout_width="wrap_content"
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ic_available_points"
+                android:layout_width="@dimen/_80sdp"
+                android:layout_height="@dimen/_80sdp"
+                android:src="@drawable/ic_available_points"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_width="0dp"
+            android:id="@+id/rc_redeem_options"
             android:layout_height="wrap_content"
-            android:text="8500 points"
-            android:textSize="@dimen/_15sdp"
-            android:textColor="@color/black"
-            android:textStyle="bold"
-            />
-
-    </androidx.appcompat.widget.LinearLayoutCompat>
-
-
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:id="@+id/cash_container"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/white"
-        android:padding="7dp"
-        android:layout_marginTop="@dimen/_15sdp"
-        app:layout_constraintStart_toStartOf="@+id/redeem"
-        app:layout_constraintTop_toBottomOf="@+id/redeem"
-        android:orientation="vertical"
-        >
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/cash_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/cash"
-        android:textSize="@dimen/_12sdp"
-        android:textColor="@color/black"
-        android:textStyle="bold"
-        android:layout_marginTop="@dimen/_15sdp"
-        android:drawablePadding="@dimen/_8sdp"
-        android:drawableStart="@drawable/redeem_to_cash"
-        />
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/cash_description"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
-        android:text="@string/redeem_with_cash"
-        android:textSize="12sp"
-        />
-
-    </androidx.appcompat.widget.LinearLayoutCompat>
-
-    <androidx.appcompat.widget.AppCompatImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/right_arrow"
-        android:tint="@color/black"
-        app:layout_constraintEnd_toEndOf="@+id/cash_container"
-        app:layout_constraintTop_toTopOf="@+id/cash_container"
-        app:layout_constraintBottom_toBottomOf="@+id/cash_container"
-        />
-
-
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:id="@+id/cash_back_container"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/white"
-        android:padding="7dp"
-        android:layout_marginTop="@dimen/_15sdp"
-        app:layout_constraintStart_toStartOf="@+id/redeem"
-        app:layout_constraintTop_toBottomOf="@+id/cash_container"
-        android:orientation="vertical"
-        >
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/cash_back_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/cash_back"
-            android:textSize="@dimen/_12sdp"
-            android:textColor="@color/black"
-            android:textStyle="bold"
-            android:layout_marginTop="@dimen/_15sdp"
-            android:drawablePadding="@dimen/_8sdp"
-            android:drawableStart="@drawable/redeem_to_cashback"
-            />
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/cash_back_description"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="@string/redeem_with_cash_back"
-            android:textSize="12sp"
-            />
-
-    </androidx.appcompat.widget.LinearLayoutCompat>
-
-    <androidx.appcompat.widget.AppCompatImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/right_arrow"
-        android:tint="@color/black"
-        app:layout_constraintEnd_toEndOf="@+id/cash_back_container"
-        app:layout_constraintTop_toTopOf="@+id/cash_back_container"
-        app:layout_constraintBottom_toBottomOf="@+id/cash_back_container"
-        />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+            android:layout_marginTop="@dimen/_6sdp"
+            tools:listitem="@layout/item_redeem_point_options"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintEnd_toEndOf="@id/available_points_container"
+            app:layout_constraintStart_toStartOf="@id/available_points_container"
+            app:layout_constraintTop_toBottomOf="@id/available_points_container" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

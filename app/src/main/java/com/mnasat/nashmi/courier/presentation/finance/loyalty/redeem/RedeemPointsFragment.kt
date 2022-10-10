@@ -2,14 +2,10 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem
 
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
-import androidx.fragment.app.setFragmentResultListener
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
-import base.shgardi.basestructure.app_base.BUNDLE
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.navigateSafe
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentRedeemPointsBinding
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentModel
@@ -19,8 +15,6 @@ import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.adapters.Lo
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.listeners.RedeemPointsListeners
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.LoyaltyPointRedeemViewModel
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.MyPointsViewModel
-import com.mnasat.nashmi.courier.presentation.utiles.REDEEM_DIALOG_FAILURE
-import com.mnasat.nashmi.courier.presentation.utiles.REDEEM_DIALOG_SUCCESS
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -34,33 +28,20 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
 
     override fun initUI(savedInstanceState: Bundle?) {
         binding.eventListener = this
-        viewModel.getPointsSegments(args.pointsCount)
+        updateSegmentsAdapter()
         setupObserver()
-        setFragmentResultListener(BUNDLE) { _: String, _: Bundle ->
-            activePointsSegmentsAdapter.selectedPosition = -1 // for reset selection
-            viewModel.getPointsSegments(args.pointsCount)
-        }
+//        setFragmentResultListener(BUNDLE) { _: String, _: Bundle ->
+//            activePointsSegmentsAdapter.selectedPosition = -1 // for reset selection
+//            viewModel.getPointsSegments(args.pointsCount)
+//        }
+    }
+
+    private fun updateSegmentsAdapter() {
+        updateActiveSegmentPoints(args.segments.activeSegments)
+        updateLockedSegmentPoints(args.segments.notActiveSegments)
     }
 
     private fun setupObserver() {
-        lifecycleScope.launchWhenResumed {
-            viewModel.pointsSegmentsFlowState.collect {
-                when (it.status) {
-                    Status.LOADING -> binding.rcAvailableSegments.showShimmer()
-                    Status.SUCCESS -> {
-                        binding.rcAvailableSegments.hideShimmer()
-                        updateActiveSegmentPoints(it.data?.get(0)?.courierRedeemOptionSegments?.activeSegments)
-                        updateLockedSegmentPoints(it.data?.get(0)?.courierRedeemOptionSegments?.notActiveSegments)
-                        myPointsViewModel.needToRefreshPoint = true
-                    }
-                    Status.ERROR -> {
-                        binding.rcAvailableSegments.hideShimmer()
-                        showErrorMsgDialog(it.message)
-                    }
-                }
-            }
-        }
-//
         lifecycleScope.launchWhenResumed {
             viewModel.redeemFlowState.collect {
                 when (it.status) {

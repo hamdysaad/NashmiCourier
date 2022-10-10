@@ -26,8 +26,8 @@
             app:popExitAnim="@anim/anim_slide_out_right_new" />
 
         <action
-            android:id="@+id/action_myPointsFragment_to_redeemPointsFragment"
-            app:destination="@id/redeemPointsFragment"
+            android:id="@+id/action_myPointsFragment_to_redeem_options"
+            app:destination="@id/redeem_options"
             app:enterAnim="@anim/anim_slide_in_right_new"
             app:exitAnim="@anim/anim_slide_out_left_new"
             app:popEnterAnim="@anim/anim_slide_in_left_new"
@@ -54,14 +54,20 @@
         android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.RedeemPointsFragment"
         android:label="@string/redeem"
         tools:layout="@layout/fragment_redeem_points">
+
         <action
-            android:id="@+id/action_redeemPointsOptionsFragment"
-            app:destination="@id/redeem_options" />
-
-
+            android:id="@+id/action_redeemPointsFragment_to_redeemWithPhoneDialog"
+            app:destination="@id/redeemWithPhoneDialog" />
+        <action
+            android:id="@+id/action_redeemPointsFragment_to_redeemDialog"
+            app:destination="@id/redeemDialog" />
         <argument
-            android:name="points_count"
-            app:argType="string" />
+            android:name="segments"
+            app:argType="com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentsModel" />
+        <argument
+            android:name="redeem_type"
+            app:argType="integer" />
+
     </fragment>
     <dialog
         android:id="@+id/redeemDialog"
@@ -75,19 +81,23 @@
     <dialog
         android:id="@+id/redeemWithPhoneDialog"
         android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs.RedeemWithPhoneDialog"
-        tools:layout="@layout/redeem_with_phone_dialog">
-    </dialog>
+        tools:layout="@layout/redeem_with_phone_dialog" />
 
     <fragment
+        android:id="@+id/redeem_options"
         android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.RedeemPointOptionsFragment"
         android:label="@string/redeem"
-        android:id="@+id/redeem_options"
-        tools:layout="@layout/fragment_redeem_point_options"
-        >
+        tools:layout="@layout/fragment_redeem_point_options">
         <action
-            android:id="@+id/action_redeemPointsFragment_to_voucher"
-            app:destination="@id/redeemWithPhoneDialog" />
-
+            android:id="@+id/action_redeem_options_to_redeemPointsFragment"
+            app:destination="@id/redeemPointsFragment"
+            app:enterAnim="@anim/anim_slide_in_right_new"
+            app:exitAnim="@anim/anim_slide_out_left_new"
+            app:popEnterAnim="@anim/anim_slide_in_left_new"
+            app:popExitAnim="@anim/anim_slide_out_right_new" />
+        <argument
+            android:name="points"
+            app:argType="string" />
     </fragment>
 
 </navigation>

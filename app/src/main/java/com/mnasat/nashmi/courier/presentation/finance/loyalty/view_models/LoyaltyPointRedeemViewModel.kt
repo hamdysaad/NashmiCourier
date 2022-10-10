@@ -15,7 +15,8 @@ import kotlinx.coroutines.flow.onEach
 
 class LoyaltyPointRedeemViewModel(
     private val redeemPointsUseCase: RedeemPointsUseCase,
-    private val getRedeemOptionsUseCase: GetRedeemOptionsUseCase
+    private val getRedeemOptionsUseCase: GetRedeemOptionsUseCase,
+
 ) : ViewModel() {
 
 
