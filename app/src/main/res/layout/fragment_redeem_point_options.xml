@@ -66,13 +66,15 @@
         android:textColor="@color/black"
         android:textStyle="bold"
         android:layout_marginTop="@dimen/_15sdp"
-        android:drawableStart="@drawable/ic_close"
+        android:drawablePadding="@dimen/_8sdp"
+        android:drawableStart="@drawable/redeem_to_cash"
         />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/cash_description"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
         android:text="@string/redeem_with_cash"
         android:textSize="12sp"
         />
@@ -111,13 +113,15 @@
             android:textColor="@color/black"
             android:textStyle="bold"
             android:layout_marginTop="@dimen/_15sdp"
-            android:drawableStart="@drawable/ic_close"
+            android:drawablePadding="@dimen/_8sdp"
+            android:drawableStart="@drawable/redeem_to_cashback"
             />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/cash_back_description"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
             android:text="@string/redeem_with_cash_back"
             android:textSize="12sp"
             />
