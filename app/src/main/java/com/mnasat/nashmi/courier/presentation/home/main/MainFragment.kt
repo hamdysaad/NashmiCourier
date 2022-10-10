@@ -21,7 +21,6 @@ import base.shgardi.basestructure.presentation.notifications.AbstractNotificatio
 import base.shgardi.basestructure.presentation.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_POSITION
 import base.shgardi.basestructure.presentation.notifications.NotificationsPagerAdapter.Companion.NOTIFICATIONS_TAB_POSITION
 import base.shgardi.basestructure.utils.ClickUtils
-import base.shgardi.basestructure.utils.Timber
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.mnasat.nashmi.courier.R
@@ -34,6 +33,7 @@ import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderVie
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import dagger.hilt.android.AndroidEntryPoint
+import timber.log.Timber
 
 @AndroidEntryPoint
 class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {

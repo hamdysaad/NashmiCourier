@@ -79,10 +79,8 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
         getRunningOrders()
 
         btnWithdraw.setOnClickListener {
-            if (enableWithdraw())
-                showBottomDialogWithdraw()
-            else
-                doToast(requireContext(), getString(R.string.finish_orders_then_withdraw))
+            if (enableWithdraw()) showBottomDialogWithdraw()
+            else doToast(requireContext(), getString(R.string.finish_orders_then_withdraw))
         }
 
         btnTopupWallet?.setOnClickListener {
@@ -158,8 +156,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 
                 }
                 else -> ToastUtils.showErrorToast(
-                    requireActivity(),
-                    it.message ?: getString(R.string.anErrorOccured)
+                    requireActivity(), it.message ?: getString(R.string.anErrorOccured)
                 )
             }
 
@@ -249,8 +246,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
                 }
 
                 else -> showErrorMsgDialog(
-                    it.message
-                        ?: context?.getString(R.string.anErrorOccured)
+                    it.message ?: context?.getString(R.string.anErrorOccured)
                 )
 
             }
@@ -268,8 +264,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 //                binding.layoutWalletTransaction.allTransactionProgress.visibility = View.GONE
 //            }
 
-            if (loadState.source.refresh is LoadState.NotLoading &&
-                loadState.append.endOfPaginationReached && (allTransactionAdapter.itemCount
+            if (loadState.source.refresh is LoadState.NotLoading && loadState.append.endOfPaginationReached && (allTransactionAdapter.itemCount
                     ?: 0) < 1
             ) {
                 // getting the error
@@ -281,10 +276,11 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
                 }
 
                 error?.let {
-                    if (it.error.message != null)
-                        if (it.error.message?.isNotEmpty() == true)
-                            Toast.makeText(requireContext(), it.error.message, Toast.LENGTH_LONG)
-                                .show()
+                    if (it.error.message != null) if (it.error.message?.isNotEmpty() == true) Toast.makeText(
+                        requireContext(),
+                        it.error.message,
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }
@@ -310,6 +306,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
                         showErrorMsgDialog(it.message ?: getString(R.string.anErrorOccured))
                     }
                     Status.LOADING -> showDialogLoading()
+                    else -> {}
                 }
             }
         }
@@ -395,11 +392,9 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 
             dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             dialog!!.window!!.setLayout(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             )
-            if (!dialog!!.isShowing)
-                dialog?.show()
+            if (!dialog!!.isShowing) dialog?.show()
         }
 
 
@@ -420,8 +415,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
         }
 
         context?.let {
-            LocalBroadcastManager.getInstance(it)
-                .registerReceiver(
+            LocalBroadcastManager.getInstance(it).registerReceiver(
                     mFCMWalletUpdated, IntentFilter(NotificationType.PAYMENT)
                 )
         }

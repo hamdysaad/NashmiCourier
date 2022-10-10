@@ -109,6 +109,7 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
                     }
 
                     Status.LOADING -> showDialogLoading()
+                    else -> {}
                 }
             }
         }

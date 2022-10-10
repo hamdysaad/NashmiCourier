@@ -94,6 +94,7 @@ class BankAccountsFragment : BackToolbarFragment<FragmentBankAccountsBinding>(),
                     }
 
                     Status.LOADING -> showDialogLoading()
+                    else -> {}
                 }
             }
         }

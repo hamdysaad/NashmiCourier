@@ -49,6 +49,7 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
                     }
 
                     Status.LOADING -> showDialogLoading()
+                    else -> {}
                 }
             }
         }

@@ -106,6 +106,7 @@ class WalletActivity : AbstractWalletActivity() {
                 Status.SUCCESS -> {
                     numberOfOrders = it?.data?.size ?: 0
                 }
+                else -> {}
             }
         }
 

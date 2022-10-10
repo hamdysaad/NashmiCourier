@@ -10,7 +10,6 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.Timber
 import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.utils.getVersionName
 import base.shgardi.basestructure.utils.setSafeClickListener
@@ -30,6 +29,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_settings.*
 import org.json.JSONObject
+import timber.log.Timber
 import java.util.*
 import javax.inject.Inject
 

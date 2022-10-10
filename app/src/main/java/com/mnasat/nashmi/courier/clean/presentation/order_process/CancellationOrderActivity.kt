@@ -82,6 +82,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
                 }
                 Status.ERROR -> {
                 }
+                else -> {}
             }
         }
 
@@ -119,6 +120,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
                             Toast.LENGTH_LONG
                         )
                     }
+                    else -> {}
                 }
             }
         }

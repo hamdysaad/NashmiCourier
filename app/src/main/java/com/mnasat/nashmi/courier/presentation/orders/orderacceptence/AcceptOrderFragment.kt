@@ -221,6 +221,7 @@ open class AcceptOrderFragment : BaseFragment() {
                     }
                 }
                 Status.LOADING -> showDialogLoading()
+                else -> {}
             }
         }
 

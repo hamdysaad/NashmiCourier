@@ -201,7 +201,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     private fun calculateTheDiff(range: Int, location: Location): Boolean {
-        val distance = location.distanceTo(lastLocation).absoluteValue
+        val distance = location.distanceTo(lastLocation!!).absoluteValue
         Timber.e("distance : $distance")
         val b = distance < range
         Timber.e("calculateTheDiff , b : $b")

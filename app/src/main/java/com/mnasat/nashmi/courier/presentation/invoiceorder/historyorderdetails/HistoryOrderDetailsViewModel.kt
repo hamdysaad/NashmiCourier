@@ -37,6 +37,7 @@ class HistoryOrderDetailsViewModel @Inject constructor(
                             errorMessage = it.getErrorMessage(wrapper)
                         )
                     }
+                    else -> {}
                 }
             }
         }

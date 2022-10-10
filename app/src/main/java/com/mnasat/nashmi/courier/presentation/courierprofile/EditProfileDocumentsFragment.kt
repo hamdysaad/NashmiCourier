@@ -56,7 +56,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
 
     private fun observeONLiveData() {
 
-        profileViewModel.updateDocumentsLiveData.observe(viewLifecycleOwner, {
+        profileViewModel.updateDocumentsLiveData.observe(viewLifecycleOwner) {
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
@@ -71,10 +71,11 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
                     hideDialogLoading()
                 }
 
+                else -> {}
             }
-        })
+        }
 
-        profileViewModel.getDocumentsLiveData.observe(viewLifecycleOwner, {
+        profileViewModel.getDocumentsLiveData.observe(viewLifecycleOwner) {
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
@@ -100,7 +101,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
                 else -> hideDialogLoading()
 
             }
-        })
+        }
 
         profileViewModel.documentsChangeStatuesLiveData.observe(viewLifecycleOwner, { statues ->
             when (statues.first) {
