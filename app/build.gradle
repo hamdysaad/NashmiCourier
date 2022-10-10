@@ -19,7 +19,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 33
         versionCode 66
-        versionName "172"
+        versionName "174"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resConfigs 'en', 'ar'
