@@ -57,6 +57,7 @@
                 app:layout_constraintEnd_toEndOf="@id/view8"
                 app:layout_constraintStart_toStartOf="@id/view8"
                 app:layout_constraintTop_toBottomOf="@id/tv_level"
+                app:loadCoilImage="@{myPointsUiState.updateImageUrl}"
                 tools:ignore="ImageContrastCheck" />
 
 
@@ -92,7 +93,8 @@
                     android:id="@+id/ic_rate_level"
                     android:layout_width="@dimen/_25sdp"
                     android:layout_height="@dimen/_25sdp"
-                    android:src="@drawable/ic_bronze_level"
+                    android:src="@drawable/ic_gold_level"
+                    app:loadCoilImage="@{myPointsUiState.updateImageUrl}"
                     tools:ignore="ImageContrastCheck" />
 
                 <androidx.appcompat.widget.AppCompatTextView

@@ -17,7 +17,7 @@ class LoyaltyPointRedeemViewModel(
     private val redeemPointsUseCase: RedeemPointsUseCase,
     private val getRedeemOptionsUseCase: GetRedeemOptionsUseCase,
 
-) : ViewModel() {
+    ) : ViewModel() {
 
 
     val redeemFlowState =
@@ -27,8 +27,8 @@ class LoyaltyPointRedeemViewModel(
         MutableStateFlow<Resource<List<RedeemOptionsModel>?>>(Resource.empty())
 
 
-    fun redeemPoints(segmentId: String) {
-        redeemPointsUseCase.invoke(segmentId, Dispatchers.IO).onEach {
+    fun redeemPoints(segmentId: String, userPhone: String? = null) {
+        redeemPointsUseCase.invoke(segmentId, userPhone, Dispatchers.IO).onEach {
             redeemFlowState.emit(it)
         }.launchIn(viewModelScope)
     }

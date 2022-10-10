@@ -394,8 +394,8 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="666" />
-                            <option name="y" value="766" />
+                            <option name="x" value="884" />
+                            <option name="y" value="724" />
                           </Point>
                         </option>
                       </LayoutPositions>
@@ -433,8 +433,17 @@
                         <option name="myPosition">
                           <Point>
                             <option name="x" value="666" />
-                            <option name="y" value="410" />
+                            <option name="y" value="588" />
                           </Point>
+                        </option>
+                        <option name="myPositions">
+                          <map>
+                            <entry key="action_redeemWithPhoneDialog_to_redeemDialog">
+                              <value>
+                                <LayoutPositions />
+                              </value>
+                            </entry>
+                          </map>
                         </option>
                       </LayoutPositions>
                     </value>

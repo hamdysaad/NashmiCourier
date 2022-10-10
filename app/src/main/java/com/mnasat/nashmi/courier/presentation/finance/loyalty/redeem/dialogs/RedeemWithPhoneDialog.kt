@@ -2,21 +2,32 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs
 
 import android.view.Gravity
 import android.view.Window
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
+import base.shgardi.basestructure.app_base.COUNTRY_CODE_EGYPT
 import base.shgardi.basestructure.app_base.COUNTRY_CODE_SAUDI
 import base.shgardi.basestructure.base.authentication.login.dialog.SelectCountryCodeDialog
+import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.authentication.verifyaccount.CountryUiState
+import base.shgardi.basestructure.utils.navigateSafe
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.RedeemWithPhoneDialogBinding
 import com.mnasat.nashmi.courier.presentation.dialog.BaseDialog
+import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs.ui_state.PhoneDialogUiState
+import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.LoyaltyPointRedeemViewModel
+import com.mnasat.nashmi.courier.presentation.utiles.REDEEM_DIALOG_SUCCESS
+import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
-
-    private val args: RedeemDialogArgs by navArgs()
-    var countryUiState : CountryUiState = CountryUiState.createKSAObject()
-
+    private val viewModel by viewModel<LoyaltyPointRedeemViewModel>()
+    private val args: RedeemWithPhoneDialogArgs by navArgs()
+    var countryUiState: CountryUiState = CountryUiState.createKSAObject()
+    lateinit var phoneDialogUiState: PhoneDialogUiState
     override fun setUpViews() {
-
+        phoneDialogUiState = PhoneDialogUiState()
+        phoneDialogUiState.context = requireContext()
+        binding.dialogUiState = phoneDialogUiState
         binding.countryUiState = countryUiState
 
         binding.tvCountryCodeNumber.setOnClickListener {
@@ -26,8 +37,42 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
         binding.close.setOnClickListener {
             dismiss()
         }
+        binding.confirm.setOnClickListener {
+            viewModel.redeemPoints(args.segmentId, phoneDialogUiState.phoneNumber)
+        }
+    }
+
+    override fun setupObserver() {
+        lifecycleScope.launchWhenResumed {
+            viewModel.redeemFlowState.collect {
+                when (it.status) {
+                    Status.LOADING -> showDialogLoading()
+                    Status.SUCCESS -> {
+                        hideDialogLoading()
+                        dismiss()
+                        openRedeemSuccessDialog()
+                    }
+                    Status.ERROR -> {
+                        hideDialogLoading()
+                        showErrorToast(
+                            requireActivity(),
+                            it.message ?: getString(R.string.client_side_error_message)
+                        )
+                    }
+                }
+            }
+        }
 
     }
+
+    private fun openRedeemSuccessDialog() {
+        navigateSafe(
+            RedeemWithPhoneDialogDirections.actionRedeemWithPhoneDialogToRedeemDialog(
+                REDEEM_DIALOG_SUCCESS
+            )
+        )
+    }
+
 
     override fun getLayoutId(): Int = R.layout.redeem_with_phone_dialog
 
@@ -44,7 +89,7 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
     override fun getTheme(): Int = R.style.PauseBottomDialog
 
 
-    private  fun showCountrySelectedCountry(){
+    private fun showCountrySelectedCountry() {
 
         SelectCountryCodeDialog().showDialogFragment(
             this.requireContext(),
@@ -52,11 +97,15 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
                 override fun onChooseKSA() {
                     countryUiState = CountryUiState.createKSAObject()
                     binding.countryUiState = countryUiState
+                    phoneDialogUiState.inputPhonePrefix = binding.countryUiState?.countryCode
+                        ?: COUNTRY_CODE_SAUDI
                 }
 
                 override fun onChooseEG() {
                     countryUiState = CountryUiState.createEGObject()
                     binding.countryUiState = countryUiState
+                    phoneDialogUiState.inputPhonePrefix = binding.countryUiState?.countryCode
+                        ?: COUNTRY_CODE_EGYPT
                 }
             },
             countryUiState.countryCode

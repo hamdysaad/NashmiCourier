@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history
 
 import android.os.Bundle
+import android.util.Log
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
 import com.mnasat.nashmi.courier.R
@@ -36,8 +37,11 @@ class UsedPointsFragment : CourierAppBaseAFragment<FragmentPointsUsedBinding>() 
     }
 
     private fun updateUi() {
-//        if (pointsHistoryAdapter.itemCount > 0) {
+
+        if (pointsHistoryAdapter.itemCount > 0) {
+            Log.e("updateUi", "updateUi: "+pointsHistoryAdapter.snapshot().items[0].getId())
             binding.rcHistory.adapter = pointsHistoryAdapter
+        }
 //            if (pointsHistoryAdapter.snapshot().items[0].getId().isNotEmpty())
 //                binding.tvUsedPoints.text =
 //                    pointsHistoryAdapter.snapshot().items[0].getTotalPoints()

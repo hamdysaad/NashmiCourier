@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.domain.finance.loyalty.use_case
 
+import android.util.Log
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
@@ -36,7 +37,7 @@ class GetUsedPointsUseCase @Inject constructor(
                         val items = mutableListOf<PointsHistoryListMainUiState>()
                         val data = result.data
                         if (data?.size == 0) nextPage = false
-
+                        Log.e("GetUsedPointsUseCase", "fetchData: asdasd "+data?.size)
                         if (!nextPage && pageIndex == 1) {
                             items.add(AvailablePointsEmptyUiState())
                         } else {

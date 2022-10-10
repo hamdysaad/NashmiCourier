@@ -15,5 +15,7 @@ data class LoyaltyPointsApiModel(
     val totalBalance: Int? = null,
     @SerializedName("categoryName")
     var categoryName: String? = null,
+    @SerializedName("imageUrl")
+    var imageUrl: String? = null,
 
     )

@@ -45,10 +45,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_4sdp"
+            android:text="@{uiState.points(context)}"
             android:textAlignment="viewStart"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium"
             android:textColor="@color/taupe_4"
-            android:text="@{uiState.points(context)}"
             app:layout_constraintEnd_toEndOf="@id/guideline"
             app:layout_constraintStart_toEndOf="@id/tv_redeem"
             app:layout_constraintTop_toTopOf="@+id/tv_redeem"
@@ -61,10 +61,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_3sdp"
             android:layout_marginBottom="@dimen/_14sdp"
+            android:text="@{uiState.orderDate()}"
             android:textAlignment="viewStart"
             android:textAppearance="@style/TextAppearance.AppCompat.Small"
             android:textColor="@color/dimgray_2"
-            android:text="@{uiState.orderDate()}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@id/guideline"
             app:layout_constraintStart_toStartOf="@id/tv_redeem"
@@ -81,20 +81,21 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tv_order_value"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_2sdp"
             android:layout_marginEnd="@dimen/_2sdp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="@{uiState.orderValue(context)}"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium"
             android:textColor="@color/maya_blue"
             android:textStyle="bold"
-            android:text="@{uiState.orderValue()}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/guideline"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="1800 PTS" />
-
+            tools:text="1800 SAR" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

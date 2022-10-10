@@ -52,7 +52,7 @@ interface FinanceApiServices {
     @GET("loyalty/api/1/CourierPointProgramPolicy/Balance")
     suspend fun getMyPoints(): LoyaltyPointsResponseDto
 
-    @POST("loyalty/api/1/PointProgramPolicy/Request")
+    @POST("loyalty/api/1/CourierPointProgramPolicy/RedeemRequest")
     suspend fun redeemLoyaltyPoint(@Body request: RedeemPointRequest): RedeemPointResponse
 
     @GET("loyalty/api/1/CourierRedeemOption/RedeemOptions")

@@ -22,7 +22,8 @@ class UsedPointsItemUiState(val pointHistoryItemModel: PointHistoryItemModel) : 
     override fun getTotalPoints(): String =
         pointHistoryItemModel.totalPoints.toString().takeIf { true } ?: "0"
 
-    fun orderValue(): String = pointHistoryItemModel.orderFinalTotal.toString()
+    fun orderValue(context: Context): String = pointHistoryItemModel.orderFinalTotal.toString()
+        .plus(" ${context.resources.getString(R.string.sar)}")
 
     fun points(context: Context): String =
         "(${pointHistoryItemModel.pointsCount} ${context.resources.getString(R.string.pts)})"

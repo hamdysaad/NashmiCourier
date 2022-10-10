@@ -6,15 +6,19 @@ import android.view.View
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.navigateSafe
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentRedeemPointsBinding
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentModel
+import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemOptionsType
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.adapters.ActivePointsSegmentsAdapter
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.adapters.LockedPointsSegmentsAdapter
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.listeners.RedeemPointsListeners
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.LoyaltyPointRedeemViewModel
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.MyPointsViewModel
+import com.mnasat.nashmi.courier.presentation.utiles.REDEEM_DIALOG_FAILURE
+import com.mnasat.nashmi.courier.presentation.utiles.REDEEM_DIALOG_SUCCESS
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -22,6 +26,7 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
     RedeemPointsListeners {
     private val viewModel by viewModel<LoyaltyPointRedeemViewModel>()
     private val myPointsViewModel by sharedViewModel<MyPointsViewModel>()
+
     private val args: RedeemPointsFragmentArgs by navArgs()
     private val activePointsSegmentsAdapter = ActivePointsSegmentsAdapter(this)
     private val lockedPointsSegmentsAdapter = LockedPointsSegmentsAdapter()
@@ -30,10 +35,6 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
         binding.eventListener = this
         updateSegmentsAdapter()
         setupObserver()
-//        setFragmentResultListener(BUNDLE) { _: String, _: Bundle ->
-//            activePointsSegmentsAdapter.selectedPosition = -1 // for reset selection
-//            viewModel.getPointsSegments(args.pointsCount)
-//        }
     }
 
     private fun updateSegmentsAdapter() {
@@ -48,6 +49,7 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
                     Status.LOADING -> showDialogLoading()
                     Status.SUCCESS -> {
                         hideDialogLoading()
+                        myPointsViewModel.needToRefreshPoint = true
                         openRedeemSuccessDialog()
                     }
                     Status.ERROR -> {
@@ -85,24 +87,39 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
         binding.btnRedeemNow.isEnabled = segmentId.isNotEmpty()
     }
 
-    override fun redeemNow() {
-        viewModel.redeemPoints(activePointsSegmentsAdapter.differ.currentList[activePointsSegmentsAdapter.selectedPosition].id)
+    override fun checkRedeemType() {
+        if (args.redeemType == RedeemOptionsType.CASH)
+            redeemNow()
+        else
+            openPhoneDialog()
+
     }
 
     override fun openRedeemSuccessDialog() {
-//        navigateSafe(
-//            RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
-//                REDEEM_DIALOG_SUCCESS
-//            )
-//        )
+        navigateSafe(
+            RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
+                REDEEM_DIALOG_SUCCESS
+            )
+        )
     }
 
     override fun openRedeemFailureDialog() {
-//        navigateSafe(
-//            RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
-//                REDEEM_DIALOG_FAILURE
-//            )
-//        )
+        navigateSafe(
+            RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
+                REDEEM_DIALOG_FAILURE
+            )
+        )
     }
 
+    private fun redeemNow() {
+        viewModel.redeemPoints(activePointsSegmentsAdapter.differ.currentList[activePointsSegmentsAdapter.selectedPosition].id)
+    }
+
+    private fun openPhoneDialog() {
+        navigateSafe(
+            RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemWithPhoneDialog(
+                activePointsSegmentsAdapter.differ.currentList[activePointsSegmentsAdapter.selectedPosition].id
+            )
+        )
+    }
 }

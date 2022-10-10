@@ -20,8 +20,8 @@ class AvailablePointsItemUiState(val pointHistoryItemModel: PointHistoryItemMode
 
     override fun getId(): String = pointHistoryItemModel.orderId ?: ""
 
-    fun orderValue(context: Context): String = pointHistoryItemModel.orderFinalTotal.toString()
-        .plus(" ${context.resources.getString(R.string.sar)}")
+    fun orderPoints(context: Context): String = pointHistoryItemModel.pointsCount.toString()
+        .plus(" ${context.resources.getString(R.string.pts)}")
 
     fun orderDate(): String =
         DateUtils.extractDateWithLang(

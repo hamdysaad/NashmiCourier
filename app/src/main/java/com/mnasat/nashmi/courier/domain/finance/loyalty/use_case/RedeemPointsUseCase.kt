@@ -11,10 +11,13 @@ import javax.inject.Inject
 
 class RedeemPointsUseCase @Inject constructor(private val loyaltyRepository: LoyaltyRepository) {
 
-    fun invoke(segmentId: String, dispatcher: CoroutineDispatcher = Dispatchers.IO) = flow {
+    fun invoke(
+        segmentId: String,
+        userPhone: String? = null,
+        dispatcher: CoroutineDispatcher = Dispatchers.IO
+    ) = flow {
         emit(Resource.loading())
-        val response = loyaltyRepository.redeemPoint(RedeemPointRequest(segmentId))
-        emit(response)
+        emit(loyaltyRepository.redeemPoint(RedeemPointRequest(segmentId, userPhone)))
     }.flowOn(dispatcher)
 
 }

@@ -21,6 +21,7 @@ class LoyaltyRepositoryImpl(private val loyaltyRemoteDataSource: LoyaltyRemoteDa
                 totalBalance = data?.response?.totalBalance ?: 0,
                 deliveryRate = data?.response?.deliveryRate ?: 0,
                 categoryName = data?.response?.categoryName,
+                imageUrl = data?.response?.imageUrl
             )
         }
     }

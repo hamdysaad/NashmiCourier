@@ -46,12 +46,12 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_8sdp"
-                    app:shimmer_recycler_item_count="10"
-                    app:shimmer_recycler_layout="@layout/item_redeem_point_loading_layout"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     app:layout_constraintEnd_toEndOf="@id/tv_available_exchange"
                     app:layout_constraintStart_toStartOf="@id/tv_available_exchange"
                     app:layout_constraintTop_toBottomOf="@+id/tv_available_exchange"
+                    app:shimmer_recycler_item_count="10"
+                    app:shimmer_recycler_layout="@layout/item_redeem_point_loading_layout"
                     tools:itemCount="4"
                     tools:listitem="@layout/item_point_available_to_exchange" />
 
@@ -93,6 +93,7 @@
             android:layout_margin="@dimen/_12sdp"
             android:backgroundTint="@color/color_states_submit_donate"
             android:enabled="false"
+            android:onClick="@{()-> eventListener.checkRedeemType()}"
             android:paddingTop="@dimen/_10ssp"
             android:paddingBottom="@dimen/_10ssp"
             android:text="@string/redeem_now"
@@ -104,7 +105,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
-<!--        android:onClick="@{()-> eventListener.redeemNow()}"-->
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
