@@ -20,6 +20,11 @@ import javax.inject.Inject
 
 abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivity<T>() {
 
+
+    override var ignoreAccessBackgroundPermission: Boolean
+        get() = false
+        set(value) {}
+
     @Inject
     lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
 
