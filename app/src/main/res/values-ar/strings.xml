@@ -692,6 +692,10 @@
     <string name="current_level">Current level</string>
     <string name="points">نقطة</string>
     <string name="emptyAvailablePointsTitle">ليس لديك نقاط مكتسبه</string>
+    <string name="cash_back">القسائم</string>
+    <string name="get_cashback">احصل علي قسيمة شراء من شقردي</string>
+    <string name="enter_benfit">ادخل رقم هاتف المستفيد</string>
+    <string name="redeem_point">"استرداد النقاط "</string>
 
 
 </resources>
