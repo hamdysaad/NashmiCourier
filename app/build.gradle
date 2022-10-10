@@ -91,8 +91,8 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    //implementation 'com.github.Shgardi:ShgardiBase:task~31420_migrate_to_hilt-c26145523f-1'
-    implementation project(path: ':BaseStructure')
+    implementation 'com.github.Shgardi:ShgardiBase:75.190.h'
+    //implementation project(path: ':BaseStructure')
 
     implementation 'androidx.appcompat:appcompat:1.5.1'
     implementation 'com.google.android.material:material:1.6.1'
