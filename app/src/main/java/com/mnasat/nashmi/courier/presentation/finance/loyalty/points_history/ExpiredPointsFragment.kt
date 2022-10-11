@@ -14,21 +14,22 @@ class ExpiredPointsFragment : CourierAppBaseAFragment<FragmentPointsExpiredBindi
 
     private var pointsHistoryAdapter = PointsHistoryAdapter()
     private val pointsViewModel by viewModel<MyPointsViewModel>()
+    private var isLoaded: Boolean = false
 
     private fun setUpObserver() {
-//        pointsHistoryAdapter.addLoadStateListener { loadState ->
-//            if (loadState.refresh is LoadState.Loading && !isDetached) {
-//                binding.rcHistory.showShimmer()
-//            } else {
-//                binding.rcHistory.hideShimmer()
-//                updateUi()
-//            }
-//        }
-//        lifecycleScope.launchWhenStarted {
-//            pointsViewModel.pointsHistoryResponse.collect {
-//                pointsHistoryAdapter.submitData(it)
-//            }
-//        }
+        pointsHistoryAdapter.addLoadStateListener { loadState ->
+            if (loadState.refresh is LoadState.Loading && !isDetached) {
+                binding.rcHistory.showShimmer()
+            } else {
+                binding.rcHistory.hideShimmer()
+                updateUi()
+            }
+        }
+        lifecycleScope.launchWhenStarted {
+            pointsViewModel.pointsHistoryResponse.collect {
+                pointsHistoryAdapter.submitData(it)
+            }
+        }
 
     }
 
@@ -46,8 +47,14 @@ class ExpiredPointsFragment : CourierAppBaseAFragment<FragmentPointsExpiredBindi
         get() = R.layout.fragment_points_expired
 
     override fun initUI(savedInstanceState: Bundle?) {
-//        pointsViewModel.getExpiredPoints()
         setUpObserver()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (!isLoaded){
+            isLoaded= true
+            pointsViewModel.getExpiredPoints()
+        }
+    }
 }

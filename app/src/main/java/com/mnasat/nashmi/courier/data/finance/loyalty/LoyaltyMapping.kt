@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.data.finance.loyalty
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.badges.BadgeItemDto
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.AvailablePointHistoryItemModelApi
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.CourierRedeemOptionSegment
-import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemOptionsData
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemOptionsResponse
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.badges.BadgeItemModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.points_history.PointHistoryItemModel
@@ -12,8 +11,8 @@ import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.Loyal
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemOptionsModel
 import com.mnasat.nashmi.data.finance.loyalty.dto.points_history.ExpiredPointHistoryItemModelApi
 import com.mnasat.nashmi.data.finance.loyalty.dto.points_history.ExpiredPointsHistoryResponse
-import com.mnasat.nashmi.data.finance.loyalty.dto.points_history.UsedPointHistoryItemModelApi
-import com.mnasat.nashmi.data.finance.loyalty.dto.points_history.UsedPointsHistoryResponse
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.UsedPointHistoryItemModelApi
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.UsedPointsHistoryResponse
 
 
 fun mapUserAvailablePointsHistoryResult(result: List<AvailablePointHistoryItemModelApi>?): List<PointHistoryItemModel> {
@@ -34,8 +33,8 @@ fun AvailablePointHistoryItemModelApi.mapToPointsModel() = PointHistoryItemModel
 
 fun mapUserUsedPointsHistoryResult(result: UsedPointsHistoryResponse?): List<PointHistoryItemModel> {
     val userPointsHistoryModel: MutableList<PointHistoryItemModel> = mutableListOf()
-    result?.response?.pagedPoints?.items?.map { point ->
-        userPointsHistoryModel.add(point.mapToPointsModel(result.response.totalUsedPoints))
+    result?.response?.items?.map { point ->
+        userPointsHistoryModel.add(point.mapToPointsModel())
     }
     return userPointsHistoryModel
 }
@@ -46,7 +45,8 @@ fun UsedPointHistoryItemModelApi.mapToPointsModel(totalExpiredPoints: Int = 0) =
         createdAt = this.usageDate,
         orderFinalTotal = this.value,
         pointsCount = this.shgardiPoints,
-        totalPoints = totalExpiredPoints
+        totalPoints = totalExpiredPoints,
+        redeemType = this.redeemType
     )
 
 
@@ -113,7 +113,7 @@ fun mapBadgesItemModel(badgesList: List<BadgeItemDto>?): List<BadgeItemModel> {
             BadgeItemModel(
                 id = badge.id,
                 selected = badge.selected,
-                name = badge.name,
+                name = badge.name ?: "",
                 description = badge.description ?: "",
                 badgeImage = badge.imageUrl ?: ""
             )

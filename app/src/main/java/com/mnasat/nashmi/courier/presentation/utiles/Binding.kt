@@ -97,7 +97,9 @@ fun ImageView.loadCoilImage(imageUrl: String?, progressBar: ProgressBar?, defaul
                     }
                 )
                 .build()
-            ImageLoader.Builder(context).components { add(SvgDecoder.Factory()) }.build()
+            ImageLoader.Builder(context).components {
+                add(SvgDecoder.Factory())
+            }.allowHardware(false).build()
                 .enqueue(request)
         } else {
             load(File(imageUrl)) {

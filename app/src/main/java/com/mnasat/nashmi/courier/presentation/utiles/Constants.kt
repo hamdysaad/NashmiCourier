@@ -102,5 +102,5 @@ const val EXTRA_FEES = 3
 const val ORDER_PACKAGE = 2
 const val BANK_ACCOUNTS = 1
 const val SELECT_BANK_ACCOUNT_WITH_DRAW = 2
-const val REDEEM_DIALOG_SUCCESS: Int = 0
-const val REDEEM_DIALOG_FAILURE: Int = 1
+const val REDEEM_DIALOG_CASHBACK: Int = 0
+const val REDEEM_DIALOG_WALLET: Int = 1

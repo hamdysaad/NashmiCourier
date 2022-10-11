@@ -3,26 +3,29 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs
 import android.view.*
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.RedeemDialogBinding
 import com.mnasat.nashmi.courier.presentation.dialog.BaseDialog
-import com.mnasat.nashmi.courier.presentation.utiles.REDEEM_DIALOG_SUCCESS
 
-class RedeemDialog() : BaseDialog<RedeemDialogBinding>() {
+class RedeemDialog : BaseDialog<RedeemDialogBinding>() {
 
     private val args: RedeemDialogArgs by navArgs()
 
     override fun setUpViews() {
-        if (args.type == REDEEM_DIALOG_SUCCESS) {
-            binding.tvDialogSuccess.text = getString(R.string.redeemed_point_success)
-            binding.icSuccess.setImageResource(R.drawable.ic_success_redeem)
-        } else {
-            binding.tvDialogSuccess.text = getString(R.string.redeemed_point_failure)
-            binding.icSuccess.setImageResource(R.drawable.ic_error_redeem)
-        }
+//        if (args.type == REDEEM_DIALOG_SUCCESS) {
+        binding.tvDialogSuccessTitle.setTextColor(args.titleColor)
+        binding.tvDialogSuccessTitle.text = args.title
+        binding.tvDialogSuccess.text = args.body
+        binding.icSuccess.setImageResource(args.icon)
+//        } else {
+//            binding.tvDialogSuccess.text = getString(R.string.redeemed_point_failure)
+//            binding.icSuccess.setImageResource(R.drawable.ic_error_redeem)
+//        }
         binding.btnOk.setOnClickListener {
             dismiss()
-            findNavController().popBackStack(R.id.myPointsFragment, inclusive = false)
+            if (args.type == Status.SUCCESS.ordinal)
+                findNavController().popBackStack(R.id.myPointsFragment, inclusive = false)
         }
     }
 

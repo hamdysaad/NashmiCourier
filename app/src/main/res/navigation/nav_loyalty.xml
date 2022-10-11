@@ -76,6 +76,19 @@
         <argument
             android:name="type"
             app:argType="integer" />
+        <argument
+            android:name="icon"
+            app:argType="integer" />
+        <argument
+            android:name="body"
+            app:argType="string" />
+        <argument
+            android:name="title"
+            app:argType="string" />
+        <argument
+            android:name="title_color"
+            app:argType="integer" />
+
     </dialog>
 
     <dialog

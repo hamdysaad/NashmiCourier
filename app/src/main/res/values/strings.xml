@@ -674,6 +674,12 @@ Ask the customer to confirm receiving the order</string>
     <string name="redeem_with_cash_back">You can redeem available points with a cashback voucher.</string>
     <string name="points">Points</string>
     <string name="emptyAvailablePointsTitle">You don\'t have Earned points</string>
+    <string name="emptyUsedPointsTitle">You dont have any points Used yet.</string>
+    <string name="emptyExpiredPointsTitle">You dont have any points expired yet.</string>
+    <string name="redeemed_point_success_cashback">The voucher is transferred successfully to the user account</string>
+    <string name="redeemed_point_failure_cashback">Failed to transfer the voucher to the user account , Please Try again</string>
+    <string name="error">Error</string>
+    <string name="successfully">Successfully</string>
 
 </resources>
 

@@ -7,4 +7,5 @@ data class PointHistoryItemModel(
     val orderFinalTotal: Double? = 0.0,
     val pointsCount: Int = 0,
     val totalPoints: Int = 0,
+    val redeemType: Int = 1,
 )

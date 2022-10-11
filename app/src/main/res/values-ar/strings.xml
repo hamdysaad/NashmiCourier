@@ -689,13 +689,19 @@
     <string name="redeem_now">استرد الآن</string>
     <string name="redeemed_point_success">تم تحويل المبلغ بنجاح\n لرصيد محفظتك</string>
     <string name="redeemed_point_failure">خطأ في تحويل المبلغ\n من فضلك حاول مره اخرى</string>
-    <string name="current_level">Current level</string>
+    <string name="current_level">المستوى الحالى </string>
     <string name="points">نقطة</string>
     <string name="emptyAvailablePointsTitle">ليس لديك نقاط مكتسبه</string>
     <string name="cash_back">القسائم</string>
     <string name="get_cashback">احصل علي قسيمة شراء من شقردي</string>
     <string name="enter_benfit">ادخل رقم هاتف المستفيد</string>
     <string name="redeem_point">"استرداد النقاط "</string>
+    <string name="emptyUsedPointsTitle">ليس لديك أي نقاط مستخدمة حتى الآن.</string>
+    <string name="emptyExpiredPointsTitle">ليس لديك أي نقاط منتهية الصلاحية حتى الآن.</string>
+    <string name="redeemed_point_success_cashback">تم ارسال القسيمة بنحاح للمستخدم</string>
+    <string name="redeemed_point_failure_cashback">فشل في تحويل القسيمة للمستخدم , حاول مرة اخري</string>
+    <string name="error">خطأ</string>
+    <string name="successfully">عملية ناجحه</string>
 
 
 </resources>

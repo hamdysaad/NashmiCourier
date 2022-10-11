@@ -1,12 +1,12 @@
 package com.mnasat.nashmi.courier.domain.finance.loyalty.use_case
 
-import android.util.Log
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import base.shgardi.basestructure.data_layer.datasource.AbstractPagingSource
+import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.HistoryPointsTypes
 import com.mnasat.nashmi.courier.domain.finance.loyalty.repository.LoyaltyRepository
-import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.AvailablePointsEmptyUiState
+import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.PointsEmptyUiState
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.PointsHistoryListMainUiState
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.UsedPointsItemUiState
 import kotlinx.coroutines.CoroutineDispatcher
@@ -37,9 +37,8 @@ class GetUsedPointsUseCase @Inject constructor(
                         val items = mutableListOf<PointsHistoryListMainUiState>()
                         val data = result.data
                         if (data?.size == 0) nextPage = false
-                        Log.e("GetUsedPointsUseCase", "fetchData: asdasd "+data?.size)
                         if (!nextPage && pageIndex == 1) {
-                            items.add(AvailablePointsEmptyUiState())
+                            items.add(PointsEmptyUiState(HistoryPointsTypes.USED))
                         } else {
                             data?.forEach { item ->
                                 items.add(UsedPointsItemUiState(item))
