@@ -67,6 +67,7 @@ abstract class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks 
 
             determineBackgroundStatus()
         } catch (ex: Exception) {
+            ex.printStackTrace()
         }
 
     }

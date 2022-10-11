@@ -25,6 +25,7 @@ plugins {
 
 ext {
     ndkVersion = '20.0.5594570'
+    library_version = "75.180"
 }
 
 allprojects {

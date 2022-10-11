@@ -101,7 +101,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    def base_version = '75.193.dev'
+    def base_version = '75.194.dev'
     def base = "com.github.Shgardi.ShgardiBase"
     def base_debug = base + ":debug"
     def base_release = base + ":release"
@@ -113,7 +113,7 @@ dependencies {
     stageReleaseImplementation  base_debug + ":$base_version"
     /*For Deploy*/
     prodReleaseImplementation   base_release + ":$base_version"
-    //implementation project(path: ':BaseStructure')
+//    devDebugImplementation project(path: ':BaseStructure')
 
     implementation 'androidx.appcompat:appcompat:1.5.1'
     implementation 'com.google.android.material:material:1.6.1'

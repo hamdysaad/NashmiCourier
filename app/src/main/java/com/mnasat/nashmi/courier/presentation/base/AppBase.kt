@@ -27,12 +27,6 @@ abstract class AppBase : App() {
     override fun generateFcmToken(context: Context, callback: (String?) -> Unit) =
         FCMManager.prepareFCMToken(callback = callback)
 
-    override fun onCreate() {
-        super.onCreate()
-        if (BuildConfig.DEBUG) {
-            Timber.plant(Timber.DebugTree())
-        }
-    }
 
     override fun getAndroidContext(): Context = applicationContext
 
@@ -61,9 +55,9 @@ abstract class AppBase : App() {
         return LocaleHelper.onAttach(base)
     }
 
-    override fun getSocketInstance(): BaseSocket = getCourierSocketInstance()
+    override fun getSocketInstance(): BaseSocket = socketInstance
 
-    fun getCourierSocketInstance() = socketInstance
+    private fun getCourierSocketInstance() = socketInstance
 
     override fun getChargeWalletSchema(): String {
         return getString(R.string.courier_charge_WalletSchema_Callback)
