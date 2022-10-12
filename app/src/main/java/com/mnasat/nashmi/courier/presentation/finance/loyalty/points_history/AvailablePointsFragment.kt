@@ -46,7 +46,7 @@ class AvailablePointsFragment : CourierAppBaseAFragment<FragmentPointsAvailableB
 
     override fun initUI(savedInstanceState: Bundle?) {
         // update available points
-        pointsViewModel.getMyAvailablePoints()
+        pointsViewModel.getMyAvailablePoints(lifecycleScope)
         setUpObserver()
 
     }

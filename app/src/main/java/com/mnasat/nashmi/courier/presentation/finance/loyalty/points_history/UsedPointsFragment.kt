@@ -1,10 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history
 
 import android.os.Bundle
-import android.util.Log
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
+import androidx.paging.cachedIn
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPointsUsedBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
@@ -30,7 +30,7 @@ class UsedPointsFragment : CourierAppBaseAFragment<FragmentPointsUsedBinding>() 
         }
 
         lifecycleScope.launchWhenStarted {
-            pointsViewModel.pointsHistoryResponse.collect {
+            pointsViewModel.pointsUsedHistoryResponse.cachedIn(lifecycleScope).collect {
                 pointsHistoryAdapter.submitData(it)
             }
         }
@@ -42,18 +42,13 @@ class UsedPointsFragment : CourierAppBaseAFragment<FragmentPointsUsedBinding>() 
         if (pointsHistoryAdapter.itemCount > 0) {
             binding.rcHistory.adapter = pointsHistoryAdapter
         }
-//            if (pointsHistoryAdapter.snapshot().items[0].getId().isNotEmpty())
-//                binding.tvUsedPoints.text =
-//                    pointsHistoryAdapter.snapshot().items[0].getTotalPoints()
-//        } else
-//            binding.tvUsedPoints.text = "0"
     }
 
     override val layoutRes: Int
         get() = R.layout.fragment_points_used
 
     override fun initUI(savedInstanceState: Bundle?) {
-        pointsViewModel.getUsedPoints()
+        pointsViewModel.getUsedPoints(lifecycleScope)
         setUpObserver()
     }
 

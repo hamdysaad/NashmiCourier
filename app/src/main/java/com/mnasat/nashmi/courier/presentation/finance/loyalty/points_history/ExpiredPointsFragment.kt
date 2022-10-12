@@ -27,7 +27,7 @@ class ExpiredPointsFragment : CourierAppBaseAFragment<FragmentPointsExpiredBindi
             }
         }
         lifecycleScope.launchWhenStarted {
-            pointsViewModel.pointsHistoryResponse.collect {
+            pointsViewModel.pointsExpiredHistoryResponse.collect {
                 pointsHistoryAdapter.submitData(it)
             }
         }
@@ -55,7 +55,7 @@ class ExpiredPointsFragment : CourierAppBaseAFragment<FragmentPointsExpiredBindi
         super.onResume()
         if (!isLoaded){
             isLoaded= true
-            pointsViewModel.getExpiredPoints()
+            pointsViewModel.getExpiredPoints(lifecycleScope)
         }
     }
 }

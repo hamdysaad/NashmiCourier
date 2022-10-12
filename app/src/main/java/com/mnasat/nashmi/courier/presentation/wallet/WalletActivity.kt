@@ -63,7 +63,6 @@ class WalletActivity : AbstractWalletActivity() {
 
 
     private fun showBottomDialogWithdraw() {
-
         availableServicesDialog = AvailableServicesDialog(this)
         if (availableServicesDialog?.dialog?.isShowing == true) return
 

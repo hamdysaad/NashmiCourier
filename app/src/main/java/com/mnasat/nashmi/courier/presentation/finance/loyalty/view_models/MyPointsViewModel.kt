@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models
 
+import androidx.lifecycle.LifecycleCoroutineScope
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
@@ -13,8 +14,10 @@ import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetMyPointsUseC
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.PointsHistoryListMainUiState
 import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetUsedPointsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
@@ -44,6 +47,16 @@ class MyPointsViewModel @Inject constructor(
         MutableStateFlow<PagingData<PointsHistoryListMainUiState>>(PagingData.empty())
     val pointsHistoryResponse = _pointsHistoryResponse
 
+    // Points Expired history
+    private val _pointsUsedHistoryResponse =
+        MutableStateFlow<PagingData<PointsHistoryListMainUiState>>(PagingData.empty())
+    val pointsUsedHistoryResponse = _pointsUsedHistoryResponse
+
+    // Points Expired history
+    private val _pointsExpiredHistoryResponse =
+        MutableStateFlow<PagingData<PointsHistoryListMainUiState>>(PagingData.empty())
+    val pointsExpiredHistoryResponse = _pointsExpiredHistoryResponse
+
     var needToRefreshPoint = false
 
     fun getMyPoints() {
@@ -67,29 +80,29 @@ class MyPointsViewModel @Inject constructor(
             .launchIn(viewModelScope)
     }
 
-    fun getMyAvailablePoints() {
+    fun getMyAvailablePoints(lifecycleScope: CoroutineScope) {
         viewModelScope.launch(Dispatchers.IO) {
-            availablePointsUseCase.invoke(Dispatchers.IO)
+            availablePointsUseCase.invoke(Dispatchers.IO, lifecycleScope)
                 .collect { result ->
                     _pointsHistoryResponse.value = result
                 }
         }
     }
 
-    fun getUsedPoints() {
+    fun getUsedPoints(lifecycleScope: CoroutineScope) {
         viewModelScope.launch(Dispatchers.IO) {
-            usedPointsUseCase.invoke(Dispatchers.IO)
-                .collect { result ->
-                    _pointsHistoryResponse.value = result
+            usedPointsUseCase.invoke(Dispatchers.IO, lifecycleScope)
+                .collectLatest { result ->
+                    _pointsUsedHistoryResponse.value = result
                 }
         }
     }
 
-    fun getExpiredPoints() {
+    fun getExpiredPoints(lifecycleScope: CoroutineScope) {
         viewModelScope.launch(Dispatchers.IO) {
-            expiredPointsUseCase.invoke(Dispatchers.IO)
+            expiredPointsUseCase.invoke(Dispatchers.IO, lifecycleScope)
                 .collect { result ->
-                    _pointsHistoryResponse.value = result
+                    _pointsExpiredHistoryResponse.value = result
                 }
         }
     }

@@ -13,8 +13,8 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="267" />
-                            <option name="y" value="212" />
+                            <option name="x" value="470" />
+                            <option name="y" value="232" />
                           </Point>
                         </option>
                       </LayoutPositions>
@@ -26,7 +26,7 @@
                         <option name="myPosition">
                           <Point>
                             <option name="x" value="12" />
-                            <option name="y" value="54" />
+                            <option name="y" value="88" />
                           </Point>
                         </option>
                         <option name="myPositions">
@@ -46,7 +46,7 @@
                                 <LayoutPositions />
                               </value>
                             </entry>
-                            <entry key="action_courierWalletFragment_to_walletTransactionFragment">
+                            <entry key="action_courierWalletFragment_to_wallet_transactions_navigation">
                               <value>
                                 <LayoutPositions />
                               </value>
@@ -61,8 +61,8 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="535" />
-                            <option name="y" value="-101" />
+                            <option name="x" value="241" />
+                            <option name="y" value="507" />
                           </Point>
                         </option>
                         <option name="myPositions">
@@ -82,37 +82,25 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="12" />
-                            <option name="y" value="368" />
+                            <option name="x" value="230" />
+                            <option name="y" value="12" />
                           </Point>
                         </option>
                       </LayoutPositions>
                     </value>
                   </entry>
-                  <entry key="walletTransactionDetailsFragment">
+                  <entry key="wallet_transactions_navigation">
                     <value>
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="500" />
-                            <option name="y" value="368" />
-                          </Point>
-                        </option>
-                      </LayoutPositions>
-                    </value>
-                  </entry>
-                  <entry key="walletTransactionFragment">
-                    <value>
-                      <LayoutPositions>
-                        <option name="myPosition">
-                          <Point>
-                            <option name="x" value="347" />
-                            <option name="y" value="513" />
+                            <option name="x" value="230" />
+                            <option name="y" value="369" />
                           </Point>
                         </option>
                         <option name="myPositions">
                           <map>
-                            <entry key="action_walletTransactionFragment_to_walletTransactionDetailsFragment">
+                            <entry key="nav_wallet_transactions">
                               <value>
                                 <LayoutPositions />
                               </value>
@@ -339,7 +327,7 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="256" />
+                            <option name="x" value="230" />
                             <option name="y" value="368" />
                           </Point>
                         </option>
@@ -382,7 +370,7 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="256" />
+                            <option name="x" value="230" />
                             <option name="y" value="12" />
                           </Point>
                         </option>
@@ -394,7 +382,7 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="988" />
+                            <option name="x" value="884" />
                             <option name="y" value="724" />
                           </Point>
                         </option>
@@ -406,7 +394,7 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="500" />
+                            <option name="x" value="448" />
                             <option name="y" value="724" />
                           </Point>
                         </option>
@@ -432,7 +420,7 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="744" />
+                            <option name="x" value="666" />
                             <option name="y" value="588" />
                           </Point>
                         </option>
@@ -453,7 +441,7 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="256" />
+                            <option name="x" value="230" />
                             <option name="y" value="724" />
                           </Point>
                         </option>

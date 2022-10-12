@@ -16,8 +16,6 @@ import com.mnasat.nashmi.courier.databinding.RedeemWithPhoneDialogBinding
 import com.mnasat.nashmi.courier.presentation.dialog.BaseDialog
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs.ui_state.PhoneDialogUiState
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.LoyaltyPointRedeemViewModel
-import com.mnasat.nashmi.courier.presentation.utiles.REDEEM_DIALOG_SUCCESS
-import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.domain.finance.loyalty.use_case
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
+import androidx.paging.cachedIn
 import base.shgardi.basestructure.data_layer.datasource.AbstractPagingSource
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.HistoryPointsTypes
 import com.mnasat.nashmi.courier.domain.finance.loyalty.repository.LoyaltyRepository
@@ -10,6 +11,7 @@ import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.PointsHistoryListMainUiState
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.UsedPointsItemUiState
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
@@ -20,7 +22,10 @@ class GetUsedPointsUseCase @Inject constructor(
     private val loyaltyRepository: LoyaltyRepository,
 ) {
 
-    operator fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.IO): Flow<PagingData<PointsHistoryListMainUiState>> {
+    operator fun invoke(
+        dispatcher: CoroutineDispatcher = Dispatchers.IO,
+        viewModelScope: CoroutineScope
+    ): Flow<PagingData<PointsHistoryListMainUiState>> {
         return Pager(
             config = PagingConfig(pageSize = 10, enablePlaceholders = false),
             pagingSourceFactory = {
@@ -52,6 +57,6 @@ class GetUsedPointsUseCase @Inject constructor(
                     }
                 }.getPagingSource()
             }
-        ).flow.flowOn(dispatcher)
+        ).flow.flowOn(dispatcher).cachedIn(viewModelScope)
     }
 }
