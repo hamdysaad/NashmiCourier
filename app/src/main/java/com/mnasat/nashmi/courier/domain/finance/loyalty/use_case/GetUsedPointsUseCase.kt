@@ -37,7 +37,6 @@ class GetUsedPointsUseCase @Inject constructor(
                         val items = mutableListOf<PointsHistoryListMainUiState>()
                         val data = result.data
                         if (data?.size == 0) nextPage = false
-                        Log.e("GetUsedPointsUseCase", "fetchData: asdasd "+data?.size)
                         if (!nextPage && pageIndex == 1) {
                             items.add(AvailablePointsEmptyUiState())
                         } else {
