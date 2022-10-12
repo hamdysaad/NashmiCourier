@@ -12,13 +12,16 @@ import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetExpiredPoint
 import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetMyPointsUseCase
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.PointsHistoryListMainUiState
 import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetUsedPointsUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class MyPointsViewModel(
+@HiltViewModel
+class MyPointsViewModel @Inject constructor(
     private val myPointsUseCase: GetMyPointsUseCase,
     private val badgesUseCase: BadgesUseCase,
     private val availablePointsUseCase: GetAvailablePointsUseCase,

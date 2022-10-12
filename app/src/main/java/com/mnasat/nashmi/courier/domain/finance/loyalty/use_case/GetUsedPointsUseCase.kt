@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.domain.finance.loyalty.use_case
 
-import android.util.Log
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData

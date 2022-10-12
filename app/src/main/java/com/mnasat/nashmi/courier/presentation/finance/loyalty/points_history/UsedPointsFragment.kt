@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history
 
 import android.os.Bundle
 import android.util.Log
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
 import com.mnasat.nashmi.courier.R
@@ -9,13 +10,13 @@ import com.mnasat.nashmi.courier.databinding.FragmentPointsUsedBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.adapters.PointsHistoryAdapter
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.MyPointsViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class UsedPointsFragment : CourierAppBaseAFragment<FragmentPointsUsedBinding>() {
 
     private var pointsHistoryAdapter = PointsHistoryAdapter()
-    private val pointsViewModel by viewModel<MyPointsViewModel>()
-
+    private val pointsViewModel: MyPointsViewModel by activityViewModels()
 
     private fun setUpObserver() {
         pointsHistoryAdapter.addLoadStateListener { loadState ->
@@ -39,7 +40,6 @@ class UsedPointsFragment : CourierAppBaseAFragment<FragmentPointsUsedBinding>() 
     private fun updateUi() {
 
         if (pointsHistoryAdapter.itemCount > 0) {
-            Log.e("updateUi", "updateUi: "+pointsHistoryAdapter.snapshot().items[0].getId())
             binding.rcHistory.adapter = pointsHistoryAdapter
         }
 //            if (pointsHistoryAdapter.snapshot().items[0].getId().isNotEmpty())

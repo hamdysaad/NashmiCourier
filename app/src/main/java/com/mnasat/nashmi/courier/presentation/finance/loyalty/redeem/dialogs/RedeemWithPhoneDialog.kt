@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs
 
 import android.view.Gravity
 import android.view.Window
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
 import base.shgardi.basestructure.app_base.COUNTRY_CODE_EGYPT
@@ -17,10 +18,11 @@ import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs.ui_
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.LoyaltyPointRedeemViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.REDEEM_DIALOG_SUCCESS
 import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
-    private val viewModel by viewModel<LoyaltyPointRedeemViewModel>()
+    private val viewModel: LoyaltyPointRedeemViewModel by viewModels()
     private val args: RedeemWithPhoneDialogArgs by navArgs()
     var countryUiState: CountryUiState = CountryUiState.createKSAObject()
     lateinit var phoneDialogUiState: PhoneDialogUiState
@@ -59,6 +61,7 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
                             it.message ?: getString(R.string.client_side_error_message)
                         )
                     }
+                    else -> {}
                 }
             }
         }

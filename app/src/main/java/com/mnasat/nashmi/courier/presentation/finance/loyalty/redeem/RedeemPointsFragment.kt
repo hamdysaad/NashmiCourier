@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem
 
 import android.os.Bundle
 import android.view.View
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
 import base.shgardi.basestructure.data_layer.Status
@@ -19,13 +21,13 @@ import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.Loyalt
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.MyPointsViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.REDEEM_DIALOG_FAILURE
 import com.mnasat.nashmi.courier.presentation.utiles.REDEEM_DIALOG_SUCCESS
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding>(),
     RedeemPointsListeners {
-    private val viewModel by viewModel<LoyaltyPointRedeemViewModel>()
-    private val myPointsViewModel by sharedViewModel<MyPointsViewModel>()
+    private val viewModel: LoyaltyPointRedeemViewModel by viewModels()
+    private val myPointsViewModel: MyPointsViewModel by activityViewModels()
 
     private val args: RedeemPointsFragmentArgs by navArgs()
     private val activePointsSegmentsAdapter = ActivePointsSegmentsAdapter(this)
@@ -56,6 +58,7 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
                         hideDialogLoading()
                         openRedeemFailureDialog()
                     }
+                    else -> {}
                 }
             }
         }

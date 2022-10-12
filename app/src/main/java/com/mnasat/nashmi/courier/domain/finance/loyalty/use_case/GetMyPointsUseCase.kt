@@ -6,12 +6,12 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import javax.inject.Inject
 
-class GetMyPointsUseCase(
+class GetMyPointsUseCase @Inject constructor(
     private val repository: LoyaltyRepository,
-    private val dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
-    operator fun invoke() = flow {
+    operator fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.IO) = flow {
         emit(Resource.loading())
         emit(repository.getMyPoints())
     }.flowOn(dispatcher)

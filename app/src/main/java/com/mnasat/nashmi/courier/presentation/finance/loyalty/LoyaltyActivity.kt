@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.finance.loyalty
 
 import android.os.Bundle
+import androidx.core.content.res.ResourcesCompat
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
@@ -10,6 +11,7 @@ import androidx.navigation.ui.setupWithNavController
 import base.shgardi.basestructure.base.BaseActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityLoyaltyBinding
+import dagger.hilt.android.AndroidEntryPoint
 
 
 /**
@@ -21,6 +23,7 @@ import com.mnasat.nashmi.courier.databinding.ActivityLoyaltyBinding
  *other destinations on the back stack. You can use setFallbackOnNavigateUpListener()
  *to control the fallback behavior for when navigateUp() would otherwise do nothing,
  */
+@AndroidEntryPoint
 class LoyaltyActivity : BaseActivity<ActivityLoyaltyBinding>() {
     private lateinit var nav: NavController
     private lateinit var appBarConfiguration: AppBarConfiguration
@@ -45,8 +48,14 @@ class LoyaltyActivity : BaseActivity<ActivityLoyaltyBinding>() {
     private fun navChangeListener() {
         nav.addOnDestinationChangedListener { _, _, _ ->
             binding.toolbar.navigationIcon =
-                getDrawable(R.drawable.arrow_donate_back)
-            binding.toolbar.setNavigationIconTint(getColor(R.color.black))
+                ResourcesCompat.getDrawable(resources, R.drawable.arrow_donate_back, null)
+            binding.toolbar.setNavigationIconTint(
+                ResourcesCompat.getColor(
+                    resources,
+                    R.color.black,
+                    null
+                )
+            )
         }
     }
 

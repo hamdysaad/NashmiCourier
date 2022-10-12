@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history
 
 import android.os.Bundle
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
 import com.mnasat.nashmi.courier.R
@@ -8,12 +9,13 @@ import com.mnasat.nashmi.courier.databinding.FragmentPointsAvailableBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.adapters.PointsHistoryAdapter
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.MyPointsViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class AvailablePointsFragment : CourierAppBaseAFragment<FragmentPointsAvailableBinding>() {
 
     private var pointsHistoryAdapter = PointsHistoryAdapter()
-    private val pointsViewModel by viewModel<MyPointsViewModel>()
+    private val pointsViewModel: MyPointsViewModel by activityViewModels()
 
     private fun setUpObserver() {
         pointsHistoryAdapter.addLoadStateListener { loadState ->

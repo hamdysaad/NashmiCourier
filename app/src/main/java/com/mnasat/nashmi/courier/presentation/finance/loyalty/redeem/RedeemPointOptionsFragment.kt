@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem
 
 import android.os.Bundle
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
 import base.shgardi.basestructure.base.BaseFragment
@@ -12,12 +14,13 @@ import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.Loyal
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.adapters.RedeemOptionsAdapter
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.listeners.RedeemOptionsListeners
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.LoyaltyPointRedeemViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class RedeemPointOptionsFragment : BaseFragment<FragmentRedeemPointOptionsBinding>(),
     RedeemOptionsListeners {
+    private val viewModel: LoyaltyPointRedeemViewModel by viewModels()
 
-    private val viewModel by viewModel<LoyaltyPointRedeemViewModel>()
     private val args: RedeemPointOptionsFragmentArgs by navArgs()
     private val redeemOptionsAdapter = RedeemOptionsAdapter(this)
     override val layoutRes: Int
@@ -45,6 +48,7 @@ class RedeemPointOptionsFragment : BaseFragment<FragmentRedeemPointOptionsBindin
                         hideDialogLoading()
                         showErrorMsgDialog(it.message)
                     }
+                    else -> {}
                 }
             }
         }

@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty
 
 
 import android.os.Bundle
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.navigateSafe
@@ -11,11 +12,12 @@ import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.my_points.Loyalty
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.listeners.MyPointsListeners
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.MyPointsViewModel
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MyPointsFragment : CourierAppBaseAFragment<FragmentMyPointsBinding>(), MyPointsListeners {
 
-    private val viewModel by sharedViewModel<MyPointsViewModel>()
+    private val viewModel: MyPointsViewModel by activityViewModels()
 
     override val layoutRes: Int
         get() = R.layout.fragment_my_points
@@ -45,6 +47,7 @@ class MyPointsFragment : CourierAppBaseAFragment<FragmentMyPointsBinding>(), MyP
                         )
                         showErrorMsgDialog(it.message)
                     }
+                    else -> {}
                 }
             }
         }

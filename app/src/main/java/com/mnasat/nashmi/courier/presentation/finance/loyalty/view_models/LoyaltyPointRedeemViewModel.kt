@@ -8,12 +8,15 @@ import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.Redee
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemPointModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetRedeemOptionsUseCase
 import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.RedeemPointsUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import javax.inject.Inject
 
-class LoyaltyPointRedeemViewModel(
+@HiltViewModel
+class LoyaltyPointRedeemViewModel @Inject constructor(
     private val redeemPointsUseCase: RedeemPointsUseCase,
     private val getRedeemOptionsUseCase: GetRedeemOptionsUseCase,
 

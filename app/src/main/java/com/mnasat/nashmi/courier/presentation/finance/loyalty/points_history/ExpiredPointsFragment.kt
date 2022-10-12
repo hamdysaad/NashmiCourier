@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history
 
 import android.os.Bundle
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
 import com.mnasat.nashmi.courier.R
@@ -8,27 +9,28 @@ import com.mnasat.nashmi.courier.databinding.FragmentPointsExpiredBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.adapters.PointsHistoryAdapter
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.MyPointsViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class ExpiredPointsFragment : CourierAppBaseAFragment<FragmentPointsExpiredBinding>() {
 
     private var pointsHistoryAdapter = PointsHistoryAdapter()
-    private val pointsViewModel by viewModel<MyPointsViewModel>()
-
+    private val pointsViewModel: MyPointsViewModel by activityViewModels()
+    private var isLoaded = false
     private fun setUpObserver() {
-//        pointsHistoryAdapter.addLoadStateListener { loadState ->
-//            if (loadState.refresh is LoadState.Loading && !isDetached) {
-//                binding.rcHistory.showShimmer()
-//            } else {
-//                binding.rcHistory.hideShimmer()
-//                updateUi()
-//            }
-//        }
-//        lifecycleScope.launchWhenStarted {
-//            pointsViewModel.pointsHistoryResponse.collect {
-//                pointsHistoryAdapter.submitData(it)
-//            }
-//        }
+        pointsHistoryAdapter.addLoadStateListener { loadState ->
+            if (loadState.refresh is LoadState.Loading && !isDetached) {
+                binding.rcHistory.showShimmer()
+            } else {
+                binding.rcHistory.hideShimmer()
+                updateUi()
+            }
+        }
+        lifecycleScope.launchWhenStarted {
+            pointsViewModel.pointsHistoryResponse.collect {
+                pointsHistoryAdapter.submitData(it)
+            }
+        }
 
     }
 
@@ -46,8 +48,14 @@ class ExpiredPointsFragment : CourierAppBaseAFragment<FragmentPointsExpiredBindi
         get() = R.layout.fragment_points_expired
 
     override fun initUI(savedInstanceState: Bundle?) {
-//        pointsViewModel.getExpiredPoints()
         setUpObserver()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (!isLoaded) {
+            isLoaded = true
+            pointsViewModel.getExpiredPoints()
+        }
+    }
 }
