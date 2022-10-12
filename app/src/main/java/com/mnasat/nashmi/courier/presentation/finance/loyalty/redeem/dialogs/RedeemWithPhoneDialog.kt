@@ -40,7 +40,10 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
             dismiss()
         }
         binding.confirm.setOnClickListener {
-            viewModel.redeemPoints(args.segmentId, phoneDialogUiState.phoneNumber)
+            viewModel.redeemPoints(
+                args.segmentId,
+                countryUiState.countryCode.plus(phoneDialogUiState.phoneNumber)
+            )
         }
     }
 
@@ -51,15 +54,11 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
                     Status.LOADING -> showDialogLoading()
                     Status.SUCCESS -> {
                         hideDialogLoading()
-                        dismiss()
                         openRedeemSuccessDialog()
                     }
                     Status.ERROR -> {
                         hideDialogLoading()
-                        showErrorToast(
-                            requireActivity(),
-                            it.message ?: getString(R.string.client_side_error_message)
-                        )
+                        openRedeemFailureDialog()
                     }
                     else -> {}
                 }
@@ -71,11 +70,26 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
     private fun openRedeemSuccessDialog() {
         navigateSafe(
             RedeemWithPhoneDialogDirections.actionRedeemWithPhoneDialogToRedeemDialog(
-                REDEEM_DIALOG_SUCCESS
+                type = Status.SUCCESS.ordinal,
+                icon = R.drawable.ic_success_redeem,
+                title = getString(R.string.successfully),
+                body = getString(R.string.redeemed_point_success_cashback),
+                titleColor = R.color.green
             )
         )
     }
 
+    private fun openRedeemFailureDialog() {
+        navigateSafe(
+            RedeemWithPhoneDialogDirections.actionRedeemWithPhoneDialogToRedeemDialog(
+                type = Status.ERROR.ordinal,
+                icon = R.drawable.ic_error_redeem,
+                title = getString(R.string.error),
+                body = getString(R.string.redeemed_point_failure_cashback),
+                titleColor = R.color.red
+            )
+        )
+    }
 
     override fun getLayoutId(): Int = R.layout.redeem_with_phone_dialog
 

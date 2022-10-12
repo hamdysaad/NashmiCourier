@@ -10,7 +10,7 @@ data class LoyaltyPointsResponseDto(
 
 data class LoyaltyPointsApiModel(
     @SerializedName("deliveryRate")
-    val deliveryRate: Int = 0,
+    val deliveryRate: Float = 0f,
     @SerializedName("totalBalance")
     val totalBalance: Int? = null,
     @SerializedName("categoryName")

@@ -53,8 +53,8 @@ class ExpiredPointsFragment : CourierAppBaseAFragment<FragmentPointsExpiredBindi
 
     override fun onResume() {
         super.onResume()
-        if (!isLoaded) {
-            isLoaded = true
+        if (!isLoaded){
+            isLoaded= true
             pointsViewModel.getExpiredPoints()
         }
     }

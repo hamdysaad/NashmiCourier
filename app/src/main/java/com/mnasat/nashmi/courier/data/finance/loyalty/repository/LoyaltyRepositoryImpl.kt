@@ -19,7 +19,7 @@ class LoyaltyRepositoryImpl(private val loyaltyRemoteDataSource: LoyaltyRemoteDa
         return loyaltyRemoteDataSource.getMyPoints().map { data ->
             LoyaltyPointsModel(
                 totalBalance = data?.response?.totalBalance ?: 0,
-                deliveryRate = data?.response?.deliveryRate ?: 0,
+                deliveryRate = data?.response?.deliveryRate?.toInt() ?: 0,
                 categoryName = data?.response?.categoryName,
                 imageUrl = data?.response?.imageUrl
             )

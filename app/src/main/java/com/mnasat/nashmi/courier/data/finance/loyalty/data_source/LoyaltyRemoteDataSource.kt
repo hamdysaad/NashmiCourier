@@ -10,7 +10,7 @@ import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemOpti
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPointRequest
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPointResponse
 import com.mnasat.nashmi.data.finance.loyalty.dto.points_history.ExpiredPointsHistoryResponse
-import com.mnasat.nashmi.data.finance.loyalty.dto.points_history.UsedPointsHistoryResponse
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.UsedPointsHistoryResponse
 import javax.inject.Inject
 
 class LoyaltyRemoteDataSource @Inject constructor(

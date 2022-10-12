@@ -19,8 +19,6 @@ import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.adapters.Lo
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.listeners.RedeemPointsListeners
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.LoyaltyPointRedeemViewModel
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.MyPointsViewModel
-import com.mnasat.nashmi.courier.presentation.utiles.REDEEM_DIALOG_FAILURE
-import com.mnasat.nashmi.courier.presentation.utiles.REDEEM_DIALOG_SUCCESS
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -101,7 +99,11 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
     override fun openRedeemSuccessDialog() {
         navigateSafe(
             RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
-                REDEEM_DIALOG_SUCCESS
+                type = Status.SUCCESS.ordinal,
+                icon = R.drawable.ic_success_redeem,
+                title = getString(R.string.successfully),
+                body = getString(R.string.redeemed_point_success),
+                titleColor = R.color.green
             )
         )
     }
@@ -109,7 +111,11 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
     override fun openRedeemFailureDialog() {
         navigateSafe(
             RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
-                REDEEM_DIALOG_FAILURE
+                type = Status.ERROR.ordinal,
+                icon = R.drawable.ic_error_redeem,
+                title = getString(R.string.error),
+                body = getString(R.string.redeemed_point_failure),
+                titleColor = R.color.red
             )
         )
     }
