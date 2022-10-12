@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.home.map
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
+import androidx.fragment.app.activityViewModels
 import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.utils.ClickUtils
@@ -17,20 +18,24 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_heat_map.*
-import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
-import java.util.ArrayList
+import javax.inject.Inject
 
-
+@AndroidEntryPoint
 open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private var map: IShgardiMap? = null
     private var polygon: Any? = null
     private var mPolygon: Polygon? = null
-    private val vm by sharedViewModel<MapOrderDetailsViewModel>()
-    private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
+    private val vm by activityViewModels<MapOrderDetailsViewModel>()
+
+    @Inject
+    lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
+
+    @Inject
+    lateinit var runningShiftSingle: RunningShiftSingle
     private var currentLatLng: ShgardiLatLng? = null
     private val mapMarkersModel = MapMarkersModel()
 
@@ -167,7 +172,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun addObservers() {
-        RunningShiftSingle.polygonLD.observe(viewLifecycleOwner) {
+        runningShiftSingle.polygonLD.observe(viewLifecycleOwner) {
             mPolygon = it
             drawPremiumZone(it ?: return@observe)
         }
@@ -181,7 +186,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             }
         }
 
-        RunningShiftSingle.runningShiftLD.observe(viewLifecycleOwner) { runningShift ->
+        runningShiftSingle.runningShiftLD.observe(viewLifecycleOwner) { runningShift ->
             if (runningShift == null)
                 clearPremiumZone()
 

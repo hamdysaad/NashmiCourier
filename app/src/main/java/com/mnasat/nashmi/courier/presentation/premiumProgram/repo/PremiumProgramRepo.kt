@@ -1,19 +1,30 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.repo
 
+import base.shgardi.basestructure.App
+import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.data_layer.BaseRepository
 import base.shgardi.basestructure.data_layer.DataLayerFactory
 import base.shgardi.basestructure.data_layer.ErrorString
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GetGovernmentResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toUIState
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
-class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
+@Singleton
+class PremiumProgramRepo @Inject constructor(
+    shgardiAuthenticate: ShgardiAuthenticate,
+    app: App,
+    val apiServices: ApiServices
+) : BaseRepository(
+    shgardiAuthenticate,
+    app
+) {
 
     var response: GuaranteeConfigurationResponse? = null
     var premiumShiftsList: List<PremiumShiftUIState>? = emptyList()

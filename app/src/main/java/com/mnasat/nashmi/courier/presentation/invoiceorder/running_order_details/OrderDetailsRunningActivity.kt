@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.activity.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.base.BaseActivity
@@ -17,18 +18,18 @@ import com.mnasat.nashmi.courier.presentation.invoiceorder.InvoiceOrderViewModel
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_order_details_running.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 
-
+@AndroidEntryPoint
 class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBinding>() {
-    val orderViewModel: InvoiceOrderViewModel by viewModel()
+    val orderViewModel: InvoiceOrderViewModel by viewModels()
     var order: Order? = Order()
     private var invoiceOrderProductsAdapter: InvoiceOrderProductsAdapter? = null
     private var extraStoreInvoiceOrderProductsAdapter: InvoiceOrderProductsAdapter? = null

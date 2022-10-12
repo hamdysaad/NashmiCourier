@@ -6,10 +6,10 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.Timber
 import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.utils.getVersionName
 import base.shgardi.basestructure.utils.setSafeClickListener
@@ -29,17 +29,19 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_settings.*
 import org.json.JSONObject
-import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 import java.util.*
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
 
-    private val runningOrderViewModel: RunningOrderViewModel by viewModel()
+    private val runningOrderViewModel: RunningOrderViewModel by viewModels()
     private val changeLanguageDialog = ChangeLanguageDialog()
     private var remoteConfig: FirebaseRemoteConfig? = null
-    private val logoutManger by inject<CourierLogoutManger>()
+
+    @Inject
+    lateinit var logoutManger: CourierLogoutManger
     private var driverAbout: String? = null
     private val logoutDialog = LogoutDialog()
 
@@ -182,7 +184,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
     }
 
     private fun logout() {
-        logoutManger.logout(requireContext(),true)
+        logoutManger.logout(requireContext(), true)
         requireActivity().finish()
     }
 

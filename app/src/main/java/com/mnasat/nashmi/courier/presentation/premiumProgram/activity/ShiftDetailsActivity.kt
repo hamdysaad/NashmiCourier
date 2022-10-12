@@ -10,7 +10,9 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftDay
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.DayUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftInfo
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class ShiftDetailsActivity : BasePremiumProgramActivity<ActivityShiftDetailsBinding>() {
     private var shiftId: Int? = 0
     override val layoutRes: Int

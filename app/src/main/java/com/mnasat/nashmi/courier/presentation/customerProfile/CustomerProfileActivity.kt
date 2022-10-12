@@ -11,15 +11,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityCustomerProfileBinding
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_BUYER_INFO
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_ORDER_ID
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
 @AndroidEntryPoint
 class CustomerProfileActivity : CourierAppBaseActivity<ActivityCustomerProfileBinding>() {
@@ -27,7 +26,7 @@ class CustomerProfileActivity : CourierAppBaseActivity<ActivityCustomerProfileBi
     private var buyerInfoModel: BuyerInfoModel? = null
 
     private val mainActivityVM: MainActivityViewModel by viewModels()
-    private val rateViewModel: RateViewModel by viewModel()
+    private val rateViewModel: RateViewModel by viewModels()
     private var reviewsAdapter: UserReviewPagedAdapter? = null
 
     override val layoutRes: Int

@@ -9,7 +9,10 @@ import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.visible
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class AssigningFragment : AcceptOrderFragment() {
 
     private var oneToOneCount: Int = 0
@@ -43,7 +46,7 @@ class AssigningFragment : AcceptOrderFragment() {
         if (isAdded.not()) return
         AssigningSound.stop(orderId)
         AssigningSingle.rejectOrder(orderId)
-        RunningShiftSingle.refreshActiveShifts()
+        runningShiftSingle.refreshActiveShifts()
         activity?.finish()
     }
 
@@ -64,7 +67,7 @@ class AssigningFragment : AcceptOrderFragment() {
                 viewLifecycleOwner
             ) { acceptCount ->
                 if (acceptCount == 0) {
-                    RunningShiftSingle.refreshActiveShifts()
+                    runningShiftSingle.refreshActiveShifts()
                     requireActivity().finish()
                     return@observe
                 }

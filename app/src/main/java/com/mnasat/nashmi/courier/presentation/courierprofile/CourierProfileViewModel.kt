@@ -3,13 +3,16 @@ package com.mnasat.nashmi.courier.presentation.courierprofile
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetCourierProfileUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class CourierProfileViewModel(
+@HiltViewModel
+class CourierProfileViewModel @Inject constructor(
     private val getProfileUseCase: GetCourierProfileUseCase
 ) : ViewModel() {
 

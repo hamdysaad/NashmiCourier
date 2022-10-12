@@ -13,10 +13,13 @@ import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersHitMapResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class MapOrderDetailsViewModel(
+@HiltViewModel
+class MapOrderDetailsViewModel @Inject constructor(
     private val repo: MainFragmentRepo,
     private val courierSignalRService: CourierSocket,
 ) : ViewModel() {

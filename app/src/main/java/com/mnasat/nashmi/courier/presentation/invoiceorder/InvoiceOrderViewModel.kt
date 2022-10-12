@@ -4,8 +4,13 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.data.repositories.repositries.InvoiceOrderRepo
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class InvoiceOrderViewModel(val invoiceRepo: InvoiceOrderRepo) : ViewModel() {
+@HiltViewModel
+class InvoiceOrderViewModel @Inject constructor(
+    val invoiceRepo: InvoiceOrderRepo
+) : ViewModel() {
 
     val getOrderDetails = MutableLiveData<Pair<String, Boolean>>()
 

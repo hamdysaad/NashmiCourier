@@ -4,7 +4,7 @@ package com.mnasat.nashmi.courier.presentation.orders.orders_history
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.core.view.isVisible
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -15,20 +15,18 @@ import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.H
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.adapters.MyOrdersRecyclerAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.DataOrderHistoryItemUiState
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_my_orders.*
-import kotlinx.coroutines.flow.collect
-import org.koin.android.ext.android.bind
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
-
+@AndroidEntryPoint
 class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnOrderListener {
 
     private var myOrdersAdapter: MyOrdersRecyclerAdapter? = null
-    val viewModel by viewModel<OrdersHistoryViewModel>()
+    val viewModel by viewModels<OrdersHistoryViewModel>()
 
 
     override fun onMyOrderItemClick(orderOrderItem: DataOrderHistoryItemUiState) {
-            openOrderDetails(orderOrderItem.getOrderId())
+        openOrderDetails(orderOrderItem.getOrderId())
     }
 
     private fun openOrderDetails(orderId: String?) {

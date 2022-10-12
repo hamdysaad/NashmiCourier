@@ -5,20 +5,17 @@ import android.util.Log
 import base.shgardi.basestructure.utils.HmsGmsUtil
 import com.huawei.agconnect.config.AGConnectServicesConfig
 import com.huawei.hms.aaid.HmsInstanceId
-import com.mnasat.nashmi.courier.notifications.huawei.HsmMessageUtils
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
-import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
+import com.mnasat.nashmi.courier.notifications.huawei.HsmMessageUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import org.koin.core.KoinComponent
 import timber.log.Timber
 import java.io.IOException
 import java.util.*
 
-object FCMManager : KoinComponent {
+object FCMManager {
     var FCMToken: String = ""
     var AR_TOPIC = "AllDriversArabic"
     var EN_TOPIC = "AllDriversEnglish"
@@ -35,17 +32,20 @@ object FCMManager : KoinComponent {
         MyFirebaseMessagingInstance.getInstance()?.unsubscribeFromTopic(topic)
     }
 
-    fun prepareFCMToken(context: Context = NashmiApplication.context, callback: ((String) -> Unit)? = null) {
+    fun prepareFCMToken(
+        context: Context = NashmiApplication.context,
+        callback: ((String) -> Unit)? = null
+    ) {
         when {
             HmsGmsUtil.isGmsAvailable(context) -> getGmsToken {
 
-                CoroutineScope(Dispatchers.Main).launch{ callback?.invoke(it) }
+                CoroutineScope(Dispatchers.Main).launch { callback?.invoke(it) }
             }
             HmsGmsUtil.isHmsAvailable(context) -> getHmsToken(context) {
                 CoroutineScope(Dispatchers.Main).launch { callback?.invoke(it) }
 
             }
-            else ->  CoroutineScope(Dispatchers.Main).launch { callback?.invoke("") }
+            else -> CoroutineScope(Dispatchers.Main).launch { callback?.invoke("") }
         }
     }
 
@@ -110,7 +110,10 @@ object FCMManager : KoinComponent {
         } else {
             Thread {
                 try {
-                    HmsInstanceId.getInstance(context).deleteToken(AGConnectServicesConfig.fromContext(context).getString("client/app_id"), "HCM")
+                    HmsInstanceId.getInstance(context).deleteToken(
+                        AGConnectServicesConfig.fromContext(context).getString("client/app_id"),
+                        "HCM"
+                    )
                 } catch (e: IOException) {
                     e.printStackTrace()
                 }

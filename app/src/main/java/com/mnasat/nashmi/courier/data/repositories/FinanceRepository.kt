@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.data.repositries
+package com.mnasat.nashmi.courier.data.repositories
 
 import com.mnasat.nashmi.courier.data.finance.apiservices.FinanceApiServices
 import com.mnasat.nashmi.courier.data.datasource.localprefrences.FinanceLocalPreferencesDataSource
@@ -6,6 +6,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.GetRewardProgressDto
 import com.mnasat.nashmi.courier.domain.models.responses.GetRewardsListDto
 import com.mnasat.nashmi.courier.domain.repositries.FinanceRepository
 import kotlinx.coroutines.flow.Flow
+
 
 class FinanceDataRepository(
     val remoteApi: FinanceApiServices,

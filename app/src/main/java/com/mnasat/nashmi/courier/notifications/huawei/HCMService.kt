@@ -6,14 +6,17 @@ import com.google.gson.Gson
 import com.huawei.hms.push.HmsMessageService
 import com.huawei.hms.push.RemoteMessage
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
-import org.koin.android.ext.android.inject
+import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
+import javax.inject.Inject
 
 
 @SuppressLint("MissingFirebaseInstanceTokenRefresh")
+@AndroidEntryPoint
 class HCMService : HmsMessageService() {
 
-    private val notificationHandler by inject<MyCustomNotificationHandler>()
+    @Inject
+    lateinit var notificationHandler: MyCustomNotificationHandler
 
     private var tag = "FCMService"
 

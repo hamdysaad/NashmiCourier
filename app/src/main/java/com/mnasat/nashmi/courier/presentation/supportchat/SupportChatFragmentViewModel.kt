@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.presentation.supportchat
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.data.remote.ApiManager
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.MarkMessageAsReadRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
 import com.mnasat.nashmi.courier.presentation.models.ChatTypes
@@ -11,13 +11,18 @@ import com.mnasat.nashmi.courier.presentation.models.SenderType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTime
 import com.mnasat.nashmi.courier.presentation.utiles.SUCCESS
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.*
 import java.net.ConnectException
 import java.net.UnknownHostException
+import javax.inject.Inject
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
 
-class SupportChatFragmentViewModel : ViewModel() {
+@HiltViewModel
+class SupportChatFragmentViewModel @Inject constructor(
+    private val apiServices: ApiServices
+): ViewModel() {
 
     val TAG = SupportChatFragmentViewModel::class.java.simpleName
     val getAllMessages = MutableLiveData<MutableList<Message>>()
@@ -32,7 +37,7 @@ class SupportChatFragmentViewModel : ViewModel() {
         try {
             CoroutineScope(Dispatchers.Main).launch {
                 val response = withTimeout(TIMEOUT) {
-                    ApiManager().networkInterface.getSupportChatAsync(chatSessionId.id).await()
+                    apiServices.getSupportChatAsync(chatSessionId.id).await()
                 }
 
 
@@ -100,7 +105,7 @@ class SupportChatFragmentViewModel : ViewModel() {
             GlobalScope.launch(Dispatchers.Main) {
                 val request = MarkMessageAsReadRequest(sessionId)
                 val response = withTimeout(TIMEOUT) {
-                    ApiManager().networkInterface.markAsReadAsync(request).await()
+                    apiServices.markAsReadAsync(request).await()
                 }
                 if (response.isSuccessful) {
                     markAsRead.postValue(true)

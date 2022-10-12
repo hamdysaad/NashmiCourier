@@ -8,10 +8,13 @@ import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.data.repositories.repositries.CurrencyRepo
 import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class CurrencyViewModel(val currencyRepo: CurrencyRepo) : ViewModel() {
+@HiltViewModel
+class CurrencyViewModel @Inject constructor(val currencyRepo: CurrencyRepo) : ViewModel() {
 
 
     val currenciesLiveData = MutableLiveData<Resource<List<CurrenciesResponse>?>>()

@@ -3,44 +3,25 @@ package com.mnasat.nashmi.courier.presentation.supportchat
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.base.socket.SupportCourierSignalRService
 import com.mnasat.nashmi.courier.domain.models.requests.SendMessageRequest
-import com.mnasat.nashmi.courier.presentation.utiles.SUPPORT_SEND_MESSAGE
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.schedulers.Schedulers
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
 
-class SupportSocketViewModel(private val supportSocketInstance : SupportCourierSignalRService) : ViewModel() {
+@HiltViewModel
+class SupportSocketViewModel @Inject constructor() : ViewModel() {
 
     val receivedMessage = MutableLiveData<JsonObject>()
     val closedSession = MutableLiveData<String>()
 
 
     fun listenReceiveMessage() {
-       /* supportSocketInstance.supportReceiveMessage.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe {
-                    receivedMessage.postValue(it)
-                }*/
-
     }
 
     fun sendMessage(request: SendMessageRequest) {
-      /*  request.connectionId = supportSocketInstance?.getConnId()
-//        if (OrderStatePrefs.hasOrder()) {
-        request.orderId = ""
-        request.orderNumber = ""
-//        }
-        supportSocketInstance?.invokeMethod(SUPPORT_SEND_MESSAGE, request, {}, {})*/
     }
 
 
     fun listenCloseSession() {
-      /*  supportSocketInstance?.closedMessage!!.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe {
-                    val sessionId = it!!.get("id").asString
-                    closedSession.postValue(sessionId)
-                }*/
     }
 }

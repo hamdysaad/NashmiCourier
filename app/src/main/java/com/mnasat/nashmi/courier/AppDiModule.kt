@@ -15,5 +15,6 @@ object AppDiModule {
 
     @Provides
     @Singleton
-    fun provideNashmiApp(@ApplicationContext app: Context) : NashmiApplication= app as NashmiApplication
+    fun provideNashmiApp(@ApplicationContext app: Context): NashmiApplication =
+        app as NashmiApplication
 }

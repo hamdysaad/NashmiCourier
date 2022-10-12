@@ -13,8 +13,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import javax.inject.Inject
 
-class GetCourierRewardsUseCase(
+class GetCourierRewardsUseCase  @Inject constructor(
     private val repository: FinanceRepository
 ) {
 

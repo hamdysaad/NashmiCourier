@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.socket
 
 import base.shgardi.basestructure.domain.models.SocketErrorModel
-import base.shgardi.basestructure.domain.usecaes.socket.SocketErrorListenerUseCase
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.socket.BaseSocket
 import com.google.gson.JsonObject
@@ -12,11 +11,10 @@ import com.mnasat.nashmi.courier.domain.usecases.orders.*
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.flow.MutableSharedFlow
-import org.koin.core.KoinComponent
-import org.koin.core.inject
-import timber.log.Timber
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class CourierSocket @Inject constructor() : BaseSocket() {
 
     val socketErrorHandler by lazy {

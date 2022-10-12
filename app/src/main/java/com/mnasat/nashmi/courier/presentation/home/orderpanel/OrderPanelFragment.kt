@@ -12,6 +12,7 @@ import android.os.Looper
 import android.view.View
 import androidx.activity.addCallback
 import androidx.core.view.isVisible
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -36,24 +37,26 @@ import com.mnasat.nashmi.courier.presentation.utiles.Suspend
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
+import javax.inject.Inject
 
-
+@AndroidEntryPoint
 class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() {
 
     private var currentLatLng: Location? = null
-    private val runningOrderVM by sharedViewModel<RunningOrderViewModel>()
-    private val orderPanelVM by sharedViewModel<OrderPanelViewModel>()
+    private val runningOrderVM by activityViewModels<RunningOrderViewModel>()
+    private val orderPanelVM by activityViewModels<OrderPanelViewModel>()
     private var queueUtils: ListItemsUtils? = null
     private lateinit var mAdapter: OrderPanelAdapter
     private var filterType = NEARBY
-    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
+
+    @Inject
+    lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
 
     override val layoutRes: Int
         get() = R.layout.fragment_order_panel

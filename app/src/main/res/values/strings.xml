@@ -18,8 +18,6 @@
     <string name="city">City</string>
     <string name="zone">zone</string>
     <string name="guaranteed_amount">Guaranteed Amount</string>
-    <string name="guaranteed_amount_per_day">Guaranteed Amount Per Day</string>
-    <string name="skip_now">Skip now</string>
     <string name="skip">Skip</string>
     <string name="need_open_location">need open your location to can see the nearst places from you</string>
     <string name="send">send</string>
@@ -28,14 +26,12 @@
     <string name="no_internet_connection">No Internet connection</string>
     <string name="internet_connected">Internet connected</string>
     <string name="name_is_required">Name is required</string>
-    <string name="maximum_50_letter">Maximum 50 Letter</string>
     <string name="enter_valid_mail">Enter valid Email</string>
     <string name="write_message">Write message</string>
     <string name="close_order">Close order</string>
     <string name="close">Close</string>
     <string name="next">Next</string>
     <string name="edit_profile">Edit Profile</string>
-    <string name="write_your_phone_number">Please write your phone number</string>
     <string name="phone_number">Phone number</string>
     <string name="id_number">ID number</string>
     <string name="incorrect_phone_number">Incorrect phone number</string>
@@ -48,7 +44,6 @@
     <string name="questions_and_answers">Questions and answers</string>
     <string name="share_app">Share</string>
     <string name="about_us">About us</string>
-    <string name="server_error">Server error</string>
     <string name="something_went_wrong">Something went wrong</string>
     <string name="settings">Settings</string>
     <string name="my_orders">My orders history</string>
@@ -59,13 +54,10 @@
     <string name="reject_shift">Reject</string>
     <string name="cancel_shift">Cancel</string>
     <string name="timeout_shift">Time Out</string>
-    <string name="total_actual_amount">Total Actual Amount</string>
     <string name="from">From</string>
     <string name="to">To</string>
     <string name="order_number">Order number</string>
     <string name="user_action_typing">is typing</string>
-    <string name="delivery_cost_35">Delivery cost 35 SAR</string>
-    <string name="azez_mohamed">Azez Mohamed</string>
     <string name="km">Km</string>
     <string name="on_way_to_client">On way to client</string>
     <string name="change_status">Change Status</string>
@@ -73,15 +65,11 @@
     <string name="processed">Proceed</string>
     <string name="order_accepted">Order Accepted</string>
     <string name="logout">Logout</string>
-    <string name="failed_to_logout">failed to log out</string>
     <string name="select_image">Choose photo</string>
     <string name="please_enable_gps">Please enable GPS</string>
     <string name="no_internet">No internet connection</string>
-    <string name="update">New update is available</string>
-    <string name="please_update">There\'s a new version of the app, please update the app by visiting your app store</string>
     <string name="update_btn">Update</string>
     <string name="region">Region</string>
-    <string name="account_suspended">Account suspended</string>
     <string name="retry">Retry</string>
     <string name="back">Back</string>
     <string name="activate_location">Activate location</string>
@@ -107,30 +95,15 @@
     <string name="no_orders_avail">There are no current orders</string>
     <string name="select_app_language">Select app language</string>
     <string name="please_select_order_id">Please select order id</string>
-    <string name="set_a_price_for_the_order">Set a price for the order</string>
-    <string name="price">Price</string>
-    <string name="you_can_upload_a_photo_of_the_invoice">Upload a photo of the invoice</string>
     <string name="thank_you_for_rating">Thank you for rating</string>
     <string name="sar">SAR</string>
     <string name="products">Products</string>
     <string name="payment_type">Payment Type</string>
     <string name="are_you_sure_you_want_to_change_the_status">Are you sure you want to change the status?</string>
     <string name="confirmation_message">Confirmation message</string>
-    <string name="tutorial_header_1">Earn in your spare time</string>
-    <string name="tutorial_body_1">Switch your status from (offline) to online without having to close the application</string>
-    <string name="tutorial_header_2">Delivery without commission</string>
-    <string name="tutorial_body_2">Received full refund without commission deduction</string>
-    <string name="tutorial_header_3">Tracking maps</string>
-    <string name="tutorial_body_3">Track the store\'s location and place of delivery via Google Maps</string>
-    <string name="tutorial_header_4">Follow your request</string>
-    <string name="tutorial_body_4">Continue on the map and continue with it</string>
-    <string name="tutorial_header_5">We are here to serve you!</string>
-    <string name="tutorial_body_5">If you encounter any problem, contact technical support by phone. Technical application is available 24/7</string>
     <string name="date">Date</string>
     <string name="please_write_your_feedback">Please write your feedback</string>
     <string name="you_must_complete_order">To logout you must complete your order</string>
-    <string name="exit">Exit</string>
-    <string name="start_now">Start now</string>
     <string name="order_submit">Submitted</string>
     <string name="order_assiging">Assigning</string>
     <string name="order_is_accepted">Accepted</string>
@@ -150,11 +123,7 @@
     <string name="change_status_customer">You can change status only when arriving at the customer</string>
     <string name="signed_in_from_another_device">Signed in from another device</string>
     <string name="order_assigned_to_another_driver">This order is assigned to another shqardi</string>
-    <string name="another_shagrdi_accepted_order">Another shgardi accept order</string>
     <string name="please_upload_invoice_image">You have to enter Invoice image</string>
-    <string name="cash_requirements">Cash received from the customer</string>
-    <string name="the_customer_have_promo_code">The customer have promo code</string>
-    <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">will be added through the wallet and deducted from the cash</string>
     <string name="details">Transactions details</string>
     <string name="wallet_deposit">Wallet Deposit</string>
     <string name="transaction_id">Transaction ID :</string>
@@ -246,7 +215,6 @@
     <string name="you">You</string>
     <string name="order_canceled_by_support">order canceled by support</string>
     <string name="order_canceled_from_store">Order canceled from store</string>
-    <string name="store_receivables">Store Receivables</string>
     <string name="digital_identity">Digital identity</string>
     <string name="courier_name">Courier name</string>
     <string name="ientity_number">Identity number</string>
@@ -270,7 +238,6 @@
     <string name="please_insert_the_amount_to_be_transferred">Please insert the amount to be transferred</string>
     <string name="example_50_sar">example 50 SAR</string>
     <string name="money_will_be_transferred_to_the_following_bank_account">Money will be transferred to the following account</string>
-    <string name="money_sent">The transaction was sent to the bank in the amount of</string>
     <string name="money_not_sent">Money transfer failed</string>
     <string name="check_account_number">Please try again and check the account number</string>
     <string name="SAR">SAR</string>
@@ -300,16 +267,12 @@
     </string-array>
     <string name="bank_currency">Currency</string>
     <string name="new_picking_up">Store Arrived</string>
-    <string name="cannot_delete_primary_account">Cannot delete primary account</string>
     <string name="account_details_will_be_deleted">Account Details will be deleted</string>
     <string name="amount_cannot_be_greater_than">Amount cannot be greater than</string>
     <string name="not_enough_balance">Balance is not enough</string>
     <string name="service_isnt_available_now">Service is not available now</string>
     <string name="please_try_again_later">Please try again later</string>
     <string name="please_select_currency">Please select currency item</string>
-    <string name="go_to_bank_account_screen">Go to Bank Account Screen</string>
-    <string name="please_add_bank_account_first">Please Add Bank Account First</string>
-    <string name="max_value_for_transaction">The withdrawal process does not exceed 2000 SAR per transaction</string>
     <string name="currency_is_not_supported">Current Currency is not supported</string>
     <string name="user_details">Client Details</string>
     <string name="user_name">Client Name:</string>
@@ -329,7 +292,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="string_ok">Ok</string>
     <string name="done">Done</string>
     <string name="i_ban_must_be_letters_or_numbers">IBAN must contains letters or numbers.</string>
-    <string name="wrong_invoice_value">Wrong Invoice Value</string>
     <string name="title_today">Today</string>
     <string name="orderNotFound">Order not found</string>
     <string name="NCB">NCB</string>
@@ -343,8 +305,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="confirm_phone_number">Confirm Phone Number</string>
     <string name="withdrawal_amount">Withdraw amount</string>
     <string name="please_enter_valid_phone_number">Please Enter Valid Phone Number</string>
-    <string name="withdrawal_through">Withdrawal through</string>
-    <string name="select_service">Please select one of the available Services</string>
     <string name="phone_number_not_match">Phone number  not match</string>
     <string name="you_cannot_receice_order_now">You can\'t accept this order as there is no enough balance in the wallet</string>
     <string name="you_have_excede_limit_fess">You have exceeded the limit of fees.</string>
@@ -356,12 +316,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="paid_with_wallet2">Wallet</string>
     <string name="paid_with_bank2">Online Payment</string>
     <string name="nearest_pharmacy">Nearest Pharmacy</string>
-    <string name="nearest_grocery">Nearest grocery</string>
-    <string name="quantitiy">Qty.</string>
-    <string name="category">Item</string>
-
-    <string name="fee_removed_from_wallet">The amount %s SAR will be deducted from your wallet after delivering the order</string>
-    <string name="fee_added_to_wallet">The amount %s SAR will be added to the wallet after delivering the order</string>
 
     <string name="billing_image">Invoice Image</string>
     <string name="no_notes">There are no notes</string>
@@ -371,14 +325,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="paid">Paid</string>
     <string name="finish_orders_then_withdraw">Please finish your orders then you can withdraw</string>
     <string name="user">User</string>
-    <string name="total_delivery_fee">Total Delivery Fee %s</string>
-    <string name="paid_through_wallet_to_store">Paid through wallet to Store</string>
     <string name="api_limit_msg">"Wait for (%s seconds) to load "</string>
     <string name="profile_update">Profile Update</string>
     <string name="please_update_your_profile_to_avoid_account_suspension">Please update your profile to avoid account suspension</string>
-    <string name="waiting_for_review">Waiting for Review</string>
-    <string name="thank_you_your_submission_has_been_received_and_is_in_review_you_will_be_notified_via_sms_stay_tuned_for_our_confirmation">Thank You! Your submission has been received and is In review, you will be notified via SMS Stay tuned for our confirmation.</string>
-    <string name="okay">Okay</string>
     <string name="congratulation">Congratulations</string>
     <string name="id_card">ID Card</string>
     <string name="retake_photo">Retake Photo</string>
@@ -399,7 +348,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="fair">Fair</string>
     <string name="very_good">Very good</string>
     <string name="order_price_exceed">You have exceeded the order price limit. </string>
-    <string name="welcome_message_review_success">Welcome, %s,You are a verified courier now, Congrats!\nEnjoy using Shgardi app\nStart Shgardi Button.</string>
     <string name="user_activated">Congratulation, You are activated</string>
     <string name="user_deactived_msg">Sorry!!,You are deactivated please contact with support</string>
     <string name="order_price_range">Order Price Range</string>
@@ -411,9 +359,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="no_transaction_fee">without any transaction fee</string>
     <string name="the_transaction_fee_amount_is_1_15">The transaction fee amount is %s </string>
     <string name="max_transaction_value">  amount from value %1$s to %2$s SAR</string>
-    <string name="in_addition_to_transaction_fees">In addition to Transaction Fees %s</string>
     <string name="transaction_fees">Transaction Fees (%s)</string>
-    <string name="final_withdrawal_amount">Final withdrawal amount</string>
     <string name="confirm_withdrawal">Confirm withdrawal</string>
     <string name="stc_wallet_no">Stc Wallet number</string>
     <string name="how_open_bank_account"> How to open a bank Ahli account </string>
@@ -468,10 +414,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="about_your_complaint">Tell us more about your complaint</string>
     <string name="share_your_experience_details">Share details about your experience </string>
     <string name="customer_name">Customer name</string>
-    <string name="oops_sorry_for_that">Oops, sorry for that</string>
-    <string name="your_accout_is_suspended">Your account is suspended</string>
-    <string name="u_can_contact_support">You can contact to our Customer Service</string>
-    <string name="contact_customer_service">Contact customer service</string>
     <string name="order_canceled">Order Cancelled </string>
     <string name="confirm_save_documents">Are you sure Documents image is correct?</string>
     <string name="document_pending">waiting for review </string>
@@ -521,18 +463,12 @@ Ask the customer to confirm receiving the order</string>
     <string name="payment">Payment</string>
     <string name="your_rate">Your Rating</string>
     <string name="no_rate">No rate</string>
-    <string name="shgardi_driver">Shgardi Driver</string>
-    <string name="driver_rate">Your rating</string>
     <string name="delivery_address">Delivery Address</string>
     <string name="shgardi_user">Shgardi User</string>
 
     <string name="unread_inbox_message_format">You have new %1$d message</string>
     <string name="slash">/</string>
     <string name="label_view_scanned_invoice">View Scanned Invoice</string>
-    <string name="label_total_invoice">Total invoice</string>
-    <string name="label_total_order_price">Total order Price</string>
-    <string name="label_delivery_fee">Delivery Fee</string>
-    <string name="label_shgardi_tips">Shgardi tips</string>
 
 
     <string name="premium_program">Madmon Program</string>
@@ -609,7 +545,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="withdraw_balance">Balance available for withdrawal</string>
     <string name="withdraw_from_stc">Withdraw from stc pay</string>
     <string name="enter_phone_number">Enter your phone number</string>
-    <string name="withdrawal_amount_">Withdraw amount </string>
     <string name="withdrawal_fee"> Transaction fee %1$s  </string>
     <string name="congratulationss">Congratulation</string>
     <string name="text_activated">Your account is working normally now, Thank you for using Shgardi App</string>
@@ -646,6 +581,10 @@ Ask the customer to confirm receiving the order</string>
     <item name="tab_id_three" type="id"/>
 
     <string name="confirm_order_was_ready">The order was ready when you arrive at the store?</string>
+    <string name="title_enable_notifications">Enable notifications</string>
+    <string name="message_enable_notifications">Please enable the notifications Shgardi would like to send you notifications</string>
+    <string name="btn_settings">Settings</string>
+    <string name="btn_not_now">Not Now</string>
     <string name="my_points">My points</string>
     <string name="current_delivery_rate">Current delivery rate</string>
     <string name="hund_preentage">100%</string>

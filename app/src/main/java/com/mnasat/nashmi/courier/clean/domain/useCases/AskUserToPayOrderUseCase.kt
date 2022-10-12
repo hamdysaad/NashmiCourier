@@ -1,9 +1,11 @@
 package com.mnasat.nashmi.courier.clean.domain.useCases
 
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
-import org.koin.core.KoinComponent
+import javax.inject.Inject
 
-class AskUserToPayOrderUseCase(private val orderProcessRepo: OrderProcessRepo) : KoinComponent {
+class AskUserToPayOrderUseCase @Inject constructor(
+    private val orderProcessRepo: OrderProcessRepo
+) {
 
     suspend operator fun invoke(orderId: String) = orderProcessRepo.askUserToPayOrder(orderId)
 }

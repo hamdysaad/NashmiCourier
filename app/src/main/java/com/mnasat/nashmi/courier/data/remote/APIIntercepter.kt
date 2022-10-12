@@ -5,10 +5,9 @@ import android.os.Handler
 import android.os.Looper
 import okhttp3.*
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
-import org.koin.core.KoinComponent
 import timber.log.Timber
 
-class LimitApiInterceptor  constructor(val array  : Array<LimitModel>) : Interceptor, KoinComponent {
+class LimitApiInterceptor  constructor(val array  : Array<LimitModel>) : Interceptor {
 
 
     val map = HashMap<String , CountDownTimerModel?>()
