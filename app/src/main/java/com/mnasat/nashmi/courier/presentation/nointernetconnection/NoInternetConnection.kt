@@ -14,8 +14,10 @@ import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ConnectivityLiveData
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_courier_no_internet_connection.*
 
+@AndroidEntryPoint
 class NoInternetConnection : BaseActivity(), View.OnClickListener {
 
     val TAG = NoInternetConnection::class.java.simpleName

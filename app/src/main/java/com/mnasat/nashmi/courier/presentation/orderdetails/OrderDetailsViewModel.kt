@@ -22,6 +22,7 @@ import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -29,6 +30,7 @@ import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import retrofit2.Response
 import timber.log.Timber
+import javax.inject.Inject
 import kotlin.collections.HashMap
 import kotlin.collections.List
 import kotlin.collections.MutableList
@@ -39,7 +41,8 @@ import kotlin.collections.isNullOrEmpty
 import kotlin.collections.mutableListOf
 import kotlin.collections.set
 
-class OrderDetailsViewModel(
+@HiltViewModel
+class OrderDetailsViewModel @Inject constructor(
     val orderRepo: OrderRepo,
     val getOrderDetails: GetOrderDetails,
     private val walletRepo: WalletRepo,

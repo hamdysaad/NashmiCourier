@@ -7,8 +7,10 @@ import android.view.View
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.startSettingsInstalledAppDetails
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_location_permission.*
 
+@AndroidEntryPoint
 class LocationPermissionActivity : BaseActivity(), View.OnClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {

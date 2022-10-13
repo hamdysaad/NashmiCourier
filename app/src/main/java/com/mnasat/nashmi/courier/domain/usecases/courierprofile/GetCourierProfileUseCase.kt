@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.domain.usecases.courierprofile
 
+import base.shgardi.basestructure.base_di.IoDispatcher
 import base.shgardi.basestructure.data.identity.repositories.AuthenticationRepository
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileUiState
@@ -9,11 +10,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
-class GetCourierProfileUseCase(
+class GetCourierProfileUseCase @Inject constructor(
     private val authenticationRepository: AuthenticationRepository,
     private val getDriverAreaUseCase: GetDriverCityAreaUseCase,
-    private val dispatcher: CoroutineDispatcher
+    @IoDispatcher private val dispatcher: CoroutineDispatcher
 ) {
 
 

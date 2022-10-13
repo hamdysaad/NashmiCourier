@@ -9,17 +9,18 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.repositories.repositries.BankAccountRepo
-import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
-import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
-import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.BankAccountUseCase
-import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.SetBankAccountPrimaryUseCase
-import com.mnasat.nashmi.courier.domain.models.responses.CreateBankAccountResponse
+import com.mnasat.nashmi.courier.data.repositories.repositries.BankAccountRepo
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.BankAccountUseCase
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.DeleteBankAccountUseCase
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.SetBankAccountPrimaryUseCase
+import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
+import com.mnasat.nashmi.courier.domain.models.responses.CreateBankAccountResponse
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState.MainBankAccountUiState
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -30,8 +31,10 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import retrofit2.Response
+import javax.inject.Inject
 
-class BankAccountViewModel(
+@HiltViewModel
+class BankAccountViewModel @Inject constructor(
     private val bankAccountRepo: BankAccountRepo,
     private val bankAccountUseCase: BankAccountUseCase,
     private val setBankAccountPrimaryUseCase: SetBankAccountPrimaryUseCase,
@@ -47,8 +50,8 @@ class BankAccountViewModel(
     val actionBankAccountsFlowState =
         MutableStateFlow<Resource<BankAccountModel>>(Resource.empty())
 
-    fun getBankAccountsList(type: Int,coroutineScope: CoroutineScope) {
-        bankAccountUseCase.getBankAccounts(Dispatchers.IO, type,coroutineScope).onEach {
+    fun getBankAccountsList(type: Int, coroutineScope: CoroutineScope) {
+        bankAccountUseCase.getBankAccounts(Dispatchers.IO, type, coroutineScope).onEach {
             bankAccountsFlowState.emit(it)
         }.launchIn(viewModelScope)
     }

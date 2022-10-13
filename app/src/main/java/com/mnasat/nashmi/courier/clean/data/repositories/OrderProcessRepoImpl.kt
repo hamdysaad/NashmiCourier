@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.clean.data.repositories
 import base.shgardi.basestructure.data_layer.*
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.socket.SocketService
-import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
@@ -21,8 +20,6 @@ import timber.log.Timber
 
 class OrderProcessRepoImpl(
     val apiServices: ApiServices,
-    private val orderModelMapper: OrderModelMapper,
-    val contextProviders: ContextProviders,
     val socketService: SocketService
 ) : OrderProcessRepo {
 

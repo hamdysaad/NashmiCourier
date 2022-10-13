@@ -12,7 +12,9 @@ import com.mnasat.nashmi.courier.presentation.utiles.ARG_SETTING_TUTORIAL
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs.setTutorialState
 import com.mnasat.nashmi.courier.presentation.utiles.enableFullScreen
 import com.mnasat.nashmi.courier.presentation.utiles.TUTORIALS_BUNDLE
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class TutorialActivity : BaseActivity<ActivityTutorialBinding>(), TutorialInterface {
     private lateinit var slideViewPager: ViewPager2
     private lateinit var tutorialType: String

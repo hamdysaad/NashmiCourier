@@ -14,13 +14,19 @@ import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
-import org.koin.android.ext.android.inject
 import timber.log.Timber
+import javax.inject.Inject
+
 
 abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivity<T>() {
 
 
-    protected val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
+    override var ignoreAccessBackgroundPermission: Boolean
+        get() = false
+        set(value) {}
+
+    @Inject
+    lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
 
     fun checkInternetConnection(action: (() -> Unit)?) {
         if (!checkInternet(this)) {

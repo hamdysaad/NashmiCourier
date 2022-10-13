@@ -7,22 +7,22 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data.polygons.PolygonsResponse
 import base.shgardi.basestructure.data_layer.APICallResult
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.domain.usecaes.notifications.UnreadCountUseCase
 import base.shgardi.basestructure.data_layer.toErrorMessage
+import base.shgardi.basestructure.domain.usecaes.notifications.UnreadCountUseCase
 import com.mnasat.nashmi.courier.data.repositories.repositries.HomeRepo
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class HomeViewModel(
-    private val unreadCountUseCase: UnreadCountUseCase
+@HiltViewModel
+class HomeViewModel @Inject constructor(
+    private val unreadCountUseCase: UnreadCountUseCase,
+    private val repo: HomeRepo
 ) : ViewModel() {
-
-    private var repo = HomeRepo()
-
-    //api observers
 
     val getPolygonsLiveData = MutableLiveData<List<PolygonsResponse.Geometries>>()
     val getGeneralConfigLiveData = MutableLiveData<GetGeneralConfigurationResponse>()

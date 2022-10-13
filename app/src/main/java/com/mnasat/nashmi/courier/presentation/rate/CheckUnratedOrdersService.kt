@@ -5,17 +5,18 @@ import base.shgardi.basestructure.app_base.data.AppErrorBaseResponse
 import base.shgardi.basestructure.data_layer.DataLayerFactory
 import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
 import com.google.gson.Gson
-import com.mnasat.nashmi.courier.data.remote.ApiManager
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.LastUnratedOrder
-import org.koin.core.KoinComponent
 
-class CheckUnratedOrdersService(val context: AppCompatActivity) :
-    KoinComponent {
+class CheckUnratedOrdersService(
+    private val context: AppCompatActivity,
+    private val apiServices: ApiServices
+) {
 
 
     init {
         DataLayerFactory.withDeferred {
-            ApiManager().networkInterface.getLastUnratedOrderAsync()
+            apiServices.getLastUnratedOrderAsync()
         }.addOnSuccess {
             it?.response?.let { order -> openLastRateOrderActivity(order) }
         }.addOnError {

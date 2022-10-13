@@ -13,6 +13,7 @@ import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.view.isVisible
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.Navigation
 import androidx.viewpager2.widget.ViewPager2
 import base.shgardi.basestructure.image_url.imageIdentityURL
@@ -20,7 +21,6 @@ import base.shgardi.basestructure.presentation.notifications.AbstractNotificatio
 import base.shgardi.basestructure.presentation.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_POSITION
 import base.shgardi.basestructure.presentation.notifications.NotificationsPagerAdapter.Companion.NOTIFICATIONS_TAB_POSITION
 import base.shgardi.basestructure.utils.ClickUtils
-import base.shgardi.basestructure.utils.Timber
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.mnasat.nashmi.courier.R
@@ -32,19 +32,20 @@ import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import dagger.hilt.android.AndroidEntryPoint
+import timber.log.Timber
 
-
+@AndroidEntryPoint
 class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
 
     private var orderPanelTab: CustomTabLayoutBinding? = null
     private var runningOrdersTab: CustomTabLayoutBinding? = null
     private var mapTab: CustomTabLayoutBinding? = null
-    private val profileViewModel by sharedViewModel<ProfileViewModel>()
-    private val mainFragmentViewModel by sharedViewModel<MainFragmentViewModel>()
-    private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
-    private val homeViewModel by sharedViewModel<HomeViewModel>()
+    private val profileViewModel by activityViewModels<ProfileViewModel>()
+    private val mainFragmentViewModel by activityViewModels<MainFragmentViewModel>()
+    private val runningOrderViewModel by activityViewModels<RunningOrderViewModel>()
+    private val homeViewModel by activityViewModels<HomeViewModel>()
 
 
     //We adding this flag here, as we need to reset every time the main fragment will be created

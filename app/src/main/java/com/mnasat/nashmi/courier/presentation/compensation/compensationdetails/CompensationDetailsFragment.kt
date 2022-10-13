@@ -22,6 +22,7 @@ import com.mnasat.nashmi.courier.presentation.models.ImageType
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeDate
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_compensation_details.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_images.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_notes.*
@@ -30,7 +31,7 @@ import kotlinx.android.synthetic.main.layout_compensation_select_image.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
 import java.util.*
 
-
+@AndroidEntryPoint
 class CompensationDetailsFragment : BaseFragment(),
     CompensationQuestionAdapter.OnAnswerChangedListener {
     val model by viewModels<CompensationDetailsViewModel>()

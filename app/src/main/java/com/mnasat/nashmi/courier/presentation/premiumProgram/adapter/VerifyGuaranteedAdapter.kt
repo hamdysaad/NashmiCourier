@@ -5,10 +5,10 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
-import base.shgardi.basestructure.utils.Timber
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemPremiumProgramBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationItem
+import timber.log.Timber
 
 class VerifyGuaranteedAdapter(
     private val context: Context?,

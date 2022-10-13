@@ -11,13 +11,18 @@ import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetComplainsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersIdResponse
 import com.mnasat.nashmi.courier.presentation.home.main.ResponseListener
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import retrofit2.Response
+import javax.inject.Inject
 
-class SuggestAndComplainViewModel(private val helpRepo:SuggestAndComplainRepo) : ViewModel() {
+@HiltViewModel
+class SuggestAndComplainViewModel @Inject constructor(
+    private val helpRepo: SuggestAndComplainRepo
+) : ViewModel() {
     private var myJob: Job? = null
     var suggestResponse = MutableLiveData<GetComplainsResponse>()
     var suggestStatusCode = MutableLiveData<Int>()
@@ -29,7 +34,7 @@ class SuggestAndComplainViewModel(private val helpRepo:SuggestAndComplainRepo) :
 
     fun sendComplain(complainsRequest: ComplainsRequest) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
-            helpRepo?.sendComplain(complainsRequest, object : ResponseListener {
+            helpRepo.sendComplain(complainsRequest, object : ResponseListener {
                 override fun onSuccess(response: Response<*>) {
                     suggestResponse.postValue(response.body() as GetComplainsResponse)
                 }
@@ -38,7 +43,7 @@ class SuggestAndComplainViewModel(private val helpRepo:SuggestAndComplainRepo) :
                     complainResponseGet = response.body() as GetComplainsResponse
                     suggestStatusCode.postValue(response.code())
                     suggestResponse.postValue(response.body() as GetComplainsResponse)
-                    if (response.code() != 401){
+                    if (response.code() != 401) {
                         observeResponseMessage.postValue(complainResponseGet!!.message)
                     }
                 }
@@ -68,7 +73,7 @@ class SuggestAndComplainViewModel(private val helpRepo:SuggestAndComplainRepo) :
                         suggestStatusCode.postValue(response.code())
                         suggestResponse.postValue(complainResponseGet)
 
-                        if (response.code() != 401){
+                        if (response.code() != 401) {
                             observeResponseMessage.postValue(complainResponseGet!!.message)
                         }
                     }
@@ -98,7 +103,7 @@ class SuggestAndComplainViewModel(private val helpRepo:SuggestAndComplainRepo) :
                 override fun onFailure(response: Response<*>) {
                     suggestStatusCode.postValue(response.code())
                     ordersIdsResponse = response.body() as GetOrdersIdResponse
-                    if (response.code() != 401){
+                    if (response.code() != 401) {
                         observeResponseMessage.postValue(ordersIdsResponse!!.message)
                     }
                 }
@@ -113,16 +118,26 @@ class SuggestAndComplainViewModel(private val helpRepo:SuggestAndComplainRepo) :
     }
 
 
-    var getComplainReasonsLiveData = MutableLiveData<Resource<List<ComplainReasonsResponse>?>> ()
-    fun getComplainReasonsList(orderType: Int){
+    var getComplainReasonsLiveData = MutableLiveData<Resource<List<ComplainReasonsResponse>?>>()
+    fun getComplainReasonsList(orderType: Int) {
 
         getComplainReasonsLiveData.postValue(Resource.loading(null))
         DataLayerFactory.withDeferred {
             helpRepo.getComplainReasonsListAsync(orderType)
         }.addOnSuccess {
-            getComplainReasonsLiveData.postValue(Resource(status = Status.SUCCESS,data = it?.response))
+            getComplainReasonsLiveData.postValue(
+                Resource(
+                    status = Status.SUCCESS,
+                    data = it?.response
+                )
+            )
         }.addOnError {
-            getComplainReasonsLiveData.postValue(Resource(status = Status.ERROR,message = it.toString()))
+            getComplainReasonsLiveData.postValue(
+                Resource(
+                    status = Status.ERROR,
+                    message = it.toString()
+                )
+            )
         }.run()
 //        myJob = CoroutineScope(Dispatchers.IO).launch {
 //            val complainReasonsResponse = helpRepo.getComplainReasonsListAsync(orderType).await()

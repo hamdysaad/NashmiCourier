@@ -6,8 +6,9 @@ import com.mnasat.nashmi.courier.data.finance.apiservices.FinanceApiServices
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
+import javax.inject.Inject
 
-class BankAccountRemoteDataSource(
+class BankAccountRemoteDataSource @Inject constructor(
     private val apiServices: FinanceApiServices
 ) {
 

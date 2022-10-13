@@ -14,7 +14,9 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeC
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.GuaranteeConfigurationType
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationItem
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumTerms
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaranteedBinding>() {
 
 

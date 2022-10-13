@@ -7,6 +7,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.fragment.findNavController
@@ -21,16 +22,16 @@ import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewMode
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.adapters.BankingAccountsPagedAdapter
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.BankAccountsListeners
-import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState.SelectBankAccountUiState
 import com.mnasat.nashmi.courier.presentation.utiles.BANK_ACCOUNTS
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
 import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
+@AndroidEntryPoint
 class BankAccountsFragment : BackToolbarFragment<FragmentBankAccountsBinding>(),
     BankAccountsListeners {
-    private val bankAccountViewModel by viewModel<BankAccountViewModel>()
+    private val bankAccountViewModel by viewModels<BankAccountViewModel>()
     private lateinit var bankAccountsAdapter: BankingAccountsPagedAdapter
 
 
@@ -93,6 +94,7 @@ class BankAccountsFragment : BackToolbarFragment<FragmentBankAccountsBinding>(),
                     }
 
                     Status.LOADING -> showDialogLoading()
+                    else -> {}
                 }
             }
         }

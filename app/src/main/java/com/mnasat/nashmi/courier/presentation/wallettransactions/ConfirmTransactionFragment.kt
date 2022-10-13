@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.presentation.wallettransactions
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -17,35 +19,29 @@ import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_FAILED
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.presentation.dialog.ClaimResponseDialog
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.ClaimType
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.hideBankAccountNumber
 import com.mnasat.nashmi.courier.presentation.wallet.CourierWalletViewModel
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
-
+@AndroidEntryPoint
 class ConfirmTransactionFragment :
     BackToolbarFragment<FragmentConfirmTransactionBinding>() {
     private var isClicked = false
-    val viewModel by viewModel<CourierWalletViewModel>()
     var claimResponse: ClaimResponse? = null
 
     lateinit var request: UserClaimRequest
     private var walletValue: Double = 0.0
     var amount = ""
     var chosenBank: BankAccountModel? = null
-    private val walletViewModel by viewModel<CourierWalletViewModel>()
+    private val walletViewModel by viewModels<CourierWalletViewModel>()
     var showDialog = false
 
-    val walletVM by sharedViewModel<WalletVM>()
+    val walletVM by activityViewModels<WalletVM>()
 
     @SuppressLint("NewApi")
     private fun observeClaimResponse() {
@@ -98,7 +94,7 @@ class ConfirmTransactionFragment :
     }
 
     fun getWithdrawSettings() {
-        viewModel.getAvailableClaims().observe(viewLifecycleOwner) {
+        walletViewModel.getAvailableClaims().observe(viewLifecycleOwner) {
             claimResponse = it.response.firstOrNull { it.name == getString(R.string.NCB) }
             binding.etAmount.hint = String.format(
                 getString(R.string.max_transaction_value),

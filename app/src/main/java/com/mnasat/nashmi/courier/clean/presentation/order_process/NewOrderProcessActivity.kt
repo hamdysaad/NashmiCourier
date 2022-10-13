@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -34,14 +35,15 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_final_order_process.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.new_order_payment_info.view.*
 import kotlinx.coroutines.flow.collectLatest
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
+@AndroidEntryPoint
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>(),
     ConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
     private var myOrderId: String? = null
@@ -49,7 +51,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
     private var map: IShgardiMap? = null
     private var behavior: BottomSheetBehavior<*>? = null
-    private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
+    private val orderProcessViewModel by viewModels<NewOrderProcessViewModel>()
     private var startForResult: ActivityResultLauncher<Intent>? = null
     private var startForCancelResult: ActivityResultLauncher<Intent>? = null
     private val chatActivityResult =

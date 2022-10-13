@@ -7,44 +7,45 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.activity.addCallback
-import androidx.lifecycle.ViewModelProviders
+import androidx.fragment.app.viewModels
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.models.ChatMessageType
+import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.models.ChatMessageType
 import com.mnasat.nashmi.courier.presentation.models.SessionStatus
 import com.mnasat.nashmi.courier.presentation.supportchat.SupportSocketViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.CHAT_SESSION_DATA
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
-import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_support_chat_sessions.*
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
-import kotlin.collections.ArrayList
 
 
+@AndroidEntryPoint
 class SupportChatSessionsFragment : BaseFragment(),
     ChatSessionsAdapter.OnChatSessionItemClickListener, View.OnClickListener {
 
     private lateinit var rootView: View
     private var chatSessionAdapter = GroupAdapter<ViewHolder>()
-    private val viewModel by viewModel<SupportChatSessionsViewModel>()
+    private val viewModel by viewModels<SupportChatSessionsViewModel>()
 
-     val socketViewModel: SupportSocketViewModel by viewModel()
+    val socketViewModel: SupportSocketViewModel by viewModels()
 
     private var chatSessionList = ArrayList<ChatSessionsResponse>()
 
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
         rootView = inflater.inflate(R.layout.fragment_support_chat_sessions, container, false)
         return rootView
     }
@@ -66,35 +67,41 @@ class SupportChatSessionsFragment : BaseFragment(),
 
 
     private fun listenReceivedMessage() {
-        socketViewModel.receivedMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer { responseObject ->
-            Log.d("TestingSupport ", "json "+responseObject.toString())
-            val msgResponse = Parser.getSupportChatMessageFromJson(responseObject!!)
-            for (i in 0 until chatSessionList.size) {
-                if (chatSessionList[i].id == msgResponse.chatSessionId) {
-                    chatSessionList[i].messageCount = chatSessionList[i].messageCount!!.plus(1)
-                    when (msgResponse.meesageType) {
-                        ChatMessageType.TEXT -> chatSessionList[i].sender = msgResponse.message
-                        ChatMessageType.IMAGE -> chatSessionList[i].sender = getString(R.string.sent_image)
-                        ChatMessageType.LOCATION -> chatSessionList[i].sender = getString(R.string.sent_location)
+        socketViewModel.receivedMessage.observe(
+            viewLifecycleOwner,
+            androidx.lifecycle.Observer { responseObject ->
+                Log.d("TestingSupport ", "json " + responseObject.toString())
+                val msgResponse = Parser.getSupportChatMessageFromJson(responseObject!!)
+                for (i in 0 until chatSessionList.size) {
+                    if (chatSessionList[i].id == msgResponse.chatSessionId) {
+                        chatSessionList[i].messageCount = chatSessionList[i].messageCount!!.plus(1)
+                        when (msgResponse.meesageType) {
+                            ChatMessageType.TEXT -> chatSessionList[i].sender = msgResponse.message
+                            ChatMessageType.IMAGE -> chatSessionList[i].sender =
+                                getString(R.string.sent_image)
+                            ChatMessageType.LOCATION -> chatSessionList[i].sender =
+                                getString(R.string.sent_location)
+                        }
+                        chatSessionList[i].status = SessionStatus.NEW_MESSAGE
+                        chatSessionAdapter.notifyItemChanged(i)
+                        break
                     }
-                    chatSessionList[i].status = SessionStatus.NEW_MESSAGE
-                    chatSessionAdapter.notifyItemChanged(i)
-                    break
                 }
-            }
-        })
+            })
     }
 
     private fun listenCloseSession() {
-        socketViewModel.closedSession.observe(viewLifecycleOwner, androidx.lifecycle.Observer { sessionId ->
-            for (i in 0 until chatSessionList.size) {
-                if (chatSessionList[i].id == sessionId) {
-                    chatSessionList[i].status = SessionStatus.CLOSED
-                    chatSessionAdapter.notifyItemChanged(i)
-                    break
+        socketViewModel.closedSession.observe(
+            viewLifecycleOwner,
+            androidx.lifecycle.Observer { sessionId ->
+                for (i in 0 until chatSessionList.size) {
+                    if (chatSessionList[i].id == sessionId) {
+                        chatSessionList[i].status = SessionStatus.CLOSED
+                        chatSessionAdapter.notifyItemChanged(i)
+                        break
+                    }
                 }
-            }
-        })
+            })
 
 
     }
@@ -120,30 +127,30 @@ class SupportChatSessionsFragment : BaseFragment(),
     }
 
     private fun observeChatSessionLiveData() {
-        viewModel.chatSessionsLiveData.observe(viewLifecycleOwner,{
-            when(it.status)
-            {
-               Status.LOADING->
-                   loading.visibility = View.VISIBLE
-               Status.SUCCESS->
-                   handleChatSessionsList(it.data)
-               else->
-               {
-                   loading.visibility = View.GONE
-                    ToastUtils.showErrorToast(requireActivity(),it.message?: getText(R.string.anErrorOccured).toString())
-               }
+        viewModel.chatSessionsLiveData.observe(viewLifecycleOwner) {
+            when (it.status) {
+                Status.LOADING ->
+                    loading.visibility = View.VISIBLE
+                Status.SUCCESS ->
+                    handleChatSessionsList(it.data)
+                else -> {
+                    loading.visibility = View.GONE
+                    ToastUtils.showErrorToast(
+                        requireActivity(),
+                        it.message ?: getText(R.string.anErrorOccured).toString()
+                    )
+                }
             }
 
-        })
+        }
     }
 
     private fun handleChatSessionsList(chatSessionsResponse: List<ChatSessionsResponse>?) {
         loading.visibility = View.GONE
-        if (chatSessionsResponse!!.isEmpty() ) {
+        if (chatSessionsResponse!!.isEmpty()) {
             rvChatSession.visibility = View.GONE
             emptyViewContainer.visibility = View.VISIBLE
-        }
-        else  setChatSessionsData(chatSessionsResponse)
+        } else setChatSessionsData(chatSessionsResponse)
     }
 
     private fun initChatSessionList() {
@@ -167,7 +174,8 @@ class SupportChatSessionsFragment : BaseFragment(),
             return
 
         try {
-            Navigation.findNavController(rootView).navigate(R.id.action_supportChatSessionsFragment_to_supportChatFragment)
+            Navigation.findNavController(rootView)
+                .navigate(R.id.action_supportChatSessionsFragment_to_supportChatFragment)
         } catch (ex: IllegalStateException) {
             ex.printStackTrace()
         }
@@ -188,7 +196,8 @@ class SupportChatSessionsFragment : BaseFragment(),
         try {
             val args = Bundle()
             args.putSerializable(CHAT_SESSION_DATA, chatSessionList[position])
-            Navigation.findNavController(rootView).navigate(R.id.action_supportChatSessionsFragment_to_supportChatFragment, args)
+            Navigation.findNavController(rootView)
+                .navigate(R.id.action_supportChatSessionsFragment_to_supportChatFragment, args)
         } catch (e: IllegalArgumentException) {
             e.printStackTrace()
         }

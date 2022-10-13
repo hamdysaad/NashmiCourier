@@ -4,19 +4,19 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.APICallResult
-import com.mnasat.nashmi.courier.domain.models.compensation.list.CompensationListResponse
 import base.shgardi.basestructure.data_layer.toErrorMessage
-import com.mnasat.nashmi.courier.presentation.models.CompensationItem
 import com.mnasat.nashmi.courier.data.repositories.repositries.CompensationRepo
+import com.mnasat.nashmi.courier.domain.models.compensation.list.CompensationListResponse
+import com.mnasat.nashmi.courier.presentation.models.CompensationItem
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
-
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
-import java.util.ArrayList
+import javax.inject.Inject
 
-class CompensationListViewModel : ViewModel() {
-
-
-    private var repo = CompensationRepo()
+@HiltViewModel
+class CompensationListViewModel @Inject constructor(
+    private val repo: CompensationRepo
+) : ViewModel() {
 
     internal val listLiveData = MutableLiveData<ArrayList<CompensationItem>>()
     internal val hasNextPageLiveData = MutableLiveData<Boolean>()

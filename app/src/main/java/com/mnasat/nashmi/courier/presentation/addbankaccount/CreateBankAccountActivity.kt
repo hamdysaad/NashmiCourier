@@ -8,6 +8,7 @@ import android.text.InputType
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.Status.*
@@ -20,12 +21,12 @@ import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
 import com.mnasat.nashmi.courier.presentation.currency.SelectCurrencyDialog
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
+@AndroidEntryPoint
 class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
     BanksListDialog.OnBanksListInteractListener {
-    //private var currencies = ArrayList<CurrenciesResponse>()
     val dialogBankList = BanksListDialog()
     val dialogCurrency = SelectCurrencyDialog()
 
@@ -34,8 +35,8 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
         this.bankId = bankId.toString()
     }
 
-    private val currencyViewModel: CurrencyViewModel by viewModel()
-    private val bankAccountViewModel: BankAccountViewModel by viewModel()
+    private val currencyViewModel: CurrencyViewModel by viewModels()
+    private val bankAccountViewModel: BankAccountViewModel by viewModels()
 
     private var banksList: ArrayList<BanksList> = ArrayList()
     private var bankId = ""

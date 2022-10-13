@@ -131,7 +131,7 @@ class SplashViewModel @Inject constructor(
     //TODO need to be refactored
     fun getGeneralConfig(): LiveData<Resource<GeneralConfig?>> =
         object :
-            NetworkBoundResource<GeneralConfig?, GetGeneralConfigurationResponse>(ContextProviders.getInstance()) {
+            NetworkBoundResource<GeneralConfig?, GetGeneralConfigurationResponse>() {
             override fun createCall(): LiveData<ApiResponse<GetGeneralConfigurationResponse>> =
                 apiService.getGeneralConfigLD()
 

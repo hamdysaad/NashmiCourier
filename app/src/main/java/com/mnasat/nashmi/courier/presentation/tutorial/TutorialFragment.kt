@@ -5,8 +5,9 @@ import android.os.Bundle
 import base.shgardi.basestructure.app_base.AppBaseFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentTutorialBinding
+import dagger.hilt.android.AndroidEntryPoint
 
-
+@AndroidEntryPoint
 class TutorialFragment : AppBaseFragment<FragmentTutorialBinding>(){
 
     private lateinit var title: String

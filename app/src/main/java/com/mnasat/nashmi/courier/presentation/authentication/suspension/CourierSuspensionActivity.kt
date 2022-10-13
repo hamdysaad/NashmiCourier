@@ -6,12 +6,15 @@ import base.shgardi.basestructure.presentation.authentication.suspention.TempSus
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
-import org.koin.android.ext.android.inject
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class CourierSuspensionActivity : TempSuspendedActivity() {
 
-    private val logoutManger by inject<CourierLogoutManger>()
+    @Inject
+    lateinit var logoutManger: CourierLogoutManger
 
     override fun onContactBtnClicked() {
         if (!isLoggedIn)
@@ -36,7 +39,7 @@ class CourierSuspensionActivity : TempSuspendedActivity() {
     }
 
     private fun logout() {
-        logoutManger.logout(this,true)
+        logoutManger.logout(this, true)
         finish()
     }
 

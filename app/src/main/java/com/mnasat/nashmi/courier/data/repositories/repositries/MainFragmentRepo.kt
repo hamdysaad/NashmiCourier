@@ -1,40 +1,37 @@
 package com.mnasat.nashmi.courier.data.repositories.repositries
 
+import base.shgardi.basestructure.App
+import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.data_layer.BaseRepository
-import com.mnasat.nashmi.courier.data.remote.ApiManager
-import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import org.koin.core.KoinComponent
+import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
+import com.mnasat.nashmi.courier.data.remote.ApiServices
+import dagger.Reusable
 import javax.inject.Inject
+import javax.inject.Singleton
 
-class MainFragmentRepo @Inject constructor() : BaseRepository() , KoinComponent{
+@Singleton
+class MainFragmentRepo @Inject constructor(
+    authenticate: ShgardiAuthenticate,
+    app: App,
+    private val apiService: ApiServices
+) : BaseRepository( authenticate, app) {
 
 
     suspend fun getDriverStatus(): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getDriverStatusAsync().await()
-        })
-    }
-    suspend fun isDriverActive(): Any {
-        return callApi(call = {
-            ApiManager().networkInterface.isDriverActiveAsync().await()
+            apiService.getDriverStatusAsync().await()
         })
     }
 
-    suspend fun changeDriverStatus(request: ChangeDriverStatusModel): Any {
-        return callApi(call = {
-            ApiManager().networkInterface.postDriverStatusAsync(request).await()
-        })
-    }
     suspend fun getNewRunningOrders(): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getNewRunningOrdersAsync().await()
+            apiService.getNewRunningOrdersAsync().await()
         })
     }
-
 
     suspend fun getHeatPoint(latitude: Double, longitude: Double): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getOrdersHitMapAsync(latitude, longitude).await()
+            apiService.getOrdersHitMapAsync(latitude, longitude).await()
         })
     }
 
