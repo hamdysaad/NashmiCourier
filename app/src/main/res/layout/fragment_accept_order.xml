@@ -34,7 +34,6 @@
                 android:id="@+id/back"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:rotation="@integer/rotate_angle"
                 android:src="@drawable/back_black"
                 app:layout_constraintBottom_toBottomOf="@+id/order_number"
                 app:layout_constraintStart_toStartOf="parent"
