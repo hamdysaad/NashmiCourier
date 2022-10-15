@@ -19,9 +19,6 @@ import javax.inject.Inject
 abstract class AppBase : App() {
 
     @Inject
-    lateinit var socketInstance: CourierSocket
-
-    @Inject
     lateinit var logoutManger: CourierLogoutManger
 
     override fun generateFcmToken(context: Context, callback: (String?) -> Unit) =
@@ -54,11 +51,6 @@ abstract class AppBase : App() {
     override fun attachBase(base: Context?): Context? {
         return LocaleHelper.onAttach(base)
     }
-
-    override fun getSocketInstance(): BaseSocket = socketInstance
-
-    private fun getCourierSocketInstance() = socketInstance
-
     override fun getChargeWalletSchema(): String {
         return getString(R.string.courier_charge_WalletSchema_Callback)
     }
