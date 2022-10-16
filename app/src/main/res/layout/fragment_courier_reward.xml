@@ -37,8 +37,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:padding="5dp"
-                    app:animationDuration="600"
-                    app:layoutAnimation="@anim/layout_animation_from_bottom"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     app:layout_constraintTop_toBottomOf="@+id/tv_active_rewards"
                     tools:itemCount="2"

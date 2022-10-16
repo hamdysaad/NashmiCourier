@@ -101,7 +101,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    def base_version = '75.195.dev'
+    def base_version = '75.196.j'
     def base = "com.github.Shgardi.ShgardiBase"
     def base_debug = base + ":debug"
     def base_release = base + ":release"
@@ -244,20 +244,15 @@ dependencies {
     //Sliding Up Panel
     implementation 'com.sothree.slidinguppanel:library:3.4.0'
 
-    //AnimatedRecyclerView
-    implementation "com.mlsdev.animatedrv:library:2.0.0"
 
     //swipe to delete recyclerview
     implementation 'com.github.alex-townsend:SwipeOpenItemTouchHelper:1.4.0'
 
     implementation 'com.github.andremion:counterfab:1.2.2'
 
-    //explode view to dust
-    implementation 'tyrantgit:explosionfield:1.0.1'
-
     //Groupie Recyclerview
-    implementation 'com.xwray:groupie:2.1.0'
-    implementation 'com.xwray:groupie-kotlin-android-extensions:2.1.0'
+    implementation 'com.github.lisawray.groupie:groupie:2.1.0'
+    implementation 'com.github.lisawray.groupie:groupie-kotlin-android-extensions:2.1.0'
 
     //segmented tab layout
     implementation 'com.github.RobertApikyan:SegmentedControl:1.2.0'
@@ -284,7 +279,7 @@ dependencies {
     implementation 'androidx.activity:activity-ktx:1.7.0-alpha01'
 
     //image asides badge
-    implementation 'com.github.nikartm:image-support:1.0.5'
+    implementation 'io.github.nikartm:image-support:2.0.0'
 
     implementation "androidx.paging:paging-runtime-ktx:3.1.1"
     // alternatively - without Android dependencies for tests
