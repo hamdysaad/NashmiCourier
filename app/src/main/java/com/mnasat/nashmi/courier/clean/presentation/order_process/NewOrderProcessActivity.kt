@@ -519,7 +519,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     val status = orderProcessViewModel.orderModelLD.value?.getNextOrderStep(
                         orderProcessViewModel.orderModelLD.value?.orderStatus ?: 0
                     )
-                    if (status == OrderStatus.DELIVERED) {
+                    if (status == OrderStatus.DELIVERED && orderProcessViewModel.orderModelLD.value?.orderType == OrderType.FOOD) {
                         showConfirmOrderWasReadyDialog()
                     } else
                         orderProcessViewModel.invokeOrderUpdateStatus()
