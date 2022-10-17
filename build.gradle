@@ -30,7 +30,6 @@ ext {
 allprojects {
     repositories {
         google()
-        //noinspection JcenterRepositoryObsolete
         mavenCentral()
 
         flatDir {
