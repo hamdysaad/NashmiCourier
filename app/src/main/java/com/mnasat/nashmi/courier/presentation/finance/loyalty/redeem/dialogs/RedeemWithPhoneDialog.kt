@@ -56,7 +56,9 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
                     }
                     Status.ERROR -> {
                         hideDialogLoading()
-                        openRedeemFailureDialog()
+                        openRedeemFailureDialog(
+                            it.message ?: getString(R.string.redeemed_point_failure)
+                        )
                     }
                     else -> {}
                 }
@@ -77,13 +79,13 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
         )
     }
 
-    private fun openRedeemFailureDialog() {
+    private fun openRedeemFailureDialog(msg: String) {
         navigateSafe(
             RedeemWithPhoneDialogDirections.actionRedeemWithPhoneDialogToRedeemDialog(
                 type = Status.ERROR.ordinal,
                 icon = R.drawable.ic_error_redeem,
                 title = getString(R.string.error),
-                body = getString(R.string.redeemed_point_failure_cashback),
+                body = msg,
                 titleColor = R.color.red
             )
         )

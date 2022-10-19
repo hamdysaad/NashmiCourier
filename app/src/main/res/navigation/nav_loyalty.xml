@@ -52,7 +52,7 @@
     <fragment
         android:id="@+id/redeemPointsFragment"
         android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.RedeemPointsFragment"
-        android:label="@string/redeem"
+        android:label="{title}"
         tools:layout="@layout/fragment_redeem_points">
 
         <action
@@ -67,6 +67,10 @@
         <argument
             android:name="redeem_type"
             app:argType="integer" />
+        <argument
+            android:name="title"
+            app:argType="string" />
+
 
     </fragment>
     <dialog

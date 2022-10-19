@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem
 
 import android.os.Bundle
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
@@ -11,6 +10,7 @@ import base.shgardi.basestructure.utils.navigateSafe
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentRedeemPointOptionsBinding
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentsModel
+import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemOptionsType
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.adapters.RedeemOptionsAdapter
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.listeners.RedeemOptionsListeners
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.LoyaltyPointRedeemViewModel
@@ -57,7 +57,9 @@ class RedeemPointOptionsFragment : BaseFragment<FragmentRedeemPointOptionsBindin
     override fun openRedeemSegments(loyaltySegmentsModel: LoyaltySegmentsModel, redeemType: Int) {
         navigateSafe(
             RedeemPointOptionsFragmentDirections.actionRedeemOptionsToRedeemPointsFragment(
-                loyaltySegmentsModel, redeemType
+                loyaltySegmentsModel,
+                redeemType,
+                if (redeemType == RedeemOptionsType.CASH) getString(R.string.cash) else getString(R.string.cash_back)
             )
         )
     }

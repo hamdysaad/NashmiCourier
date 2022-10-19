@@ -88,7 +88,7 @@ android {
 }
 
 
-configurations{
+configurations {
     devDebugImplementation
     prodDebugImplementation
     stageDebugImplementation
@@ -106,13 +106,13 @@ dependencies {
     def base_debug = base + ":debug"
     def base_release = base + ":release"
     /*For Debug*/
-    devDebugImplementation      base_debug + ":$base_version"
-    devReleaseImplementation    base_debug + ":$base_version"
-    prodDebugImplementation     base_debug + ":$base_version"
-    stageDebugImplementation    base_debug + ":$base_version"
-    stageReleaseImplementation  base_debug + ":$base_version"
+    devDebugImplementation base_debug + ":$base_version"
+    devReleaseImplementation base_debug + ":$base_version"
+    prodDebugImplementation base_debug + ":$base_version"
+    stageDebugImplementation base_debug + ":$base_version"
+    stageReleaseImplementation base_debug + ":$base_version"
     /*For Deploy*/
-    prodReleaseImplementation   base_release + ":$base_version"
+    prodReleaseImplementation base_release + ":$base_version"
 //    devDebugImplementation project(path: ':BaseStructure')
 
     implementation 'androidx.appcompat:appcompat:1.5.1'

@@ -10,4 +10,6 @@ data class LoyaltySegmentsModel(
     val notActiveSegments: @RawValue List<LoyaltySegmentModel>? = listOf()
 ) : Parcelable
 
-data class LoyaltySegmentModel(val id: String, val shgardiPoints: String, val value: Int)
+@Parcelize
+data class LoyaltySegmentModel(val id: String, val shgardiPoints: String, val value: Int) :
+    Parcelable

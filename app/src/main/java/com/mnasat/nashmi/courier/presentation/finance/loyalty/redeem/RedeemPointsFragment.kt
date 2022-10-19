@@ -53,8 +53,11 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
                         openRedeemSuccessDialog()
                     }
                     Status.ERROR -> {
+                        onSelectSegment(activePointsSegmentsAdapter.differ.currentList[activePointsSegmentsAdapter.selectedPosition].id)
                         hideDialogLoading()
-                        openRedeemFailureDialog()
+                        openRedeemFailureDialog(
+                            it.message ?: getString(R.string.redeemed_point_failure)
+                        )
                     }
                     else -> {}
                 }
@@ -89,9 +92,10 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
     }
 
     override fun checkRedeemType() {
-        if (args.redeemType == RedeemOptionsType.CASH)
+        if (args.redeemType == RedeemOptionsType.CASH) {
+            onSelectSegment("")
             redeemNow()
-        else
+        } else
             openPhoneDialog()
 
     }
@@ -108,13 +112,13 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
         )
     }
 
-    override fun openRedeemFailureDialog() {
+    override fun openRedeemFailureDialog(msg: String) {
         navigateSafe(
             RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
                 type = Status.ERROR.ordinal,
                 icon = R.drawable.ic_error_redeem,
                 title = getString(R.string.error),
-                body = getString(R.string.redeemed_point_failure),
+                body = msg,
                 titleColor = R.color.red
             )
         )

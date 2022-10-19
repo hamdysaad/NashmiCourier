@@ -4,5 +4,5 @@ interface RedeemPointsListeners {
     fun onSelectSegment(segmentId: String)
     fun checkRedeemType()
     fun openRedeemSuccessDialog()
-    fun openRedeemFailureDialog()
+    fun openRedeemFailureDialog(msg: String)
 }
