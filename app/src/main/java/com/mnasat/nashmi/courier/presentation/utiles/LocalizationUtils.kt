@@ -8,3 +8,10 @@ fun getAppLanguage(): String {
         else -> "ar-SA"
     }
 }
+
+fun getFlippedAppLanguage(): String{
+    return when (Locale.getDefault().language) {
+        "ar" -> "en-US"
+        else -> "ar-SA"
+    }
+}

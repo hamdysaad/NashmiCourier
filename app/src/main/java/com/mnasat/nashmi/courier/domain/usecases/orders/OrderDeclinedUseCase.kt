@@ -5,9 +5,11 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import javax.inject.Inject
+import javax.inject.Singleton
 
+
+@Singleton
 class OrderDeclinedUseCase @Inject constructor(socket: CourierSocket) : BaseSocketMethods<String? , CourierSocket>(socket) {
-
 
     override fun parseJsonToModel(it: Any?): String? {
        return  try {

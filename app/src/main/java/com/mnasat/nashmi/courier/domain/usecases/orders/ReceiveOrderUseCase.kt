@@ -6,7 +6,9 @@ import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class ReceiveOrderUseCase @Inject constructor(socket: CourierSocket) : BaseSocketMethods<OrderModel? , CourierSocket>(socket) {
 
 
