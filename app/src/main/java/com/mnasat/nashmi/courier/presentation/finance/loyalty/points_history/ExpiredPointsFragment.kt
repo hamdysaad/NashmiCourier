@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history
 
 import android.os.Bundle
+import android.view.View
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
@@ -20,9 +21,9 @@ class ExpiredPointsFragment : CourierAppBaseAFragment<FragmentPointsExpiredBindi
     private fun setUpObserver() {
         pointsHistoryAdapter.addLoadStateListener { loadState ->
             if (loadState.refresh is LoadState.Loading && !isDetached) {
-                binding.rcHistory.showShimmer()
+                binding.contentLoading.shimmerFrameLayout.visibility = View.VISIBLE
             } else {
-                binding.rcHistory.hideShimmer()
+                binding.contentLoading.shimmerFrameLayout.visibility = View.GONE
                 updateUi()
             }
         }
