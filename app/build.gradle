@@ -101,7 +101,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    def base_version = '75.194.dev'
+    def base_version = '75.199'
     def base = "com.github.Shgardi.ShgardiBase"
     def base_debug = base + ":debug"
     def base_release = base + ":release"
@@ -164,9 +164,6 @@ dependencies {
     //country code selector
     implementation 'com.hbb20:ccp:2.6.1'
 
-    //spots dialog
-    implementation 'com.github.d-max:spots-dialog:1.1@aar'
-
     //image capture
     implementation 'com.github.jkwiecien:EasyImage:2.1.0'
 
@@ -193,7 +190,8 @@ dependencies {
     implementation 'com.github.angads25:toggle:1.1.0'
 
     //expandable recyclerview
-    implementation 'com.thoughtbot:expandablerecyclerview:1.4'
+    //implementation 'com.thoughtbot:expandablerecyclerview:1.4'
+    implementation 'com.github.tank777.expandable-recycler-view:expandablerecyclerview:1.6@aar'
 
     //Simple rating bar
     implementation 'com.github.ome450901:SimpleRatingBar:1.4.3'
@@ -206,7 +204,7 @@ dependencies {
     implementation 'com.facebook.shimmer:shimmer:0.5.0@aar'
 
     //horizontal steps view
-    implementation 'com.shuhart.stepview:stepview:1.5.1'
+    implementation 'com.github.shuhart:stepview:1.5.1'
 
     //Easyway location
     implementation 'com.github.prabhat1707:EasyWayLocation:1.0'
@@ -228,7 +226,7 @@ dependencies {
     implementation 'com.ramotion.paperonboarding:paper-onboarding:1.1.3'
 
     //animation
-    implementation 'bg.devlabs.transitioner:transitioner:1.3'
+   // implementation 'bg.devlabs.transitioner:transitioner:1.3'
     implementation 'com.daimajia.easing:library:2.1@aar'
     implementation 'com.daimajia.androidanimations:library:2.3@aar'
 
@@ -248,20 +246,15 @@ dependencies {
     //Sliding Up Panel
     implementation 'com.sothree.slidinguppanel:library:3.4.0'
 
-    //AnimatedRecyclerView
-    implementation "com.mlsdev.animatedrv:library:2.0.0"
 
     //swipe to delete recyclerview
     implementation 'com.github.alex-townsend:SwipeOpenItemTouchHelper:1.4.0'
 
     implementation 'com.github.andremion:counterfab:1.2.2'
 
-    //explode view to dust
-    implementation 'tyrantgit:explosionfield:1.0.1'
-
     //Groupie Recyclerview
-    implementation 'com.xwray:groupie:2.1.0'
-    implementation 'com.xwray:groupie-kotlin-android-extensions:2.1.0'
+    implementation 'com.github.lisawray.groupie:groupie:2.1.0'
+    implementation 'com.github.lisawray.groupie:groupie-kotlin-android-extensions:2.1.0'
 
     //segmented tab layout
     implementation 'com.github.RobertApikyan:SegmentedControl:1.2.0'
@@ -288,7 +281,7 @@ dependencies {
     implementation 'androidx.activity:activity-ktx:1.7.0-alpha01'
 
     //image asides badge
-    implementation 'com.github.nikartm:image-support:1.0.5'
+    implementation 'io.github.nikartm:image-support:2.0.0'
 
     implementation "androidx.paging:paging-runtime-ktx:3.1.1"
     // alternatively - without Android dependencies for tests

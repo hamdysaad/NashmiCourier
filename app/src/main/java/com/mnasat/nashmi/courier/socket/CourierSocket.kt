@@ -9,13 +9,14 @@ import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.ReceiveIsSuspendedUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.*
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
-@Singleton
-class CourierSocket @Inject constructor() : BaseSocket() {
+
+class CourierSocket private constructor(): BaseSocket() {
 
     val socketErrorHandler by lazy {
         MutableSharedFlow<SocketErrorModel?>(
@@ -252,16 +253,27 @@ class CourierSocket @Inject constructor() : BaseSocket() {
         SocketMethodListener.USER_ORDER__PAID_CONFIRMATION to { userOrderPaidConfirmationCallback },
     )
 
-    override fun getMethodsListeners(): MutableList<Pair<String, () -> ((Any?) -> Unit)?>> {
-        val methods = super.getMethodsListeners()
-        methods.addAll(methodsListeners.map { it.first.method to it.second })
-        return methods
+    override fun getMethodsListeners(): List<Pair<String, () -> ((Any?) -> Unit)?>> {
+        return methodsListeners.map { it.first.method to it.second }.toMutableList()
     }
 
 
     override fun enableTryConnection(): Boolean {
         return false
     }
+
+
+    companion object{
+        private var instance : CourierSocket ?= null
+        @Synchronized
+        fun getInstance() : CourierSocket = synchronized(this){
+            instance ?: CourierSocket().let {
+                instance = it
+                it
+            }
+        }
+    }
+
 
 
 }

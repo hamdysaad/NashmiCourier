@@ -85,6 +85,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
 
     private fun changeDriverConnectionStatus() {
+        showDialogLoading()
         orderPanelVM.changeDriverStatus(
             ChangeDriverStatusModel(
                 orderPanelVM.driverStatus.value.driverStatus?.isOn?.not() ?: false,
@@ -95,17 +96,10 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun observeDriverConnectionStatus() {
-
-        binding.toggleSwitch.setSafeClickListener {
-            showDialogLoading()
-            changeDriverConnectionStatus()
-        }
-
         binding.toggleSwitch.setOnToggledListener { _, _ ->
-            Handler(Looper.getMainLooper()).postDelayed({
-                val savedOnState = orderPanelVM.driverStatus.value.driverStatus?.isOn ?: false
-                binding.toggleSwitch.isOn = savedOnState
-            }, 2000)
+            val savedOnState = orderPanelVM.driverStatus.value.driverStatus?.isOn ?: false
+            if (binding.toggleSwitch.isOn != savedOnState)
+                changeDriverConnectionStatus()
         }
 
         //observeLoading state
