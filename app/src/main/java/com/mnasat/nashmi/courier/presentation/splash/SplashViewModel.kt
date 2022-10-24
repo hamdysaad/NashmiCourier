@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.splash
 
 
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
@@ -43,6 +44,7 @@ class SplashViewModel @Inject constructor(
     }
 
     private fun checkForUpdates() {
+        Log.e("checkForUpdates", "checkForUpdates: ")
         viewModelScope.launch(exceptionHandler) {
             updatesUseCase.invoke(UserType.DRIVER.typeId)
                 .collectLatest {
@@ -72,6 +74,7 @@ class SplashViewModel @Inject constructor(
     }
 
     fun checkShouldShowTutorials() {
+        Log.e("checkShouldShow", "checkShouldShowTutorials: ")
         if (MyPrefs.getTutorialState() != "displayed") {
             triggerEvent(SplashEvents.OpenTutorialScreen)
             return
@@ -135,9 +138,13 @@ class SplashViewModel @Inject constructor(
             override fun createCall(): LiveData<ApiResponse<GetGeneralConfigurationResponse>> =
                 apiService.getGeneralConfigLD()
 
-            override fun getResult(): GeneralConfig? = itemsData
+            override fun getResult(): GeneralConfig? {
+                Log.e("getResult", "getResult: ")
+               return itemsData
+            }
 
             override fun saveCallResult(item: GetGeneralConfigurationResponse) {
+                Log.e("saveCallResult", "saveCallResult: ")
                 val slogan = item.response?.slogan
                 Timber.e("TestingSlogan $slogan")
                 CommonPrefs.setSlogan(slogan)
