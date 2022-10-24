@@ -52,11 +52,15 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
 
     fun getWalletAction() = walletAction
     fun getCashToStore(context: Context) =
-        cashToStore?.plus(" ${context.getString(R.string.sar)}") ?: cashToStoreRes?.let {
-            context.getString(
-                it
-            )
-        } ?: getOrdercashToStoreRange(context)
+        if (order?.orderType == OrderType.FOOD.type && order?.cashToStore == 0.0) {
+            context.getString(R.string.nothing)
+        } else {
+            cashToStore?.plus(" ${context.getString(R.string.sar)}") ?: cashToStoreRes?.let {
+                context.getString(
+                    it
+                )
+            } ?: getOrdercashToStoreRange(context)
+        }
 
     fun getCashFromCustomer(context: Context) =
         cashFromCustomer?.plus(" ${context.getString(R.string.sar)}")
