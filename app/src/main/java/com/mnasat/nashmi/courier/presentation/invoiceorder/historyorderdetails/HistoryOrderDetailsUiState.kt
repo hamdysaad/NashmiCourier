@@ -114,7 +114,8 @@ data class ProductUiState(
     val quantity: Int = 0,
     val name: String = "",
     val description: String = "",
-    val totalPrice: Int = 0
+    val totalPrice: Int = 0,
+    val skuSize: String = ""
 ) {
 
     val quantityStr
@@ -137,12 +138,6 @@ data class ProductUiState(
 
         }
 
-    fun getSkuName() = name.trim().let {
-        try {
-            it.substring(it.lastIndexOf(" ") + 1)
-        } catch (e: Exception) {
-            it
-        }
-    }
+    fun getSkuName() = skuSize
 
 }
