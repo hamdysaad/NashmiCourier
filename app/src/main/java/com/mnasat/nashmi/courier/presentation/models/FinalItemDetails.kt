@@ -76,7 +76,7 @@ data class CustomOrderItemHandler(
             itemName
         }
 
-    fun getSkuName() = itemName?.trim()?.let { it.substring(it.lastIndexOf(" ") + 1) }
+    fun getSkuName() = sandSize
 
 
 }
