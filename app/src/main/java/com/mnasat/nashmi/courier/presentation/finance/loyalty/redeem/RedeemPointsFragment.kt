@@ -46,15 +46,15 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
         lifecycleScope.launchWhenResumed {
             viewModel.redeemFlowState.collect {
                 when (it.status) {
-                    Status.LOADING -> showDialogLoading()
+                    Status.LOADING -> binding.contentLoading.shimmerFrameLayout.visibility = View.VISIBLE
                     Status.SUCCESS -> {
-                        hideDialogLoading()
+                        binding.contentLoading.shimmerFrameLayout.visibility = View.GONE
                         myPointsViewModel.needToRefreshPoint = true
                         openRedeemSuccessDialog()
                     }
                     Status.ERROR -> {
                         onSelectSegment(activePointsSegmentsAdapter.differ.currentList[activePointsSegmentsAdapter.selectedPosition].id)
-                        hideDialogLoading()
+                        binding.contentLoading.shimmerFrameLayout.visibility = View.GONE
                         openRedeemFailureDialog(
                             it.message ?: getString(R.string.redeemed_point_failure)
                         )
