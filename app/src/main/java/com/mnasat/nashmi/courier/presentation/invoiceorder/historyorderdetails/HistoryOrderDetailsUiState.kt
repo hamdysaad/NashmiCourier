@@ -128,15 +128,7 @@ data class ProductUiState(
     fun getItemPrice(context: Context) =
         totalPrice.toString().plus(" ").plus(context.getString(R.string.currency_unit))
 
-    fun getProductName() =
-        name.trim().let {
-            try {
-                it.substring(0, it.lastIndexOf(" "))
-            } catch (e: Exception) {
-                it
-            }
-
-        }
+    fun getProductName() = name
 
     fun getSkuName() = skuSize
 
