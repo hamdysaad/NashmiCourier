@@ -1,12 +1,10 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-import com.google.errorprone.annotations.Keep
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.google.gson.reflect.TypeToken
 import com.mnasat.nashmi.courier.presentation.models.SquareSecret
 
-@Keep
 class GeneralConfig {
 
     var complaintSuggestionEmail: String = ""
@@ -126,12 +124,10 @@ class GeneralConfig {
     fun getCanAcceptOnlineWithNegativeBalance(): Boolean {
         return canAcceptOnlineWithNegativeBalance ?: true
     }
-
     companion object {
         var instance: GeneralConfig? = GeneralConfig()
     }
 
-    @Keep
     data class LocalizedName(
         val ar: String? = "",
         val en: String? = ""

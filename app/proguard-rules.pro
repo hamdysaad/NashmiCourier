@@ -77,17 +77,80 @@
 
 -keep class androidx.lifecycle.** { *; }
 -keepattributes *Annotation*
+-dontwarn sun.misc.**
+# Application classes that will be serialized/deserialized over Gson
+-keep class com.google.gson.examples.android.model.** { <fields>; }
+
+# Prevent proguard from stripping interface information from TypeAdapter, TypeAdapterFactory,
+# JsonSerializer, JsonDeserializer instances (so they can be used in @JsonAdapter)
+-keep class * extends com.google.gson.TypeAdapter
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+
+# Prevent R8 from leaving Data object members always null
+-keepclassmembers,allowobfuscation class * {
+  @com.google.gson.annotations.SerializedName <fields>;
+}
+
+# Retain generic signatures of TypeToken and its subclasses with R8 version 3.0 and higher.
+-keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
+-keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
 # in order to provide the most meaningful crash reports, add the following line:
 -keepattributes SourceFile,LineNumberTable
 # If you are using custom exceptions, add this line so that custom exception types are skipped during obfuscation:
 -keep public class * extends java.lang.Exception
+
+
 # To prevent obfusticating model classes
 -keep class com.mnasat.nashmi.courier.domain.models.responses.* { *; }
+-keep class com.mnasat.nashmi.courier.domain.models.requests.* { *; }
+-keep class com.mnasat.nashmi.courier.domain.models.compensation.* { *; }
+-keep class com.mnasat.nashmi.courier.domain.models.compensation.create.* { *; }
+-keep class com.mnasat.nashmi.courier.domain.models.compensation.create.response.* { *; }
+-keep class com.mnasat.nashmi.courier.domain.models.compensation.create.request.* { *; }
+-keep class com.mnasat.nashmi.courier.domain.models.compensation.details.* { *; }
+-keep class com.mnasat.nashmi.courier.domain.models.compensation.list.* { *; }
+-keep class com.mnasat.nashmi.courier.domain.models.compensation.myOrdersToday.* { *; }
+-keep class com.mnasat.nashmi.courier.domain.models.compensation.policy.* { *; }
+-keep class com.mnasat.nashmi.courier.domain.models.compensation.questions.* { *; }
+-keep class com.mnasat.nashmi.courier.domain.models.segment_reward.* { *; }
+#order_history
+-keep class com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.* { *; }
+-keep class com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.* { *; }
+# Banking accounts
+-keep class com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.* { *; }
+-keep class com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.* { *; }
+
+-keep class com.mnasat.nashmi.courier.presentation.models.* { *; }
+-keep class com.mnasat.nashmi.courier.presentation.models.rewards.* { *; }
+#premiumProgram
+-keep class com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.* { *; }
+-keep class com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.* { *; }
+#remote.configrations
+-keep class com.mnasat.nashmi.courier.data.remote.configrations.* { *; }
+#loyalty
+-keep class com.mnasat.nashmi.courier.data.finance.loyalty.dto.badges.* { *; }
+-keep class com.mnasat.nashmi.courier.data.finance.loyalty.dto.my_points.* { *; }
+-keep class com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.* { *; }
+-keep class com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.* { *; }
+#data.models.responses
+-keep class com.mnasat.nashmi.courier.data.models.responses.* { *; }
+
+
+#signalr socket
+ -keep class com.microsoft.signalr.** { *; }
+ -keep interface com.microsoft.signalr.** { *; }
+
+#kotlinx
+-keepnames class kotlinx.** { *; }
+
+#InterCom
+-keep class io.intercom.android.** { *; }
+-keep class com.intercom.** { *; }
 # shared preference
 -optimizationpasses 5
 -dontusemixedcaseclassnames
--dontskipnonpubliclibraryclasses
--dontpreverify
 -verbose
 -optimizations !code/simplification/arithmetic,!field/*,!class/merging/*
 
@@ -134,3 +197,22 @@
      -keep class com.huawei.hianalytics.**{*;}
      -keep class com.huawei.updatesdk.**{*;}
      -keep class com.huawei.hms.**{*;}
+
+
+# When editing this file, update the following files as well:
+# - META-INF/com.android.tools/proguard/coroutines.pro
+# - META-INF/com.android.tools/r8/coroutines.pro
+
+# ServiceLoader support
+-keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
+-keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
+
+# Most of volatile fields are updated with AFU and should not be mangled
+-keepclassmembers class kotlinx.coroutines.** {
+    volatile <fields>;
+}
+
+# Same story for the standard library's SafeContinuation that also uses AtomicReferenceFieldUpdater
+-keepclassmembers class kotlin.coroutines.SafeContinuation {
+    volatile <fields>;
+}
