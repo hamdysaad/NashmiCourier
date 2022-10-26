@@ -9,7 +9,7 @@ import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.Availab
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemOptionsResponse
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPointRequest
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPointResponse
-import com.mnasat.nashmi.data.finance.loyalty.dto.points_history.ExpiredPointsHistoryResponse
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.ExpiredPointsHistoryResponse
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.UsedPointsHistoryResponse
 import javax.inject.Inject
 
