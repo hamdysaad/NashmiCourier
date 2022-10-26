@@ -13,11 +13,12 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
 import android.widget.Toast
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.paging.LoadState
-import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -26,39 +27,36 @@ import com.mnasat.nashmi.courier.databinding.FragmentWalletBinding
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.dialog.AvailableServicesDialog
-import com.mnasat.nashmi.courier.presentation.wallettransactions.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
-import com.mnasat.nashmi.courier.presentation.wallettransactions.adapters.WalletTransactionAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.presentation.wallettransactions.adapters.RecentWalletTransactionAdapter
+import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
+import com.mnasat.nashmi.courier.presentation.wallettransactions.TransactionDetailsActivity
+import com.mnasat.nashmi.courier.presentation.wallettransactions.adapters.WalletTransactionAdapter
 import com.mnasat.nashmi.courier.presentation.wallettransactions.listeners.WalletTransactionsListeners
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.CourierItemTransactionHistory
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.WalletTransactionsUiStateItem
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wallet.*
 import kotlinx.android.synthetic.main.layout_wallet_main_content.*
 import kotlinx.android.synthetic.main.layout_wallet_transaction_history.*
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.net.UnknownHostException
 
-
+@AndroidEntryPoint
 class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
     WalletTransactionsListeners {
 
 
     private var availableServicesDialog: AvailableServicesDialog? = null
     private val allTransactionAdapter = WalletTransactionAdapter(this)
-    private val recentTransactionAdapter = RecentWalletTransactionAdapter(this)
 
     private var isExpanded: Boolean = false
     private var walletValue: Double = 0.0
-    private val model by viewModel<CourierWalletViewModel>()
-    private val runningOrderViewModel: RunningOrderViewModel by viewModel()
+    private val model by viewModels<CourierWalletViewModel>()
+    private val runningOrderViewModel: RunningOrderViewModel by viewModels()
 
-    val walletVM by sharedViewModel<WalletVM>()
+    val walletVM by activityViewModels<WalletVM>()
 
     var ncb: ClaimResponse? = null
     var stc: ClaimResponse? = null
@@ -81,10 +79,8 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
         getRunningOrders()
 
         btnWithdraw.setOnClickListener {
-            if (enableWithdraw())
-                showBottomDialogWithdraw()
-            else
-                doToast(requireContext(), getString(R.string.finish_orders_then_withdraw))
+            if (enableWithdraw()) showBottomDialogWithdraw()
+            else doToast(requireContext(), getString(R.string.finish_orders_then_withdraw))
         }
 
         btnTopupWallet?.setOnClickListener {
@@ -160,8 +156,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 
                 }
                 else -> ToastUtils.showErrorToast(
-                    requireActivity(),
-                    it.message ?: getString(R.string.anErrorOccured)
+                    requireActivity(), it.message ?: getString(R.string.anErrorOccured)
                 )
             }
 
@@ -251,8 +246,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
                 }
 
                 else -> showErrorMsgDialog(
-                    it.message
-                        ?: context?.getString(R.string.anErrorOccured)
+                    it.message ?: context?.getString(R.string.anErrorOccured)
                 )
 
             }
@@ -270,8 +264,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 //                binding.layoutWalletTransaction.allTransactionProgress.visibility = View.GONE
 //            }
 
-            if (loadState.source.refresh is LoadState.NotLoading &&
-                loadState.append.endOfPaginationReached && (allTransactionAdapter.itemCount
+            if (loadState.source.refresh is LoadState.NotLoading && loadState.append.endOfPaginationReached && (allTransactionAdapter.itemCount
                     ?: 0) < 1
             ) {
                 // getting the error
@@ -283,10 +276,11 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
                 }
 
                 error?.let {
-                    if (it.error.message != null)
-                        if (it.error.message?.isNotEmpty() == true)
-                            Toast.makeText(requireContext(), it.error.message, Toast.LENGTH_LONG)
-                                .show()
+                    if (it.error.message != null) if (it.error.message?.isNotEmpty() == true) Toast.makeText(
+                        requireContext(),
+                        it.error.message,
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }
@@ -312,6 +306,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
                         showErrorMsgDialog(it.message ?: getString(R.string.anErrorOccured))
                     }
                     Status.LOADING -> showDialogLoading()
+                    else -> {}
                 }
             }
         }
@@ -397,11 +392,9 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 
             dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             dialog!!.window!!.setLayout(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             )
-            if (!dialog!!.isShowing)
-                dialog?.show()
+            if (!dialog!!.isShowing) dialog?.show()
         }
 
 
@@ -422,8 +415,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
         }
 
         context?.let {
-            LocalBroadcastManager.getInstance(it)
-                .registerReceiver(
+            LocalBroadcastManager.getInstance(it).registerReceiver(
                     mFCMWalletUpdated, IntentFilter(NotificationType.PAYMENT)
                 )
         }

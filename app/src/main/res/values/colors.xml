@@ -4,6 +4,7 @@
     <color name="colorPrimaryDark">#00574B</color>
     <color name="colorAccent">#faaf3b</color>
     <color name="white">#ffffff</color>
+    <color name="white_badges">@color/white</color>
     <color name="black">#000000</color>
     <color name="ruddy_pink">#80E88E8E</color>
     <color name="Shamrock">#BFF5CA5D</color>
@@ -29,7 +30,6 @@
     <color name="manatee">#9b9b9b</color>
     <color name="outerspace">#4d4d4d</color>
     <color name="whitesmoke">#f4f4f4</color>
-    <color name="gainsboro_1">#dcdcdc</color>
     <color name="silver">#b9b9b9</color>
     <color name="trolley_grey">#7e7e7e</color>
     <color name="trolley_grey_2">#808080</color>
@@ -41,6 +41,7 @@
     <color name="taupe">#333333</color>
     <color name="taupe_3">#FF393939</color>
     <color name="taupe_2">#3c3c3c</color>
+    <color name="taupe_4">#393939</color>
     <color name="orange_yellow2">#FFF5CB5E</color>
     <color name="timber_wolf">#FFD9D9D9</color>
     <color name="dimgray_1">#656565</color>
@@ -60,6 +61,9 @@
     <color name="colorCardView">#f7f7f7</color>
     <color name="grey_200">#EEEEEE</color>
     <color name="light_yellow">#f5cb5e</color>
+    <color name="light_yellow_op">#fffbeb</color>
+    <color name="usc_gold">#ffc900</color>
+    <color name="light_yellow_only">#f5cb5e</color>
     <color name="yellow_orange">#FFFAAF3B</color>
     <color name="slate_gray">#777c8e</color>
     <color name="boston_university">#B3C00000</color>
@@ -73,6 +77,8 @@
     <color name="cool_gray">#FF8890A9</color>
     <color name="battleship_grey">#838383</color>
     <color name="dimgray_opcity">#546c6c6c</color>
+    <color name="dimgray_2">#6c6c6c</color>
+    <color name="medium_sea_green">#31af67</color>
     <color name="darkjunglegreen_3">#1f1f1f</color>
     <color name="snow_1">#fcfcfc</color>
     <color name="snow_2">#fdfdfd</color>
@@ -86,7 +92,6 @@
     <color name="taupe_grey_2">#939393</color>
     <color name="medium_jungle_green">#2b2b2b</color>
     <color name="mountain_meadow">#25BF96</color>
-    <color name="old_lavender">#747474</color>
     <color name="white_smoke">#f8f8f8</color>
     <color name="white_smoke2">#EFEFEF</color>
     <color name="toolbar_divider">#EAEAEA</color>
@@ -95,7 +100,6 @@
     <color name="shaffron_yellow">#feb72b</color>
     <color name="selective_yellow_2">#ffb700</color>
     <color name="safetyorange">#ff7600</color>
-    <color name="saffron_yellow">#febd2c</color>
     <color name="saintpatrickblue_1">#2c2c64</color>
     <color name="glitter_3">#eaeaea</color>
     <color name="lime_green">#5a9619</color>
@@ -111,6 +115,7 @@
     <color name="orange_dimmed">#A3FBB200</color>
     <color name="uclagold">#ffb300</color>
     <color name="dim_gray">#6E6E6E</color>
+    <color name="maya_blue">#6bb5ff</color>
     <color name="inactive_gray">#DAD8D8</color>
     <color name="order_anything_tips">#9b9b9b</color>
     <color name="color_card_food_item">#ffffff</color>
@@ -130,14 +135,11 @@
 
     <color name="colorDavyGrey">#ff5d5d5d</color>
     <color name="colorAshGrey">#ffb2b2b2</color>
-    <color name="colorDarkGrey">#ffafafaf</color>
-    <color name="colorMediumJungleGreen">#ff242a38</color>
     <color name="orange_yellow_light">#57F5CB5E</color>
     <color name="orange_yellow">#C3F5CB5E</color>
    <color name="orange_green_light">#565FC394</color>
     <color name="orange_green">#C15FC394</color>
     <color name="green">#BC067066</color>
-    <color name="manatee_bold">#999999</color>
     <color name="ufo_green">#38c976</color>
     <color name="coral">#C1FD8087</color>
     <color name="light_coral">#57FD8087</color>
@@ -148,7 +150,6 @@
     <color name="primary_color">#33F5BD31</color>
     <color name="loading_color_gray">#dddddd</color>
 
-    <color name="navy_high">#51526c</color>
     <color name="jet">#353535</color>
     <color name="rich_black">#050402</color>
     <color name="grain_yellow">#ffd15d</color>
@@ -162,6 +163,13 @@
     <color name="medium_jungle_green_2">#E22E2E2E</color>
     <color name="gainsboro_2">#6FD9D9D9</color>
     <color name="dollar_bill">#89b35d</color>
+    <color name="onyx_black">#171717</color>
+    <color name="cosmic_color">#fffff7e3</color>
+    <color name="loading_color">#EBEBEB</color>
+    <color name="expired">#ff5a5a</color>
+    <color name="platinum_5">#99EDEDED</color>
+    <color name="flavescent">#FDE5A9</color>
+    <color name="medium_aquamarine">#31AF67</color>
 
 </resources>
 

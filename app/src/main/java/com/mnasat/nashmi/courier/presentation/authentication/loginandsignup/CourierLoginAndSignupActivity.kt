@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.authentication.loginandsignup
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.viewModels
 import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.authentication.LoginAndSignupActivity
@@ -10,10 +11,12 @@ import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import org.koin.android.ext.android.inject
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
-    private val getUserProfileViewModel by inject<GetCourierLoginAndSignupViewModel>()
+
+    private val getUserProfileViewModel by viewModels<GetCourierLoginAndSignupViewModel>()
 
     override fun getUserType(): Int = UserType.DRIVER.typeId
 

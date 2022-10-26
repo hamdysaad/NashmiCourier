@@ -12,8 +12,10 @@
         tools:ignore="ScopedStorage"
         tools:node="replace" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission
         android:name="android.permission.CAMERA"
         android:maxSdkVersion="21" />
@@ -31,6 +33,9 @@
     <uses-permission android:name="android.permission.RECEIVE_LAUNCH_BROADCASTS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="com.huawei.permission.SECURITY_DIAGNOSE" />
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -114,7 +119,6 @@
         <activity
             android:name=".presentation.generalwebview.PouchActivity"
             android:exported="true" />
-        <activity android:name=".presentation.invoiceorder.OrderDetailsActivity" />
         <activity
             android:name=".presentation.customerProfile.CustomerProfileActivity"
             android:exported="true" />
@@ -314,6 +318,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <activity
+            android:name=".presentation.finance.loyalty.LoyaltyActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"/>
+
     </application>
 
 </manifest>

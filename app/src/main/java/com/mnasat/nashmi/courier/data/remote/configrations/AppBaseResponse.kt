@@ -1,8 +1,6 @@
 package com.mnasat.nashmi.courier.data.remote.configrations
 
 import base.shgardi.basestructure.data_layer.BaseResponseModel
-import org.json.JSONObject
-
 abstract class AppBaseResponse : BaseResponseModel() {
 
 

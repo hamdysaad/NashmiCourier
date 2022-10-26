@@ -8,7 +8,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.hilt.work.HiltWorkerFactory
 import androidx.lifecycle.Observer
+import androidx.work.Configuration
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
 import base.shgardi.basestructure.base.utiles.networkconnection.ConnectivityLiveData
@@ -25,11 +27,16 @@ import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetCon
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
 import dagger.hilt.android.HiltAndroidApp
+import javax.inject.Inject
 
 @HiltAndroidApp
-class NashmiApplication : LifecycleApp() {
+class NashmiApplication : LifecycleApp(), Configuration.Provider {
 
     private lateinit var connectivityLiveData: ConnectivityLiveData
+
+    @Inject
+    lateinit var workerFactory: HiltWorkerFactory
+
 
     companion object {
         var instance: NashmiApplication? = null
@@ -60,6 +67,11 @@ class NashmiApplication : LifecycleApp() {
         integrateWithInterCome()
         checkInternetConnection()
     }
+
+    override fun getWorkManagerConfiguration() =
+        Configuration.Builder()
+            .setWorkerFactory(workerFactory)
+            .build()
 
     private val internetConnObserver = Observer<NetworkState> {
         if (!it.isConnected) {

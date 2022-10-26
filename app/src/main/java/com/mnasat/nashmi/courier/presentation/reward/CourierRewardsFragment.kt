@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
@@ -11,14 +12,14 @@ import com.mnasat.nashmi.courier.databinding.FragmentCourierRewardBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
-import kotlinx.coroutines.flow.collect
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBinding>() {
 
     private var rewardsAdapter: CourierRewardAdapter? = null
 
-    private val rewardViewModel: RewardViewModel by viewModel()
+    private val rewardViewModel: RewardViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -48,6 +49,7 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
                     }
 
                     Status.LOADING -> showDialogLoading()
+                    else -> {}
                 }
             }
         }

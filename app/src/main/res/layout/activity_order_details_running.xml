@@ -51,7 +51,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginBottom="25dp"
-                        android:background="@drawable/close_order_bg"
+                        android:background="@color/white"
                         android:elevation="10dp"
                         android:paddingBottom="30dp"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -73,8 +73,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/layout_notes"
                             android:layout_width="match_parent"
+                            android:paddingBottom="15dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_10sdp"
+                            android:background="@color/white"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/include_view_tool_bar">
@@ -82,7 +84,7 @@
                             <View
                                 android:id="@+id/view_top_color"
                                 android:layout_width="match_parent"
-                                android:layout_height="8dp"
+                                android:layout_height="19dp"
                                 android:background="@color/white_smoke"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -111,87 +113,27 @@
                                 android:layout_marginStart="@dimen/_40sdp"
                                 android:layout_marginTop="10dp"
                                 android:layout_marginEnd="@dimen/_30sdp"
-                                android:background="@drawable/snow_border_bg"
+                                android:background="@drawable/white_border_bg_raduis_5dp"
                                 android:gravity="center"
                                 android:padding="@dimen/_5sdp"
                                 android:text="@{activity.setNotes()}"
                                 android:textColor="@color/outerspace"
                                 android:textSize="@dimen/_13ssp"
                                 android:textStyle="normal"
+                                app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@id/text_notes_title"
+                                app:layout_constraintTop_toBottomOf="@id/text_notes_title" />
 
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/text_view_notes"
                                 />
 
-
                         </androidx.constraintlayout.widget.ConstraintLayout>
-
-                        <LinearLayout
-                            android:id="@+id/itemsContainer"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="15dp"
-                            android:orientation="vertical"
-                            android:visibility="gone"
-                            app:layout_constraintEnd_toEndOf="@+id/linearLayout"
-                            app:layout_constraintStart_toStartOf="@+id/linearLayout"
-                            app:layout_constraintTop_toBottomOf="@+id/linearLayout">
-
-                            <TextView
-                                android:id="@+id/tvNotesDummy"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="16dp"
-                                android:text="@string/notes"
-                                android:textColor="@color/yellow_orange"
-                                android:textSize="15sp"
-                                android:visibility="gone" />
-
-                            <TextView
-                                android:id="@+id/tvNotes"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="16dp"
-                                android:layout_marginEnd="16dp"
-                                android:padding="5dp"
-                                android:textColor="@color/outer_space"
-                                android:visibility="gone"
-                                tools:text="1 sea food without food, 1 orange juice without orange so we need to eat" />
-
-                            <TextView
-                                android:id="@+id/tvProductsDummy"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center_horizontal"
-                                android:layout_marginTop="20dp"
-                                android:text="@string/products"
-                                android:textColor="@color/yellow_orange"
-                                android:textSize="15sp" />
-
-                            <TextView
-                                android:id="@+id/tvExtraStoresDummy"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center_horizontal"
-                                android:layout_marginTop="20dp"
-                                android:text="@string/extra_store"
-                                android:textColor="@color/yellow_orange"
-                                android:textSize="15sp"
-                                android:visibility="gone" />
-
-                            <androidx.recyclerview.widget.RecyclerView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="22dp"
-                                android:layout_marginTop="5dp"
-                                android:layout_marginEnd="22dp"
-                                android:visibility="gone"
-                                tools:listitem="@layout/order_list_item">
-
-                            </androidx.recyclerview.widget.RecyclerView>
-
-                        </LinearLayout>
 
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/layout_products"
@@ -207,7 +149,7 @@
                             <View
                                 android:id="@+id/view_top_color_products"
                                 android:layout_width="match_parent"
-                                android:layout_height="8dp"
+                                android:layout_height="10dp"
                                 android:background="@color/white_smoke"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -330,7 +272,7 @@
                             <View
                                 android:id="@+id/view_top_color_billing"
                                 android:layout_width="match_parent"
-                                android:layout_height="8dp"
+                                android:layout_height="10dp"
                                 android:background="@color/white_smoke"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"

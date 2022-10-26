@@ -1,9 +1,12 @@
 package com.mnasat.nashmi.courier.presentation.base
 
 import android.content.Context
+import android.location.Location
 import androidx.databinding.ViewDataBinding
+import androidx.lifecycle.Observer
 import base.shgardi.basestructure.base.AppBaseThemeActivity
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.R
@@ -11,13 +14,19 @@ import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
-import org.koin.android.ext.android.inject
 import timber.log.Timber
+import javax.inject.Inject
+
 
 abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivity<T>() {
 
 
-    protected val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
+    override var ignoreAccessBackgroundPermission: Boolean
+        get() = false
+        set(value) {}
+
+    @Inject
+    lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
 
     fun checkInternetConnection(action: (() -> Unit)?) {
         if (!checkInternet(this)) {
@@ -63,15 +72,27 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivit
             function(Resource.success(lastLocation))
             return
         }
-        getLocationBuilder()
-            ?.addOnSuccess {
-                updateDriverLocationSingle.setLocationLocation(it)
-                it?.toShgardiLatLng()?.let { it1 -> function(Resource.success(it1)) }
-            }?.addOnError {
-                function(Resource.error(null))
-            }?.addOnPermissionDeny {
-                function(Resource.error(null))
-            }?.getLocation()
+
+        var observer :Observer<Resource<Location?>>? = null
+         observer = Observer<Resource<Location?>>{
+             when(it.status){
+                 Status.LOADING->{function(Resource.loading())}
+                 Status.SUCCESS -> {
+                     it?.data?.toShgardiLatLng()?.let { it1 -> function(Resource.success(it1)) }
+                     observer?.let { it1 ->
+                         updateDriverLocationSingle.lastLocationLD.removeObserver(it1)
+                     }
+                 }
+                 else -> {
+                     function(Resource.error(null))
+                 }
+             }
+        }
+
+       if( lastLocation == null)
+           updateDriverLocationSingle.refreshGetCurrentLocation()
+
+        updateDriverLocationSingle.lastLocationLD.observe(this , observer)
     }
 
     fun getCurrentLocation(): ShgardiLatLng? = updateDriverLocationSingle.getLastLocation()

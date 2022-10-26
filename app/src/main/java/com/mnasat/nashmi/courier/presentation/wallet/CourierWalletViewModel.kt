@@ -16,6 +16,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.domain.usecases.wallet.GetChargeWalletConfiguration
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.WalletTransactionsUiStateItem
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,12 +24,14 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import retrofit2.Response
+import javax.inject.Inject
 
-class CourierWalletViewModel(
+@HiltViewModel
+class CourierWalletViewModel @Inject constructor(
     val getChargeWalletConfiguration: GetChargeWalletConfiguration,
     private val walletUseCase: GetWalletTransactionsUseCase,
-
-    ) : ViewModel() {
+    private val repo: WalletRepo
+) : ViewModel() {
 
     val transactionsFlowState = MutableStateFlow<PagingData<WalletTransactionsUiStateItem>>(
         PagingData.empty()
@@ -39,8 +42,6 @@ class CourierWalletViewModel(
     companion object {
         var TAG = CourierWalletViewModel::class.java.simpleName
     }
-
-    val repo = WalletRepo()
 
     val transactionHistoryResponse = MutableLiveData<TransactionHistoryResponse>()
     val errorMessage = MutableLiveData<String>()

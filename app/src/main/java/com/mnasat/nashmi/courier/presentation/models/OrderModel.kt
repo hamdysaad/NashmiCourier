@@ -362,7 +362,7 @@ open class OrderModel(
         }
     }
 
-    open fun getOrderTitle(context: Context) = pickupGeoLocation
+    open fun getOrderTitle(context: Context) = pickupLocationDetails
 
     open fun needInvoice() = false
 
@@ -413,6 +413,9 @@ open class OrderModel(
 
     open fun shouldStoreConfirmPickup() =
         orderType == OrderType.FOOD && shouldStoreConfirm == true && orderStatus == OrderStatus.PICKING_UP
+
+    open fun isStoreConfirmPickup() =
+        orderType == OrderType.FOOD && isStoreConfirmedPickup == true && orderStatus == OrderStatus.PICKING_UP
 
     open fun getOrderStepBtnText(context: Context?): String? {
         if (needInvoice()) {
@@ -522,22 +525,19 @@ open class OrderModel(
         }?.getLocation()
     }
 
-    fun inPickupRange(activity: AppBaseActivity<*>, callback: (Boolean) -> Unit) {
-        activity.getLocationBuilder()?.addOnSuccess {
-            it ?: return@addOnSuccess
-            if (isDriverInRange(
-                    it.latitude,
-                    it.longitude,
-                    pickupLocation?.latitude,
-                    pickupLocation?.longitude,
-                    GeneralConfig.instance?.maxAcceptDistance?.times(1000) ?: 0
-                )
-            ) {
-                callback(true)
-                return@addOnSuccess
-            }
-            callback(false)
-        }?.getLocation()
+    fun inPickupRange(location: Location, callback: (Boolean) -> Unit) {
+        if (isDriverInRange(
+                location.latitude,
+                location.longitude,
+                pickupLocation?.latitude,
+                pickupLocation?.longitude,
+                GeneralConfig.instance?.maxAcceptDistance?.times(1000) ?: 0
+            )
+        ) {
+            callback(true)
+            return
+        }
+        callback(false)
     }
 
     fun getOrderTitle(orderType: Int, mContext: Context?): String? {
@@ -547,12 +547,12 @@ open class OrderModel(
             OrderType.GROCERY -> mContext?.getText(R.string.nearest_supermarket).toString()
             OrderType.SERVE -> mContext?.getText(R.string.serve_you).toString()
             OrderType.PACKAGE -> mContext?.getText(R.string.send_package).toString()
-            OrderType.NORMAL -> mContext?.getText(R.string.anything).toString()
+            OrderType.NORMAL -> pickupLocationDetails
             else -> null
         }
     }
 
-    fun isPaymentOnline(): Boolean =  paymentType != PaymentType.Cash
+    fun isPaymentOnline(): Boolean = paymentType != PaymentType.Cash
 }
 
 

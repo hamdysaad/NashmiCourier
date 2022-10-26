@@ -165,7 +165,7 @@
                 android:textColor="@color/black"
                 app:layout_constraintStart_toEndOf="@+id/cardview_driver_image_chat_screen"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:text="@string/azez_mohamed" />
+                />
 
             <TextView
                 android:id="@+id/tvCost"
@@ -176,8 +176,7 @@
                 android:textSize="14sp"
                 app:layout_constraintEnd_toStartOf="@+id/btnLocation"
                 app:layout_constraintStart_toStartOf="@id/tvOwnerName"
-                app:layout_constraintTop_toBottomOf="@id/tvOwnerName"
-                tools:text="@string/delivery_cost_35" />
+                app:layout_constraintTop_toBottomOf="@id/tvOwnerName" />
 
             <ImageView
                 android:id="@+id/iv_star_icon"

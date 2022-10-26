@@ -8,7 +8,9 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityTransactionDetailsBinding
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_TRANASCTION_DETAILS
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.CourierItemTransactionHistory
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class TransactionDetailsActivity : AppBaseActivity<ActivityTransactionDetailsBinding>() {
     private lateinit var transactionCourier: CourierItemTransactionHistory
 

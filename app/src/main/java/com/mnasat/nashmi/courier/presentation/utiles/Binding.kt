@@ -4,18 +4,35 @@ import android.graphics.drawable.Drawable
 import android.util.Log
 import android.util.TypedValue
 import android.view.View
+import android.webkit.URLUtil
 import android.widget.ImageView
+import android.widget.ProgressBar
 import android.widget.RadioButton
 import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
+import coil.ImageLoader
+import coil.decode.SvgDecoder
+import coil.load
+import coil.request.ImageRequest
+import coil.request.SuccessResult
+import coil.transform.CircleCropTransformation
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import com.shuhart.stepview.StepView
 import timber.log.Timber
+import java.io.File
+
+
+@BindingAdapter("app:visibility")
+fun setViewVisibility(view: View?, b: Boolean?) {
+    view ?: return
+    b ?: return
+    view.visibility = if (b) View.VISIBLE else View.GONE
+}
 
 @BindingAdapter("app:yAxis")
 fun setRotationY(view: View, dummy: Any?) {
@@ -44,7 +61,7 @@ fun loadImage(view: ImageView, url: String?) {
 
 @BindingAdapter(value = ["app:imageCompleteUrl", "app:placeHolder"], requireAll = false)
 fun setImageUrl(image: ImageView, completeUrl: String?, placeHolder: Drawable?) {
-    Log.e("setImageUrl", "setImageUrl: "+completeUrl)
+    Log.e("setImageUrl", "setImageUrl: " + completeUrl)
     val requestOptions = RequestOptions()
     placeHolder?.let { requestOptions.placeholder(it) }
     completeUrl?.let {
@@ -52,6 +69,53 @@ fun setImageUrl(image: ImageView, completeUrl: String?, placeHolder: Drawable?) 
             .load(it)
             .apply(requestOptions)
             .into(image)
+    }
+}
+
+@BindingAdapter(
+    value = ["app:loadCoilImage", "app:progressBar", "app:defaultImage"],
+    requireAll = false
+)
+fun ImageView.loadCoilImage(imageUrl: String?, progressBar: ProgressBar?, defaultImage: Int?) {
+    if (imageUrl != null && imageUrl.isNotEmpty()) {
+        if (URLUtil.isValidUrl(imageUrl)) {
+            val request = ImageRequest.Builder(context)
+                .data(imageUrl)
+                .crossfade(true)
+                .crossfade(400)
+                .error(R.drawable.ic_logo)
+                .placeholder(R.drawable.ic_logo)
+                .listener(
+                    onStart = { request ->
+                        setImageDrawable(request.placeholder)
+                    },
+                    onError = { request, _ ->
+                        setImageDrawable(request.error)
+                    },
+                    onSuccess = { _, result ->
+                        setImageDrawable(result.drawable)
+                    }
+                )
+                .build()
+            ImageLoader.Builder(context).components {
+                add(SvgDecoder.Factory())
+            }.allowHardware(false).build()
+                .enqueue(request)
+        } else {
+            load(File(imageUrl)) {
+                crossfade(750) // 75th percentile of a second
+                build()
+            }
+        }
+
+    } else {
+
+        load(defaultImage ?: R.drawable.ic_logo) {
+            crossfade(true)
+            transformations(
+                CircleCropTransformation()
+            )
+        }
     }
 }
 

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_loyalty.xml"
+    app:startDestination="@id/myPointsFragment">
+
+    <fragment
+        android:id="@+id/myPointsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.MyPointsFragment"
+        android:label="@string/my_points"
+        tools:layout="@layout/fragment_my_points">
+        <action
+            android:id="@+id/action_myPointsFragment_to_badgesFragment"
+            app:destination="@id/badgesFragment"
+            app:enterAnim="@anim/anim_slide_in_right_new"
+            app:exitAnim="@anim/anim_slide_out_left_new"
+            app:popEnterAnim="@anim/anim_slide_in_left_new"
+            app:popExitAnim="@anim/anim_slide_out_right_new" />
+        <action
+            android:id="@+id/action_myPointsFragment_to_pointsHistoryFragment"
+            app:destination="@id/pointsHistoryFragment"
+            app:enterAnim="@anim/anim_slide_in_right_new"
+            app:exitAnim="@anim/anim_slide_out_left_new"
+            app:popEnterAnim="@anim/anim_slide_in_left_new"
+            app:popExitAnim="@anim/anim_slide_out_right_new" />
+
+        <action
+            android:id="@+id/action_myPointsFragment_to_redeem_options"
+            app:destination="@id/redeem_options"
+            app:enterAnim="@anim/anim_slide_in_right_new"
+            app:exitAnim="@anim/anim_slide_out_left_new"
+            app:popEnterAnim="@anim/anim_slide_in_left_new"
+            app:popExitAnim="@anim/anim_slide_out_right_new" />
+
+
+    </fragment>
+    <fragment
+        android:id="@+id/badgesFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.badges.BadgesFragment"
+        android:label="@string/badges"
+        tools:layout="@layout/fragment_loyalty_badges" />
+    <fragment
+        android:id="@+id/pointsHistoryFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.PointsHistoryFragment"
+        android:label="@string/history"
+        tools:layout="@layout/fragment_points_history">
+        <argument
+            android:name="points_count"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/redeemPointsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.RedeemPointsFragment"
+        android:label="{title}"
+        tools:layout="@layout/fragment_redeem_points">
+
+        <action
+            android:id="@+id/action_redeemPointsFragment_to_redeemWithPhoneDialog"
+            app:destination="@id/redeemWithPhoneDialog" />
+        <action
+            android:id="@+id/action_redeemPointsFragment_to_redeemDialog"
+            app:destination="@id/redeemDialog" />
+        <argument
+            android:name="segments"
+            app:argType="com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentsModel" />
+        <argument
+            android:name="redeem_type"
+            app:argType="integer" />
+        <argument
+            android:name="title"
+            app:argType="string" />
+
+
+    </fragment>
+    <dialog
+        android:id="@+id/redeemDialog"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs.RedeemDialog"
+        tools:layout="@layout/redeem_dialog">
+        <argument
+            android:name="type"
+            app:argType="integer" />
+        <argument
+            android:name="icon"
+            app:argType="integer" />
+        <argument
+            android:name="body"
+            app:argType="string" />
+        <argument
+            android:name="title"
+            app:argType="string" />
+        <argument
+            android:name="title_color"
+            app:argType="integer" />
+
+    </dialog>
+
+    <dialog
+        android:id="@+id/redeemWithPhoneDialog"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs.RedeemWithPhoneDialog"
+        tools:layout="@layout/redeem_with_phone_dialog">
+        <argument
+            android:name="segment_id"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_redeemWithPhoneDialog_to_redeemDialog"
+            app:destination="@id/redeemDialog" />
+    </dialog>
+
+    <fragment
+        android:id="@+id/redeem_options"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.RedeemPointOptionsFragment"
+        android:label="@string/redeem"
+        tools:layout="@layout/fragment_redeem_point_options">
+        <action
+            android:id="@+id/action_redeem_options_to_redeemPointsFragment"
+            app:destination="@id/redeemPointsFragment"
+            app:enterAnim="@anim/anim_slide_in_right_new"
+            app:exitAnim="@anim/anim_slide_out_left_new"
+            app:popEnterAnim="@anim/anim_slide_in_left_new"
+            app:popExitAnim="@anim/anim_slide_out_right_new" />
+        <argument
+            android:name="points"
+            app:argType="string" />
+    </fragment>
+
+</navigation>

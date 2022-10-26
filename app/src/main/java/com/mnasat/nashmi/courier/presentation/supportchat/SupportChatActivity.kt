@@ -11,9 +11,9 @@ import androidx.lifecycle.Observer
 import androidx.navigation.NavController
 import androidx.navigation.Navigation
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.socket.SupportCourierSignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
+import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
@@ -21,13 +21,9 @@ import com.mnasat.nashmi.courier.presentation.utiles.ARG_LAUNCH_SUPPORT
 import com.mnasat.nashmi.courier.presentation.utiles.CHAT_SESSION_DATA
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.SnackbarUtils
-import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import org.koin.android.ext.android.inject
+import dagger.hilt.android.AndroidEntryPoint
 
-
+@AndroidEntryPoint
 class SupportChatActivity : BaseActivity() {
 
 
@@ -35,7 +31,6 @@ class SupportChatActivity : BaseActivity() {
     private var launcherType: Int = LauncherType.HOME_MENU
     private var connectivityReceiver: ConnectivityReceiver? = null
     private var isNeedRefresh: Boolean = false
-    private val supportCourierSignalRService by inject<SupportCourierSignalRService>()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -96,10 +91,10 @@ class SupportChatActivity : BaseActivity() {
     }
 
     private fun openSocket() {
-       /* try {
-            supportCourierSignalRService.connectToSocket()
-        } catch (e: Exception) {
-        }*/
+        /* try {
+             supportCourierSignalRService.connectToSocket()
+         } catch (e: Exception) {
+         }*/
     }
 
     private fun setupNavigation() {

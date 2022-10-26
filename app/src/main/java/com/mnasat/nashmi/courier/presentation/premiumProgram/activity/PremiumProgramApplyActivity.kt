@@ -19,7 +19,9 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.interfaces.ApplyAct
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toApplyBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toCalculateBody
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class PremiumProgramApplyActivity :
     BasePremiumProgramActivity<ActivityPremiumProgramApplyBinding>(), ApplyActivityListener {
 

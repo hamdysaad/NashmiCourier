@@ -2,7 +2,10 @@ package com.mnasat.nashmi.courier.presentation.orders.orderacceptence
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.location.Location
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,14 +14,14 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.socket.SocketService
 import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import com.bumptech.glide.Glide
@@ -32,33 +35,43 @@ import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.models.*
+import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
+import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.accept_order_details.view.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.new_order_payment_info.view.*
-import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
-
+@AndroidEntryPoint
 open class AcceptOrderFragment : BaseFragment() {
 
+    private var acceptOrderJob: Job? = null
     private var map: IShgardiMap? = null
-    private val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
+    private val orderDetailsViewModel: OrderDetailsViewModel by viewModels()
     protected lateinit var acceptBinding: FragmentAcceptOrderBinding
     private var sheetBehavior: BottomSheetBehavior<*>? = null
     protected var orderId: String? = null
-    private val socketService by inject<SocketService>()
-    private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
+
+    @Inject
+    lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
+
+    @Inject
+    lateinit var runningShiftSingle: RunningShiftSingle
     private var chargeWalletResult: ActivityResultLauncher<Intent>? = null
 
 
@@ -111,7 +124,7 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     open fun onOrderDismissed() {
-        RunningShiftSingle.refreshActiveShifts()
+        runningShiftSingle.refreshActiveShifts()
         dismissOrderView()
     }
 
@@ -208,6 +221,7 @@ open class AcceptOrderFragment : BaseFragment() {
                     }
                 }
                 Status.LOADING -> showDialogLoading()
+                else -> {}
             }
         }
 
@@ -424,14 +438,26 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     open fun acceptOrder() {
-        (requireActivity() as? AppBaseActivity<*>)?.let {
-            showDialogLoading()
-            val orderDetails = orderDetailsViewModel.orderDetails
-            orderDetails ?: hideDialogLoading()
-            orderDetails?.inPickupRange(it) { inRange ->
+        acceptOrderJob?.cancel()
+        acceptOrderJob = lifecycleScope.launch(Dispatchers.IO) {
+            delay(20 * 1000)
+            hideDialogLoading()
+            Handler(Looper.getMainLooper()).post { toast(getString(R.string.anErrorOccured_try_again)) }
+        }
+
+        showDialogLoading()
+        val orderDetails = orderDetailsViewModel.orderDetails
+        var observer: Observer<Resource<Location?>>? = null
+        observer = Observer<Resource<Location?>> {
+            //IF LOCATION NULL
+            val location = it?.data ?: return@Observer
+            //REMOVE OBSERVER TO LAST LOCATION
+            observer?.let { it1 -> updateDriverLocationSingle.lastLocationLD.removeObserver(it1) }
+            orderDetails?.inPickupRange(location) { inRange ->
                 if (inRange) {
                     orderDetailsViewModel.onAcceptOrder()
                 } else {
+                    acceptOrderJob?.cancel()
                     hideDialogLoading()
                     ToastUtils.showErrorToast(
                         requireActivity(),
@@ -440,15 +466,18 @@ open class AcceptOrderFragment : BaseFragment() {
                 }
             }
         }
+        //REGISTER OBSERVER TO LAST LOCATION
+        updateDriverLocationSingle.lastLocationLD.observe(viewLifecycleOwner, observer)
     }
 
-    val acceptObserver: androidx.lifecycle.Observer<Resource<String>> =
-        androidx.lifecycle.Observer<Resource<String>> {
+    val acceptObserver: Observer<Resource<String>> =
+        Observer<Resource<String>> {
             it ?: return@Observer
             onOrderAccepted(it)
         }
 
     private fun onOrderAccepted(it: Resource<String?>) {
+        acceptOrderJob?.cancel()
         when (it.status) {
             Status.LOADING -> showDialogLoading()
             Status.SUCCESS -> {

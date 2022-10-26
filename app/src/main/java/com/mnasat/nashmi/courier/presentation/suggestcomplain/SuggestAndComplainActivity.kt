@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.Observer
@@ -16,16 +17,15 @@ import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.FROM_CHAT_ACTIONS
 import com.mnasat.nashmi.courier.presentation.utiles.MAKE_COMPLAINT_BUNDLE
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_help.*
 import kotlinx.android.synthetic.main.suggest_complain_toolbar.*
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
-
+@AndroidEntryPoint
 class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
 
 
-    var ordersNumberList = ArrayList<OrdersIdResponse>()
-    private val viewModel: SuggestAndComplainViewModel by viewModel()
+    private val viewModel: SuggestAndComplainViewModel by viewModels()
     private var requestRequest: ComplainsRequest? = null
     private var isValied = false
     private var chatActionsIntent: Intent? = null
@@ -37,8 +37,6 @@ class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
         ibNotification.visibility = View.GONE
         ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_back))
         tvCustomToolbarText.text = getString(R.string.suggestions)
-
-        // initOrdersList()
 
         chatActionsIntent = intent
         if (chatActionsIntent?.getStringExtra(MAKE_COMPLAINT_BUNDLE) == FROM_CHAT_ACTIONS) {

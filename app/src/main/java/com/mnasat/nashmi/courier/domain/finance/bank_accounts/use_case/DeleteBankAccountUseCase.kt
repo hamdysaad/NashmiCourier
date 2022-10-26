@@ -7,8 +7,9 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import javax.inject.Inject
 
-class DeleteBankAccountUseCase(
+class DeleteBankAccountUseCase  @Inject constructor(
     private val repository: BankAccountRepository
 ) {
 

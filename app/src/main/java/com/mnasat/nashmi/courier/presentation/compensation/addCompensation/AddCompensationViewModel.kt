@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.APICallResult
 import base.shgardi.basestructure.data_layer.toErrorMessage
+import com.mnasat.nashmi.courier.data.repositories.repositries.CompensationRepo
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.policy.CompensationPoliciesResponse
@@ -13,16 +14,16 @@ import com.mnasat.nashmi.courier.presentation.models.CompensationItem
 import com.mnasat.nashmi.courier.presentation.models.OrderItem
 import com.mnasat.nashmi.courier.presentation.models.Policy
 import com.mnasat.nashmi.courier.presentation.models.Question
-import com.mnasat.nashmi.courier.data.repositories.repositries.CompensationRepo
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import java.util.*
+import javax.inject.Inject
 
-class AddCompensationViewModel : ViewModel() {
-
-
-    private var repo = CompensationRepo()
+@HiltViewModel
+class AddCompensationViewModel @Inject constructor(
+    private var repo: CompensationRepo
+) : ViewModel() {
 
     internal val questionsLiveData = MutableLiveData<ArrayList<Question>>()
     internal val createLiveData = MutableLiveData<CreateCompensationResponse>()
@@ -37,7 +38,8 @@ class AddCompensationViewModel : ViewModel() {
 
             when (val response = repo.getQuestions(type)) {
                 is APICallResult.Success<*> -> {
-                    val questions = Parser.getCompensationQuestions(response.data as GetCompensationQuestionsResponse?)
+                    val questions =
+                        Parser.getCompensationQuestions(response.data as GetCompensationQuestionsResponse?)
                     questionsLiveData.postValue(questions)
                 }
 
@@ -68,7 +70,8 @@ class AddCompensationViewModel : ViewModel() {
 
             when (val response = repo.getCompensationPolicies()) {
                 is APICallResult.Success<*> -> {
-                    val policies = Parser.getCompensationsPolicies(response.data as CompensationPoliciesResponse?)
+                    val policies =
+                        Parser.getCompensationsPolicies(response.data as CompensationPoliciesResponse?)
                     policiesLiveData.postValue(policies)
                 }
 
@@ -82,7 +85,7 @@ class AddCompensationViewModel : ViewModel() {
     fun createCompensation(compensation: CompensationItem) {
         viewModelScope.launch(Dispatchers.IO) {
 
-            val request= Parser.createCompensationRequest(compensation)
+            val request = Parser.createCompensationRequest(compensation)
 
             when (val response = repo.createCompensation(request)) {
                 is APICallResult.Success<*> -> {

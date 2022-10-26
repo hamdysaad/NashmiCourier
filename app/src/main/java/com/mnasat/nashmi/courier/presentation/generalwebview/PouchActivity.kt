@@ -13,13 +13,16 @@ import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import com.mnasat.nashmi.courier.presentation.utiles.openWebViewActivity
-import org.koin.android.ext.android.inject
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
-
+@AndroidEntryPoint
 class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
     override val layoutRes: Int
         get() = R.layout.activity_pouch
-    val profilePref by inject<ProfilePref>()
+
+    @Inject
+    lateinit var profilePref: ProfilePref
 
     // lateinit var fullScreen : View
 
@@ -36,7 +39,7 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
     override fun initUI(savedInstanceState: Bundle?) {
 
         //set title
-        this.title = getString(R.string.pouch)
+        this.toolBarTitle = getString(R.string.pouch)
         val url = GeneralConfig.instance?.pouchVideoUrl
 
         val urlForm = GeneralConfig.instance?.applyPouchUrlForm

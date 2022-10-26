@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
+import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.coroutines.CoroutineScope
@@ -11,18 +12,21 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import org.koin.core.KoinComponent
-import org.koin.core.inject
+import javax.inject.Inject
+import javax.inject.Singleton
 
-object RunningShiftSingle : KoinComponent {
+@Singleton
+class RunningShiftSingle @Inject constructor(
+    private val preferenceData: RunningShiftDataSource,
+    private val courierSignalRService: CourierSocket,
+    val repo: PremiumProgramRepo,
+) {
 
+    private val premiumProgramVM = PremiumProgramVM(repo, this)
     val runningShiftLD = MutableLiveData<RunningShift?>()
     val polygonLD = MutableLiveData<Polygon>()
-    private const val BEFORE_START_SHIFT_MINUTES = 10
+    private val BEFORE_START_SHIFT_MINUTES = 10
     private var allActiveShifts: List<RunningShift> = emptyList()
-    private val preferenceData by inject<RunningShiftDataSource>()
-    private val premiumProgramVM by inject<PremiumProgramVM>()
-    private val courierSignalRService by inject<CourierSocket>()
 
     init {
         addSocketObservers()

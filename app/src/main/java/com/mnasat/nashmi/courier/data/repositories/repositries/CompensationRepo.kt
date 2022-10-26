@@ -1,44 +1,52 @@
 package com.mnasat.nashmi.courier.data.repositories.repositries
 
+import base.shgardi.basestructure.App
+import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.data_layer.BaseRepository
+import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
-import com.mnasat.nashmi.courier.data.remote.ApiManager
+import javax.inject.Inject
 
-class CompensationRepo : BaseRepository() {
+class CompensationRepo @Inject constructor(
+    authenticate: ShgardiAuthenticate,
+    app: App,
+    val apiServices: ApiServices
+) : BaseRepository(authenticate, app) {
 
     suspend fun getQuestions(type: Int): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getCompensationQuestionsAsync(type).await()
+            apiServices.getCompensationQuestionsAsync(type).await()
         })
     }
 
     suspend fun getMyOrdersToday(): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getMyOrdersTodayAsync().await()
+            apiServices.getMyOrdersTodayAsync().await()
         })
     }
 
     suspend fun getCompensationList(pageIndex: Int, pageSize: Int): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getCompensationsListAsync(pageIndex, pageSize).await()
+            apiServices.getCompensationsListAsync(pageIndex, pageSize).await()
         })
     }
 
     suspend fun getCompensationPolicies(): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getCompensationsPoliciesAsync().await()
+            apiServices.getCompensationsPoliciesAsync().await()
         })
     }
 
     suspend fun getCompensationDetails(id: String): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getCompensationDetailsAsync(id).await()
+            apiServices.getCompensationDetailsAsync(id).await()
         })
     }
 
     suspend fun createCompensation(request: CreateCompensationRequest): Any {
         return callApi(call = {
-            ApiManager().networkInterface.createCompensationAsync(request).await()
+            apiServices.createCompensationAsync(request).await()
         })
     }
 

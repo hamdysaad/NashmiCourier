@@ -8,7 +8,9 @@ import com.mnasat.nashmi.courier.databinding.ActivityDayShiftDetailsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.DayShiftDetails
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftInfo
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetailsBinding>() {
 
     var dayShiftDetails: DayShiftDetails = DayShiftDetails()

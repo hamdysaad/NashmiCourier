@@ -3,8 +3,10 @@ package com.mnasat.nashmi.courier.data.remote.di
 import base.shgardi.basestructure.App
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
+import com.mnasat.nashmi.courier.data.finance.apiservices.FinanceApiServices
 import com.mnasat.nashmi.courier.data.remote.*
 import com.mnasat.nashmi.courier.data.remote.configrations.CourierAppAPIConfig
+import com.mnasat.nashmi.courier.data.remote.configrations.FinanceAPIConfig
 import com.mnasat.nashmi.courier.data.remote.configrations.PermitConfig
 import dagger.Module
 import dagger.Provides
@@ -42,6 +44,15 @@ object ApiDiModule {
         authenticate: ShgardiAuthenticate
     ): PermitService {
         return ApiServiceFactory.getService(PermitConfig(app, authenticate))
+    }
+
+    @Provides
+    @Singleton
+    fun provideFinanceApiService(
+        app: App,
+        shgardiAuthenticate: ShgardiAuthenticate
+    ): FinanceApiServices {
+        return ApiServiceFactory.getService(FinanceAPIConfig(app, shgardiAuthenticate))
     }
 
 }

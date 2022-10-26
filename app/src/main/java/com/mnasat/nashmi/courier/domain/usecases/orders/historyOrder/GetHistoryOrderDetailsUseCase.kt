@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder
 
+import base.shgardi.basestructure.base_di.IoDispatcher
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
@@ -22,13 +23,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import java.lang.reflect.Type
+import javax.inject.Inject
 import kotlin.math.roundToInt
 
 
-class GetHistoryOrderDetailsUseCase(
+class GetHistoryOrderDetailsUseCase @Inject constructor(
     private val ordersRepository: OrdersRepository,
     private val wrapper: ResourcesWrapper,
-    private val dispatcher: CoroutineDispatcher = Dispatchers.IO
+    @IoDispatcher private val dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
 
     suspend operator fun invoke(orderId: String) = flow {
@@ -63,7 +65,8 @@ class GetHistoryOrderDetailsUseCase(
                                 )
                             },
                             cashFromCustomerUi = cashFromCustomer.roundDecimal().toFloat(),
-                            cashToStoreUi = (if (cashToStore < 0.0) 0.0 else cashToStore).roundDecimal().toFloat(),
+                            cashToStoreUi = (if (cashToStore < 0.0) 0.0 else cashToStore).roundDecimal()
+                                .toFloat(),
                             deliveryFees = deliveryFee.roundDecimal().toFloat(),
                             tips = extraFee.roundDecimal().toFloat(),
                             estimatingOrderPrice = estimatingOrderPrice,
@@ -95,7 +98,8 @@ class GetHistoryOrderDetailsUseCase(
                                     image = handleImageUrl(item.imageURL),
                                     quantity = item.quantity,
                                     totalPrice = details?.price?.roundToInt() ?: 0,
-                                    description = getDescriptionFromDetails(details) ?: ""
+                                    description = getDescriptionFromDetails(details) ?: "",
+                                    skuSize = details?.skus?.get(0)?.localizedName?.getName() ?: ""
                                 )
                             }
                         },

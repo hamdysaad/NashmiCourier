@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.presentation.home.main
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.domain.usecaes.rate.GetLastUnratedOrderUseCase
@@ -24,13 +23,13 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MainActivityViewModel @Inject constructor(
-        private val courierSignalRService: CourierSocket,
-        private val orderProcessRepo: OrderProcessRepo,
-        private val socketConnectionUseCase: SocketConnectionUseCase,
-        private val lastUnratedOrderUseCase: GetLastUnratedOrderUseCase
+    private val courierSignalRService: CourierSocket,
+    private val orderProcessRepo: OrderProcessRepo,
+    private val socketConnectionUseCase: SocketConnectionUseCase,
+    private var mainActivityRepo: MainActivityRepo,
+    private val lastUnratedOrderUseCase: GetLastUnratedOrderUseCase
 ) : ViewModel() {
 
-    var mainActivityRepo = MainActivityRepo()
     var driverStateResponse = GetDriverOrderStatesResponse()
     var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse?>()
     var isDriverHasOrderLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
@@ -47,7 +46,7 @@ class MainActivityViewModel @Inject constructor(
 
     private fun reconnectSocket() {
         viewModelScope.launch {
-            socketConnectionUseCase.connect(Dispatchers.IO).collect{}
+            socketConnectionUseCase.connect(Dispatchers.IO).collect {}
         }
     }
 
@@ -73,9 +72,6 @@ class MainActivityViewModel @Inject constructor(
             })
         }
     }
-
-
-
 
 
     fun rateUser(rateBody: RateBody) {

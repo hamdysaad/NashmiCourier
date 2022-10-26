@@ -25,11 +25,8 @@ import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.shuhart.stepview.StepView
-import kotlinx.android.synthetic.main.fragment_settings.view.*
 import kotlinx.android.synthetic.main.item_running_oder.view.*
-import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.new_order_payment_info.view.*
-import kotlinx.android.synthetic.main.order_payment_info.view.*
 import kotlinx.android.synthetic.main.order_user_info.view.*
 
 class RunningOrdersAdapter(
@@ -202,7 +199,7 @@ class RunningOrdersAdapter(
             OrderType.GROCERY -> mContext.getText(R.string.nearest_supermarket).toString()
             OrderType.SERVE -> mContext.getText(R.string.serve_you).toString()
             OrderType.PACKAGE -> mContext.getText(R.string.send_package).toString()
-            OrderType.NORMAL -> mContext.getText(R.string.anything).toString()
+            OrderType.NORMAL -> pickupName
             else -> null
         }
     }

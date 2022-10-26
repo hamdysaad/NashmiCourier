@@ -22,6 +22,7 @@ import com.mnasat.nashmi.courier.presentation.compensation.CompensationPolicyDia
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationSentDialog
 import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_add_compensation.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_images.*
 import kotlinx.android.synthetic.main.layout_compensation_questions.*
@@ -29,7 +30,7 @@ import kotlinx.android.synthetic.main.layout_compensation_select_image.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
 import java.util.*
 
-
+@AndroidEntryPoint
 class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAnswerChangedListener, CompensationSentDialog.ClickOkListener {
 
     private var layoutManager: LinearLayoutManager? = null
@@ -78,14 +79,14 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             if (!checkInternet(requireContext()))
                 return@setOnClickListener
 
-            SelectOrderDialog().showDialog(this, requireActivity(), object : SelectOrderDialog.SelectOrderNumberListener {
+            SelectOrderDialog().showDialog(requireContext(), object : SelectOrderDialog.SelectOrderNumberListener {
                 override fun onSelectOrderNumber(orderItem: OrderItem) {
                     tvSelectedOrderNumber.text = orderItem.orderNumber
                     compensation.orderNumber = orderItem.orderNumber
                     compensation.orderId = orderItem.id
                 }
 
-            })
+            }, model)
         }
     }
 
@@ -293,7 +294,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             if (!checkInternet(requireContext()))
                 return@setOnClickListener
 
-            CompensationPolicyDialog().showDialog(this, requireActivity())
+            CompensationPolicyDialog().showDialog(this,model)
         }
 
         btnSubmitCompensation.setOnClickListener {

@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.authentication.updateprofile
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -13,12 +14,13 @@ import base.shgardi.basestructure.presentation.authentication.completeprofile.co
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityCourierUpdateProfileBinding
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
+@AndroidEntryPoint
 class UpdateProfileActivity : AppBaseActivity<ActivityCourierUpdateProfileBinding>(),
     UpdateProfileInterface {
 
@@ -26,7 +28,7 @@ class UpdateProfileActivity : AppBaseActivity<ActivityCourierUpdateProfileBindin
     override val layoutRes: Int
         get() = R.layout.activity_courier_update_profile
 
-    private val viewModel: CourierCompleteProfileViewModel by viewModel()
+    private val viewModel: CourierCompleteProfileViewModel by viewModels()
 
     override fun initUI(savedInstanceState: Bundle?) {
         binding.viewInterface = this

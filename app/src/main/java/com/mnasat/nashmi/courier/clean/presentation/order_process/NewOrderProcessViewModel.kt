@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
-import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -18,17 +17,23 @@ import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
 import com.mnasat.nashmi.courier.clean.domain.entities.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
+import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.ORDER_ID_TAG
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.conflate
 import timber.log.Timber
+import javax.inject.Inject
 
-class NewOrderProcessViewModel(
+@HiltViewModel
+class NewOrderProcessViewModel @Inject constructor(
     private val getOrderDetailsUseCase: GetOrderDetailsUseCase,
     private val cancelOrderUseCase: CancelOrderUseCase,
     private val showPartnerConfirmedModeUseCase: ShowPartnerConfirmedModeUseCase,
@@ -38,13 +43,13 @@ class NewOrderProcessViewModel(
     private val socketErrorListenerUseCase: SocketErrorListenerUseCase,
     private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase,
     private val askUserToPayOrderUseCase: AskUserToPayOrderUseCase,
+    private val setOrderIsReadyUseCase: SetOrderIsReadyUseCase
 ) : ViewModel() {
 
 
     private var job: Job? = null
     private val updateOrderStatusTimerJob = CoroutineScope(Dispatchers.IO)
     private val cancelOrderTimerJob = CoroutineScope(Dispatchers.IO)
-
 
     private val storePickupConfirmationListener =
         socket.storePickupConfirmation.asLiveData()
@@ -129,6 +134,7 @@ class NewOrderProcessViewModel(
 //        viewModelScope.launch {
 //        courierSignalRService.orderStatusUpdated.emit(it)
 //        }
+
         handleOrderStatusUpdateSuccess()
 
     }
@@ -475,4 +481,11 @@ class NewOrderProcessViewModel(
         }
     }
 
+    fun setOrderIsReady(orderIsReady: Boolean?, orderId: String?) {
+        viewModelScope.launch {
+            setOrderIsReadyUseCase.invoke(SetOrderIsReady(orderIsReady, orderId)).collectLatest {
+                Timber.d("setOrderIsReadyUseCase: $it")
+            }
+        }
+    }
 }

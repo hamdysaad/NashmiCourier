@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -25,6 +26,7 @@ import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
+import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.ConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -33,19 +35,23 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_final_order_process.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.new_order_payment_info.view.*
 import kotlinx.coroutines.flow.collectLatest
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
-class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
+@AndroidEntryPoint
+class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>(),
+    ConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
+    private var myOrderId: String? = null
+    private var confirmOrderWasReadyDialogFragment: ConfirmOrderWasReadyDialogFragment? = null
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
     private var map: IShgardiMap? = null
     private var behavior: BottomSheetBehavior<*>? = null
-    private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
+    private val orderProcessViewModel by viewModels<NewOrderProcessViewModel>()
     private var startForResult: ActivityResultLauncher<Intent>? = null
     private var startForCancelResult: ActivityResultLauncher<Intent>? = null
     private val chatActivityResult =
@@ -180,12 +186,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     }
 
     private fun observeOrderDetails() {
-        val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
+        myOrderId = intent?.getStringExtra(EXTRA_ORDER_ID)
         val orderType: String? = intent?.getStringExtra(EXTRA_ORDER_TYPE)
 
-        updateDriverLocationSingle.setOrderId(orderId)
+        updateDriverLocationSingle.setOrderId(myOrderId)
 
-        orderProcessViewModel.getOrderDetails(orderId)
+        orderProcessViewModel.getOrderDetails(myOrderId)
 
         orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
             Timber.e("orderModelLD fired ${it.toString()}")
@@ -391,7 +397,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     fun navigateToChat() {
 
         checkInternetConnection {
-            val chatOtherSideInfo = orderProcessViewModel.getChatOtherSideInfo(orderModel?.store?.fullName)
+            val chatOtherSideInfo =
+                orderProcessViewModel.getChatOtherSideInfo(orderModel?.getOrderTitle(this))
             NavigationHandler.navigateToChat(
                 this,
                 chatActivityResult,
@@ -408,7 +415,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
 
     fun updateOrderStatus() {
-
         ClickUtills.canClick {
             when (orderModel?.orderStatus) {
                 OrderStatus.DRIVER_ASSIGNED -> {
@@ -439,10 +445,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         return@canClick
                     }
                     showConfirmDialogAndInvokeUpdateOrderStatus()
-
                 }
                 OrderStatus.DELIVERING -> {
-
                     if (orderModel?.clientShouldPay() == true) {
                         DialogHandler.showClientPayDialog(this@NewOrderProcessActivity) {
                             orderProcessViewModel.askUserToPay(orderModel)
@@ -456,7 +460,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         }
                         return@canClick
                     }
-
 
 
                     if (orderModel?.orderType in listOf(
@@ -493,9 +496,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         return@canClick
                     }
                     showConfirmDialogAndInvokeUpdateOrderStatus()
-
                 }
                 else -> showConfirmDialogAndInvokeUpdateOrderStatus()
+
 
             }
 
@@ -504,12 +507,22 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     }
 
+    private fun showConfirmOrderWasReadyDialog() {
+        confirmOrderWasReadyDialogFragment = ConfirmOrderWasReadyDialogFragment.start(this, this)
+    }
+
     private fun showConfirmDialogAndInvokeUpdateOrderStatus() {
         changeDriverStatusCustomDialog.showDialog(
             this@NewOrderProcessActivity,
             object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
                 override fun changeStatus(id: Int) {
-                    orderProcessViewModel.invokeOrderUpdateStatus()
+                    val status = orderProcessViewModel.orderModelLD.value?.getNextOrderStep(
+                        orderProcessViewModel.orderModelLD.value?.orderStatus ?: 0
+                    )
+                    if (status == OrderStatus.DELIVERED && orderProcessViewModel.orderModelLD.value?.orderType == OrderType.FOOD) {
+                        showConfirmOrderWasReadyDialog()
+                    } else
+                        orderProcessViewModel.invokeOrderUpdateStatus()
                 }
             })
     }
@@ -544,5 +557,23 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             ex.printStackTrace()
             finish()
         }
+    }
+
+    // implement ConfirmOrderWasReadyInterface
+    override fun onYesClicked() {
+        orderProcessViewModel.setOrderIsReady(true, myOrderId)
+        confirmOrderWasReadyDialogFragment?.dismiss()
+        orderProcessViewModel.invokeOrderUpdateStatus()
+    }
+
+    override fun onNoClicked() {
+        orderProcessViewModel.setOrderIsReady(false, myOrderId)
+        confirmOrderWasReadyDialogFragment?.dismiss()
+        orderProcessViewModel.invokeOrderUpdateStatus()
+    }
+
+    override fun skip() {
+        confirmOrderWasReadyDialogFragment?.dismiss()
+        orderProcessViewModel.invokeOrderUpdateStatus()
     }
 }
