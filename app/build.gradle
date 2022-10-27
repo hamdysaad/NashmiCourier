@@ -107,10 +107,10 @@ dependencies {
     def base_release = base + ":release"
     //For Debug
     devDebugImplementation base_debug + ":$base_version"
-    devReleaseImplementation base_debug + ":$base_version"
+    devReleaseImplementation base_release + ":$base_version"
     prodDebugImplementation base_debug + ":$base_version"
     stageDebugImplementation base_debug + ":$base_version"
-    stageReleaseImplementation base_debug + ":$base_version"
+    stageReleaseImplementation base_release + ":$base_version"
     //For Deploy
     prodReleaseImplementation base_release + ":$base_version"
 
