@@ -32,6 +32,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
 
     override fun onBankListInteraction(bankName: String?, bankId: String?) {
         etBankName.setText(bankName)
+        etBankName.error = null
         this.bankId = bankId.toString()
     }
 
@@ -97,6 +98,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
                         selectedItemInAdapter = currency.id
                         etBanCurrency.setText(currency.name)
                         selectedCurrencyItem = currency.id
+                        etBanCurrency.error = null
                     }
                 },
                 selectedItemInAdapter
