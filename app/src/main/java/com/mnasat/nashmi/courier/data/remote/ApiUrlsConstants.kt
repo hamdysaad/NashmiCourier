@@ -19,7 +19,6 @@ object ApiUrlsConstants {
     const val CANCELLATION_REASONS = "ordering/api/1.0/CancellationReason/CancelationReasons"
     const val RATE = "rating/api/1.1/OrderRating/orderrate"
     const val ORDER_RATE = "rating/api/1/OrderRating/rating"
-    const val LAST_UNRATED_ORDER = "rating/api/1.3/OrderRating/LastUnratedOrder"
     const val ORDER_ID = "orderId"
 
     //    const val ORDER_DETAILS = "ordering/api/1/Orders/GetOrder"

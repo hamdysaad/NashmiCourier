@@ -19,7 +19,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 33
         versionCode 66
-        versionName "174"
+        versionName "175"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resConfigs 'en', 'ar'
@@ -101,19 +101,20 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    def base_version = '75.199'
+    def base_version = '75.204'
     def base = "com.github.Shgardi.ShgardiBase"
     def base_debug = base + ":debug"
     def base_release = base + ":release"
-    /*For Debug*/
+    //For Debug
     devDebugImplementation base_debug + ":$base_version"
-    devReleaseImplementation base_debug + ":$base_version"
+    devReleaseImplementation base_release + ":$base_version"
     prodDebugImplementation base_debug + ":$base_version"
     stageDebugImplementation base_debug + ":$base_version"
-    stageReleaseImplementation base_debug + ":$base_version"
-    /*For Deploy*/
+    stageReleaseImplementation base_release + ":$base_version"
+    //For Deploy
     prodReleaseImplementation base_release + ":$base_version"
-//    devDebugImplementation project(path: ':BaseStructure')
+
+    //implementation project(path: ':BaseStructure')
 
     implementation 'androidx.appcompat:appcompat:1.5.1'
     implementation 'com.google.android.material:material:1.6.1'
