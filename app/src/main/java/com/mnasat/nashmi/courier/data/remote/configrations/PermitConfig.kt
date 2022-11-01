@@ -10,14 +10,16 @@ import com.mnasat.nashmi.courier.data.remote.PermitService
 
 class PermitConfig(
     private val app: App,
-    auth: ShgardiAuthenticate
+    auth: ShgardiAuthenticate,
+    private val debugEnvPrefs: DebugEnvPrefs
 ) : APIConfig<PermitService>(auth) {
+
     override fun getApiService(): Class<PermitService> {
         return PermitService::class.java
     }
 
     override fun getBaseUrl(): String {
-        return when (DebugEnvPrefs.getFlavorEnv()) {
+        return when (debugEnvPrefs.getFlavorEnv()) {
             FlavorType.DEV.value -> "https://permit-dev.shgardi.app/"
             FlavorType.STAGING.value -> "https://permit-staging.shgardi.app/"
             FlavorType.PROD.value -> "https://permit.shgardi.app/"

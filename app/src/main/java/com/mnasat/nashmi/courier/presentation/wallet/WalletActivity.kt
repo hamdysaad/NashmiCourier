@@ -54,7 +54,6 @@ class WalletActivity : AbstractWalletActivity() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.wallet_host_container) as NavHostFragment
         navController = navHostFragment.navController
-        getRunningOrders()
         observeRunningOrders()
     }
 
@@ -104,6 +103,7 @@ class WalletActivity : AbstractWalletActivity() {
             when (it.status) {
                 Status.SUCCESS -> {
                     numberOfOrders = it?.data?.size ?: 0
+                    popWithDrawPage()
                 }
                 else -> {}
             }
@@ -113,6 +113,22 @@ class WalletActivity : AbstractWalletActivity() {
             hideDialogLoading()
             com.mnasat.nashmi.courier.presentation.utiles.doToast(this, it)
         }
+    }
+
+    private fun popWithDrawPage() {
+        if ((navController.currentDestination?.id == R.id.stcFragment
+                    || navController.currentDestination?.id == R.id.confirmTransactionFragment
+                    || navController.currentDestination?.id == R.id.selectedAccountFragment)
+            && numberOfOrders > 0
+        ) {
+            navController.popBackStack(R.id.courierWalletFragment, false)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        getRunningOrders()
+
     }
 
 
