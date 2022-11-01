@@ -44,5 +44,8 @@ class ProfileResponse {
         @SerializedName("vehicleRegistrationImageURL")
         var vehicleRegistrationImageURL: String? = ""
 
+        @SerializedName("isDedicatedCourier")
+        var isDedicatedCourier: Boolean? = false
+
 
 }
