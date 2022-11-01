@@ -101,7 +101,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    def base_version = '75.199'
+    def base_version = '75.207'
     def base = "com.github.Shgardi.ShgardiBase"
     def base_debug = base + ":debug"
     def base_release = base + ":release"

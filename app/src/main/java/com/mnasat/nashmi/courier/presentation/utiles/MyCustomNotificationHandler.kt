@@ -80,7 +80,8 @@ class MyCustomNotificationHandler @Inject constructor(
                 isHasNotification = remoteMessage.isHasNotification,
                 body = remoteMessage.body,
                 title = remoteMessage.title,
-                sound = remoteMessage.sound
+                sound = remoteMessage.sound,
+                image = remoteMessage.image
             )
         )
 
@@ -106,7 +107,8 @@ class MyCustomNotificationHandler @Inject constructor(
                         sound = sound,
                         body = body,
                         data = remoteMessage.data,
-                        isHasNotification = true
+                        isHasNotification = true,
+                        image = remoteMessage.image
                     )
                 }
 
@@ -136,7 +138,8 @@ class MyCustomNotificationHandler @Inject constructor(
                         sound = sound,
                         body = body,
                         data = remoteMessage.data,
-                        isHasNotification = true
+                        isHasNotification = true,
+                        image = remoteMessage.image
                     )
                 }
 
@@ -383,7 +386,8 @@ class MyCustomNotificationHandler @Inject constructor(
                     body = message,
                     title = title,
                     isHasNotification = true,
-                    sound = null
+                    sound = null,
+                    image = remoteMessage.image
                 ),
                 withSoundB = true
             )
