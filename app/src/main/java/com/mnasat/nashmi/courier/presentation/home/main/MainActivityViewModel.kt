@@ -3,7 +3,10 @@ package com.mnasat.nashmi.courier.presentation.home.main
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data.identity.UserType
+import base.shgardi.basestructure.domain.usecaes.rate.GetLastUnratedOrderUseCase
 import base.shgardi.basestructure.domain.usecaes.socket.SocketConnectionUseCase
+import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainActivityRepo
 import com.mnasat.nashmi.courier.data.repositories.repositries.OrderProcessRepo
 import com.mnasat.nashmi.courier.domain.models.requests.RateBody
@@ -23,7 +26,8 @@ class MainActivityViewModel @Inject constructor(
     private val courierSignalRService: CourierSocket,
     private val orderProcessRepo: OrderProcessRepo,
     private val socketConnectionUseCase: SocketConnectionUseCase,
-    private var mainActivityRepo: MainActivityRepo
+    private var mainActivityRepo: MainActivityRepo,
+    private val lastUnratedOrderUseCase: GetLastUnratedOrderUseCase
 ) : ViewModel() {
 
     var driverStateResponse = GetDriverOrderStatesResponse()
@@ -108,5 +112,13 @@ class MainActivityViewModel @Inject constructor(
         courierSignalRService.stopSocket()
     }
 
+
+    fun checkLastUnratedOrder(onSuccess: (UnratedOrderModel) -> Unit) {
+        viewModelScope.launch {
+            lastUnratedOrderUseCase.invoke(UserType.DRIVER.typeId)?.let {
+                onSuccess.invoke(it)
+            }
+        }
+    }
 
 }

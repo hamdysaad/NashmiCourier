@@ -27,7 +27,7 @@ import javax.inject.Inject
 import kotlin.math.roundToInt
 
 
-class GetHistoryOrderDetailsUseCase  @Inject constructor(
+class GetHistoryOrderDetailsUseCase @Inject constructor(
     private val ordersRepository: OrdersRepository,
     private val wrapper: ResourcesWrapper,
     @IoDispatcher private val dispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -65,7 +65,8 @@ class GetHistoryOrderDetailsUseCase  @Inject constructor(
                                 )
                             },
                             cashFromCustomerUi = cashFromCustomer.roundDecimal().toFloat(),
-                            cashToStoreUi = (if (cashToStore < 0.0) 0.0 else cashToStore).roundDecimal().toFloat(),
+                            cashToStoreUi = (if (cashToStore < 0.0) 0.0 else cashToStore).roundDecimal()
+                                .toFloat(),
                             deliveryFees = deliveryFee.roundDecimal().toFloat(),
                             tips = extraFee.roundDecimal().toFloat(),
                             estimatingOrderPrice = estimatingOrderPrice,
@@ -97,7 +98,8 @@ class GetHistoryOrderDetailsUseCase  @Inject constructor(
                                     image = handleImageUrl(item.imageURL),
                                     quantity = item.quantity,
                                     totalPrice = details?.price?.roundToInt() ?: 0,
-                                    description = getDescriptionFromDetails(details) ?: ""
+                                    description = getDescriptionFromDetails(details) ?: "",
+                                    skuSize = details?.skus?.get(0)?.localizedName?.getName() ?: ""
                                 )
                             }
                         },
