@@ -31,5 +31,5 @@ object AppDiModule {
 
     @Provides
     @Singleton
-    fun socketCourierSocket() = CourierSocket.getInstance ()
+    fun socketCourierSocket(): CourierSocket = CourierSocket.getInstance ()
 }
