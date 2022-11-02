@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
@@ -13,18 +14,21 @@ import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.adapters.ProgressAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
+import javax.inject.Inject
 
-
+@AndroidEntryPoint
 class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContainerBinding>() {
 
     private var progressDelay: Boolean = false
     override val layoutRes: Int
         get() = R.layout.fragment_progress_container
 
-    private val rewardViewModel by sharedViewModel<RewardViewModel>()
+    private val rewardViewModel by activityViewModels<RewardViewModel>()
+    @Inject
+    lateinit var runningShiftSingle: RunningShiftSingle
 
     var fragmentTypes = mutableListOf<String>()
     private var progressAdapter: ProgressAdapter? = null
@@ -50,7 +54,7 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
             this.layoutManager = layoutManager
         }
 
-        RunningShiftSingle.runningShiftLD.observe(this) {
+        runningShiftSingle.runningShiftLD.observe(this) {
             Timber.e(" RunningShiftSingle.runningShiftLD.observe $it")
             isObservePremium = it != null
             updateAdapter()

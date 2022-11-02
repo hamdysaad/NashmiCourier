@@ -23,7 +23,6 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
 @AndroidEntryPoint
 class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBinding>() {
@@ -32,7 +31,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
     private val mainActivityVM: MainActivityViewModel by viewModels()
 
-    val viewModel by viewModel<IssueInvoiceViewModel>()
+    val viewModel by viewModels<IssueInvoiceViewModel>()
 
     private var imageHandler: ImageHandlerSelection? = null
 

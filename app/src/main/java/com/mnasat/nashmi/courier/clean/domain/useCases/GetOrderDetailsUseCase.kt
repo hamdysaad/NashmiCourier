@@ -4,10 +4,9 @@ import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import org.koin.core.KoinComponent
-import org.koin.core.inject
+import javax.inject.Inject
 
-class GetOrderDetailsUseCase(private val orderProcessRepo: OrderProcessRepo) : KoinComponent {
+class GetOrderDetailsUseCase  @Inject constructor(private val orderProcessRepo: OrderProcessRepo)  {
 
     operator fun invoke(orderId: String?, callback: ((OrderModel?) -> Unit)? = null) =
         orderProcessRepo.getOrderDetails(orderId, callback)

@@ -12,12 +12,15 @@ import com.mnasat.nashmi.courier.domain.usecases.courierprofile.SetDriverConnect
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
-class OrderPanelViewModel(
+@HiltViewModel
+class OrderPanelViewModel @Inject constructor(
     val orderRepo: OrderRepo,
     val repo: MainFragmentRepo,
     val courierSignalRService: CourierSocket,

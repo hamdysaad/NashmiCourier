@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.courierprofile
 
 
 import android.os.Bundle
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -13,19 +14,19 @@ import com.mnasat.nashmi.courier.presentation.authentication.verifyemail.Courier
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
-
+@AndroidEntryPoint
 class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNewBinding>(),
     CourierProfileInterface {
 
 
-    val viewModel by viewModel<CourierProfileViewModel>()
+    val viewModel by viewModels<CourierProfileViewModel>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_personal_profile_new

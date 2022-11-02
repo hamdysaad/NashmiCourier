@@ -14,10 +14,8 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.extractDateFinal
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
-import org.koin.core.KoinComponent
-import org.koin.core.inject
 
-class IdentityDialog : KoinComponent {
+class IdentityDialog(private val profilePref: ProfilePref) {
     var dialog: Dialog? = null
     var context: Context? = null
     var ivCancel: ImageView? = null
@@ -27,11 +25,6 @@ class IdentityDialog : KoinComponent {
     var tvStatus: TextView? = null
     var ivStatus: ImageView? = null
     var ivProfileIdentity: ImageView? = null
-    val profilePref by inject<ProfilePref>()
-
-    init {
-
-    }
 
     fun showDialog(activity: Activity, isActive: Boolean) {
         dialog = Dialog(activity)

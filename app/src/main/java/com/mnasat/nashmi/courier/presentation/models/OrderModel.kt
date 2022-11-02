@@ -362,7 +362,7 @@ open class OrderModel(
         }
     }
 
-    open fun getOrderTitle(context: Context) = pickupGeoLocation
+    open fun getOrderTitle(context: Context) = pickupLocationDetails
 
     open fun needInvoice() = false
 
@@ -402,7 +402,7 @@ open class OrderModel(
 
     open fun clientShouldConfirmPickup() = !isDelivered && paymentType != PaymentType.Cash
 
-    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.orderCancellation
+    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.orderCancellation ?: false
 
     open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.complainFeature
 
@@ -547,7 +547,7 @@ open class OrderModel(
             OrderType.GROCERY -> mContext?.getText(R.string.nearest_supermarket).toString()
             OrderType.SERVE -> mContext?.getText(R.string.serve_you).toString()
             OrderType.PACKAGE -> mContext?.getText(R.string.send_package).toString()
-            OrderType.NORMAL -> mContext?.getText(R.string.anything).toString()
+            OrderType.NORMAL -> pickupLocationDetails
             else -> null
         }
     }

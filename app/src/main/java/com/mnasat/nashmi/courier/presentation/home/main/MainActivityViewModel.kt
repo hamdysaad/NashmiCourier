@@ -2,9 +2,11 @@ package com.mnasat.nashmi.courier.presentation.home.main
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data.identity.UserType
+import base.shgardi.basestructure.domain.usecaes.rate.GetLastUnratedOrderUseCase
 import base.shgardi.basestructure.domain.usecaes.socket.SocketConnectionUseCase
+import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainActivityRepo
 import com.mnasat.nashmi.courier.data.repositories.repositries.OrderProcessRepo
 import com.mnasat.nashmi.courier.domain.models.requests.RateBody
@@ -21,12 +23,13 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MainActivityViewModel @Inject constructor(
-        private val courierSignalRService: CourierSocket,
-        private val orderProcessRepo: OrderProcessRepo,
-        private val socketConnectionUseCase: SocketConnectionUseCase
+    private val courierSignalRService: CourierSocket,
+    private val orderProcessRepo: OrderProcessRepo,
+    private val socketConnectionUseCase: SocketConnectionUseCase,
+    private var mainActivityRepo: MainActivityRepo,
+    private val lastUnratedOrderUseCase: GetLastUnratedOrderUseCase
 ) : ViewModel() {
 
-    var mainActivityRepo = MainActivityRepo()
     var driverStateResponse = GetDriverOrderStatesResponse()
     var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse?>()
     var isDriverHasOrderLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
@@ -43,7 +46,7 @@ class MainActivityViewModel @Inject constructor(
 
     private fun reconnectSocket() {
         viewModelScope.launch {
-            socketConnectionUseCase.connect(Dispatchers.IO).collect{}
+            socketConnectionUseCase.connect(Dispatchers.IO).collect {}
         }
     }
 
@@ -69,9 +72,6 @@ class MainActivityViewModel @Inject constructor(
             })
         }
     }
-
-
-
 
 
     fun rateUser(rateBody: RateBody) {
@@ -112,5 +112,13 @@ class MainActivityViewModel @Inject constructor(
         courierSignalRService.stopSocket()
     }
 
+
+    fun checkLastUnratedOrder(onSuccess: (UnratedOrderModel) -> Unit) {
+        viewModelScope.launch {
+            lastUnratedOrderUseCase.invoke(UserType.DRIVER.typeId)?.let {
+                onSuccess.invoke(it)
+            }
+        }
+    }
 
 }

@@ -7,12 +7,15 @@ import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.Resources
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder.GetHistoryOrderDetailsUseCase
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class HistoryOrderDetailsViewModel(
+@HiltViewModel
+class HistoryOrderDetailsViewModel @Inject constructor(
     private val getHistoryOrderDetailsUseCase: GetHistoryOrderDetailsUseCase,
     private val wrapper: ResourcesWrapper
 ) : ViewModel() {
@@ -34,6 +37,7 @@ class HistoryOrderDetailsViewModel(
                             errorMessage = it.getErrorMessage(wrapper)
                         )
                     }
+                    else -> {}
                 }
             }
         }

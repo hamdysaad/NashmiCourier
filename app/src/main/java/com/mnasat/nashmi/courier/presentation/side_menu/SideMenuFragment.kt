@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -24,6 +25,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
+import com.mnasat.nashmi.courier.presentation.finance.loyalty.LoyaltyActivity
 import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
 import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
@@ -31,37 +33,35 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsP
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
+import com.mnasat.nashmi.courier.presentation.side_menu.listeners.SideMenuListeners
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import dagger.hilt.android.AndroidEntryPoint
-import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
+import javax.inject.Inject
 
 @AndroidEntryPoint
-class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
+class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), SideMenuListeners {
 
 
     private var isFinanceCollapsed: Boolean = true
     private var isSupportCollapsed: Boolean = true
 
-    //shgardi pouch flag
-    private var isPouchVisible: Boolean = true
-
     // courier data
-    private val profileViewModel by sharedViewModel<ProfileViewModel>()
-    val profilePref by inject<ProfilePref>()
+    private val profileViewModel by activityViewModels<ProfileViewModel>()
+
+    @Inject
+    lateinit var profilePref: ProfilePref
 
     //change lang
     private val settingViewModel: SettingViewModel by activityViewModels()
-    private val homeViewModel: HomeViewModel by sharedViewModel()
+    private val homeViewModel: HomeViewModel by activityViewModels()
 
     //premium shifts
-    private val premiumProgramVM: PremiumProgramVM by viewModel()
+    private val premiumProgramVM: PremiumProgramVM by viewModels()
 
     //citc
-    private val sideMenuViewModel by sharedViewModel<SideMenuViewModel>()
+    private val sideMenuViewModel by activityViewModels<SideMenuViewModel>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_side_menu
@@ -164,7 +164,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 toast(getString(R.string.no_internet))
                 return@setOnClickListener
             }
-            settingViewModel.changeServerLanguage(requireContext(), getAppLanguage())
+            settingViewModel.changeServerLanguage(requireContext(), getFlippedAppLanguage())
         }
     }
 
@@ -223,7 +223,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     }
 
     private fun initMenuItems() {
-
+        binding.event = this
         GeneralConfig.instance?.let { config ->
             with(binding.flFrag) {
 
@@ -418,6 +418,10 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
             ShgardiAnimationUtils.rotateDown(binding.flFrag.ivDownArrow2, 180f)
             isSupportCollapsed = false
         }
+    }
+
+    override fun openMyPoints() {
+        startActivity(Intent(requireActivity(), LoyaltyActivity::class.java))
     }
 
 

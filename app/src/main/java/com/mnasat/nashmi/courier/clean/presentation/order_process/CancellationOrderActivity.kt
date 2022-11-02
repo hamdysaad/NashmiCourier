@@ -7,32 +7,36 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityCancelOrderBinding
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.cancelorder.NewCancelOrderAdapter
-import com.mnasat.nashmi.courier.presentation.models.*
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_cancel_order.*
-import kotlinx.android.synthetic.main.activity_cancel_order.btn_cancel_dialog_reasons
-import kotlinx.android.synthetic.main.activity_cancel_order.rv_reasons_cancel_order
 import kotlinx.coroutines.flow.collectLatest
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBinding>() {
 
-    private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
+    private val orderProcessViewModel by viewModels<NewOrderProcessViewModel>()
     private var reasons: MutableList<OrderCancelReason> = mutableListOf()
     private lateinit var selectedReason: OrderCancelReason
     private lateinit var mAdapter: NewCancelOrderAdapter
     private lateinit var orderId: String
+
+    @Inject
+    lateinit var runningShiftSingle: RunningShiftSingle
 
 
     @RequiresApi(Build.VERSION_CODES.M)
@@ -78,6 +82,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
                 }
                 Status.ERROR -> {
                 }
+                else -> {}
             }
         }
 
@@ -98,7 +103,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
 
                     NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
                         MainActivity.sendRefreshCurrentOrdersBoradCast(this@CancellationOrderActivity)
-                        RunningShiftSingle.refreshActiveShifts()
+                        runningShiftSingle.refreshActiveShifts()
                         doToast(this@CancellationOrderActivity, getString(R.string.order_cancelled))
                         hideDialogLoading()
                         setResult(RESULT_OK)
@@ -115,6 +120,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
                             Toast.LENGTH_LONG
                         )
                     }
+                    else -> {}
                 }
             }
         }

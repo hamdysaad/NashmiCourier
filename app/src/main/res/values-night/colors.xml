@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="light_yellow">#1c1c1d</color>
+    <color name="white">#2c2c2d</color>
+    <color name="white_badges">@color/light_yellow</color>
+    <color name="colorCardView">@color/black_only</color>
+    <color name="manatee">@color/white_only</color>
+    <color name="light_yellow_op">@color/white</color>
+
+</resources>

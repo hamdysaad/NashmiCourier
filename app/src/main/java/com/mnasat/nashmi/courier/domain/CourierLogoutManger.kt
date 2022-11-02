@@ -5,7 +5,9 @@ import base.shgardi.basestructure.domain.BaseLogoutManger
 import base.shgardi.basestructure.domain.usecaes.authentication.LogoutUseCase
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class CourierLogoutManger @Inject constructor(logoutUseCase: LogoutUseCase) :
     BaseLogoutManger(logoutUseCase) {
 

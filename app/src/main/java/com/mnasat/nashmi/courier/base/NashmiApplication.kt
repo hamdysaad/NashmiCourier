@@ -8,7 +8,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.hilt.work.HiltWorkerFactory
 import androidx.lifecycle.Observer
+import androidx.work.Configuration
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
 import base.shgardi.basestructure.base.utiles.networkconnection.ConnectivityLiveData
@@ -25,11 +27,16 @@ import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetCon
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
 import dagger.hilt.android.HiltAndroidApp
+import javax.inject.Inject
 
 @HiltAndroidApp
-class NashmiApplication : LifecycleApp() {
+class NashmiApplication : LifecycleApp(), Configuration.Provider {
 
     private lateinit var connectivityLiveData: ConnectivityLiveData
+
+    @Inject
+    lateinit var workerFactory: HiltWorkerFactory
+
 
     companion object {
         var instance: NashmiApplication? = null
@@ -61,6 +68,11 @@ class NashmiApplication : LifecycleApp() {
         checkInternetConnection()
     }
 
+    override fun getWorkManagerConfiguration() =
+        Configuration.Builder()
+            .setWorkerFactory(workerFactory)
+            .build()
+
     private val internetConnObserver = Observer<NetworkState> {
         if (!it.isConnected) {
             startActivity(
@@ -78,7 +90,7 @@ class NashmiApplication : LifecycleApp() {
     private fun integrateWithInterCome() {
 
         //intercom
-        val INTERCOM_API_KEY = if (DebugEnvPrefs.getFlavorEnv() in listOf(
+        val INTERCOM_API_KEY = if (debugEnvPrefs.getFlavorEnv() in listOf(
                 FlavorType.DEV.value,
                 FlavorType.STAGING.value
             )
@@ -87,7 +99,7 @@ class NashmiApplication : LifecycleApp() {
         else
             "android_sdk-066efa2d3832fbf4d08632e44a508a4e77c1b534" // "android_sdk-55ad0466df81e8cc560accb9c2383e7f021a5b47" // production
 
-        val INTERCOM_APP_ID = if (DebugEnvPrefs.getFlavorEnv() in listOf(
+        val INTERCOM_APP_ID = if (debugEnvPrefs.getFlavorEnv() in listOf(
                 FlavorType.DEV.value,
                 FlavorType.STAGING.value
             )

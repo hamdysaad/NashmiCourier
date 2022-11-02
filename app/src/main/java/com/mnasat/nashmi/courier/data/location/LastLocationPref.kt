@@ -3,8 +3,13 @@ package com.mnasat.nashmi.courier.data.location
 import android.content.Context
 import base.shgardi.basestructure.base.BasePreferenceStorage
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class LastLocationPref(context: Context) : BasePreferenceStorage(context) {
+@Singleton
+class LastLocationPref @Inject constructor(@ApplicationContext context: Context) :
+    BasePreferenceStorage(context) {
 
 
     private val lastLocationLat: String = "last_location_lat"
@@ -12,15 +17,15 @@ class LastLocationPref(context: Context) : BasePreferenceStorage(context) {
 
     fun saveLastLocation(shgardiLatLng: ShgardiLatLng?) {
         shgardiLatLng ?: return
-        putString(lastLocationLat , shgardiLatLng.latitude.toString())
-        putString(lastLocationLng , shgardiLatLng.longitude.toString())
+        putString(lastLocationLat, shgardiLatLng.latitude.toString())
+        putString(lastLocationLng, shgardiLatLng.longitude.toString())
     }
 
-    fun getLastLocation() : ShgardiLatLng?{
-        val lat =  getString(lastLocationLat , null)?.toDouble()
-        val lng =  getString(lastLocationLng , null)?.toDouble()
+    fun getLastLocation(): ShgardiLatLng? {
+        val lat = getString(lastLocationLat, null)?.toDouble()
+        val lng = getString(lastLocationLng, null)?.toDouble()
         lat ?: return null
-        lng ?: return  null
-        return ShgardiLatLng(lat , lng)
+        lng ?: return null
+        return ShgardiLatLng(lat, lng)
     }
 }

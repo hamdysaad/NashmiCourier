@@ -41,23 +41,23 @@ import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.android.parcel.Parcelize
-import org.koin.core.KoinComponent
-import org.koin.core.inject
 import timber.log.Timber
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class MyCustomNotificationHandler() : KoinComponent {
+@Singleton
+class MyCustomNotificationHandler @Inject constructor(
+    private val profilePref: ProfilePref,
+    private val auth: ShgardiAuthenticate,
+    private val courierSignalRService: CourierSocket,
+    private val logoutUtils: CourierLogoutManger,
+    private  val updateDriverLocationSingle: UpdateDriverLocationSingle,
+    private val appLifeCycleEvents: EventLiveDataSingle,
+    private val runningShiftSingle: RunningShiftSingle
+) {
 
-    private var withSound: Boolean = false
-    internal var mNotificationId = 0
+    private var mNotificationId = 0
     private var notificationBuilder: NotificationCompat.Builder? = null
-    private val TAG = "FCM Service"
-    private val profilePref by inject<ProfilePref>()
-    private val auth by inject<ShgardiAuthenticate>()
-    private val courierSignalRService: CourierSocket by inject()
-    private val logoutUtils by inject<CourierLogoutManger>()
-    private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
-
-    private val appLifeCycleEvents by inject<EventLiveDataSingle>()
 
 
     fun handleNotification(
@@ -80,14 +80,15 @@ class MyCustomNotificationHandler() : KoinComponent {
                 isHasNotification = remoteMessage.isHasNotification,
                 body = remoteMessage.body,
                 title = remoteMessage.title,
-                sound = remoteMessage.sound
+                sound = remoteMessage.sound,
+                image = remoteMessage.image
             )
         )
 
         //premium shift
         if (remoteMessage.data["notificationType"] == NotificationType.PREMIUM_SHIFT) {
             ApproveShiftNotification(context, remoteMessage).sendNotification()
-            RunningShiftSingle.loadActiveShifts()
+            runningShiftSingle.loadActiveShifts()
             return
         }
 
@@ -106,7 +107,8 @@ class MyCustomNotificationHandler() : KoinComponent {
                         sound = sound,
                         body = body,
                         data = remoteMessage.data,
-                        isHasNotification = true
+                        isHasNotification = true,
+                        image = remoteMessage.image
                     )
                 }
 
@@ -136,7 +138,8 @@ class MyCustomNotificationHandler() : KoinComponent {
                         sound = sound,
                         body = body,
                         data = remoteMessage.data,
-                        isHasNotification = true
+                        isHasNotification = true,
+                        image = remoteMessage.image
                     )
                 }
 
@@ -383,7 +386,8 @@ class MyCustomNotificationHandler() : KoinComponent {
                     body = message,
                     title = title,
                     isHasNotification = true,
-                    sound = null
+                    sound = null,
+                    image = remoteMessage.image
                 ),
                 withSoundB = true
             )

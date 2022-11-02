@@ -7,8 +7,9 @@ import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.AbstractPagingSource
 import com.mnasat.nashmi.courier.domain.models.responses.GetUserReviewsResponse
 import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
 
-class GetUserReviewsUseCase(private val apiServices: ApiServices) {
+class GetUserReviewsUseCase  @Inject constructor(private val apiServices: ApiServices) {
 
     fun getAllReviews(userId: String): Flow<PagingData<GetUserReviewsResponse.ReviewItemEntity>> {
         return Pager(

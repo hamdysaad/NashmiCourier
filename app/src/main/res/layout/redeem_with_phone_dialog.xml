@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:base="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="countryUiState"
+            type="base.shgardi.basestructure.presentation.authentication.verifyaccount.CountryUiState" />
+
+        <variable
+            name="dialogUiState"
+            type="com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs.ui_state.PhoneDialogUiState" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@color/white_smoke">
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/top_cornered_white"
+            android:gravity="center"
+            android:minHeight="70dp"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:text="@string/cash_back"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:drawableTint="@color/black"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="10dp"
+            android:src="@drawable/ic_close"
+            android:tint="@color/black"
+            app:layout_constraintBottom_toBottomOf="@+id/header"
+            app:layout_constraintStart_toStartOf="@+id/header"
+            app:layout_constraintTop_toTopOf="@+id/header" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:layout_marginEnd="@dimen/_12sdp"
+            android:text="@string/get_cashback"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/header" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/descrption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/enter_benfit"
+            app:layout_constraintEnd_toEndOf="@id/title"
+            app:layout_constraintStart_toStartOf="@id/title"
+            app:layout_constraintTop_toBottomOf="@id/title" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/phone_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:text="@string/phone_number"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="@id/descrption"
+            app:layout_constraintStart_toStartOf="@id/descrption"
+            app:layout_constraintTop_toBottomOf="@id/descrption" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvCountryCodeNumber"
+            style="@style/login_phone_code_style"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:text="@{countryUiState.countryCode}"
+            app:layout_constraintBottom_toBottomOf="@id/input_phone"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/input_phone"
+            base:drawableStart='@{countryUiState.countryIcon}' />
+
+        <View
+            android:id="@+id/v_1"
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:background="@color/gray"
+            android:layout_marginStart="@dimen/_4sdp"
+            app:layout_constraintBottom_toBottomOf="@id/input_phone"
+            app:layout_constraintLeft_toRightOf="@id/tvCountryCodeNumber"
+            app:layout_constraintTop_toTopOf="@id/input_phone" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/input_phone"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:layoutDirection="ltr"
+            app:boxStrokeColor="@color/input_stroke_color_transparent"
+            app:error="@{dialogUiState.phoneNumberFormat}"
+            app:errorEnabled="@{dialogUiState.phoneNumberFormat==null?false:true}"
+            app:helperTextTextColor="@color/black"
+            app:hintEnabled="false"
+            app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"
+            app:layout_constraintEnd_toEndOf="@+id/phone_title"
+            app:layout_constraintStart_toEndOf="@+id/v_1"
+            app:layout_constraintTop_toBottomOf="@+id/phone_title">
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/edit_phone_number"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:digits="0123456789"
+                android:hint="@string/phone_number"
+                android:inputType="phone"
+                android:maxLength="@{countryUiState.maxPhoneNumberLength}"
+                android:onTextChanged="@{dialogUiState.onTextNumberChanged}" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/confirm"
+            style="@style/MaterialButtonDisabledStateDonate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_marginEnd="@dimen/_16sdp"
+            android:layout_marginBottom="@dimen/_30sdp"
+            android:enabled="@{dialogUiState.enabledSubmit}"
+            android:padding="@dimen/_8sdp"
+            android:text="@string/send"
+            android:textAllCaps="false"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/color_states_submit_donate"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/input_phone" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

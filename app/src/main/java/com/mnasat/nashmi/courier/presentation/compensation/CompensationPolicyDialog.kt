@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.compensation
 
-import android.app.Activity
 import android.app.Dialog
+import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.Gravity
@@ -14,31 +14,30 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.compensation.addCompensation.AddCompensationViewModel
 import com.mnasat.nashmi.courier.presentation.models.Policy
 import kotlinx.android.synthetic.main.dialog_compensation_policy.*
-import java.util.ArrayList
 
 class CompensationPolicyDialog {
 
 
-    var mContext: Activity? = null
+    var mContext: Context? = null
     var dialog: Dialog? = null
     var ownerFragment: Fragment? = null
     private var layoutManager: LinearLayoutManager? = null
     private var adapter: CompensationPolicyAdapter? = null
     private var policies = ArrayList<Policy>()
 
-    fun showDialog(fragment: Fragment, activity: Activity) {
-        dialog = Dialog(activity)
+    fun showDialog(fragment: Fragment, model: AddCompensationViewModel) {
+        dialog = Dialog(fragment.requireContext())
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(true)
         dialog?.setContentView(R.layout.dialog_compensation_policy)
-        mContext = activity
+        mContext = fragment.requireContext()
         ownerFragment = fragment
 
 
         val window = dialog?.window
         window?.setLayout(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
         )
         window?.setGravity(Gravity.CENTER)
         window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
@@ -51,12 +50,11 @@ class CompensationPolicyDialog {
 
         initAdapter()
 
-        getPolicies()
+        getPolicies(model)
 
     }
 
-    private fun getPolicies() {
-        val model = AddCompensationViewModel()
+    private fun getPolicies(model: AddCompensationViewModel) {
         model.getCompensationPolicies()
         model.policiesLiveData.observe(ownerFragment!!.viewLifecycleOwner, Observer {
             policies.addAll(it!!)

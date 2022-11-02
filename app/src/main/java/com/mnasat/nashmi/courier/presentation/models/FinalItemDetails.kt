@@ -69,14 +69,9 @@ data class CustomOrderItemHandler(
     fun getItemPrice(context: Context) =
         totalPrice.toString().plus(" ").plus(context.getString(R.string.currency_unit))
 
-    fun getProductName() =
-        try {
-            itemName?.trim()?.let { it.substring(0, it.lastIndexOf(" ")) }
-        } catch (e: Exception) {
-            itemName
-        }
+    fun getProductName() = itemName
 
-    fun getSkuName() = itemName?.trim()?.let { it.substring(it.lastIndexOf(" ") + 1) }
+    fun getSkuName() = sandSize
 
 
 }

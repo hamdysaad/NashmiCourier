@@ -24,10 +24,7 @@ import kotlinx.android.synthetic.main.fragment_settings.view.*
 import kotlinx.android.synthetic.main.item_queue_order.view.*
 import kotlinx.android.synthetic.main.item_queue_order.view.order_payment_info_container
 import kotlinx.android.synthetic.main.item_queue_order.view.tvOrderType
-import kotlinx.android.synthetic.main.item_running_oder.view.*
-import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.new_order_payment_info.view.*
-import kotlinx.android.synthetic.main.order_payment_info.view.*
 
 class OrderPanelAdapter(
     val mContext: Context,

@@ -34,6 +34,9 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="com.huawei.permission.SECURITY_DIAGNOSE" />
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+
     <uses-feature
         android:name="android.hardware.camera"
         android:required="true" />
@@ -116,7 +119,6 @@
         <activity
             android:name=".presentation.generalwebview.PouchActivity"
             android:exported="true" />
-        <activity android:name=".presentation.invoiceorder.OrderDetailsActivity" />
         <activity
             android:name=".presentation.customerProfile.CustomerProfileActivity"
             android:exported="true" />
@@ -316,6 +318,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <activity
+            android:name=".presentation.finance.loyalty.LoyaltyActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"/>
+
     </application>
 
 </manifest>

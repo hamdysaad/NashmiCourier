@@ -6,7 +6,9 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class AddToHitMapUseCase @Inject constructor(socket: CourierSocket) : BaseSocketMethods<Map<String?, ShgardiLatLng>?, CourierSocket>(socket) {
 
     override fun parseJsonToModel(it: Any?): Map<String?, ShgardiLatLng>?? {

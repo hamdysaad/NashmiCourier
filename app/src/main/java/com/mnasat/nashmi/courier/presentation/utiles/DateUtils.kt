@@ -481,4 +481,20 @@ object DateUtils {
     fun getCurrentTimeAsInt(): Int {
         return getCurrentTime24().replace(":", "").toIntOrNull() ?: 0
     }
+    fun extractDateWithLang(currentDate: String): String {
+        var date = currentDate
+        val pattern =
+            if (Locale.getDefault().language == "ar" || Locale.getDefault().language == ARABIC_SAUDIA) "yyyy/MM/dd" else "dd/MM/yyyy"
+        try {
+            var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
+            val newDate = spf.parse(date)
+            spf = SimpleDateFormat(pattern, Locale.getDefault())
+            date = spf.format(newDate)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return date
+
+    }
+
 }

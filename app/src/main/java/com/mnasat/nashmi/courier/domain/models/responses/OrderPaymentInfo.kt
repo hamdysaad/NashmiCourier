@@ -72,7 +72,10 @@ class OrderPaymentInfo(
     fun getToStoreValue(context: Context): String {
         return if (orderType == OrderType.FOOD.type) {
             if (paymentMethod == PaymentType.Cash)
-                cashToStore.toString()
+                if (cashToStore == 0f)
+                    context.getString(R.string.nothing)
+                else
+                    cashToStore.toString()
             else
                 context.getString(R.string.nothing)
         } else ""

@@ -16,8 +16,9 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import javax.inject.Inject
 
-class GetWalletTransactionsUseCase(
+class GetWalletTransactionsUseCase  @Inject constructor(
     private val repository: WalletRepository
 ) {
 

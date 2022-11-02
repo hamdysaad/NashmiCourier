@@ -1,35 +1,35 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
 import android.content.Context
+import androidx.hilt.work.HiltWorker
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
-import com.google.gson.Gson
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.koin.core.KoinComponent
-import org.koin.core.inject
-import java.lang.Exception
 import java.util.concurrent.TimeUnit
 
 
-class ShiftStartWorker(
-    val context: Context,
-    workerParams: WorkerParameters,
-) : Worker(context, workerParams), KoinComponent {
+@HiltWorker
+class ShiftStartWorker @AssistedInject constructor(
+    @Assisted private val context: Context,
+    private val runningShiftSingle: RunningShiftSingle,
+    @Assisted workerParams: WorkerParameters,
+) : Worker(context, workerParams) {
 
     override fun doWork(): Result {
         AssigningLog.str("doWork()")
         CoroutineScope(Dispatchers.IO).launch {
-            RunningShiftSingle.refreshActiveShifts()
+            runningShiftSingle.refreshActiveShifts()
             delay(3000)
-            RunningShiftSingle.runningShiftLD.value?.let {
+            runningShiftSingle.runningShiftLD.value?.let {
                 ShiftStartNotification.withShift(it).push()
             }
         }

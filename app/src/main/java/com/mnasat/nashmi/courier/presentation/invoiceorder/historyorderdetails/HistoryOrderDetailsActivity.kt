@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import base.shgardi.basestructure.app_base.AppBaseActivity
@@ -13,14 +14,14 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityHistoryOrderDetailsBinding
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
-
+@AndroidEntryPoint
 class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsBinding>() {
 
-    private val viewModel: HistoryOrderDetailsViewModel by viewModel()
+    private val viewModel: HistoryOrderDetailsViewModel by viewModels()
     private val productsAdapter = ProductsAdapter()
 
     override val layoutRes: Int

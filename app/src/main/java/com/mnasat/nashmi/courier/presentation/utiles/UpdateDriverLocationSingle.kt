@@ -17,16 +17,21 @@ import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.*
 import timber.log.Timber
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlin.math.absoluteValue
 
-
-class UpdateDriverLocationSingle(
+@Singleton
+class UpdateDriverLocationSingle @Inject constructor(
     private val socketService: SocketService,
-    private val auth: ShgardiAuthenticate,
+    val auth: ShgardiAuthenticate,
     private val lastLocationPref: LastLocationPref,
-    context: Context
+    private val outOfZoneNotification: OutOfZoneNotification,
+    private val runningShiftSingle: RunningShiftSingle,
+    @ApplicationContext context: Context
 ) : BasePreferenceStorage(context) {
 
     private var refreshLocationJop: Job? = null
@@ -137,7 +142,7 @@ class UpdateDriverLocationSingle(
     }
 
     private fun observerRunningShift() {
-        RunningShiftSingle.runningShiftLD.observeForever {
+        runningShiftSingle.runningShiftLD.observeForever {
             requestParam.isInGuaranteeShift = it != null
             requestParam.zoneId = it?.zoneId
         }
@@ -171,13 +176,13 @@ class UpdateDriverLocationSingle(
             requestParam.orderId = getOrderId()
             location ?: return@launch
             requestParam.location = LocationLatLng(location.latitude, location.longitude)
-            RunningShiftSingle.polygonLD.value?.let { polygon ->
+            runningShiftSingle.polygonLD.value?.let { polygon ->
                 location.toShgardiLatLng().let { currentLocation ->
                     requestParam.isInBoundingGeofencing = PolygonFactory.getPolygonInstance(context)
                         .containsLocation(currentLocation, polygon.getPoints(), false)
                 }
             }
-            OutOfZoneNotification.check(requestParam)
+            outOfZoneNotification.check(requestParam)
             socketService.invoke(UPDATE_DRIVER_LOCATION, requestParam)
             callback?.invoke(location)
             lastLocation = location
@@ -196,7 +201,7 @@ class UpdateDriverLocationSingle(
     }
 
     private fun calculateTheDiff(range: Int, location: Location): Boolean {
-        val distance = location.distanceTo(lastLocation).absoluteValue
+        val distance = location.distanceTo(lastLocation!!).absoluteValue
         Timber.e("distance : $distance")
         val b = distance < range
         Timber.e("calculateTheDiff , b : $b")

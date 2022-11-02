@@ -7,6 +7,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.fragment.findNavController
@@ -26,15 +27,15 @@ import com.mnasat.nashmi.courier.presentation.utiles.SELECT_BANK_ACCOUNT_WITH_DR
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
 import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
-
+@AndroidEntryPoint
 class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>(),
     SelectBankAccountListeners {
 
     private lateinit var bankAccountsAdapter: BankingAccountsPagedAdapter
-    private val bankAccountViewModel by viewModel<BankAccountViewModel>()
+    private val bankAccountViewModel by viewModels<BankAccountViewModel>()
     private lateinit var primaryBankItem: BankAccountModel
 
     private fun observeGetBankAccounts() {
@@ -108,6 +109,7 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
                     }
 
                     Status.LOADING -> showDialogLoading()
+                    else -> {}
                 }
             }
         }
@@ -142,7 +144,9 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
         if (this::primaryBankItem.isInitialized && primaryBankItem.isPrimary) {
             (activity as WalletActivity)
                 .navController.navigate(
-                    SelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(primaryBankItem)
+                    SelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(
+                        primaryBankItem
+                    )
                 )
         }
     }

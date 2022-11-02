@@ -7,7 +7,6 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
@@ -20,11 +19,17 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgram
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import java.util.*
 import java.util.concurrent.TimeUnit
+import javax.inject.Inject
 
-class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
+@HiltViewModel
+class PremiumProgramVM @Inject constructor(
+    val repo: PremiumProgramRepo,
+    private val runningShiftSingle: RunningShiftSingle
+    ) : ViewModel() {
 
     val guaranteesConfigs = MutableLiveData<List<String>>()
     val errorMsgLD = MutableLiveData<DataLayerError?>()
@@ -170,7 +175,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
             when (res.status) {
                 Status.SUCCESS -> {
                     res.data?.response?.let {
-                        RunningShiftSingle.polygonLD.postValue(it.firstOrNull()?.polygon)
+                        runningShiftSingle.polygonLD.postValue(it.firstOrNull()?.polygon)
                     }
                 }
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
@@ -195,7 +200,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                         premiumProgressVisible.value = true
                         res.data?.response?.let {
                             callback.invoke(it.toPremiumProgressUiState())
-                            RunningShiftSingle.runningShiftLD.postValue(it)
+                            runningShiftSingle.runningShiftLD.postValue(it)
                         }
                     } else {
                         premiumProgressVisible.value = false
@@ -307,7 +312,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
                 if (hms == "00:00:00") {
                     cancel()
-                    RunningShiftSingle.refreshActiveShifts()
+                    runningShiftSingle.refreshActiveShifts()
                     isFirstShowTimer.value = true
                     println("PremiumTimer Time up")
 

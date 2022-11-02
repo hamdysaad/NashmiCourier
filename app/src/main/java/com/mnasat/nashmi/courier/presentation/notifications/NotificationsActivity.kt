@@ -6,7 +6,9 @@ import androidx.activity.result.ActivityResultLauncher
 import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.data_layer.NotificationType
 import base.shgardi.basestructure.presentation.notifications.AbstractNotificationsActivity
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class NotificationsActivity: AbstractNotificationsActivity() {
 
     override val userType: Int

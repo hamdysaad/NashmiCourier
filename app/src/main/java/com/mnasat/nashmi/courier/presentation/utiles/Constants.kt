@@ -15,6 +15,7 @@ const val ARABIC_SAUDIA = "ar-SA"
 var orderingURL = App.appInstance?.getBaseUrl()?.plus("ordering/")
 var identityURL = App.appInstance?.getBaseUrl()?.plus("identity/")
 var complaintURL = App.appInstance?.getBaseUrl()?.plus("complaint/")
+var LoyaltyURL = App.appInstance?.getImageBaseUrl()?.plus("loyalty/")
 
 //Backend Constants
 const val USER_TYPE: String = "Driver"
@@ -101,3 +102,5 @@ const val EXTRA_FEES = 3
 const val ORDER_PACKAGE = 2
 const val BANK_ACCOUNTS = 1
 const val SELECT_BANK_ACCOUNT_WITH_DRAW = 2
+const val REDEEM_DIALOG_CASHBACK: Int = 0
+const val REDEEM_DIALOG_WALLET: Int = 1

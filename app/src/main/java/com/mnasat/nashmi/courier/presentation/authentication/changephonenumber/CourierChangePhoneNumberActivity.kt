@@ -4,7 +4,9 @@ import android.content.Context
 import android.content.Intent
 import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.presentation.authentication.changephonenumber.ChangePhoneNumberActivity
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class CourierChangePhoneNumberActivity : ChangePhoneNumberActivity() {
 
     override fun getUserType(): Int =  UserType.DRIVER.typeId

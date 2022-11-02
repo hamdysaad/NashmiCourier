@@ -17,12 +17,15 @@ import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 import kotlin.collections.set
 
-class RunningOrderViewModel(
+@HiltViewModel
+class RunningOrderViewModel @Inject constructor(
     val courierSignalRService: CourierSocket,
     val repo: MainFragmentRepo,
     private val unreadMessageUsecase: GetUnreadMessagesUseCase,

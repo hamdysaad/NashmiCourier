@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.wallet
 
 import android.os.Bundle
 import android.util.Log
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
@@ -20,35 +21,33 @@ import com.mnasat.nashmi.courier.presentation.dialog.ClaimResponseDialog
 import com.mnasat.nashmi.courier.presentation.dialog.NewStcConfirmationDialog
 import com.mnasat.nashmi.courier.presentation.models.ClaimType
 import com.mnasat.nashmi.courier.presentation.models.CommisionModel
-import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
     var stc: ClaimResponse? = null
 
-    val model by viewModel<CourierWalletViewModel>()
+    val model by viewModels<CourierWalletViewModel>()
 
     private val commisionViewModel by viewModels<ComisionViewModel>()
 
     private val claimResponseDialog = ClaimResponseDialog()
-    private val walletViewModel by viewModel<CourierWalletViewModel>()
+    private val walletViewModel by viewModels<CourierWalletViewModel>()
     lateinit var request: UserClaimRequest
     var showDialog = false
     var phoneNumber = ""
 
-    val sharedViewModel by viewModel<SharedViewModel>()
-
-    val profilePref by inject<ProfilePref>()
-    val walletVM by sharedViewModel<WalletVM>()
+    @Inject
+    lateinit var profilePref: ProfilePref
+    val walletVM by activityViewModels<WalletVM>()
 
 
     var commisionModel: CommisionModel? = null
@@ -263,7 +262,8 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
             if ((etAmountStc.text?.toString()?.toDoubleOrNull()
                     ?: 0.0) !in commisionModel?.minTransaction!!..commisionModel?.maxTransaction!!
             ) {
-                doToast(requireContext(),
+                doToast(
+                    requireContext(),
                     String.format(
                         getString(R.string.max_transaction_value),
                         commisionModel?.minTransaction?.toString().orEmpty(),

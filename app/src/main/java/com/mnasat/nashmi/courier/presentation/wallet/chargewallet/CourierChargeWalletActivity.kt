@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.viewModels
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.doToast
 import base.shgardi.basestructure.wallet.charge_wallet.AbstractChargeWalletActivity
@@ -13,17 +14,18 @@ import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.WalletConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.wallet.CourierWalletViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
 
     override val schema: String
         get() = getString(R.string.courierSchemaCallback)
 
-    private val walletViewModel by viewModel<CourierWalletViewModel>()
+    private val walletViewModel by viewModels<CourierWalletViewModel>()
 
     override fun onSubmitClick() {
-        walletViewModel.getWalletConfigurations().observe(this, {
+        walletViewModel.getWalletConfigurations().observe(this) {
             when (it.status) {
                 Status.SUCCESS -> {
                     hideDialogLoading()
@@ -38,7 +40,7 @@ class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
 
 
             }
-        })
+        }
     }
 
     private fun handleUserChargeValue(walletRang: WalletConfigurationResponse?) {
@@ -65,6 +67,7 @@ class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
         fun startChargeWallet(context: Context?) {
             context?.startActivity(Intent(context, CourierChargeWalletActivity::class.java))
         }
+
         fun startActivityForResult(
             context: Context?,
             startForResult: ActivityResultLauncher<Intent>?

@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.wallet
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.NavHostFragment
 import base.shgardi.basestructure.data.identity.UserType
@@ -12,16 +13,17 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
 import com.mnasat.nashmi.courier.presentation.dialog.AvailableServicesDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class WalletActivity : AbstractWalletActivity() {
 
     private var availableServicesDialog: AvailableServicesDialog? = null
     private var ncb: ClaimResponse? = null
     private var stc: ClaimResponse? = null
     private var numberOfOrders = 0
-    private val runningOrderViewModel: RunningOrderViewModel by viewModel()
-    private val courierWalletViewModel by viewModel<CourierWalletViewModel>()
+    private val runningOrderViewModel: RunningOrderViewModel by viewModels()
+    private val courierWalletViewModel by viewModels<CourierWalletViewModel>()
     override val layoutRes: Int
         get() = R.layout.activity_courier_wallet
 
@@ -52,7 +54,6 @@ class WalletActivity : AbstractWalletActivity() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.wallet_host_container) as NavHostFragment
         navController = navHostFragment.navController
-        getRunningOrders()
         observeRunningOrders()
     }
 
@@ -61,7 +62,6 @@ class WalletActivity : AbstractWalletActivity() {
 
 
     private fun showBottomDialogWithdraw() {
-
         availableServicesDialog = AvailableServicesDialog(this)
         if (availableServicesDialog?.dialog?.isShowing == true) return
 
@@ -103,7 +103,9 @@ class WalletActivity : AbstractWalletActivity() {
             when (it.status) {
                 Status.SUCCESS -> {
                     numberOfOrders = it?.data?.size ?: 0
+                    popWithDrawPage()
                 }
+                else -> {}
             }
         }
 
@@ -111,6 +113,22 @@ class WalletActivity : AbstractWalletActivity() {
             hideDialogLoading()
             com.mnasat.nashmi.courier.presentation.utiles.doToast(this, it)
         }
+    }
+
+    private fun popWithDrawPage() {
+        if ((navController.currentDestination?.id == R.id.stcFragment
+                    || navController.currentDestination?.id == R.id.confirmTransactionFragment
+                    || navController.currentDestination?.id == R.id.selectedAccountFragment)
+            && numberOfOrders > 0
+        ) {
+            navController.popBackStack(R.id.courierWalletFragment, false)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        getRunningOrders()
+
     }
 
 

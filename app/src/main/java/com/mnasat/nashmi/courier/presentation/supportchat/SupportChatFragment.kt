@@ -18,6 +18,7 @@ import androidx.activity.addCallback
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.RecyclerView
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.image_url.imageComplaintUrl
 import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.daimajia.androidanimations.library.Techniques
@@ -45,6 +46,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.permissionToRe
 import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.player
 import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.recorder
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.fragment_support_chat.*
 import kotlinx.android.synthetic.main.fragment_support_chat.btnChatActions
@@ -54,21 +56,22 @@ import kotlinx.android.synthetic.main.layout_chat_record_voice_note.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.io.File
 import java.util.*
+import javax.inject.Inject
 import kotlin.coroutines.CoroutineContext
 
-
+@AndroidEntryPoint
 class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatImageClickListener {
 
-
+    @Inject
+    lateinit var profilePref: ProfilePref
     private lateinit var sessionInfo: ChatSessionsResponse
     private lateinit var recyclerView: RecyclerView
     private var mAdapter: MessageAdapter? = null
     private lateinit var mMessages: MutableList<Message>
     val model by viewModels<SupportChatFragmentViewModel>()
-    val socketViewModel: SupportSocketViewModel by viewModel()
+    val socketViewModel: SupportSocketViewModel by viewModels()
     lateinit var dialog: com.google.android.material.bottomsheet.BottomSheetDialog
     lateinit var rootView: View
     private lateinit var mJob: Job
@@ -98,7 +101,12 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         rootView = inflater.inflate(R.layout.fragment_support_chat, container, false)
         recyclerView = rootView.findViewById(R.id.recyclerSupportChat) as RecyclerView
         recyclerView.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
-        mAdapter = MessageAdapter(this, requireContext(), mMessages)
+        mAdapter = MessageAdapter(
+            this,
+            requireContext(),
+            mMessages,
+            profilePref.getUserInfo().profilePictureUrl
+        )
         recyclerView.adapter = mAdapter
 
         return rootView
