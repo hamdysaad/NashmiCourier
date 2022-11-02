@@ -143,7 +143,8 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     private fun observerRunningShift() {
         runningShiftSingle.runningShiftLD.observeForever {
-            requestParam.isInGuaranteeShift = it != null
+            val hasRunningShift = if (it != null) true else null
+            requestParam.isInGuaranteeShift = hasRunningShift
             requestParam.zoneId = it?.zoneId
         }
     }
@@ -219,6 +220,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     fun setIsDedicated(isDedicatedCourier: Boolean) {
-        requestParam.isDedicatedCourier = isDedicatedCourier
+        if (isDedicatedCourier)
+            requestParam.isDedicatedCourier = true
     }
 }
