@@ -81,7 +81,7 @@ class MyCustomNotificationHandler @Inject constructor(
                 body = remoteMessage.body,
                 title = remoteMessage.title,
                 sound = remoteMessage.sound,
-                image = null
+                image = remoteMessage.image
             )
         )
 
@@ -108,7 +108,7 @@ class MyCustomNotificationHandler @Inject constructor(
                         body = body,
                         data = remoteMessage.data,
                         isHasNotification = true,
-                        image = null
+                        image = remoteMessage.image
                     )
                 }
 
@@ -139,7 +139,8 @@ class MyCustomNotificationHandler @Inject constructor(
                         body = body,
                         data = remoteMessage.data,
                         isHasNotification = true,
-                        image = null  )
+                        image = remoteMessage.image
+                    )
                 }
 
                 (context as? NashmiApplication)?.isApplicationActive ?: return
@@ -386,7 +387,7 @@ class MyCustomNotificationHandler @Inject constructor(
                     title = title,
                     isHasNotification = true,
                     sound = null,
-                    image = null
+                    image = remoteMessage.image
                 ),
                 withSoundB = true
             )

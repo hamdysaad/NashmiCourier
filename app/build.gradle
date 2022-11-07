@@ -13,21 +13,13 @@ def QA = 0
 
 
 android {
-//    signingConfigs {
-//        debug {
-//            storeFile file('/home/t-e-s/shgardi.jks')
-//            storePassword 'shgardi'
-//            keyAlias 'shgardi'
-//            keyPassword 'shgardi'
-//        }
-//    }
     compileSdkVersion 33
     defaultConfig {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 33
-        versionCode 66
-        versionName "174"
+        versionCode 55
+        versionName "176"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resConfigs 'en', 'ar'
@@ -119,19 +111,19 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    def base_version = '75.199'
+    def base_version = '75.209.test'
     def base = "com.github.Shgardi.ShgardiBase"
     def base_debug = base + ":debug"
     def base_release = base + ":release"
     /*For Debug*/
-//    devDebugImplementation base_debug + ":$base_version"
-//    devReleaseImplementation base_debug + ":$base_version"
-//    prodDebugImplementation base_debug + ":$base_version"
-//    stageDebugImplementation base_debug + ":$base_version"
-//    stageReleaseImplementation base_debug + ":$base_version"
-//    /*For Deploy*/
-//    prodReleaseImplementation base_release + ":$base_version"
-    devDebugImplementation project(path: ':BaseStructure')
+    devDebugImplementation base_debug + ":$base_version"
+    devReleaseImplementation base_debug + ":$base_version"
+    prodDebugImplementation base_debug + ":$base_version"
+    stageDebugImplementation base_debug + ":$base_version"
+    stageReleaseImplementation base_debug + ":$base_version"
+    /*For Deploy*/
+    prodReleaseImplementation base_release + ":$base_version"
+//    devDebugImplementation project(path: ':BaseStructure')
 
     implementation 'androidx.appcompat:appcompat:1.5.1'
     implementation 'com.google.android.material:material:1.6.1'
@@ -309,7 +301,8 @@ dependencies {
     implementation "io.grpc:grpc-okhttp:1.44.1"
 
     //intercom
-    implementation 'io.intercom.android:intercom-sdk-base:10.6.0'
+    def intercom_version = "14.0.0"
+    implementation "io.intercom.android:intercom-sdk-base:$intercom_version"
 
     //viewpager2
     implementation "com.google.android.material:material:1.8.0-alpha01"

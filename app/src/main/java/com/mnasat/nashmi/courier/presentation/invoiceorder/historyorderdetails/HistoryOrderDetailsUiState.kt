@@ -2,17 +2,18 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
 
 import android.content.Context
 import android.view.View
+import androidx.annotation.Keep
 import androidx.annotation.StringRes
 import base.shgardi.basestructure.presentation.rate.OrderType
 import com.mnasat.nashmi.courier.R
-
+@Keep
 data class HistoryOrderDetailsUiState(
     val order: OrderUiState? = null,
     val isLoading: Boolean = false,
     val isError: Boolean = false,
     val errorMessage: String? = null
 )
-
+@Keep
 data class OrderUiState(
     val orderId: String,
     val orderNumber: String = "0",
@@ -31,7 +32,7 @@ data class OrderUiState(
     val viewInvoiceVisibility =
         if (orderType == OrderType.Type.FOOD || invoice.invoiceImage == null) View.GONE else View.VISIBLE
 }
-
+@Keep
 data class StoreUiState(
     val name: String? = "",
     @StringRes val nameRes: Int? = null,
@@ -45,7 +46,7 @@ data class StoreUiState(
     val rateVisibility
         get() = if (isRealStore) View.VISIBLE else View.GONE
 }
-
+@Keep
 data class UserUiState(
     val id: String = "",
     val name: String? = "",
@@ -57,7 +58,7 @@ data class UserUiState(
     val canRateUserVisibility
         get() = if (isRated) View.INVISIBLE else View.VISIBLE
 }
-
+@Keep
 data class InvoiceUiState(
     val invoiceImage: String? = null,
     val cashFromCustomerUi: Float = 0f,
@@ -102,12 +103,12 @@ data class InvoiceUiState(
         get() = if (tips > 0) View.VISIBLE else View.GONE
 
 }
-
+@Keep
 data class AddressUiState(
     val from: String = "",
     val to: String = ""
 )
-
+@Keep
 data class ProductUiState(
     val id: Long,
     val image: String? = null,
@@ -128,15 +129,7 @@ data class ProductUiState(
     fun getItemPrice(context: Context) =
         totalPrice.toString().plus(" ").plus(context.getString(R.string.currency_unit))
 
-    fun getProductName() =
-        name.trim().let {
-            try {
-                it.substring(0, it.lastIndexOf(" "))
-            } catch (e: Exception) {
-                it
-            }
-
-        }
+    fun getProductName() = name
 
     fun getSkuName() = skuSize
 

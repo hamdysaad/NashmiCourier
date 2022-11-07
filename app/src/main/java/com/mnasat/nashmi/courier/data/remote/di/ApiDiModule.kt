@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.data.remote.di
 
 import base.shgardi.basestructure.App
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
+import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
 import com.mnasat.nashmi.courier.data.finance.apiservices.FinanceApiServices
 import com.mnasat.nashmi.courier.data.remote.*
@@ -41,9 +42,10 @@ object ApiDiModule {
     @Singleton
     fun basePermitService(
         app: App,
-        authenticate: ShgardiAuthenticate
+        authenticate: ShgardiAuthenticate,
+        debugEnvPrefs: DebugEnvPrefs
     ): PermitService {
-        return ApiServiceFactory.getService(PermitConfig(app, authenticate))
+        return ApiServiceFactory.getService(PermitConfig(app, authenticate,debugEnvPrefs))
     }
 
     @Provides

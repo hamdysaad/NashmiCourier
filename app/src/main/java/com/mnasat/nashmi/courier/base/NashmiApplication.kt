@@ -90,7 +90,7 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider {
     private fun integrateWithInterCome() {
 
         //intercom
-        val INTERCOM_API_KEY = if (DebugEnvPrefs.getFlavorEnv() in listOf(
+        val INTERCOM_API_KEY = if (debugEnvPrefs.getFlavorEnv() in listOf(
                 FlavorType.DEV.value,
                 FlavorType.STAGING.value
             )
@@ -99,7 +99,7 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider {
         else
             "android_sdk-066efa2d3832fbf4d08632e44a508a4e77c1b534" // "android_sdk-55ad0466df81e8cc560accb9c2383e7f021a5b47" // production
 
-        val INTERCOM_APP_ID = if (DebugEnvPrefs.getFlavorEnv() in listOf(
+        val INTERCOM_APP_ID = if (debugEnvPrefs.getFlavorEnv() in listOf(
                 FlavorType.DEV.value,
                 FlavorType.STAGING.value
             )

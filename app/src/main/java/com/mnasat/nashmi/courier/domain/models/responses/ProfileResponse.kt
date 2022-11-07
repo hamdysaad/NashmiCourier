@@ -1,8 +1,9 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
+import androidx.annotation.Keep
 import base.shgardi.basestructure.app_base.data.AppBaseResponse
 import com.google.gson.annotations.SerializedName
-
+@Keep
 class ProfileResponse {
 
         @SerializedName("fullName")
@@ -43,6 +44,9 @@ class ProfileResponse {
 
         @SerializedName("vehicleRegistrationImageURL")
         var vehicleRegistrationImageURL: String? = ""
+
+        @SerializedName("isDedicatedCourier")
+        var isDedicatedCourier: Boolean? = false
 
 
 }
