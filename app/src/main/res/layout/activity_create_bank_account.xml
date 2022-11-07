@@ -34,7 +34,6 @@
                 tools:ignore="ContentDescription" />
 
             <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/textView37"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
@@ -51,7 +50,6 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvFullName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
@@ -64,7 +62,6 @@
             app:layout_constraintTop_toBottomOf="@+id/view8" />
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/input_name"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -92,7 +89,6 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvBankNameDummy"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
@@ -105,7 +101,6 @@
             app:layout_constraintTop_toBottomOf="@+id/view8" />
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/etBankNameLayout"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -137,7 +132,6 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvAccountNo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
@@ -150,7 +144,6 @@
             app:layout_constraintTop_toBottomOf="@+id/view8" />
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/input_account_num"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -178,7 +171,6 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvIBAN"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
@@ -191,7 +183,6 @@
             app:layout_constraintTop_toBottomOf="@+id/view8" />
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/input_iban"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -220,7 +211,6 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvBankCurrency"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
@@ -233,7 +223,6 @@
             app:layout_constraintTop_toBottomOf="@+id/view8" />
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/llShowCurrency"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
