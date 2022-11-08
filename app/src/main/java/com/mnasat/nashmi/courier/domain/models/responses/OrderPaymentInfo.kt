@@ -29,13 +29,10 @@ class OrderPaymentInfo(
 ) : Parcelable {
 
     fun getDeliveryFee(context: Context): String {
-        return if (deliverFee != null)
-            if (deliverFee!! > 0.0)
-                return deliverFee.toString()
-            else
-                (context.getString(R.string.to_be_determined))
-        else
-            (context.getString(R.string.to_be_determined))
+        if (deliverFee == null || deliverFee!! <= 0.0)
+            return context.getString(R.string.to_be_determined)
+
+        return deliverFee?.plus(userTips).toString()
     }
 
 
