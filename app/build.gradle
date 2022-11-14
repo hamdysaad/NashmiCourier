@@ -1,3 +1,13 @@
+plugins {
+    id "com.google.cloud.artifactregistry.gradle-plugin" version "2.1.5"
+}
+
+repositories {
+    maven {
+        url "artifactregistry://us-west2-maven.pkg.dev/gmp-artifacts/transportation"
+    }
+}
+
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
@@ -7,6 +17,8 @@ apply plugin: 'com.huawei.agconnect'
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: "androidx.navigation.safeargs.kotlin"
 apply plugin: 'com.google.dagger.hilt.android'
+apply plugin: 'com.google.android.libraries.mapsplatform.secrets-gradle-plugin'
+apply plugin: 'com.google.cloud.artifactregistry.gradle-plugin'
 
 
 def QA = 0
@@ -318,10 +330,10 @@ dependencies {
     implementation("io.coil-kt:coil:2.1.0")
     implementation("io.coil-kt:coil-svg:2.2.2")
 
+    //ODRD
+    implementation 'org.checkerframework:checker-qual:3.18.0'
+    implementation 'com.google.android.libraries.mapsplatform.transportation:transportation-driver:4.3.0'
+    implementation 'com.google.android.maps:navsdk:3.1.2'
 
-}
 
-
-repositories {
-    mavenCentral()
 }
