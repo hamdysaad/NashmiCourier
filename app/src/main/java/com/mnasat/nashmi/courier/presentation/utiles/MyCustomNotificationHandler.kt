@@ -11,6 +11,7 @@ import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.os.Parcelable
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
@@ -295,14 +296,8 @@ class MyCustomNotificationHandler @Inject constructor(
 
         //Is dedicated
         if (remoteMessage.data["notificationType"] == NotificationType.IS_DEDICATED_COURIER) {
-
             val isDedicated = remoteMessage.data["IsDedicatedCourier"].toBoolean()
-
-            if (isDedicated)
-                sendNotification(context, remoteMessage)
-
             updateDriverLocationSingle.setIsDedicated(isDedicated)
-
             return
         }
 
