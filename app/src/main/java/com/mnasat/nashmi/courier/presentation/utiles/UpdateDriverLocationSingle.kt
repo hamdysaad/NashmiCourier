@@ -220,7 +220,6 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     fun setIsDedicated(isDedicatedCourier: Boolean) {
-        if (isDedicatedCourier)
-            requestParam.isDedicatedCourier = true
+        requestParam.isDedicatedCourier = if (isDedicatedCourier) true else null
     }
 }

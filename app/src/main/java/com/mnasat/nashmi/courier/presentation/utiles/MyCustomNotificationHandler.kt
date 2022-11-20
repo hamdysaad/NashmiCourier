@@ -51,7 +51,7 @@ class MyCustomNotificationHandler @Inject constructor(
     private val auth: ShgardiAuthenticate,
     private val courierSignalRService: CourierSocket,
     private val logoutUtils: CourierLogoutManger,
-    private  val updateDriverLocationSingle: UpdateDriverLocationSingle,
+    private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val appLifeCycleEvents: EventLiveDataSingle,
     private val runningShiftSingle: RunningShiftSingle
 ) {
@@ -296,6 +296,14 @@ class MyCustomNotificationHandler @Inject constructor(
         //Is dedicated
         if (remoteMessage.data["notificationType"] == NotificationType.IS_DEDICATED_COURIER) {
 
+            val isDedicated = remoteMessage.data["IsDedicatedCourier"].toBoolean()
+
+            if (isDedicated)
+                sendNotification(context, remoteMessage)
+
+            updateDriverLocationSingle.setIsDedicated(isDedicated)
+
+            return
         }
 
 
