@@ -295,7 +295,9 @@ class MyCustomNotificationHandler @Inject constructor(
 
 
         //Is dedicated
-        if (remoteMessage.data["notificationType"] == NotificationType.IS_DEDICATED_COURIER) {
+        if (remoteMessage.data["notificationType"] == NotificationType.IS_DEDICATED_COURIER
+            && remoteMessage.isHasNotification.not()
+        ) {
             val isDedicated = remoteMessage.data["IsDedicatedCourier"].toBoolean()
             updateDriverLocationSingle.setIsDedicated(isDedicated)
             return
