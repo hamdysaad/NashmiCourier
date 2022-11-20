@@ -293,6 +293,12 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
 
+        //Is dedicated
+        if (remoteMessage.data["notificationType"] == NotificationType.IS_DEDICATED_COURIER) {
+
+        }
+
+
         //PAYMENT
         if (remoteMessage.data["notificationType"] == NotificationType.PAYMENT) {
             try {
