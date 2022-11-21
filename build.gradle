@@ -48,6 +48,12 @@ allprojects {
 
         // Configure the Maven repository address for the HMS Core SDK.
         maven {url 'https://developer.huawei.com/repo/'}
+
+        configurations {
+            implementation {
+                exclude group: 'com.google.android.gms', module: 'play-services-maps'
+            }
+        }
     }
 }
 
