@@ -503,7 +503,8 @@ open class OrderModel(
             finalTotal?.toFloat(),
             cashFromCustomer,
             cashToStore,
-            showPaymentStatues
+            showPaymentStatues,
+            orderStatus = orderStatus
         )
     }
 
