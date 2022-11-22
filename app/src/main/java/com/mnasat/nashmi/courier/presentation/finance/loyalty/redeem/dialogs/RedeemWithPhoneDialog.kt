@@ -70,11 +70,11 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
     private fun openRedeemSuccessDialog() {
         navigateSafe(
             RedeemWithPhoneDialogDirections.actionRedeemWithPhoneDialogToRedeemDialog(
-                type = Status.SUCCESS.ordinal,
-                icon = R.drawable.ic_success_redeem,
-                title = getString(R.string.successfully),
-                body = getString(R.string.redeemed_point_success_cashback),
-                titleColor = R.color.green
+                Status.SUCCESS.ordinal,
+                R.drawable.ic_success_redeem,
+                getString(R.string.successfully),
+                getString(R.string.redeemed_point_success_cashback),
+                R.color.green
             )
         )
     }
@@ -82,11 +82,11 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
     private fun openRedeemFailureDialog(msg: String) {
         navigateSafe(
             RedeemWithPhoneDialogDirections.actionRedeemWithPhoneDialogToRedeemDialog(
-                type = Status.ERROR.ordinal,
-                icon = R.drawable.ic_error_redeem,
-                title = getString(R.string.error),
-                body = msg,
-                titleColor = R.color.red
+                Status.ERROR.ordinal,
+                R.drawable.ic_error_redeem,
+                getString(R.string.error),
+                msg,
+                R.color.red
             )
         )
     }

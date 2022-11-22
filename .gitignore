@@ -11,4 +11,4 @@
 BaseStructure
 
 build/
-/settings.gradle
+/settings.gradle.kts
