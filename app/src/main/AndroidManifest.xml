@@ -127,6 +127,11 @@
             android:exported="true"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".presentation.odrd.NavFragmentActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity" />
         <activity
             android:name=".clean.presentation.chat.CourierChatActivity"
