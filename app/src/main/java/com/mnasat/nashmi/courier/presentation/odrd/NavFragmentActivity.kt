@@ -28,7 +28,6 @@ class NavFragmentActivity : AppCompatActivity() {
             supportFragmentManager.findFragmentById(R.id.navigation_fragment) as SupportNavigationFragment?
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         initializeNavigationApi()
-        navigateToPlace(mockPlace())
     }
 
 
@@ -40,7 +39,7 @@ class NavFragmentActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         if (mNavigator != null && BuildConfig.DEBUG) {
-            mNavigator!!.simulator.unsetUserLocation()
+            mNavigator?.simulator?.unsetUserLocation()
         }
     }
 
@@ -48,6 +47,7 @@ class NavFragmentActivity : AppCompatActivity() {
         NavigationApi.getNavigator(this, object : NavigatorListener {
             override fun onNavigatorReady(navigator: Navigator) {
                 mNavigator = navigator
+                navigateToPlace(mockPlace())
                 startFollowingLocationIfReady(CameraPerspective.TOP_DOWN_NORTH_UP)
             }
 
@@ -74,29 +74,31 @@ class NavFragmentActivity : AppCompatActivity() {
     }
 
     private fun registerNavigationListeners() {
-        mNavigator!!.addArrivalListener {
+        mNavigator?.addArrivalListener {
             showToast("User has arrived at the destination!")
 
-            mNavigator!!.stopGuidance()
+            mNavigator?.stopGuidance()
             startFollowingLocationIfReady(CameraPerspective.TOP_DOWN_NORTH_UP)
 
             if (BuildConfig.DEBUG) {
-                mNavigator!!.simulator.unsetUserLocation()
+                mNavigator?.simulator?.unsetUserLocation()
             }
         }
-        mNavigator!!.addRouteChangedListener {
+        mNavigator?.addRouteChangedListener {
             showToast("onRouteChanged: the driver's route changed")
         }
     }
 
     private fun navigateToPlace(place: Place) {
-        val waypoint = Waypoint.builder().setPlaceIdString(place.id)
-            .setLatLng(place.latLng?.latitude ?: 0.0, place.latLng?.longitude ?: 0.0).build()
+        val waypoint = Waypoint.builder()
+            .setPlaceIdString(place.id)
+            //.setLatLng(place.latLng?.latitude ?: 0.0, place.latLng?.longitude ?: 0.0)
+            .build()
 
 
-        val pendingRoute = mNavigator!!.setDestination(waypoint)
+        val pendingRoute = mNavigator?.setDestination(waypoint)
 
-        pendingRoute.setOnResultListener { code ->
+        pendingRoute?.setOnResultListener { code ->
             when (code) {
                 RouteStatus.OK -> {
                     if (actionBar != null) {
@@ -105,7 +107,7 @@ class NavFragmentActivity : AppCompatActivity() {
 
                     registerNavigationListeners()
 
-                    mNavigator!!.setAudioGuidance(AudioGuidance.VOICE_ALERTS_AND_GUIDANCE)
+                    mNavigator?.setAudioGuidance(AudioGuidance.VOICE_ALERTS_AND_GUIDANCE)
 
                     if (BuildConfig.DEBUG) {
                         mNavigator?.simulator?.simulateLocationsAlongExistingRoute(
@@ -115,7 +117,7 @@ class NavFragmentActivity : AppCompatActivity() {
 
                     startFollowingLocationIfReady(CameraPerspective.TILTED)
 
-                    mNavigator!!.startGuidance()
+                    mNavigator?.startGuidance()
                 }
                 RouteStatus.ROUTE_CANCELED -> {
                     startFollowingLocationIfReady(CameraPerspective.TOP_DOWN_NORTH_UP)

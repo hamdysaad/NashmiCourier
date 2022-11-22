@@ -16,6 +16,7 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.dialogs.ForceUpdateDialog
 import base.shgardi.basestructure.presentation.dialogs.SimpleErrorWithRetryDialog
+import com.google.android.libraries.places.api.Places
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
@@ -61,6 +62,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
         observeUiState()
         observeEvents()
+        initGooglePlaces()
+    }
+
+    private fun initGooglePlaces() {
+        Places.initialize(applicationContext, getString(R.string.google_maps_key))
     }
 
     private fun observeUiState() {
@@ -102,7 +108,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         }
     }
 
-    private fun openTutorialScreen(){
+    private fun openTutorialScreen() {
         startActivity(Intent(this, TutorialActivity::class.java))
         finish()
     }
