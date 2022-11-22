@@ -6,6 +6,7 @@ import android.location.Location
 import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
+import androidx.annotation.Keep
 import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.gson.Gson
@@ -22,7 +23,7 @@ import timber.log.Timber
 import java.io.Serializable
 import java.util.*
 
-
+@Keep
 @Parcelize
 open class OrderModel(
 

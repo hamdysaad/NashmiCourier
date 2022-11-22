@@ -19,7 +19,6 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
-            android:id="@+id/imageView6"
             android:layout_width="31dp"
             android:layout_height="25dp"
             android:layout_marginStart="5dp"

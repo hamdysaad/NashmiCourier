@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.data.finance.loyalty.dto.points_history
+package com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history
 
 
 import androidx.annotation.Keep

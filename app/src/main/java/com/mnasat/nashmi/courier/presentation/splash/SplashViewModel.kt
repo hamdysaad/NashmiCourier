@@ -23,7 +23,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -138,11 +137,12 @@ class SplashViewModel @Inject constructor(
             override fun createCall(): LiveData<ApiResponse<GetGeneralConfigurationResponse>> =
                 apiService.getGeneralConfigLD()
 
-            override fun getResult(): GeneralConfig? = itemsData
+            override fun getResult(): GeneralConfig? {
+               return itemsData
+            }
 
             override fun saveCallResult(item: GetGeneralConfigurationResponse) {
                 val slogan = item.response?.slogan
-                Timber.e("TestingSlogan $slogan")
                 CommonPrefs.setSlogan(slogan)
                 GeneralConfig.instance = item.response
                 itemsData = item.response
