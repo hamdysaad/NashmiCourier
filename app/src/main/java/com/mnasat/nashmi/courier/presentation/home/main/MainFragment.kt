@@ -31,6 +31,7 @@ import com.mnasat.nashmi.courier.presentation.base.CourierBaseTitleToolbarFragme
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
+import com.mnasat.nashmi.courier.presentation.odrd.NavFragmentActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
@@ -219,7 +220,8 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
         toolbarBinging.ibNotification.setOnClickListener {
             ClickUtils.canClick {
-                openNotificationsActivity(NOTIFICATIONS_TAB_POSITION)
+                // openNotificationsActivity(NOTIFICATIONS_TAB_POSITION)
+                NavFragmentActivity.start(requireContext())
             }
         }
 
