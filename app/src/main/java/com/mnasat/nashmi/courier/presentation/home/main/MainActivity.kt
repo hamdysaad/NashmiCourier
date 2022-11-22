@@ -363,12 +363,14 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     lateinit var apiServices: ApiServices
     private fun checkLastUnratedOrder() {
         mainActivityViewModel.checkLastUnratedOrder {
-            RateOrderBottomSheetFragment.show(
-                supportFragmentManager,
-                false,
-                it,
-                null
-            )
+            lifecycleScope.launchWhenResumed {
+                RateOrderBottomSheetFragment.show(
+                    supportFragmentManager,
+                    false,
+                    it,
+                    null
+                )
+            }
         }
     }
 

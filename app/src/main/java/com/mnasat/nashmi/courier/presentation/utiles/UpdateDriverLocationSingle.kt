@@ -87,9 +87,9 @@ class UpdateDriverLocationSingle @Inject constructor(
         updateLocation()
     }
 
-    private fun updateLocation(count : Int = 1) {
+    private fun updateLocation(count: Int = 1) {
         val activity = activity ?: return
-        if(count > 5){
+        if (count > 5) {
             setCurrentLocationResource(Resource.Companion.error(null))
             return
         }
@@ -97,10 +97,10 @@ class UpdateDriverLocationSingle @Inject constructor(
             ?.addOnLoading {
                 setCurrentLocationResource(Resource.loading())
             }?.addOnSuccess {
-                if(it == null){
+                if (it == null) {
                     updateLocationJob?.cancel()
                     refreshLocationJop?.cancel()
-                    updateLocation(count+1)
+                    updateLocation(count + 1)
                 }
                 onLocationSuccess(it)
                 updateLocationJob?.cancel()
@@ -143,7 +143,8 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     private fun observerRunningShift() {
         runningShiftSingle.runningShiftLD.observeForever {
-            requestParam.isInGuaranteeShift = it != null
+            val hasRunningShift = if (it != null) true else null
+            requestParam.isInGuaranteeShift = hasRunningShift
             requestParam.zoneId = it?.zoneId
         }
     }
@@ -216,5 +217,9 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     fun refreshGetCurrentLocation() {
         updateLocation()
+    }
+
+    fun setIsDedicated(isDedicatedCourier: Boolean) {
+        requestParam.isDedicatedCourier = if (isDedicatedCourier) true else null
     }
 }

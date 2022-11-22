@@ -402,7 +402,7 @@ open class OrderModel(
 
     open fun clientShouldConfirmPickup() = !isDelivered && paymentType != PaymentType.Cash
 
-    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.orderCancellation
+    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.orderCancellation ?: false
 
     open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.complainFeature
 
@@ -503,7 +503,8 @@ open class OrderModel(
             finalTotal?.toFloat(),
             cashFromCustomer,
             cashToStore,
-            showPaymentStatues
+            showPaymentStatues,
+            orderStatus = orderStatus
         )
     }
 

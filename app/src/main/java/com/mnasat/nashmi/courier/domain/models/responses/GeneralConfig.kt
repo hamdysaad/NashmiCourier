@@ -100,7 +100,7 @@ class GeneralConfig {
     var mcitcShowMenuItem: Boolean? = false
 
     @SerializedName(alternate = ["orderCancellation"], value = "OrderCancellation")
-    var orderCancellation: Boolean? = true
+    var orderCancellation: Boolean? = false
 
     @SerializedName(alternate = ["CanAcceptOnlineWithNegativeBalance"], value = "canAcceptOnlineWithNegativeBalance")
     var canAcceptOnlineWithNegativeBalance: Boolean? = true
