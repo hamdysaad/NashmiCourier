@@ -11,6 +11,7 @@ import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.os.Parcelable
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
@@ -51,7 +52,7 @@ class MyCustomNotificationHandler @Inject constructor(
     private val auth: ShgardiAuthenticate,
     private val courierSignalRService: CourierSocket,
     private val logoutUtils: CourierLogoutManger,
-    private  val updateDriverLocationSingle: UpdateDriverLocationSingle,
+    private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val appLifeCycleEvents: EventLiveDataSingle,
     private val runningShiftSingle: RunningShiftSingle
 ) {
@@ -80,7 +81,8 @@ class MyCustomNotificationHandler @Inject constructor(
                 isHasNotification = remoteMessage.isHasNotification,
                 body = remoteMessage.body,
                 title = remoteMessage.title,
-                sound = remoteMessage.sound
+                sound = remoteMessage.sound,
+                image = remoteMessage.image
             )
         )
 
@@ -106,7 +108,8 @@ class MyCustomNotificationHandler @Inject constructor(
                         sound = sound,
                         body = body,
                         data = remoteMessage.data,
-                        isHasNotification = true
+                        isHasNotification = true,
+                        image = remoteMessage.image
                     )
                 }
 
@@ -136,7 +139,8 @@ class MyCustomNotificationHandler @Inject constructor(
                         sound = sound,
                         body = body,
                         data = remoteMessage.data,
-                        isHasNotification = true
+                        isHasNotification = true,
+                        image = remoteMessage.image
                     )
                 }
 
@@ -290,6 +294,15 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
 
+        //Is dedicated
+        if (remoteMessage.data["notificationType"] == NotificationType.IS_DEDICATED_COURIER
+            && remoteMessage.isHasNotification.not()
+        ) {
+            val isDedicated = remoteMessage.data["IsDedicatedCourier"].toBoolean()
+            updateDriverLocationSingle.setIsDedicated(isDedicated)
+        }
+
+
         //PAYMENT
         if (remoteMessage.data["notificationType"] == NotificationType.PAYMENT) {
             try {
@@ -383,7 +396,8 @@ class MyCustomNotificationHandler @Inject constructor(
                     body = message,
                     title = title,
                     isHasNotification = true,
-                    sound = null
+                    sound = null,
+                    image = remoteMessage.image
                 ),
                 withSoundB = true
             )

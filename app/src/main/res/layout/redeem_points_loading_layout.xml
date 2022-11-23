@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+    <com.facebook.shimmer.ShimmerFrameLayout
+        android:id="@+id/shimmerFrameLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:shimmer_direction="left_to_right"
+        app:shimmer_shape="linear">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/item_redeem_point_loading_layout"
+                layout="@layout/item_redeem_point_loading_layout" />
+
+            <include
+                android:id="@+id/item_redeem_point_loading_layout1"
+                layout="@layout/item_redeem_point_loading_layout" />
+
+            <include
+                android:id="@+id/item_redeem_point_loading_layout2"
+                layout="@layout/item_redeem_point_loading_layout" />
+
+            <include
+                android:id="@+id/item_redeem_point_loading_layout3"
+                layout="@layout/item_redeem_point_loading_layout" />
+
+        </LinearLayout>
+
+    </com.facebook.shimmer.ShimmerFrameLayout>
+
+</layout>

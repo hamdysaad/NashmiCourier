@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.collectLatest
@@ -33,6 +34,7 @@ class SplashViewModel @Inject constructor(
     private val checkSessionUseCase: CheckSessionUseCase,
     private val checkStatusUseCase: GetUserStatusUseCase,
     val apiService: ApiServices,
+    private val updateDriverLocationSingle: UpdateDriverLocationSingle
 ) : BaseViewModel<BaseUiState, SplashEvents>() {
 
 
@@ -107,6 +109,7 @@ class SplashViewModel @Inject constructor(
                     Status.SUCCESS -> {
                         triggerUiState(initialUiState())
                         it.data?.let { response ->
+                            updateDriverLocationSingle.setIsDedicated(response.isDedicatedCourier)
                             when {
                                 !response.isCompleted -> triggerEvent(SplashEvents.GoToCompleteProfileScreen)
                                 !response.hasPassword -> triggerEvent(SplashEvents.GoToCreatePasswordScreen)

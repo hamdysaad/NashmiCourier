@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.presentation.wallettransactions
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -41,7 +40,7 @@ class ConfirmTransactionFragment :
     private val walletViewModel by viewModels<CourierWalletViewModel>()
     var showDialog = false
 
-    val walletVM by activityViewModels<WalletVM>()
+    val walletVM by viewModels<WalletVM>()
 
     @SuppressLint("NewApi")
     private fun observeClaimResponse() {
@@ -140,11 +139,9 @@ class ConfirmTransactionFragment :
             }
         }
 
-        observeWalletValueUpdate()
     }
 
     private fun observeWalletValueUpdate() {
-
         walletVM.onWalletValueRes.observe(requireActivity()) {
 
             hideDialogLoading()
@@ -239,6 +236,8 @@ class ConfirmTransactionFragment :
         getPassedArgs()
         observeClaimResponse()
         getWithdrawSettings()
+        observeWalletValueUpdate()
+
     }
 
 }

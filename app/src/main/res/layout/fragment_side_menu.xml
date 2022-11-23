@@ -8,6 +8,10 @@
         <variable
             name="sideMenuProfile"
             type="com.mnasat.nashmi.courier.presentation.side_menu.SideMenuProfile" />
+
+        <variable
+            name="event"
+            type="com.mnasat.nashmi.courier.presentation.side_menu.listeners.SideMenuListeners" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -173,7 +177,8 @@
 
             <include
                 android:id="@+id/fl_frag"
-                layout="@layout/side_menu_items" />
+                layout="@layout/side_menu_items"
+                app:event="@{event}" />
 
         </FrameLayout>
 
