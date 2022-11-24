@@ -1,4 +1,5 @@
 object Versions {
+    const val gson = "2.10"
     const val gradleVersion = "7.3.1"
     const val appGalleryConnect = "1.6.3.300"
     const val kotlin = "1.7.10"

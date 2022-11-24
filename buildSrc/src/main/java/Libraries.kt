@@ -107,6 +107,8 @@ object Libraries {
         "com.github.devsideal:VectorChildFinder:${Versions.VectorChildFinder}"
 
     const val counterfab = "com.github.andremion:counterfab:${Versions.counterfab}"
+    const val intercom_android = "io.intercom.android:intercom-sdk:${Versions.intercom_android}"
+
 
     // huawei integration
     const val hw_id = "com.huawei.hms:hwid:${Versions.hw_id}"
@@ -166,6 +168,7 @@ object Libraries {
     const val pie_chart = "ir.mahozad.android:pie-chart:${Versions.pie_chart}"
 
     object CoreLibraries {
+        const val gson = "com.google.code.gson:gson:${Versions.gson}"
         const val appcompat = "androidx.appcompat:appcompat:${Versions.appcompat}"
         const val material = "com.google.android.material:material:${Versions.material}"
         const val constraintlayout =

@@ -8,7 +8,7 @@
 /local.properties
 /app/build/
 
-BaseStructure
-
-build/
-/settings.gradle.kts
+/BaseStructure
+/libs
+/features
+#/settings.gradle.kts

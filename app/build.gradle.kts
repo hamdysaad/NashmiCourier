@@ -4,13 +4,13 @@ plugins {
     id(Config.Plugins.androidApplication)
     id(Config.Plugins.kotlinAndroid)
     id(Config.Plugins.kotlinKapt)
-    id(Config.Plugins.kotlin_extensions)
     id(Config.Plugins.crashlytics)
     id(Config.Plugins.google_services)
     id(Config.Plugins.agconnect)
     id(Config.Plugins.navigationSafeArgs)
     id(Config.Plugins.hilt)
     id(Config.Plugins.google_secrets)
+    id(Config.Plugins.kotlin_parcelize)
 //    id("org.gradle.kotlin.kotlin-dsl") version "4.0.0-alpha02"
 //    id(Config.Plugins.checkDependencyUpdates) version "1.5.0"
 
@@ -115,6 +115,13 @@ android {
     }
 }
 
+val devDebugImplementation by configurations.creating
+val prodDebugImplementation by configurations.creating
+val stageDebugImplementation by configurations.creating
+val devReleaseImplementation by configurations.creating
+val prodReleaseImplementation by configurations.creating
+val stageReleaseImplementation by configurations.creating
+
 
 //configurations {
 //    devDebugImplementation
@@ -134,15 +141,37 @@ dependencies {
     val base_debug = base.plus(":debug")
     val base_release = base.plus(":release")
 //    /*For Debug*/
-    debugImplementation(base_debug.plus(":$base_version"))
-//    devDebugImplementation base_debug +":$base_version"
-//    devReleaseImplementation base_debug +":$base_version"
-//    prodDebugImplementation base_debug +":$base_version"
-//    stageDebugImplementation base_debug +":$base_version"
-//    stageReleaseImplementation base_debug +":$base_version"
+//    debugImplementation(base_debug.plus(":$base_version"))
+//    devDebugImplementation ("$base_debug:$base_version")
+//    devReleaseImplementation ("$base_debug:$base_version")
+//    prodDebugImplementation("$base_debug:$base_version")
+//    stageDebugImplementation ("$base_debug:$base_version")
+//    stageReleaseImplementation("$base_debug:$base_version")
 //    /*For Deploy*/
-//    prodReleaseImplementation base_release +":$base_version"
-////    devDebugImplementation project(path: ':BaseStructure')
+//    prodReleaseImplementation ("$base_release:$base_version")
+//    devDebugImplementation project(path: ':BaseStructure')
+
+    /*baseStructure*/
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseStructure) else Config.RemoteModules.baseStructureDebug)
+    /*baseCore*/
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseCore) else Config.RemoteModules.baseCore)
+    /*libs_network*/
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_network) else Config.RemoteModules.network)
+    /*libs_imageSelector*/
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_imageSelector) else Config.RemoteModules.imageSelector)
+    /*libs_location*/
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_location) else Config.RemoteModules.location)
+    /*libs_socket*/
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_socket) else Config.RemoteModules.socket)
+    /*libs_polygons*/
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_polygons) else Config.RemoteModules.polygons)
+    /*libs_shgardiMap*/
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_shgardiMap) else Config.RemoteModules.shgardiMap)
+    /*libs_gms_hms*/
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_gms_hms) else Config.RemoteModules.gms_hms)
+    /*orderChat*/
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.features_OrderChatGroup) else Config.RemoteModules.orderChat)
+
 
     //=================Android component=====================
     implementation(Libraries.android_core)

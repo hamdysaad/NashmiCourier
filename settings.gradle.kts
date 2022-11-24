@@ -1,3 +1,13 @@
 include (":app")
-//include ':BaseStructure'
+include (":BaseStructure")
+include (":libs:ImageSelector")
+include (":libs:location")
+include (":libs:gms_hms")
+include (":libs:shgardiMap")
+include (":libs:polygons")
+include (":libs:network")
+include (":features:OrderChatGroup")
+include (":libs:socket")
+include (":libs:baseCore")
+include (":libs:intercom")
 
