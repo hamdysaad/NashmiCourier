@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder
 
-import base.shgardi.basestructure.base_di.IoDispatcher
+import com.shgardi.basecore.data.IoDispatcher
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL

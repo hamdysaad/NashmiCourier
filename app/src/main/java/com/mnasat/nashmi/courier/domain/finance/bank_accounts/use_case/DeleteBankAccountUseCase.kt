@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case
 
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.repository.BankAccountRepository
 import kotlinx.coroutines.CoroutineDispatcher
@@ -17,7 +17,7 @@ class DeleteBankAccountUseCase  @Inject constructor(
         dispatcher: CoroutineDispatcher = Dispatchers.Default,
         request: SetBankAccAsPrimaryModel
     ) = flow {
-        emit(Resource.loading())
+        emit(NetworkResource.loading())
         val result = repository.deleteBankAccount(request)
         emit(result)
     }.flowOn(dispatcher)

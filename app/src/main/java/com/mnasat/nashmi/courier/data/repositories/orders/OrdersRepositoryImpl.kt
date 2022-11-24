@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.data.repositories.orders
 
 import base.shgardi.basestructure.data_layer.ErrorString
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.OrdersRemoteDataSource
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.HistoryOrderDetails
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryApiModel
@@ -23,7 +23,7 @@ class OrdersRepositoryImpl @Inject constructor(
     override suspend fun getOrdersHistory(
         PageIndex: Int,
         PageSize: Int
-    ): Resource<List<OrderHistoryApiModel>> {
+    ): NetworkResource<List<OrderHistoryApiModel>> {
         return dataSource.getOrderHistory(PageIndex, PageSize).let {
             Resource(
                 status = it.status,
@@ -33,7 +33,7 @@ class OrdersRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun getHistoryOrderDetails(orderId: String): Resource<HistoryOrderDetails?> {
+    override suspend fun getHistoryOrderDetails(orderId: String): NetworkResource<HistoryOrderDetails?> {
         return dataSource.getHistoryOrderDetails(orderId).map { it?.response }
     }
 

@@ -5,7 +5,6 @@ import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLaye
 import base.shgardi.basestructure.socket.SocketService
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
 import com.mnasat.nashmi.courier.data.remote.ApiServices
-import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
 import com.mnasat.nashmi.courier.domain.models.responses.CancellationReasonResponse
@@ -38,32 +37,32 @@ class OrderProcessRepoImpl(
 
     override fun cancelOrderBySocket(
         it: CancelOrderModel,
-        callback: ((Resource<Boolean?>) -> Unit)?
+        callback: ((NetworkResource<Boolean?>) -> Unit)?
     ) {
         CoroutineScope(Dispatchers.IO).launch {
-            callback?.invoke(Resource.loading(null))
+            callback?.invoke(NetworkResource.loading(null))
             socketService.invoke(DRIVER_CANCEL_ORDER, it)
-            callback?.invoke(Resource.success(true))
+            callback?.invoke(NetworkResource.success(true))
         }
     }
 
     override fun showPartnerConfirmedMode(
         it: ShowPartnerConfirmedModel,
-        callback: ((Resource<Boolean?>) -> Unit)?
+        callback: ((NetworkResource<Boolean?>) -> Unit)?
     ) {
         Timber.e("showPartnerConfirmedMode()")
         CoroutineScope(Dispatchers.IO).launch {
-            callback?.invoke(Resource.loading(null))
+            callback?.invoke(NetworkResource.loading(null))
             callback?.invoke(socketService.invoke(ShowStorePickupConfirmed, it))
         }
     }
 
     override fun invokeOrderUpdateStatus(
         updateOrderStatusModel: UpdateOrderStatusModel,
-        callback: ((Resource<String?>) -> Unit)?
+        callback: ((NetworkResource<String?>) -> Unit)?
     ) {
         CoroutineScope(Dispatchers.IO).launch {
-            callback?.invoke(Resource.loading(null))
+            callback?.invoke(NetworkResource.loading(null))
             callback?.invoke(
                 socketService.invoke(UPDATE_ORDER_STATE, updateOrderStatusModel)
                     .map { updateOrderStatusModel.orderId })
@@ -72,25 +71,25 @@ class OrderProcessRepoImpl(
 
     override fun showUserConfirmedMode(
         it: ShowUserConfirmedModel,
-        callback: ((Resource<Boolean?>) -> Unit)?
+        callback: ((NetworkResource<Boolean?>) -> Unit)?
     ) {
 
         CoroutineScope(Dispatchers.IO).launch {
-            callback?.invoke(Resource.loading(null))
+            callback?.invoke(NetworkResource.loading(null))
             callback?.invoke(socketService.invoke(ShowUserConfirmed, it))
         }
 
     }
 
-    override suspend fun askUserToPayOrder(orderId: String): Resource<Boolean> {
+    override suspend fun askUserToPayOrder(orderId: String):NetworkResource<Boolean> {
         return socketService.invoke(AskUserToPayOrder, AskUserToPayOrder(orderId))
     }
 
     override fun getCancelReasons(
         orderType: Int, orderStatues: Int,
-        callback: ((Resource<MutableList<OrderCancelReason>>) -> Unit)?
+        callback: ((NetworkResource<MutableList<OrderCancelReason>>) -> Unit)?
     ) {
-        callback?.invoke(Resource.loading(null))
+        callback?.invoke(NetworkResource.loading(null))
         object : CallDeferedDataLayer<CancellationReasonResponse>() {
 
             override fun fetchData(): Deferred<Response<CancellationReasonResponse>> {
@@ -98,16 +97,16 @@ class OrderProcessRepoImpl(
             }
 
             override fun onError(messageError: DataLayerError) {
-                callback?.let { it(messageError?.let { Resource.error(it) }!!) }
+                callback?.let { it(messageError?.let { NetworkResource.error(it) }!!) }
             }
 
             override fun onFetchSuccess(response: CancellationReasonResponse?) {
-                callback?.let { it(Resource.success(data = response?.response)) }
+                callback?.let { it(NetworkResource.success(data = response?.response)) }
             }
         }
     }
 
-    override suspend fun setOrderIsReady(setOrderIsReady: SetOrderIsReady): Resource<AppBaseResponse?> =
+    override suspend fun setOrderIsReady(setOrderIsReady: SetOrderIsReady): NetworkResource<AppBaseResponse?> =
         remoteDataLayerOf { apiServices.setOrderIsReady(setOrderIsReady) }.run()
 
 }

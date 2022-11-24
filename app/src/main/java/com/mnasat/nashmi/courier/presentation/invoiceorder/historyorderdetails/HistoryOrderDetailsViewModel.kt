@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder.GetHistoryOrderDetailsUseCase

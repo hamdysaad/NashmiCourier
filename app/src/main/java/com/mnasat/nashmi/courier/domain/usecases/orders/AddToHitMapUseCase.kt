@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import base.shgardi.basestructure.socket.BaseSocketMethods
 import com.google.gson.Gson
 import com.google.gson.JsonObject

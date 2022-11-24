@@ -31,20 +31,15 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.data.identity.UserType
-import base.shgardi.basestructure.data_layer.Status.ERROR
-import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
-import base.shgardi.basestructure.domain.entities.OtherSideLocation
-import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.intercom.logoutFromIntercom
-import base.shgardi.basestructure.intercom.sendTokenToServer
+import com.shgardi.basecore.data.UserType
+import com.shgardi.network.Status.ERROR
 import base.shgardi.basestructure.presentation.authentication.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
-import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
@@ -53,6 +48,7 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProces
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.data.remote.ApiServices
+import com.mnasat.nashmi.courier.databinding.CourierActivityMainBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
@@ -62,7 +58,6 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentication.CourierActivatedDialog
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.TempSuspensionDialogWrapper
 import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.UpdateProfileActivity
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
@@ -82,20 +77,23 @@ import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
+import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.intercom.logoutFromIntercom
 import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
-import kotlinx.android.synthetic.main.main_toolbar.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collectLatest
 import org.json.JSONObject
+import shgardi.order.chat.group.presentation.ChatOtherSideInfo
+import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
 import javax.inject.Inject
 import kotlin.coroutines.CoroutineContext
 
 
 @AndroidEntryPoint
-open class MainActivity : BaseActivity(), CoroutineScope {
+open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>(), CoroutineScope {
 
     private var callUsHandler: CallHandler? = null
     var orderPanelFragment: OrderPanelFragment? = null
@@ -151,17 +149,16 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
     }
 
+    override val layoutRes: Int
+        get() = R.layout.courier_activity_main
 
-    @RequiresApi(Build.VERSION_CODES.M)
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
 
+    override fun initUI(savedInstanceState: Bundle?) {
+        super.initUI(savedInstanceState)
         //unsuspended dialog
         checkIfShouldShowAnyDialogs()
-
         user = profilePref.getUserInfo()
         initIntercom(user)
-        setContentView(R.layout.courier_activity_main)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         loadInitialAPI()
         checkIfUserActivated()
@@ -276,11 +273,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
 
     private fun initIntercom(user: User?) {
-        user ?: return
+        //TODO("")
+
+        /*user ?: return
         lifecycleScope.launch(Dispatchers.IO) {
             logoutFromIntercom()
-            base.shgardi.basestructure.intercom.registerIntercomUser("${USER_TYPE}_${user?.phoneNumber}_2")
-            base.shgardi.basestructure.intercom.initIntercomUserData(
+            intercom.registerIntercomUser("${USER_TYPE}_${user?.phoneNumber}_2")
+            intercom.initIntercomUserData(
                 userId = user.id.orEmpty(),
                 name = user.name,
                 email = user.email,
@@ -296,7 +295,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                     else it
                 )
             }
-        }
+        }*/
     }
 
     private fun checkIfShouldShowAnyDialogs() {
@@ -508,20 +507,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
             GeneralConfig.instance = it.response
-
             Timber.e("loadInitialAPI: ${it.response?.compensationFeature}")
             if (profilePref.oldUserNeedUpdate == true) {
                 showUpdateProfileDialog()
             }
-
         })
-        //polygon points
-        homeViewModel.getPolygonsGeometry()
-
-        homeViewModel.getPolygonsLiveData.observe(this, Observer { it ->
-            PolygonUtils.saveGeometries(it)
-        })
-
     }
 
     private fun changeLangIntercom() {
@@ -788,12 +778,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         runOnUiThread {
             navController.navigate(resId, bundle, navOptions)
         }
-
-    }
-
-
-    fun setDelimiterLineVisibility(isVisible: Boolean) {
-        line.isVisible = isVisible
     }
 
 

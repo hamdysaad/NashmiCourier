@@ -4,10 +4,6 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
-import base.shgardi.basestructure.data_layer.DataLayerError
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
 import com.mnasat.nashmi.courier.data.repositories.repositries.BankAccountRepo
@@ -20,6 +16,10 @@ import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
 import com.mnasat.nashmi.courier.domain.models.responses.CreateBankAccountResponse
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState.MainBankAccountUiState
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
+import com.shgardi.network.DataLayerError
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
+import com.shgardi.network.deferred.CallDeferedDataLayer
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -41,14 +41,14 @@ class BankAccountViewModel @Inject constructor(
     private val deleteBankAccountUseCase: DeleteBankAccountUseCase
 ) : ViewModel() {
 
-    var createBankAccountLiveData = MutableLiveData<Resource<CreateBankAccountResponse>>()
-    var getBankListLiveData = MutableLiveData<Resource<List<BanksList>?>>()
+    var createBankAccountLiveData = MutableLiveData<NetworkResource<CreateBankAccountResponse>>()
+    var getBankListLiveData = MutableLiveData<NetworkResource<List<BanksList>?>>()
 
     val bankAccountsFlowState =
         MutableStateFlow<PagingData<MainBankAccountUiState>>(PagingData.empty())
 
     val actionBankAccountsFlowState =
-        MutableStateFlow<Resource<BankAccountModel>>(Resource.empty())
+        MutableStateFlow<NetworkResource<BankAccountModel>>(NetworkResource.empty())
 
     fun getBankAccountsList(type: Int, coroutineScope: CoroutineScope) {
         bankAccountUseCase.getBankAccounts(Dispatchers.IO, type, coroutineScope).onEach {
@@ -60,7 +60,7 @@ class BankAccountViewModel @Inject constructor(
     fun createBankAccount(request: CreateBankAccountRequest) {
 
         createBankAccountLiveData.postValue(
-            Resource(
+            NetworkResource(
                 status = Status.LOADING
             )
         )
@@ -74,7 +74,7 @@ class BankAccountViewModel @Inject constructor(
 
             override fun onFetchSuccess(response: CreateBankAccountResponse?) {
                 createBankAccountLiveData.postValue(
-                    Resource(
+                    NetworkResource(
                         status = Status.SUCCESS,
                         data = response
                     )
@@ -83,7 +83,7 @@ class BankAccountViewModel @Inject constructor(
 
             override fun onFetchErrorFromBody(errorBody: String?): String? {
                 createBankAccountLiveData.postValue(
-                    Resource.error(getErrorMessage(errorBody))
+                    NetworkResource.error(getErrorMessage(errorBody))
                 )
                 return super.onFetchErrorFromBody(errorBody)
             }
@@ -123,14 +123,14 @@ class BankAccountViewModel @Inject constructor(
 
                 if (getBankListResponse.status.equals(STATUS_SUCCESS, true))
                     getBankListLiveData.postValue(
-                        Resource(
+                        NetworkResource(
                             status = Status.SUCCESS,
                             data = getBankListResponse.response
                         )
                     )
                 else
                     getBankListLiveData.postValue(
-                        Resource(
+                        NetworkResource(
                             status = Status.ERROR,
                             message = getBankListResponse.message
                         )
@@ -138,7 +138,7 @@ class BankAccountViewModel @Inject constructor(
 
             } catch (e: Exception) {
                 createBankAccountLiveData.postValue(
-                    Resource(
+                    NetworkResource(
                         status = Status.ERROR,
                         message = R.string.anErrorOccured.toString()
                     )

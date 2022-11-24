@@ -1,7 +1,8 @@
 package com.mnasat.nashmi.courier.domain.usecases.citc
 
-import base.shgardi.basestructure.base_di.IoDispatcher
+
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
+import com.shgardi.basecore.data.IoDispatcher
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import base.shgardi.basestructure.notify_func.testNotificationsFragment.TestNotificationsFragment
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.NOTIFICATION_ACTIVITY_REQUEST_CODE
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.test_notification_activity.*

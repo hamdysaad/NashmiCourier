@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.generalwebview
 import android.net.Uri
 import android.os.Bundle
 import android.view.MenuItem
-import base.shgardi.basestructure.app_base.toolbar.BackToolbarActivity
+
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import com.mnasat.nashmi.courier.presentation.utiles.openWebViewActivity
+import com.shgardi.basecore.presentation.bases.toolbar.BackToolbarActivity
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

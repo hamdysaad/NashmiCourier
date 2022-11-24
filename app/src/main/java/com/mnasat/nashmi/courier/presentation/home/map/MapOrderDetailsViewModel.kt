@@ -5,8 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.APICallResult
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import com.shgardi.network.NetworkResource
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersHitMapResponse
@@ -36,7 +36,7 @@ class MapOrderDetailsViewModel @Inject constructor(
 
     fun getHeatPoint(latitude: Double, longitude: Double) {
 
-        getHeatMapLiveData.value = Resource.loading(null)
+        getHeatMapLiveData.value = NetworkResource.loading(null)
         viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getHeatPoint(latitude, longitude)) {
                 is APICallResult.Success<*> -> {
@@ -48,12 +48,12 @@ class MapOrderDetailsViewModel @Inject constructor(
                     if (ordersPoints.isEmpty())
                         return@launch
 
-                    getHeatMapLiveData.postValue(Resource.success(ordersPoints))
+                    getHeatMapLiveData.postValue(NetworkResource.success(ordersPoints))
                 }
 
                 is APICallResult.Error<*> -> {
                     getHeatMapLiveData.postValue(
-                        Resource.error(
+                        NetworkResource.error(
                             response.toErrorMessage().toString()
                         )
                     )

@@ -8,7 +8,7 @@ import androidx.navigation.fragment.navArgs
 import base.shgardi.basestructure.app_base.COUNTRY_CODE_EGYPT
 import base.shgardi.basestructure.app_base.COUNTRY_CODE_SAUDI
 import base.shgardi.basestructure.base.authentication.login.dialog.SelectCountryCodeDialog
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.presentation.authentication.verifyaccount.CountryUiState
 import base.shgardi.basestructure.utils.navigateSafe
 import com.mnasat.nashmi.courier.R

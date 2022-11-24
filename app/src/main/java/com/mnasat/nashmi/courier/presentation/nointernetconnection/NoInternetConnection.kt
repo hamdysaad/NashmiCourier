@@ -10,7 +10,6 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ConnectivityLiveData
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast

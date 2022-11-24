@@ -18,8 +18,8 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity
 import base.shgardi.basestructure.utils.setSafeClickListener
 import com.mnasat.nashmi.courier.R
@@ -301,14 +301,14 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             Timber.e("$it")
             it ?: return@Observer
             mAdapter.setLastLocation(it.first)
-            queueUtils?.updateData(Resource.success(it.second))
+            queueUtils?.updateData(NetworkResource.success(it.second))
         })
 
         orderPanelVM.removeOrderFromListQueueSocket.observe(viewLifecycleOwner, Observer {
             Timber.e("$it")
             it ?: return@Observer
             mAdapter.setLastLocation(it.first)
-            queueUtils?.updateData(Resource.success(it.second))
+            queueUtils?.updateData(NetworkResource.success(it.second))
         })
 
         orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner) {

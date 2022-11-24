@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.data.finance.loyalty.repository
 
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.data.finance.loyalty.*
 import com.mnasat.nashmi.courier.data.finance.loyalty.data_source.LoyaltyRemoteDataSource
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPointRequest

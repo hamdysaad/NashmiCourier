@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.models.requests
 
-import base.shgardi.basestructure.data.identity.UserType
+import com.shgardi.basecore.data.UserType
 
 data class RateBody(
     var orderId: String = "",

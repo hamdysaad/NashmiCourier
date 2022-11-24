@@ -4,8 +4,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.lifecycle.*
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.domain.models.SocketErrorModel
@@ -70,7 +70,7 @@ class NewOrderProcessViewModel @Inject constructor(
     private val socketErrorHandler = socket.socketErrorHandler.asLiveData()
 
     val orderModelLD = MutableLiveData<OrderModel?>()
-    val cancelOrderReasonLiveData = MutableLiveData<Resource<MutableList<OrderCancelReason>?>>()
+    val cancelOrderReasonLiveData = MutableLiveData<NetworkResource<MutableList<OrderCancelReason>?>>()
 
     private val _unreadMessagesCount = MutableLiveData(0)
     val unreadMessagesCount: LiveData<Int> = _unreadMessagesCount
@@ -282,7 +282,7 @@ class NewOrderProcessViewModel @Inject constructor(
             if (it.status == Status.SUCCESS)
                 cancelOrderReasonLiveData.postValue(Resource(Status.SUCCESS, data = it.data))
             else if (it.status == Status.ERROR)
-                cancelOrderReasonLiveData.postValue(Resource.error(it.message))
+                cancelOrderReasonLiveData.postValue(NetworkResource.error(it.message))
         }
     }
 

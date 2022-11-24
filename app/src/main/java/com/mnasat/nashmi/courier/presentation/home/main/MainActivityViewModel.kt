@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.home.main
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data.identity.UserType
+import com.shgardi.basecore.data.UserType
 import base.shgardi.basestructure.domain.usecaes.rate.GetLastUnratedOrderUseCase
 import base.shgardi.basestructure.domain.usecaes.socket.SocketConnectionUseCase
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel

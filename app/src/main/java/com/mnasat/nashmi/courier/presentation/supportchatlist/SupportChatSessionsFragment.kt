@@ -7,15 +7,12 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.activity.addCallback
+import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.viewModels
 import androidx.navigation.Navigation
-import androidx.recyclerview.widget.LinearLayoutManager
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.models.ChatMessageType
 import com.mnasat.nashmi.courier.presentation.models.SessionStatus
 import com.mnasat.nashmi.courier.presentation.supportchat.SupportSocketViewModel
@@ -25,12 +22,10 @@ import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_support_chat_sessions.*
-import java.util.*
 
 
 @AndroidEntryPoint
-class SupportChatSessionsFragment : BaseFragment(),
+class SupportChatSessionsFragment : CourierAppBaseAFragment<ViewDataBinding>(),
     ChatSessionsAdapter.OnChatSessionItemClickListener, View.OnClickListener {
 
     private lateinit var rootView: View
@@ -52,16 +47,16 @@ class SupportChatSessionsFragment : BaseFragment(),
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        if (Locale.getDefault().language == "ar")
-            ivBack.rotationY = 180f
-
-        ivBack.setOnClickListener(this)
-        ivNew.setOnClickListener(this)
-        tvCreateNewChat.setOnClickListener(this)
-
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            activity?.finish()
-        })
+//        if (Locale.getDefault().language == "ar")
+//            ivBack.rotationY = 180f
+//
+//        ivBack.setOnClickListener(this)
+//        ivNew.setOnClickListener(this)
+//        tvCreateNewChat.setOnClickListener(this)
+//
+//        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+//            activity?.finish()
+//        })
 
     }
 
@@ -127,37 +122,37 @@ class SupportChatSessionsFragment : BaseFragment(),
     }
 
     private fun observeChatSessionLiveData() {
-        viewModel.chatSessionsLiveData.observe(viewLifecycleOwner) {
-            when (it.status) {
-                Status.LOADING ->
-                    loading.visibility = View.VISIBLE
-                Status.SUCCESS ->
-                    handleChatSessionsList(it.data)
-                else -> {
-                    loading.visibility = View.GONE
-                    ToastUtils.showErrorToast(
-                        requireActivity(),
-                        it.message ?: getText(R.string.anErrorOccured).toString()
-                    )
-                }
-            }
-
-        }
+//        viewModel.chatSessionsLiveData.observe(viewLifecycleOwner) {
+//            when (it.status) {
+//                Status.LOADING ->
+//                    loading.visibility = View.VISIBLE
+//                Status.SUCCESS ->
+//                    handleChatSessionsList(it.data)
+//                else -> {
+//                    loading.visibility = View.GONE
+//                    ToastUtils.showErrorToast(
+//                        requireActivity(),
+//                        it.message ?: getText(R.string.anErrorOccured).toString()
+//                    )
+//                }
+//            }
+//
+//        }
     }
 
     private fun handleChatSessionsList(chatSessionsResponse: List<ChatSessionsResponse>?) {
-        loading.visibility = View.GONE
-        if (chatSessionsResponse!!.isEmpty()) {
-            rvChatSession.visibility = View.GONE
-            emptyViewContainer.visibility = View.VISIBLE
-        } else setChatSessionsData(chatSessionsResponse)
+//        loading.visibility = View.GONE
+//        if (chatSessionsResponse!!.isEmpty()) {
+//            rvChatSession.visibility = View.GONE
+//            emptyViewContainer.visibility = View.VISIBLE
+//        } else setChatSessionsData(chatSessionsResponse)
     }
 
     private fun initChatSessionList() {
-        rvChatSession.apply {
-            layoutManager = LinearLayoutManager(activity)
-            adapter = chatSessionAdapter
-        }
+//        rvChatSession.apply {
+//            layoutManager = LinearLayoutManager(activity)
+//            adapter = chatSessionAdapter
+//        }
     }
 
     private fun setChatSessionsData(getChatSessionsResponse: List<ChatSessionsResponse>?) {
@@ -182,11 +177,11 @@ class SupportChatSessionsFragment : BaseFragment(),
     }
 
     override fun onClick(v: View?) {
-        when (v) {
-            ivBack -> activity?.finish()
-            ivNew -> navigateToSupportChatFragment()
-            tvCreateNewChat -> navigateToSupportChatFragment()
-        }
+//        when (v) {
+//            ivBack -> activity?.finish()
+//            ivNew -> navigateToSupportChatFragment()
+//            tvCreateNewChat -> navigateToSupportChatFragment()
+//        }
     }
 
     override fun onChatSessionItemClick(position: Int) {
@@ -202,6 +197,13 @@ class SupportChatSessionsFragment : BaseFragment(),
             e.printStackTrace()
         }
 
+    }
+
+    override val layoutRes: Int
+        get() = TODO("Not yet implemented")
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        TODO("Not yet implemented")
     }
 
 

@@ -14,7 +14,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.paging.LoadState
 import androidx.paging.PagingData
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSelectAccountBinding
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel

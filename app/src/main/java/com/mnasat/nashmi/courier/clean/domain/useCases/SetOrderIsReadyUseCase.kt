@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.clean.domain.useCases
 
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
 import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
 import kotlinx.coroutines.CoroutineDispatcher
@@ -15,7 +15,7 @@ class SetOrderIsReadyUseCase  @Inject constructor(private val orderProcessRepo: 
         setOrderIsReady: SetOrderIsReady,
         dispatcher: CoroutineDispatcher = Dispatchers.Default
     ) = flow {
-        emit(Resource.loading())
+        emit(NetworkResource.loading())
         emit(orderProcessRepo.setOrderIsReady(setOrderIsReady))
     }.flowOn(dispatcher)
 }

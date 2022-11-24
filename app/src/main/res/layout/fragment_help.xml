@@ -1,305 +1,313 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/rootView"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/whitesmoke"
-    android:layoutDirection="locale"
-    android:orientation="vertical"
-    android:textDirection="locale">
-
-    <include layout="@layout/suggest_complain_toolbar" />
+    xmlns:tools="http://schemas.android.com/tools">
 
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+
+    <LinearLayout
+        android:id="@+id/rootView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/whitesmoke"
-        tools:context=".ui.fragment.help.HelpFragment">
+        android:layoutDirection="locale"
+        android:orientation="vertical"
+        android:textDirection="locale">
+
+        <include
+            android:id="@+id/toolbarLayout"
+            layout="@layout/suggest_complain_toolbar" />
+
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/container"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <ProgressBar
-                android:id="@+id/progressBar"
-                style="?android:attr/progressBarStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@android:color/transparent"
-                android:elevation="1dp"
-                android:visibility="gone"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+            android:layout_height="match_parent"
+            android:background="@color/whitesmoke"
+            tools:context=".ui.fragment.help.HelpFragment">
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/complainAndSuggestContainer"
+                android:id="@+id/container"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/curved_bottom_background"
-                android:elevation="5dp"
-                android:visibility="gone"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
-
-                <androidx.constraintlayout.widget.Guideline
-                    android:id="@+id/guideline3"
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    style="?android:attr/progressBarStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
+                    android:background="@android:color/transparent"
+                    android:elevation="1dp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintGuide_percent="0.5"
                     app:layout_constraintHorizontal_bias="0.5"
-                    app:layout_constraintStart_toStartOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvComplain"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginEnd="10dp"
-                    android:layout_marginBottom="15dp"
-                    android:background="@drawable/curved_yellow_bg"
-                    android:gravity="center"
-                    android:paddingStart="30dp"
-                    android:paddingEnd="30dp"
-                    android:paddingBottom="5dp"
-                    android:text="@string/complains"
-                    android:textColor="@color/white"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/guideline3"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-
-                <TextView
-                    android:id="@+id/tvSuggest"
-                    android:layout_width="wrap_content"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/complainAndSuggestContainer"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginBottom="15dp"
-                    android:background="@drawable/curved_white_bg"
-                    android:gravity="center"
-                    android:paddingStart="30dp"
-                    android:paddingEnd="30dp"
-                    android:paddingBottom="5dp"
-                    android:text="@string/suggestions"
-                    android:textColor="@color/outer_space"
+                    android:background="@drawable/curved_bottom_background"
+                    android:elevation="5dp"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+
+                    <androidx.constraintlayout.widget.Guideline
+                        android:id="@+id/guideline3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintGuide_percent="0.5"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvComplain"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginEnd="10dp"
+                        android:layout_marginBottom="15dp"
+                        android:background="@drawable/curved_yellow_bg"
+                        android:gravity="center"
+                        android:paddingStart="30dp"
+                        android:paddingEnd="30dp"
+                        android:paddingBottom="5dp"
+                        android:text="@string/complains"
+                        android:textColor="@color/white"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/guideline3"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                    <TextView
+                        android:id="@+id/tvSuggest"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="15dp"
+                        android:background="@drawable/curved_white_bg"
+                        android:gravity="center"
+                        android:paddingStart="30dp"
+                        android:paddingEnd="30dp"
+                        android:paddingBottom="5dp"
+                        android:text="@string/suggestions"
+                        android:textColor="@color/outer_space"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="@+id/guideline3"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.core.widget.NestedScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="8dp"
+                    android:fillViewport="true"
+                    android:overScrollMode="ifContentScrolls"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="@+id/guideline3"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/complainAndSuggestContainer">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@color/whitesmoke"
+                        android:paddingBottom="30dp"
+                        android:visibility="visible">
+
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/orderNumbersContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="20dp"
+                            android:layout_marginTop="30dp"
+                            android:layout_marginEnd="20dp"
+                            android:animateLayoutChanges="true"
+                            android:background="@drawable/gainsboro_curved_borders"
+                            android:orientation="vertical"
+                            android:visibility="gone"
+                            tools:visibility="visible"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <TextView
+                                android:id="@+id/tvOrderNumber"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:padding="10dp"
+                                android:text="@string/order_number"
+                                android:textSize="14sp"
+                                app:layout_constraintEnd_toStartOf="@+id/ivDownArrow"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <ImageView
+                                android:id="@+id/ivDownArrow"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="16dp"
+                                android:src="@drawable/path"
+                                app:layout_constraintBottom_toBottomOf="@+id/tvOrderNumber"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="@+id/tvOrderNumber" />
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/rvOrders"
+                                android:layout_width="match_parent"
+                                android:layout_height="100dp"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="20dp"
+                                android:layout_marginBottom="20dp"
+                                android:visibility="gone"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="@+id/tvOrderNumber"
+                                app:layout_constraintTop_toBottomOf="@+id/tvOrderNumber"
+                                tools:listitem="@layout/order_list_item">
+
+                            </androidx.recyclerview.widget.RecyclerView>
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp"
+                            android:text="@string/please_select_order_id"
+                            android:textColor="@color/jasper"
+                            android:textSize="12sp"
+                            android:visibility="gone"
+                            app:layout_constraintEnd_toEndOf="@+id/orderNumbersContainer"
+                            app:layout_constraintStart_toStartOf="@+id/orderNumbersContainer"
+                            app:layout_constraintTop_toBottomOf="@+id/orderNumbersContainer" />
+
+                        <EditText
+                            android:id="@+id/etComplainAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="30dp"
+                            android:background="@drawable/gainsboro_curved_borders"
+                            android:hint="@string/complain_address"
+                            android:inputType="textMultiLine"
+                            android:maxLength="40"
+                            android:maxLines="1"
+                            android:padding="10dp"
+                            android:textColor="@color/outer_space"
+                            android:textSize="14sp"
+                            app:layout_constraintEnd_toEndOf="@+id/orderNumbersContainer"
+                            app:layout_constraintStart_toStartOf="@+id/orderNumbersContainer"
+                            app:layout_constraintTop_toBottomOf="@+id/orderNumbersContainer" />
+
+
+                        <EditText
+                            android:id="@+id/etComment"
+                            android:layout_width="0dp"
+                            android:layout_height="150dp"
+                            android:layout_marginTop="35dp"
+                            android:background="@drawable/gainsboro_curved_borders"
+                            android:gravity="start|top"
+                            android:hint="@string/write_your_comment_here"
+                            android:inputType="textMultiLine"
+                            android:maxLines="10"
+                            android:padding="10dp"
+                            android:textColor="@color/outer_space"
+                            android:textSize="14sp"
+                            app:layout_constraintEnd_toEndOf="@+id/etComplainAddress"
+                            app:layout_constraintStart_toStartOf="@+id/etComplainAddress"
+                            app:layout_constraintTop_toBottomOf="@+id/etComplainAddress" />
+
+                        <TextView
+                            android:id="@+id/tvCommentError"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp"
+                            android:text="@string/minimum_required_characters_are_fiften"
+                            android:textColor="@color/jasper"
+                            android:textSize="12sp"
+                            android:visibility="gone"
+                            app:layout_constraintEnd_toEndOf="@+id/etComment"
+                            app:layout_constraintStart_toStartOf="@+id/etComment"
+                            app:layout_constraintTop_toBottomOf="@+id/etComment" />
+
+                        <TextView
+                            android:id="@+id/tvNumber"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="15dp"
+                            android:layout_marginTop="25dp"
+                            app:layout_constraintStart_toStartOf="@+id/etComment"
+                            app:layout_constraintTop_toBottomOf="@+id/etComment"
+                            tools:text="@string/_0_300" />
+
+                        <View
+                            android:id="@+id/dummyView"
+                            android:layout_width="match_parent"
+                            android:layout_height="80dp"
+                            android:layout_marginTop="20dp"
+                            android:visibility="gone"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/tvNumber" />
+
+                        <Button
+                            android:id="@+id/btnSend"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="20dp"
+                            android:background="@drawable/unactive_btn_rounded_bg"
+                            android:text="@string/btnSend"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="@+id/etComment"
+                            app:layout_constraintHorizontal_bias="1.0"
+                            app:layout_constraintStart_toStartOf="@+id/etComment"
+                            app:layout_constraintTop_toBottomOf="@+id/dummyView"
+                            app:layout_constraintVertical_bias="0.98" />
+
+                        <TextView
+                            android:id="@+id/tvTitleError"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp"
+                            android:text="@string/minimum_required_characters_are_three"
+                            android:textColor="@color/jasper"
+                            android:textSize="12sp"
+                            android:visibility="gone"
+                            app:layout_constraintEnd_toEndOf="@+id/etComplainAddress"
+                            app:layout_constraintStart_toStartOf="@+id/etComplainAddress"
+                            app:layout_constraintTop_toBottomOf="@+id/etComplainAddress" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </androidx.core.widget.NestedScrollView>
+
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <androidx.core.widget.NestedScrollView
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_marginTop="8dp"
-                android:fillViewport="true"
-                android:overScrollMode="ifContentScrolls"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/complainAndSuggestContainer">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginEnd="10dp"
-                    android:background="@color/whitesmoke"
-                    android:paddingBottom="30dp"
-                    android:visibility="visible">
-
-
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/orderNumbersContainer"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="20dp"
-                        android:layout_marginTop="30dp"
-                        android:layout_marginEnd="20dp"
-                        android:animateLayoutChanges="true"
-                        android:background="@drawable/gainsboro_curved_borders"
-                        android:orientation="vertical"
-                        android:visibility="gone"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent">
-
-                        <TextView
-                            android:id="@+id/tvOrderNumber"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="8dp"
-                            android:padding="10dp"
-                            android:text="@string/order_number"
-                            android:textSize="14sp"
-                            app:layout_constraintEnd_toStartOf="@+id/ivDownArrow"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <ImageView
-                            android:id="@+id/ivDownArrow"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="16dp"
-                            android:src="@drawable/path"
-                            app:layout_constraintBottom_toBottomOf="@+id/tvOrderNumber"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toTopOf="@+id/tvOrderNumber" />
-
-                        <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/rvOrders"
-                            android:layout_width="match_parent"
-                            android:layout_height="100dp"
-                            android:layout_marginStart="10dp"
-                            android:layout_marginEnd="20dp"
-                            android:layout_marginBottom="20dp"
-                            android:visibility="gone"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="@+id/tvOrderNumber"
-                            app:layout_constraintTop_toBottomOf="@+id/tvOrderNumber"
-                            tools:listitem="@layout/order_list_item">
-
-                        </androidx.recyclerview.widget.RecyclerView>
-
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:paddingStart="20dp"
-                        android:paddingEnd="20dp"
-                        android:text="@string/please_select_order_id"
-                        android:textColor="@color/jasper"
-                        android:textSize="12sp"
-                        android:visibility="gone"
-                        app:layout_constraintEnd_toEndOf="@+id/orderNumbersContainer"
-                        app:layout_constraintStart_toStartOf="@+id/orderNumbersContainer"
-                        app:layout_constraintTop_toBottomOf="@+id/orderNumbersContainer" />
-
-                    <EditText
-                        android:id="@+id/etComplainAddress"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="30dp"
-                        android:background="@drawable/gainsboro_curved_borders"
-                        android:hint="@string/complain_address"
-                        android:inputType="textMultiLine"
-                        android:maxLength="40"
-                        android:maxLines="1"
-                        android:padding="10dp"
-                        android:textColor="@color/outer_space"
-                        android:textSize="14sp"
-                        app:layout_constraintEnd_toEndOf="@+id/orderNumbersContainer"
-                        app:layout_constraintStart_toStartOf="@+id/orderNumbersContainer"
-                        app:layout_constraintTop_toBottomOf="@+id/orderNumbersContainer" />
-
-
-                    <EditText
-                        android:id="@+id/etComment"
-                        android:layout_width="0dp"
-                        android:layout_height="150dp"
-                        android:layout_marginTop="35dp"
-                        android:background="@drawable/gainsboro_curved_borders"
-                        android:gravity="start|top"
-                        android:hint="@string/write_your_comment_here"
-                        android:inputType="textMultiLine"
-                        android:maxLines="10"
-                        android:padding="10dp"
-                        android:textColor="@color/outer_space"
-                        android:textSize="14sp"
-                        app:layout_constraintEnd_toEndOf="@+id/etComplainAddress"
-                        app:layout_constraintStart_toStartOf="@+id/etComplainAddress"
-                        app:layout_constraintTop_toBottomOf="@+id/etComplainAddress" />
-
-                    <TextView
-                        android:id="@+id/tvCommentError"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:paddingStart="20dp"
-                        android:paddingEnd="20dp"
-                        android:text="@string/minimum_required_characters_are_fiften"
-                        android:textColor="@color/jasper"
-                        android:textSize="12sp"
-                        android:visibility="gone"
-                        app:layout_constraintEnd_toEndOf="@+id/etComment"
-                        app:layout_constraintStart_toStartOf="@+id/etComment"
-                        app:layout_constraintTop_toBottomOf="@+id/etComment" />
-
-                    <TextView
-                        android:id="@+id/tvNumber"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="15dp"
-                        android:layout_marginTop="25dp"
-                        app:layout_constraintStart_toStartOf="@+id/etComment"
-                        app:layout_constraintTop_toBottomOf="@+id/etComment"
-                        tools:text="@string/_0_300" />
-
-                    <View
-                        android:id="@+id/dummyView"
-                        android:layout_width="match_parent"
-                        android:layout_height="80dp"
-                        android:layout_marginTop="20dp"
-                        android:visibility="gone"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tvNumber" />
-
-                    <Button
-                        android:id="@+id/btnSend"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="20dp"
-                        android:background="@drawable/unactive_btn_rounded_bg"
-                        android:text="@string/btnSend"
-                        android:textAllCaps="false"
-                        android:textColor="@color/white"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="@+id/etComment"
-                        app:layout_constraintHorizontal_bias="1.0"
-                        app:layout_constraintStart_toStartOf="@+id/etComment"
-                        app:layout_constraintTop_toBottomOf="@+id/dummyView"
-                        app:layout_constraintVertical_bias="0.98" />
-
-                    <TextView
-                        android:id="@+id/tvTitleError"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:paddingStart="20dp"
-                        android:paddingEnd="20dp"
-                        android:text="@string/minimum_required_characters_are_three"
-                        android:textColor="@color/jasper"
-                        android:textSize="12sp"
-                        android:visibility="gone"
-                        app:layout_constraintEnd_toEndOf="@+id/etComplainAddress"
-                        app:layout_constraintStart_toStartOf="@+id/etComplainAddress"
-                        app:layout_constraintTop_toBottomOf="@+id/etComplainAddress" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-            </androidx.core.widget.NestedScrollView>
-
-
         </androidx.constraintlayout.widget.ConstraintLayout>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</LinearLayout>
+    </LinearLayout>
+</layout>
 
 
 

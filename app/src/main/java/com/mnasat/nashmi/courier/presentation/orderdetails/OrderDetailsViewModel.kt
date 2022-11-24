@@ -6,8 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.DataLayerError
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.domain.usecaes.socket.SocketErrorListenerUseCase
 import base.shgardi.basestructure.socket.SocketService
@@ -52,9 +52,9 @@ class OrderDetailsViewModel @Inject constructor(
 ) : ViewModel() {
 
     val orderDetailsRequest = MutableLiveData<String?>()
-    val orderDetailsResult = MutableLiveData<Resource<OrderModel>>()
-    val canAcceptOrderLiveData = SingleLiveEvent<Resource<Int>>()
-    val orderAcceptedLiveData = SingleLiveEvent<Resource<String>>()
+    val orderDetailsResult = MutableLiveData<NetworkResource<OrderModel>>()
+    val canAcceptOrderLiveData = SingleLiveEvent<NetworkResource<Int>>()
+    val orderAcceptedLiveData = SingleLiveEvent<NetworkResource<String>>()
     val socketErrorLiveData = SingleLiveEvent<String?>()
     var isSocketResponse: Boolean = false
 
@@ -80,7 +80,7 @@ class OrderDetailsViewModel @Inject constructor(
     var orderDetails: OrderModel? = null
 
     fun getOrderDetails(orderId: String) {
-        orderDetailsResult.postValue(Resource.loading(null))
+        orderDetailsResult.postValue(NetworkResource.loading(null))
         object : CallDeferedDataLayer<OrderDetailsResponse?>() {
             override fun fetchData(): Deferred<Response<OrderDetailsResponse?>> {
                 val map = HashMap<String, Any>()
@@ -93,7 +93,7 @@ class OrderDetailsViewModel @Inject constructor(
                 orderDetails = order
                 order?.orderPaymentInfo = order?.getOrderPaymentInfo(false)
                 order?.let { initOrderItems(it) }
-                orderDetailsResult.postValue(Resource.success(data = order))
+                orderDetailsResult.postValue(NetworkResource.success(data = order))
             }
 
             override fun onError(messageError: DataLayerError) {
@@ -103,7 +103,7 @@ class OrderDetailsViewModel @Inject constructor(
                // Log.d("errorBody", errorBody.toString())
                 val infoObject = JSONObject(errorBody)
                 val message =  infoObject.getString("message")
-                orderDetailsResult.postValue(Resource.error(message))
+                orderDetailsResult.postValue(NetworkResource.error(message))
                 return super.onFetchErrorFromBody(errorBody)
             }
         }
@@ -133,11 +133,11 @@ class OrderDetailsViewModel @Inject constructor(
     fun onAcceptOrder() {
         isSocketResponse = false
         socketErrorLiveData.postValue(null)
-        canAcceptOrderLiveData.postValue(Resource.loading(null))
+        canAcceptOrderLiveData.postValue(NetworkResource.loading(null))
         runBlocking {
             val orderDetails  = orderDetails
             if(orderDetails == null){
-                canAcceptOrderLiveData.postValue(Resource.error(null))
+                canAcceptOrderLiveData.postValue(NetworkResource.error(null))
                 return@runBlocking
             }
 
@@ -157,15 +157,15 @@ class OrderDetailsViewModel @Inject constructor(
                     if (it.data?.response?.balance != null) {
                         val balance = it.data?.response?.balance?.toFloat() ?: 0f
                         if ((balance < courierBalanceLimitToAcceptOrder.toFloat()))
-                            canAcceptOrderLiveData.postValue(Resource.error(R.string.cant_accept_for_wallet))
+                            canAcceptOrderLiveData.postValue(NetworkResource.error(R.string.cant_accept_for_wallet))
                         else  {
                             startTimer()
                             acceptOrderWithSocket(orderDetails)
                         }
                     } else
-                        canAcceptOrderLiveData.postValue(Resource.error(null))
+                        canAcceptOrderLiveData.postValue(NetworkResource.error(null))
                 } else if (it.status == Status.ERROR)
-                    canAcceptOrderLiveData.postValue(Resource.error(null))
+                    canAcceptOrderLiveData.postValue(NetworkResource.error(null))
             }
         }
 
@@ -183,7 +183,7 @@ class OrderDetailsViewModel @Inject constructor(
 
     private fun acceptOrderWithSocket(orderDetails: OrderModel) {
         orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true)){errorMessage->
-            orderAcceptedLiveData.postValue(Resource.error(errorMessage))
+            orderAcceptedLiveData.postValue(NetworkResource.error(errorMessage))
         }
     }
 

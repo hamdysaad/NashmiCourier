@@ -11,7 +11,7 @@ import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityCancelOrderBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity

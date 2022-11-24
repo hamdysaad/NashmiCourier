@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.usecases.courierprofile
 
-import base.shgardi.basestructure.base_di.IoDispatcher
+import com.shgardi.basecore.data.IoDispatcher
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
 import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCity
 import kotlinx.coroutines.CoroutineDispatcher

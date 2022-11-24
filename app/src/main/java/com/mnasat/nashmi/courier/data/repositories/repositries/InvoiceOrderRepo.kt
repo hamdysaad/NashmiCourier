@@ -8,7 +8,7 @@ import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.data_layer.BaseRepository
 import base.shgardi.basestructure.data_layer.DataLayerFactory
 import base.shgardi.basestructure.data_layer.ErrorStringRes
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.GetOldOrderDetailsResponse
@@ -26,35 +26,35 @@ class InvoiceOrderRepo @Inject constructor(
     private val apiService: ApiServices
 ) : BaseRepository(authenticate, app) {
 
-    fun getDetails(orderId: String, isRunning: Boolean): LiveData<Resource<FinalOrderDet?>> =
+    fun getDetails(orderId: String, isRunning: Boolean): LiveData<NetworkResource<FinalOrderDet?>> =
         if (isRunning) getRunningOrderDetails(orderId) else getOldOrderDetails(orderId)
 
 
-    fun getRunningOrderDetails(orderId: String): LiveData<Resource<FinalOrderDet?>> {
-        return MutableLiveData<Resource<FinalOrderDet?>>().apply {
-            postValue(Resource.loading())
+    fun getRunningOrderDetails(orderId: String): LiveData<NetworkResource<FinalOrderDet?>> {
+        return MutableLiveData<NetworkResource<FinalOrderDet?>>().apply {
+            postValue(NetworkResource.loading())
             DataLayerFactory.withDeferred {
                 apiService.getRunningOrderDetailsAsync(orderId)
             }.addOnSuccess {
                 it?.response?.order?.let { order ->
                     order.orderExtraInfoParsed = order.parseStoreInfo()
                 }
-                postValue(Resource.success(it))
+                postValue(NetworkResource.success(it))
             }.addOnError {
-                postValue(Resource.error(it ?: ErrorStringRes(R.string.anErrorOccured)))
+                postValue(NetworkResource.error(it ?: ErrorStringRes(R.string.anErrorOccured)))
             }.run()
         }
     }
 
-    private fun getOldOrderDetails(orderId: String): LiveData<Resource<FinalOrderDet?>> {
-        return MutableLiveData<Resource<FinalOrderDet?>>().apply {
-            postValue(Resource.loading())
+    private fun getOldOrderDetails(orderId: String): LiveData<NetworkResource<FinalOrderDet?>> {
+        return MutableLiveData<NetworkResource<FinalOrderDet?>>().apply {
+            postValue(NetworkResource.loading())
             DataLayerFactory.withDeferred {
                 apiService.getOldOrdersDetails(orderId)
             }.addOnSuccess {
-                postValue(Resource.success(parseOldOrderDetailsResponse(it)))
+                postValue(NetworkResource.success(parseOldOrderDetailsResponse(it)))
             }.addOnError {
-                postValue(Resource.error(it ?: ErrorStringRes(R.string.anErrorOccured)))
+                postValue(NetworkResource.error(it ?: ErrorStringRes(R.string.anErrorOccured)))
             }.run()
         }
     }

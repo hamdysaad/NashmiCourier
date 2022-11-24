@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
 import androidx.lifecycle.*
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import com.shgardi.network.Status
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel

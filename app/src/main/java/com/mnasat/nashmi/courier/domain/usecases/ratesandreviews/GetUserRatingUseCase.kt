@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.domain.usecases.ratesandreviews
 
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.base_di.IoDispatcher
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.basecore.data.IoDispatcher
+import com.shgardi.network.NetworkResource
 import base.shgardi.basestructure.data_layer.repositories.reviews.ReviewsRepository
 import com.mnasat.nashmi.courier.presentation.side_menu.UserRateUiState
 import kotlinx.coroutines.CoroutineDispatcher
@@ -27,7 +27,7 @@ class GetUserRatingUseCase  @Inject constructor(
                         )
                     } ?: UserRateUiState()
                 }
-            } ?: Resource.error("No user found")
+            } ?: NetworkResource.error("No user found")
         }
     }
 }

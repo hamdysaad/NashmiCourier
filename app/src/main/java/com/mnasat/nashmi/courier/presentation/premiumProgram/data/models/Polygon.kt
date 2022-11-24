@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
 import androidx.core.content.ContextCompat
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 
 data class Polygon(

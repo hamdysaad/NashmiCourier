@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.domain.usecases.rewards
 
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.repositries.FinanceRepository
 import com.mnasat.nashmi.courier.presentation.models.rewards.*
@@ -22,7 +22,7 @@ class GetCourierRewardProgressUseCase  @Inject constructor(
 
     fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.Default): Flow<Resource<CourierRewardItemUiState>> =
         flow {
-            emit(Resource.loading())
+            emit(NetworkResource.loading())
             val result = repository.getCourierRewardProgress()
             emit(
                 Resource(
@@ -44,7 +44,7 @@ class GetCourierRewardProgressUseCase  @Inject constructor(
                 )
             )
         }.catch {
-            emit(Resource.error(null))
+            emit(NetworkResource.error(null))
         }.flowOn(dispatcher)
 
 

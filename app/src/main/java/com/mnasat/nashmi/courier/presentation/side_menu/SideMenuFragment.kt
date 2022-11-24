@@ -12,8 +12,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.data.identity.UserType
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.basecore.data.UserType
+import com.shgardi.network.Status
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.presentation.dialogs.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
 import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity

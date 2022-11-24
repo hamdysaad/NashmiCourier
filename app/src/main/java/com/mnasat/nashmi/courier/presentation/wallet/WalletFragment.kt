@@ -19,7 +19,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.paging.LoadState
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R

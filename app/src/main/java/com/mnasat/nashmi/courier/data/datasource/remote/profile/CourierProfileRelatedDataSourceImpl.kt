@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.data.datasource.remote.profile
 
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import base.shgardi.basestructure.data_layer.remoteDataLayerOf
 import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.data.remote.ApiServices
@@ -17,13 +17,13 @@ class CourierProfileRelatedDataSourceImpl(
     private val dispatcher: CoroutineDispatcher
 ) : CourierProfileRelatedDataSource {
 
-    override suspend fun getCourierCityArea(): Resource<DriverAreaCityResponse?> {
+    override suspend fun getCourierCityArea(): NetworkResource<DriverAreaCityResponse?> {
         return withContext(dispatcher) {
             remoteDataLayerOf { api.getDriverAreaCity() }.run()
         }
     }
 
-    override suspend fun getDriverStatus(): Resource<DriverStatusResponse?> {
+    override suspend fun getDriverStatus(): NetworkResource<DriverStatusResponse?> {
         return withContext(dispatcher) {
             remoteDataLayerOf {
                 api.getDriverStatus()
@@ -31,7 +31,7 @@ class CourierProfileRelatedDataSourceImpl(
         }
     }
 
-    override suspend fun setDriverStatus(status: ChangeDriverStatusModel): Resource<DriverStatusResponse?> {
+    override suspend fun setDriverStatus(status: ChangeDriverStatusModel): NetworkResource<DriverStatusResponse?> {
         return withContext(dispatcher){
             remoteDataLayerOf {
                 api.setDriverStatus(status)
@@ -39,7 +39,7 @@ class CourierProfileRelatedDataSourceImpl(
         }
     }
 
-    override suspend fun getMCITCDriverStatus(): Resource<CitcDriverResponse?> {
+    override suspend fun getMCITCDriverStatus(): NetworkResource<CitcDriverResponse?> {
         return withContext(dispatcher) {
             remoteDataLayerOf {
                 permitService.getMCITCDriverStatus()

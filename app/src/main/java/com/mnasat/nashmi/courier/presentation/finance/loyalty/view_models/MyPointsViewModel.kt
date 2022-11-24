@@ -4,7 +4,7 @@ import androidx.lifecycle.LifecycleCoroutineScope
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.badges.BadgeItemModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.my_points.LoyaltyPointsModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.BadgesUseCase
@@ -35,11 +35,11 @@ class MyPointsViewModel @Inject constructor(
 ) : ViewModel() {
     var loyaltyPointsModel = LoyaltyPointsModel()
     private val _myPointsFlowState =
-        MutableStateFlow<Resource<LoyaltyPointsModel>>(Resource.empty())
+        MutableStateFlow<Resource<LoyaltyPointsModel>>(NetworkResource.empty())
     val myPointsFlowState = _myPointsFlowState
 
     private val _badgesFlowState =
-        MutableStateFlow<Resource<List<BadgeItemModel>>>(Resource.empty())
+        MutableStateFlow<Resource<List<BadgeItemModel>>>(NetworkResource.empty())
     val badgesFlowState = _badgesFlowState
 
     // Points history

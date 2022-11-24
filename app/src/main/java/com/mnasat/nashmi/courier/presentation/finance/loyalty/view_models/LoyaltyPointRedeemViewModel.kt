@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentsModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemOptionsModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemPointModel
@@ -24,10 +24,10 @@ class LoyaltyPointRedeemViewModel @Inject constructor(
 
 
     val redeemFlowState =
-        MutableStateFlow<Resource<RedeemPointModel>>(Resource.empty())
+        MutableStateFlow<Resource<RedeemPointModel>>(NetworkResource.empty())
 
     val pointsSegmentsFlowState =
-        MutableStateFlow<Resource<List<RedeemOptionsModel>?>>(Resource.empty())
+        MutableStateFlow<Resource<List<RedeemOptionsModel>?>>(NetworkResource.empty())
 
 
     fun redeemPoints(segmentId: String, userPhone: String? = null) {

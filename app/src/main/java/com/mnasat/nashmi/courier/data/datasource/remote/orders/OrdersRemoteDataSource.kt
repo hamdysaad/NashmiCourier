@@ -25,20 +25,20 @@ class OrdersRemoteDataSource  @Inject constructor(private val apiServices: ApiSe
         return apiServices.getOrderDetailsCallAsync(map)
     }
 
-    suspend fun getHistoryOrderDetails(orderId: String): Resource<OrderHistoryDetailsDTO?> =
+    suspend fun getHistoryOrderDetails(orderId: String): NetworkResource<OrderHistoryDetailsDTO?> =
         remoteDataLayerOf {
             apiServices.getOrderHistoryDetails(orderId)
         }.run()
 
 
-    suspend fun getOrderHistory(pageIndex: Int, pageSize: Int): Resource<OrderHistoryDTO?> {
+    suspend fun getOrderHistory(pageIndex: Int, pageSize: Int): NetworkResource<OrderHistoryDTO?> {
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
                 apiServices.getMyOrdersPagined(pageIndex, pageSize, true)
             }.addOnSuccess {
-                continuation.resume(Resource.success(it))
+                continuation.resume(NetworkResource.success(it))
             }.addOnError {
-                continuation.resume(Resource.error(it ?: ErrorString(null)))
+                continuation.resume(NetworkResource.error(it ?: ErrorString(null)))
             }.run()
 
         }

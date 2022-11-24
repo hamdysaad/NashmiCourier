@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgressUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardsUseCase
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
@@ -25,10 +25,10 @@ class RewardViewModel @Inject constructor(
 ) : BaseViewModel() {
 
     val rewardListFlowState =
-        MutableStateFlow<Resource<List<CourierRewardItemUiState>>>(Resource.empty())
+        MutableStateFlow<NetworkResource<List<CourierRewardItemUiState>>>(NetworkResource.empty())
 
     val rewardProgressFlowState =
-        MutableStateFlow<Resource<CourierRewardItemUiState>>(Resource.empty())
+        MutableStateFlow<NetworkResource<CourierRewardItemUiState>>(NetworkResource.empty())
 
     init {
         getRewardProgress()

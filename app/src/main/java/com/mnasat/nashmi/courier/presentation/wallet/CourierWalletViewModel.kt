@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import base.shgardi.basestructure.data_layer.APICallResult
 import base.shgardi.basestructure.data_layer.DataLayerError
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.WalletRepo
@@ -37,7 +37,7 @@ class CourierWalletViewModel @Inject constructor(
         PagingData.empty()
     )
     val recentTransactionsFlowState =
-        MutableStateFlow<Resource<MutableList<WalletTransactionsUiStateItem>>>(Resource.empty())
+        MutableStateFlow<Resource<MutableList<WalletTransactionsUiStateItem>>>(NetworkResource.empty())
 
     companion object {
         var TAG = CourierWalletViewModel::class.java.simpleName
@@ -101,18 +101,18 @@ class CourierWalletViewModel @Inject constructor(
     fun getWalletConfigurations(): MutableLiveData<Resource<WalletConfigurationResponse>> {
         val chargeWalletLimitLiveData = MutableLiveData<Resource<WalletConfigurationResponse>>()
 
-        chargeWalletLimitLiveData.postValue(Resource.loading(null))
+        chargeWalletLimitLiveData.postValue(NetworkResource.loading(null))
         object : CallDeferedDataLayer<GetWalletConfigurationResponse>() {
             override fun fetchData(): Deferred<Response<GetWalletConfigurationResponse>> {
                 return getChargeWalletConfiguration.invoke()
             }
 
             override fun onError(messageError: DataLayerError) {
-                chargeWalletLimitLiveData.postValue(Resource.Companion.error(null))
+                chargeWalletLimitLiveData.postValue(NetworkResource.Companion.error(null))
             }
 
             override fun onFetchSuccess(response: GetWalletConfigurationResponse?) {
-                chargeWalletLimitLiveData.postValue(Resource.success(response?.response))
+                chargeWalletLimitLiveData.postValue(NetworkResource.success(response?.response))
             }
         }
 

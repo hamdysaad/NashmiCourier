@@ -6,7 +6,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.viewModels
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.utils.doToast
 import base.shgardi.basestructure.wallet.charge_wallet.AbstractChargeWalletActivity
 import com.daimajia.androidanimations.library.Techniques

@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.google.gson.Gson
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject

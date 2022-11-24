@@ -5,9 +5,9 @@ import android.location.Location
 import android.view.View
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding

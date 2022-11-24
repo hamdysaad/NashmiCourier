@@ -4,7 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.data_layer.DataLayerError
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.mnasat.nashmi.courier.domain.models.responses.*
@@ -39,26 +39,26 @@ class ProfileViewModel @Inject constructor(
 
     init {
         val user = profilePref.getUserInfo()
-        profileDataLiveData.value = Resource.success(user)
+        profileDataLiveData.value = NetworkResource.success(user)
     }
 
 
     fun getProfileDocuments() {
-        getDocumentsLiveData.postValue(Resource.loading(null))
+        getDocumentsLiveData.postValue(NetworkResource.loading(null))
         object : CallDeferedDataLayer<UpdateDocumentResponse?>() {
             override fun fetchData(): Deferred<Response<UpdateDocumentResponse?>> {
                 return updateProfileDocuments.getWaitingCourierDocuments()
             }
 
             override fun onError(messageError: DataLayerError) {
-                getDocumentsLiveData.postValue(Resource.error(null))
+                getDocumentsLiveData.postValue(NetworkResource.error(null))
             }
 
             override fun onFetchSuccess(response: UpdateDocumentResponse?) {
                 if (response?.response?.images.isNullOrEmpty())
-                    getDocumentsLiveData.postValue(Resource.success(null))
+                    getDocumentsLiveData.postValue(NetworkResource.success(null))
                 else
-                    getDocumentsLiveData.postValue(Resource.success(response?.response?.images))
+                    getDocumentsLiveData.postValue(NetworkResource.success(response?.response?.images))
 
                 //// check if contain reject or approve
                 checkEditDocumentsStatues(response, true)
@@ -139,7 +139,7 @@ class ProfileViewModel @Inject constructor(
     }
 
     fun updateProfileDocuments(documents: List<EditDocumentItem>) {
-        updateDocumentsLiveData.postValue(Resource.loading(null))
+        updateDocumentsLiveData.postValue(NetworkResource.loading(null))
         val builder =
             MultipartBody.Builder().setType(MultipartBody.FORM)
 
@@ -166,15 +166,15 @@ class ProfileViewModel @Inject constructor(
 
                 override fun onError(messageError: DataLayerError) {
                     Timber.d("updateDocumentError  $messageError.toString()")
-                    updateDocumentsLiveData.postValue(Resource.error(null))
+                    updateDocumentsLiveData.postValue(NetworkResource.error(null))
                 }
 
                 override fun onFetchSuccess(response: UpdateDocumentResponse?) {
                     changeCourierConfirmUpdateDocumentDialog(false)
                     Timber.d("courierConfirmUpdateDocumentDialog is ${profilePref.getUserInfo().courierConfirmUpdateDocumentDialog}")
                     Timber.d("updateDocumentSuccess  response.toString()")
-                    updateDocumentsLiveData.postValue(Resource.success(null))
-                    getDocumentsLiveData.postValue(Resource.success(response?.response?.images))
+                    updateDocumentsLiveData.postValue(NetworkResource.success(null))
+                    getDocumentsLiveData.postValue(NetworkResource.success(response?.response?.images))
                     checkEditDocumentsStatues(response)
                 }
             }

@@ -1,12 +1,12 @@
 package com.mnasat.nashmi.courier.data.datasource.remote.profile
 
-import base.shgardi.basestructure.base_di.IoDispatcher
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.PermitService
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepositoryImpl
 import com.mnasat.nashmi.courier.domain.repositries.CourierProfileRepository
+import com.shgardi.basecore.data.IoDispatcher
 import dagger.Module
 import dagger.Provides
 import dagger.Reusable

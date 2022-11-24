@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.home.map
 
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 
 data class MapMarkersModel(
     var courierLocation : ShgardiLatLng? = null,

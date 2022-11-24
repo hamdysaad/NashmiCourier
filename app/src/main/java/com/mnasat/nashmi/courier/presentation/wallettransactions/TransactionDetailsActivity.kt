@@ -2,16 +2,16 @@ package com.mnasat.nashmi.courier.presentation.wallettransactions
 
 import android.os.Bundle
 import android.util.Log
-import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityTransactionDetailsBinding
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_TRANASCTION_DETAILS
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.CourierItemTransactionHistory
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class TransactionDetailsActivity : AppBaseActivity<ActivityTransactionDetailsBinding>() {
+class TransactionDetailsActivity : CourierAppBaseActivity<ActivityTransactionDetailsBinding>() {
     private lateinit var transactionCourier: CourierItemTransactionHistory
 
     override val layoutRes: Int

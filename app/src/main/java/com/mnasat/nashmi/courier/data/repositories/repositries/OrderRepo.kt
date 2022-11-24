@@ -7,10 +7,11 @@ import base.shgardi.basestructure.App
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.data_layer.BaseRepository
 import base.shgardi.basestructure.data_layer.BasicNetworkBoundResource
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import base.shgardi.basestructure.socket.SocketService
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
@@ -24,6 +25,9 @@ import com.mnasat.nashmi.courier.presentation.utiles.ACCEPT_ORDER_FROM_LIST_QUEU
 import com.mnasat.nashmi.courier.presentation.utiles.ISSUE_INVOICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_ORDER_STATE
+import com.shgardi.basecore.App
+import com.shgardi.network.NetworkResource
+import com.shgardi.socket.SocketService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -40,18 +44,18 @@ class OrderRepo @Inject constructor(
 ) : BaseRepository(authenticate, app) {
 
 
-    fun getOrderQueue(request: OrderQueueRequest): LiveData<Resource<Pair<ShgardiLatLng?, MutableList<OrderModel?>?>>> {
-        val liveData = MutableLiveData<Resource<Pair<ShgardiLatLng?, MutableList<OrderModel?>?>>>()
+    fun getOrderQueue(request: OrderQueueRequest): LiveData<NetworkResource<Pair<ShgardiLatLng?, MutableList<OrderModel?>?>>> {
+        val liveData = MutableLiveData<NetworkResource<Pair<ShgardiLatLng?, MutableList<OrderModel?>?>>>()
         val map = LinkedHashMap<String, Any>()
         map["Location.Latitude"] = request.shgardiLatLng?.latitude ?: 0.0
         map["Location.Longitude"] = request.shgardiLatLng?.longitude ?: 0.0
         map["HighestPrice"] = (request.filter == OrdersFilter.HIGHEST_PRICE)
         object : BasicNetworkBoundResource<MutableList<OrderModel?>?, OrderQueueResponse?>() {
-            override fun onResource(resource: Resource<MutableList<OrderModel?>?>) {
+            override fun onResource(resource: NetworkResource<MutableList<OrderModel?>?>) {
                 CoroutineScope(Dispatchers.Main).launch {
                     var res = resource
-                    if (resource.status == Status.ERROR)
-                        res = Resource.success(null)
+                    if (NetworkResource.status == Status.ERROR)
+                        res = NetworkResource.success(null)
                     liveData.setValue(res.map { request.shgardiLatLng to it })
                 }
             }
@@ -83,8 +87,8 @@ class OrderRepo @Inject constructor(
         }
     }
 
-    fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<Resource<OrderModel?>> {
-        return MutableLiveData<Resource<OrderModel?>>().apply {
+    fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<NetworkResource<OrderModel?>> {
+        return MutableLiveData<NetworkResource<OrderModel?>>().apply {
             CoroutineScope(Dispatchers.IO).launch {
                 postValue(
                     socketService.invoke(UPDATE_ORDER_STATE, updateOrderStatusModel).map { null })
@@ -93,8 +97,8 @@ class OrderRepo @Inject constructor(
     }
 
 
-    fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<Resource<Boolean?>> {
-        return MutableLiveData<Resource<Boolean?>>().apply {
+    fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<NetworkResource<Boolean?>> {
+        return MutableLiveData<NetworkResource<Boolean?>>().apply {
             CoroutineScope(Dispatchers.IO).launch {
                 postValue(socketService.invoke(ISSUE_INVOICE, it))
             }

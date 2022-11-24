@@ -1,9 +1,9 @@
 package com.mnasat.nashmi.courier.domain.usecases.courierprofile
 
-import base.shgardi.basestructure.base_di.IoDispatcher
+import com.shgardi.basecore.data.IoDispatcher
 import base.shgardi.basestructure.data.identity.repositories.AuthenticationRepository
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import kotlinx.coroutines.CoroutineDispatcher
@@ -17,7 +17,7 @@ class GetDriverStatusUseCase  @Inject constructor(
    @IoDispatcher private val dispatcher: CoroutineDispatcher
 ) {
 
-    suspend operator fun invoke(): Resource<DriverStatusUiState.DriverStatus> {
+    suspend operator fun invoke(): NetworkResource<DriverStatusUiState.DriverStatus> {
         return withContext(dispatcher) {
             val userStatusJob = async { authenticationRepository.getUserStatus() }
             val driverStatusJob = async { profileRelatedRepository.getDriverStatus() }
@@ -26,12 +26,12 @@ class GetDriverStatusUseCase  @Inject constructor(
             val driverStatus = driverStatusJob.await()
 
             if (userStatus.status != Status.SUCCESS)
-                return@withContext Resource.error(userStatus.message)
+                return@withContext NetworkResource.error(userStatus.message)
 
             if (driverStatus.status != Status.SUCCESS)
-                return@withContext Resource.error(driverStatus.message)
+                return@withContext NetworkResource.error(driverStatus.message)
 
-            Resource.success(
+            NetworkResource.success(
                 DriverStatusUiState.DriverStatus(
                     isOn = driverStatus.data?.isOnline ?: false,
                     isActive = userStatus.data?.isActivated ?: false,

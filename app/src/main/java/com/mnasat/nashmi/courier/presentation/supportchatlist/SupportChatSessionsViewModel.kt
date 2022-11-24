@@ -2,8 +2,8 @@ package com.mnasat.nashmi.courier.presentation.supportchatlist
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.data.repositories.repositries.SupportChatSessionsRepo
 import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS

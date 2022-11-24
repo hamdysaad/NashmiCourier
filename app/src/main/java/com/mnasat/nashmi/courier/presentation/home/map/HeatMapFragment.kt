@@ -4,11 +4,9 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.activityViewModels
-import base.shgardi.basestructure.data_layer.Status.*
-import base.shgardi.basestructure.huawei.map_handler.*
-import base.shgardi.basestructure.utils.ClickUtils
-import base.shgardi.basestructure.utils.PolygonUtils
-import base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap
+import androidx.lifecycle.lifecycleScope
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
+import com.shgardi.network.Status.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
@@ -18,6 +16,8 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
+import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
+import com.shgardi.shgardimap.IShgardiMap
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_heat_map.*
 import timber.log.Timber
@@ -33,6 +33,9 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     @Inject
     lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
+
+    @Inject
+    lateinit var checkIsInPolygonAreaUseCase: CheckIsInPolygonAreaUseCase
 
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
@@ -70,8 +73,10 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private fun drawPremiumZone(polygon: Polygon) {
         if (!isAdded) return
 
-        val inPolygon = PolygonFactory.getPolygonInstance(context)
-            .containsLocation(currentLatLng ?: return, polygon.getPoints(), false)
+
+
+
+        val inPolygon = PolygonFactory.getPolygonInstance(context).containsLocation(currentLatLng ?: return, polygon.getPoints(), false)
         try {
 
             this.polygon = PolygonFactory.getPolygonInstance(requireContext())

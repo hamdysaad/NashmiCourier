@@ -5,7 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.recyclerview.widget.LinearLayoutManager
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityVerifyGuaranteedBinding
@@ -71,9 +71,9 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
         showDialogLoading()
         vm.getGuaranteeConfiguration { resource ->
             hideDialogLoading()
-            when (resource.status) {
+            when (NetworkResource.status) {
                 Status.SUCCESS -> {
-                    response = resource.data as GuaranteeConfigurationResponse
+                    response = NetworkResource.data as GuaranteeConfigurationResponse
                     vm.guaranteesConfigs.value =
                         response?.guaranteeConfigurationItemList?.map { it.getUiStr() }
                     updateUI()

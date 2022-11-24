@@ -8,7 +8,7 @@ import android.view.View
 import android.widget.TextView
 import androidx.annotation.Keep
 import base.shgardi.basestructure.app_base.AppBaseActivity
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R

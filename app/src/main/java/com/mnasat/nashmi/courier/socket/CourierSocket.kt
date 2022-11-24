@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.socket
 
 import base.shgardi.basestructure.domain.models.SocketErrorModel
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import base.shgardi.basestructure.socket.BaseSocket
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.base.signalr.enums.SocketMethodListener

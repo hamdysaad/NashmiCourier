@@ -3,12 +3,15 @@ package com.mnasat.nashmi.courier.presentation.wallettransactions
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentConfirmTransactionBinding
@@ -24,12 +27,17 @@ import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.hideBankAccountNumber
 import com.mnasat.nashmi.courier.presentation.wallet.CourierWalletViewModel
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
+import com.shgardi.basecore.presentation.bases.toolbar.BackToolbarFragment
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_confirm_transaction.*
 
 @AndroidEntryPoint
 class ConfirmTransactionFragment :
     BackToolbarFragment<FragmentConfirmTransactionBinding>() {
+
+    private lateinit var etAmount: EditText
+    private lateinit var tvAccountNumber: TextView
+    private lateinit var ivShowBank: ImageView
+    private lateinit var btnTransfer: Button
     private var isClicked = false
     var claimResponse: ClaimResponse? = null
 
@@ -41,6 +49,20 @@ class ConfirmTransactionFragment :
     var showDialog = false
 
     val walletVM by viewModels<WalletVM>()
+
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        btnTransfer = binding.btnTransfer
+        ivShowBank = binding.ivShowBank
+        tvAccountNumber = binding.tvAccountNumber
+        etAmount = binding.etAmount
+        getPassedArgs()
+        observeClaimResponse()
+        getWithdrawSettings()
+        observeWalletValueUpdate()
+
+    }
+
 
     @SuppressLint("NewApi")
     private fun observeClaimResponse() {
@@ -232,12 +254,5 @@ class ConfirmTransactionFragment :
         findNavController().popBackStack()
     }
 
-    override fun initUI(savedInstanceState: Bundle?) {
-        getPassedArgs()
-        observeClaimResponse()
-        getWithdrawSettings()
-        observeWalletValueUpdate()
-
-    }
 
 }

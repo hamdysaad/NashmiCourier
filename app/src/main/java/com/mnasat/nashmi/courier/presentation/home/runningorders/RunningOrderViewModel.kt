@@ -6,21 +6,21 @@ import android.content.Intent
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.APICallResult
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.domain.usecaes.chat.GetUnreadMessagesUseCase
 import com.google.gson.JsonObject
-import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.network.APICallResult
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.toErrorMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import shgardi.order.chat.group.domain.GetUnreadMessagesUseCase
 import javax.inject.Inject
 import kotlin.collections.set
 
@@ -39,7 +39,7 @@ class RunningOrderViewModel @Inject constructor(
 
     val errorMessage = MutableLiveData<String>()
 
-    val runningOrdersLiveData = MutableLiveData<Resource<List<RunningOrdersResponse>?>>()
+    val runningOrdersLiveData = MutableLiveData<NetworkResource<List<RunningOrdersResponse>?>>()
     val countRunningOrdersLiveData = MutableLiveData<Int>()
     val startTabPos = MutableLiveData<Int>()
 
@@ -68,11 +68,11 @@ class RunningOrderViewModel @Inject constructor(
                     if (data is GetRunningOrdersResponse) {
                         val currentRunningOrders = checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
                         updateDriverLocationSingle.setOrderId(currentRunningOrders.firstOrNull()?.id)
-                        runningOrdersLiveData.setValue(Resource.success(currentRunningOrders))
+                        runningOrdersLiveData.setValue(NetworkResource.success(currentRunningOrders))
                         if (refreshUnreadCount && currentRunningOrders.isNotEmpty())
                             getUnreadMessages(currentRunningOrders)
                     } else
-                        runningOrdersLiveData.setValue(Resource.success(null))
+                        runningOrdersLiveData.setValue(NetworkResource.success(null))
 
 
                         //Handle Selected tab
@@ -85,7 +85,7 @@ class RunningOrderViewModel @Inject constructor(
                 }
                 is APICallResult.Error<*> -> {
                     runningOrdersLiveData.postValue(
-                            Resource.error(
+                            NetworkResource.error(
                                     response.toErrorMessage().toString()
                             )
                     )
@@ -109,7 +109,7 @@ class RunningOrderViewModel @Inject constructor(
                                 ?.unReadedMessageCount ?: 0
                         )
                     }
-                    runningOrdersLiveData.postValue(Resource.success(updatedList))
+                    runningOrdersLiveData.postValue(NetworkResource.success(updatedList))
                 }
             }
         }

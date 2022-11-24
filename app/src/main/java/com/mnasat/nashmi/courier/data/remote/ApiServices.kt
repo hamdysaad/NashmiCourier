@@ -1,17 +1,13 @@
 package com.mnasat.nashmi.courier.data.remote
 
-import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.app_base.data.identity.IdentityApiServices
 import base.shgardi.basestructure.data.identity.Encryptor
-import base.shgardi.basestructure.data.polygons.PolygonsResponse
-import base.shgardi.basestructure.data_layer.ApiResponse
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryDTO
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.OrderHistoryDetailsDTO
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
 import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
-import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
@@ -24,6 +20,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
+import com.shgardi.network.AppBaseResponse
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
 import retrofit2.Call
@@ -85,8 +82,6 @@ interface ApiServices {
     @GET(ApiUrlsConstants.DRIVER_STATE)
     fun getDriverStateAsync(@Query("orderId") orderId: String): Deferred<Response<GetDriverOrderStatesResponse>>
 
-    @GET("/location/api/1.1/SupportedLocation/AllPolygonsGeometry")
-    fun getPolygonsGeometryAsync(): Deferred<Response<PolygonsResponse>>
 
     @POST("payments/api/1/BalanceClaim/UserClaimRequest")
     fun claimMoneyAsync(@Body request: UserClaimRequest): Deferred<Response<GetUserClaimResponse>>
@@ -168,11 +163,6 @@ interface ApiServices {
     @GET(ApiUrlsConstants.GENERAL_CONFIGURATION)
     fun getGeneralConfigurationAsync()
             : Deferred<Response<GetGeneralConfigurationResponse>>
-
-
-    @GET(ApiUrlsConstants.GENERAL_CONFIGURATION)
-    fun getGeneralConfigLD(): LiveData<ApiResponse<GetGeneralConfigurationResponse>>
-
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
     fun getNewRunningOrdersAsync(): Deferred<Response<GetRunningOrdersResponse>>

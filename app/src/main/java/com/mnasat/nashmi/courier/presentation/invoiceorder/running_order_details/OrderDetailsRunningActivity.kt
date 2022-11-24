@@ -4,13 +4,13 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import androidx.activity.viewModels
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import base.shgardi.basestructure.base.BaseActivity
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.bumptech.glide.Glide
+import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityOrderDetailsRunningBinding
 import com.mnasat.nashmi.courier.presentation.invoiceorder.InvoiceOrderProductsAdapter
@@ -18,9 +18,10 @@ import com.mnasat.nashmi.courier.presentation.invoiceorder.InvoiceOrderViewModel
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.basecore.data.utils.imageOrderingURL
+import com.shgardi.basecore.presentation.bases.BaseActivity
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.activity_order_details_running.*
-import kotlinx.android.synthetic.main.close_order_toolbar.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -29,6 +30,13 @@ import java.util.*
 
 @AndroidEntryPoint
 class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBinding>() {
+
+    private lateinit var rvExtraStoreItems: RecyclerView
+    private lateinit var rvMainItems: RecyclerView
+    private lateinit var image_view_billing: RoundedImageView
+    private lateinit var ivBack: ImageView
+    private lateinit var layout_products: ConstraintLayout
+    private lateinit var layout_invoice_image_container: ConstraintLayout
     val orderViewModel: InvoiceOrderViewModel by viewModels()
     var order: Order? = Order()
     private var invoiceOrderProductsAdapter: InvoiceOrderProductsAdapter? = null
@@ -39,6 +47,13 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
     override fun initUI(savedInstanceState: Bundle?) {
         val orderId = intent?.getStringExtra(ORDER_ID)
         val isRunning = intent?.getBooleanExtra(IS_RUNNING, false)
+
+        layout_invoice_image_container = binding.layoutInvoiceImageContainer
+        layout_products = binding.layoutProducts
+        ivBack = binding.includeViewToolBar.ivBack
+        image_view_billing = binding.imageViewBilling
+        rvMainItems = binding.rvMainItems
+        rvExtraStoreItems = binding.rvExtraStoreItems
 
         orderViewModel.getOrderDetails.value = Pair(orderId ?: "", isRunning ?: false)
 
@@ -65,7 +80,7 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
                 }
             }
         }
-        ivBack?.setOnClickListener { onBackPressed() }
+        ivBack.setOnClickListener { onBackPressed() }
     }
 
 

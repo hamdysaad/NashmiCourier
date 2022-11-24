@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui
 import android.content.Context
 import android.view.View
 import androidx.databinding.DataBindingUtil
-import base.shgardi.basestructure.presentation.BaseUiState
+import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemExpiredPointBinding
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.points_history.PointHistoryItemModel

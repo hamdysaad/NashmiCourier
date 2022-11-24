@@ -4,8 +4,8 @@ import android.content.Context
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import base.shgardi.basestructure.R
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import base.shgardi.basestructure.interfaces.OnRetryClick
 import com.mnasat.nashmi.courier.databinding.ErrorLayoutBinding
 

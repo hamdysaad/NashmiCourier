@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.data.finance.bank_accounts.repository
 
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.data_source.BankAccountRemoteDataSource
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.mapBankAccountsResult
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.mapToBankAccountModel
@@ -16,18 +16,18 @@ class BankAccountRepositoryImpl(
     override suspend fun getBankAccount(
         PageIndex: Int,
         PageSize: Int
-    ): Resource<List<BankAccountModel>> {
+    ): NetworkResource<List<BankAccountModel>> {
         return bankAccountRemoteDataSource.getBankAccount(PageIndex, PageSize).map {
             mapBankAccountsResult(it?.response?.bankItems)
         }
     }
 
-    override suspend fun setPrimaryBankAccount(request: SetBankAccAsPrimaryModel): Resource<BankAccountModel> =
+    override suspend fun setPrimaryBankAccount(request: SetBankAccAsPrimaryModel): NetworkResource<BankAccountModel> =
         bankAccountRemoteDataSource.setPrimaryBankAccount(request).map {
             it?.response?.mapToBankAccountModel()!!
         }
 
-    override suspend fun deleteBankAccount(request: SetBankAccAsPrimaryModel): Resource<BankAccountModel> =
+    override suspend fun deleteBankAccount(request: SetBankAccAsPrimaryModel): NetworkResource<BankAccountModel> =
         bankAccountRemoteDataSource.deleteBankAccount(request).map {
             BankAccountModel()
         }

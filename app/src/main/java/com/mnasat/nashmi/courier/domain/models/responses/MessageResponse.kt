@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-import base.shgardi.basestructure.data.identity.UserType
+import com.shgardi.basecore.data.UserType
 import com.google.gson.Gson
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName

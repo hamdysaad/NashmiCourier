@@ -11,11 +11,6 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.lifecycle.Observer
 import androidx.work.Configuration
-import base.shgardi.basestructure.base.FlavorType
-import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
-import base.shgardi.basestructure.base.utiles.networkconnection.ConnectivityLiveData
-import base.shgardi.basestructure.base.utiles.networkconnection.NetworkState
-import base.shgardi.basestructure.intercom.initIntercom
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
@@ -26,6 +21,10 @@ import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
+import com.shgardi.basecore.data.utils.FlavorType
+import com.shgardi.intercom.initIntercom
+import com.shgardi.network.networkconnection.ConnectivityLiveData
+import com.shgardi.network.networkconnection.NetworkState
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 
@@ -66,6 +65,18 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider {
         subscribeMainTopic()
         integrateWithInterCome()
         checkInternetConnection()
+    }
+
+    override fun isGmsAvailable(): Boolean {
+        TODO("Not yet implemented")
+    }
+
+    override fun isHmsAvailable(): Boolean {
+        TODO("Not yet implemented")
+    }
+
+    override fun disConnectSocket() {
+        TODO("Not yet implemented")
     }
 
     override fun getWorkManagerConfiguration() =

@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.data.finance.loyalty.data_source
 
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import base.shgardi.basestructure.data_layer.remoteDataLayerOf
 import com.mnasat.nashmi.courier.data.finance.apiservices.FinanceApiServices
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.badges.BadgesResponse
@@ -16,30 +16,30 @@ import javax.inject.Inject
 class LoyaltyRemoteDataSource @Inject constructor(
     private val apiServices: FinanceApiServices
 ) {
-    suspend fun getMyPoints(): Resource<LoyaltyPointsResponseDto?> =
+    suspend fun getMyPoints(): NetworkResource<LoyaltyPointsResponseDto?> =
         remoteDataLayerOf {
             apiServices.getMyPoints()
         }.run()
 
-    suspend fun getBadges(): Resource<BadgesResponse?> =
+    suspend fun getBadges(): NetworkResource<BadgesResponse?> =
         remoteDataLayerOf {
             apiServices.getBadges()
         }.run()
 
-    suspend fun redeemLoyaltyPoint(request: RedeemPointRequest): Resource<RedeemPointResponse?> =
+    suspend fun redeemLoyaltyPoint(request: RedeemPointRequest): NetworkResource<RedeemPointResponse?> =
         remoteDataLayerOf { apiServices.redeemLoyaltyPoint(request) }.run()
 
 
-    suspend fun getLoyaltySegments(): Resource<RedeemOptionsResponse?> =
+    suspend fun getLoyaltySegments(): NetworkResource<RedeemOptionsResponse?> =
         remoteDataLayerOf { apiServices.getLoyaltyPointsSegments() }.run()
 
-    suspend fun getAvailablePoints(pageIndex: Int): Resource<AvailablePointsResponse?> =
+    suspend fun getAvailablePoints(pageIndex: Int): NetworkResource<AvailablePointsResponse?> =
         remoteDataLayerOf { apiServices.getAvailablePoints(pageIndex) }.run()
 
-    suspend fun getUsedPoints(pageIndex: Int): Resource<UsedPointsHistoryResponse?> =
+    suspend fun getUsedPoints(pageIndex: Int): NetworkResource<UsedPointsHistoryResponse?> =
         remoteDataLayerOf { apiServices.getUsedPoints(pageIndex) }.run()
 
-    suspend fun getExpiredPoints(pageIndex: Int): Resource<ExpiredPointsHistoryResponse?> =
+    suspend fun getExpiredPoints(pageIndex: Int): NetworkResource<ExpiredPointsHistoryResponse?> =
         remoteDataLayerOf { apiServices.getExpiredPoints(pageIndex) }.run()
 
 }

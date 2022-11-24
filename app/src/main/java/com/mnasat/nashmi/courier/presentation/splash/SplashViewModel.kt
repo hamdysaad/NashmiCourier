@@ -5,13 +5,13 @@ import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data.identity.UserType
+
 import base.shgardi.basestructure.data_layer.*
 import base.shgardi.basestructure.domain.usecaes.authentication.CheckSessionUseCase
 import base.shgardi.basestructure.domain.usecaes.authentication.GetUserStatusUseCase
 import base.shgardi.basestructure.domain.usecaes.common.CheckForUpdatesUseCase
-import base.shgardi.basestructure.presentation.BaseUiState
-import base.shgardi.basestructure.presentation.BaseViewModel
+
+
 import base.shgardi.basestructure.utils.getVersionName
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.data.remote.ApiServices
@@ -19,6 +19,9 @@ import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.shgardi.basecore.data.UserType
+import com.shgardi.basecore.presentation.bases.BaseUiState
+import com.shgardi.basecore.presentation.bases.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.collectLatest

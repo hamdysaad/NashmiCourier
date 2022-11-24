@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.issueinvoice
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.AbstractOrderStep
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.OrderProcess

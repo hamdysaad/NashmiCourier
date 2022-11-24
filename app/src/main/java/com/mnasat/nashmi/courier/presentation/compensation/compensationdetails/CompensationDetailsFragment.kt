@@ -6,13 +6,17 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.image_url.imageComplaintUrl
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.databinding.FragmentCompensationDetailsBinding
+import com.mnasat.nashmi.courier.databinding.LayoutCompensationAttachedImagesBinding
+import com.mnasat.nashmi.courier.databinding.LayoutCompensationAttachedNotesBinding
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.compensation.addCompensation.CompensationQuestionAdapter
 import com.mnasat.nashmi.courier.presentation.models.CompensationItem
@@ -22,6 +26,7 @@ import com.mnasat.nashmi.courier.presentation.models.ImageType
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeDate
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
+import com.shgardi.basecore.data.utils.imageComplaintUrl
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_compensation_details.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_images.*
@@ -32,22 +37,49 @@ import kotlinx.android.synthetic.main.layout_header_compensation.*
 import java.util.*
 
 @AndroidEntryPoint
-class CompensationDetailsFragment : BaseFragment(),
+class CompensationDetailsFragment : CourierAppBaseAFragment<FragmentCompensationDetailsBinding>(),
     CompensationQuestionAdapter.OnAnswerChangedListener {
+
+
+    private lateinit var tvCompensationStoreImage: TextView
+    private lateinit var tvCompensationInvoiceImage: TextView
+    private lateinit var uploadOtherImage3: ImageView
+    private lateinit var uploadOtherImage2: ImageView
+    private lateinit var uploadOtherImage1: ImageView
+    private lateinit var include_compensation_attached_image: LayoutCompensationAttachedImagesBinding
+    private lateinit var tvCompensationStatusNoteDetails: TextView
+    private lateinit var etNoteCompensationDetails: TextView
+    private lateinit var tvDateCompensationDetails: TextView
+    private lateinit var include_compensation_attached_notes: LayoutCompensationAttachedNotesBinding
+    private lateinit var tvOrderNumberCompensationDetails: TextView
+    private lateinit var tvNumberCompensationDetails: TextView
+    private lateinit var tvStatusCompensationDetails: TextView
+    private lateinit var ivBackCompensation: ImageView
+    private lateinit var ivNewCompensation: ImageView
     val model by viewModels<CompensationDetailsViewModel>()
 
     private var compensation = CompensationItem()
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        return inflater.inflate(R.layout.fragment_compensation_details, container, false)
-    }
+    override val layoutRes: Int
+        get() = R.layout.fragment_compensation_details
 
+    override fun initUI(savedInstanceState: Bundle?) {
+        ivNewCompensation = binding.headerLayout.ivNewCompensation
+        ivBackCompensation = binding.headerLayout.ivBackCompensation
+        tvStatusCompensationDetails = binding.tvStatusCompensationDetails
+        tvNumberCompensationDetails = binding.tvNumberCompensationDetails
+        tvOrderNumberCompensationDetails = binding.tvOrderNumberCompensationDetails
+        include_compensation_attached_notes = binding.includeCompensationAttachedNotes
+        tvDateCompensationDetails = binding.tvDateCompensationDetails
+        etNoteCompensationDetails = include_compensation_attached_notes.etNoteCompensationDetails
+        tvCompensationStatusNoteDetails = binding.tvCompensationStatusNoteDetails
+        include_compensation_attached_image = binding.includeCompensationAttachedImage
+        tvCompensationInvoiceImage = binding.includeSelectedImagesDetails.tvCompensationInvoiceImage
+        tvCompensationStoreImage = binding.includeSelectedImagesDetails.tvCompensationStoreImage
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+        uploadOtherImage1 = include_compensation_attached_image.uploadOtherImage1
+        uploadOtherImage2 = include_compensation_attached_image.uploadOtherImage2
+        uploadOtherImage3 = include_compensation_attached_image.uploadOtherImage3
 
         ivNewCompensation.visibility = View.GONE
 
@@ -62,7 +94,7 @@ class CompensationDetailsFragment : BaseFragment(),
         })
 
         ivBackCompensation.setOnClickListener {
-            activity!!.onBackPressed()
+            activity?.onBackPressed()
         }
 
         getDetails()
@@ -80,7 +112,7 @@ class CompensationDetailsFragment : BaseFragment(),
 
     private fun getPassedCompensationID(): String {
         return try {
-            arguments!!.getString(ARG_COMPENSATION_ID)!!
+            arguments?.getString(ARG_COMPENSATION_ID)!!
         } catch (e: Exception) {
             ""
         }
@@ -95,7 +127,7 @@ class CompensationDetailsFragment : BaseFragment(),
             .plus(" ").plus(compensation.orderNumber)
 
         if (compensation.notes.isNotEmpty()) {
-            include_compensation_attached_notes.visibility = View.VISIBLE
+            include_compensation_attached_notes.root.visibility = View.VISIBLE
             etNoteCompensationDetails.text = compensation.notes
         }
 
@@ -108,7 +140,7 @@ class CompensationDetailsFragment : BaseFragment(),
                 tvCompensationStatusNoteDetails.visibility = View.VISIBLE
                 tvCompensationStatusNoteDetails.setTextColor(
                     ContextCompat.getColor(
-                        activity!!,
+                        requireActivity(),
                         R.color.kelly_green
                     )
                 )
@@ -123,7 +155,7 @@ class CompensationDetailsFragment : BaseFragment(),
                 tvCompensationStatusNoteDetails.visibility = View.VISIBLE
                 tvCompensationStatusNoteDetails.setTextColor(
                     ContextCompat.getColor(
-                        activity!!,
+                        requireActivity(),
                         R.color.battleship_grey
                     )
                 )
@@ -157,7 +189,7 @@ class CompensationDetailsFragment : BaseFragment(),
     }
 
     private fun setOtherImages() {
-        include_compensation_attached_image.visibility = View.VISIBLE
+        include_compensation_attached_image.root.visibility = View.VISIBLE
 
         if (compensation.images.isEmpty())
             return
@@ -167,7 +199,7 @@ class CompensationDetailsFragment : BaseFragment(),
                 setImage(
                     imageComplaintUrl + compensationImage.imageUrl,
                     uploadOtherImage1,
-                    context!!
+                    context
                 )
 //                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage1)
             }

@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data.polygons.PolygonsResponse
 import base.shgardi.basestructure.data_layer.APICallResult
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data_layer.toErrorMessage
 import base.shgardi.basestructure.domain.usecaes.notifications.UnreadCountUseCase
 import com.mnasat.nashmi.courier.data.repositories.repositries.HomeRepo

@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.data.location
 
 import android.content.Context
 import base.shgardi.basestructure.base.BasePreferenceStorage
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
