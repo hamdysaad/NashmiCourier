@@ -119,4 +119,10 @@
         <item name="android:windowMinWidthMinor">@android:dimen/dialog_min_width_minor</item>
 
     </style>
+
+    <style name="DialogSectionHeaderText" parent="TextAppearance.AppCompat.Light.Widget.PopupMenu.Small">
+        <item name="android:textColor">@color/primaryColor</item>
+    </style>
+
+    <style name="DialogCaptionText" parent="TextAppearance.AppCompat.Caption"/>
 </resources>

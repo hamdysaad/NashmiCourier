@@ -351,6 +351,7 @@ dependencies {
     implementation 'com.google.android.datatransport:transport-backend-cct:2.2.0'
     implementation 'com.google.android.datatransport:transport-runtime:2.2.0'
     implementation 'joda-time:joda-time:2.9.9'
+    implementation 'com.squareup.retrofit2:adapter-guava:2.9.0'
     implementation 'com.android.support:multidex:1.0.3'
 
 
