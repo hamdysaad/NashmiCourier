@@ -33,6 +33,7 @@ import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderVie
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.odrd.NavFragmentActivity
 import com.mnasat.nashmi.courier.presentation.odrd.OdrdMainActivity
+import com.mnasat.nashmi.courier.presentation.odrd.OdrdMainActivityTest
 import com.mnasat.nashmi.courier.presentation.odrd.SplashScreenActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import dagger.hilt.android.AndroidEntryPoint
@@ -224,7 +225,8 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             ClickUtils.canClick {
                 // openNotificationsActivity(NOTIFICATIONS_TAB_POSITION)
                // NavFragmentActivity.start(requireContext())
-                SplashScreenActivity.start(requireContext())
+                //SplashScreenActivity.start(requireContext())
+                OdrdMainActivityTest.start(requireContext())
             }
         }
 
