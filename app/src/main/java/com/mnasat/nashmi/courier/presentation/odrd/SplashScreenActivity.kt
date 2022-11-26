@@ -14,6 +14,7 @@
  */
 package com.mnasat.nashmi.courier.presentation.odrd
 
+import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
@@ -24,49 +25,69 @@ import com.mnasat.nashmi.courier.R
 
 /** Activity for the splash screen shown upon app initialization. */
 class SplashScreenActivity : AppCompatActivity() {
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    val permissionsToRequest = PermissionUtils.getPermissionsToRequest(this)
-    if (permissionsToRequest.isEmpty()) {
-      loadMainActivity()
-    } else {
-      ActivityCompat.requestPermissions(this, permissionsToRequest, APP_PERMISSION_REQUEST_CODE)
-    }
-  }
-
-  /** Determine if the needed permissions are granted. If not then alert user. */
-  override fun onRequestPermissionsResult(
-    requestCode: Int,
-    permissions: Array<String>,
-    grantResults: IntArray
-  ) {
-    super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-    if (requestCode != APP_PERMISSION_REQUEST_CODE) {
-      return
-    }
-    val permissionsToRequest = PermissionUtils.getPermissionsToRequest(this)
-    if (permissionsToRequest.isEmpty()) {
-      loadMainActivity()
-    } else {
-      val missingPermissionsText = permissionsToRequest.joinToString(separator = ", ")
-      AlertDialog.Builder(this)
-        .setTitle("")
-        .setMessage(resources.getString(R.string.msg_require_permissions, missingPermissionsText))
-        .setPositiveButton(android.R.string.ok) { dialog: DialogInterface, _: Int ->
-          dialog.dismiss()
-          ActivityCompat.requestPermissions(this, permissionsToRequest, APP_PERMISSION_REQUEST_CODE)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val permissionsToRequest = PermissionUtils.getPermissionsToRequest(this)
+        if (permissionsToRequest.isEmpty()) {
+            loadMainActivity()
+        } else {
+            ActivityCompat.requestPermissions(
+                this,
+                permissionsToRequest,
+                APP_PERMISSION_REQUEST_CODE
+            )
         }
-        .create()
-        .show()
     }
-  }
 
-  private fun loadMainActivity() {
-    startActivity(Intent(this, OdrdMainActivity::class.java))
-    finish()
-  }
+    /** Determine if the needed permissions are granted. If not then alert user. */
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != APP_PERMISSION_REQUEST_CODE) {
+            return
+        }
+        val permissionsToRequest = PermissionUtils.getPermissionsToRequest(this)
+        if (permissionsToRequest.isEmpty()) {
+            loadMainActivity()
+        } else {
+            val missingPermissionsText = permissionsToRequest.joinToString(separator = ", ")
+            AlertDialog.Builder(this)
+                .setTitle("")
+                .setMessage(
+                    resources.getString(
+                        R.string.msg_require_permissions,
+                        missingPermissionsText
+                    )
+                )
+                .setPositiveButton(android.R.string.ok) { dialog: DialogInterface, _: Int ->
+                    dialog.dismiss()
+                    ActivityCompat.requestPermissions(
+                        this,
+                        permissionsToRequest,
+                        APP_PERMISSION_REQUEST_CODE
+                    )
+                }
+                .create()
+                .show()
+        }
+    }
 
-  companion object {
-    private const val APP_PERMISSION_REQUEST_CODE = 99
-  }
+    private fun loadMainActivity() {
+        startActivity(Intent(this, OdrdMainActivity::class.java))
+        finish()
+    }
+
+    companion object {
+        private const val APP_PERMISSION_REQUEST_CODE = 99
+
+
+        fun start(context: Context) {
+            context.startActivity(
+                Intent(context, SplashScreenActivity::class.java)
+            )
+        }
+    }
 }

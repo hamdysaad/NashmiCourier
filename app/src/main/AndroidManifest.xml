@@ -229,6 +229,12 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+
+        <activity
+            android:name=".presentation.odrd.SplashScreenActivity"
+            android:exported="true"/>
+
         <activity
             android:name=".presentation.home.main.MainActivity"
             android:hardwareAccelerated="true"
