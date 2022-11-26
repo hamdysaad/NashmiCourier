@@ -182,14 +182,14 @@
         <activity android:name=".presentation.suggestcomplain.SuggestAndComplainActivity" />
         <activity android:name=".presentation.locationpermission.LocationPermissionActivity" />
         <activity android:name=".presentation.notifications.TestNotificationActivity" />
+
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false" />
 
         <activity
             android:name=".presentation.odrd.OdrdMainActivity"
-            android:exported="true">
-        </activity>
+            android:exported="true"></activity>
 
         <activity
             android:name=".presentation.splash.SplashActivity"
@@ -233,7 +233,7 @@
 
         <activity
             android:name=".presentation.odrd.SplashScreenActivity"
-            android:exported="true"/>
+            android:exported="true" />
 
         <activity
             android:name=".presentation.home.main.MainActivity"
@@ -250,10 +250,10 @@
         <!-- Please fill these fields in local.properties with values from your Cloud project. -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="@string/maps_api_key"/>
+            android:value="${MAPS_API_KEY}" />
         <meta-data
             android:name="com.example.driver.sampleapp.provider_id"
-            android:value="${PROVIDER_ID}"/>
+            android:value="${PROVIDER_ID}" />
         <meta-data
             android:name="com.example.driver.sampleapp.provider_url"
             android:value="${PROVIDER_URL}" />
@@ -346,7 +346,7 @@
             android:name=".presentation.finance.loyalty.LoyaltyActivity"
             android:exported="false"
             android:launchMode="singleTask"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait" />
 
     </application>
 
