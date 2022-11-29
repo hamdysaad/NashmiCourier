@@ -15,7 +15,7 @@
 
         <variable
             name="iTryClick"
-            type="base.shgardi.basestructure.interfaces.OnRetryClick" />
+            type="com.shgardi.basecore.presentation.interfaces.OnRetryClick" />
 
     </data>
 

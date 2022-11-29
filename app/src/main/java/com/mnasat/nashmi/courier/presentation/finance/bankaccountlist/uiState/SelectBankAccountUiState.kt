@@ -1,16 +1,14 @@
 package com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState
 
 import android.content.Context
-import android.util.Log
-import android.view.View
-import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
-import base.shgardi.basestructure.image_url.imageBankUrl
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemSelectBankAccountBinding
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.BankingAccountListeners
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.SelectBankAccountListeners
+import com.shgardi.basecore.data.utils.imageBankUrl
+
 
 class SelectBankAccountUiState(val item: BankAccountModel) : MainBankAccountUiState {
     var position: Int = 0
@@ -25,8 +23,8 @@ class SelectBankAccountUiState(val item: BankAccountModel) : MainBankAccountUiSt
         bankAccountsListeners: BankingAccountListeners
     ) {
 
-        if(item is ItemSelectBankAccountBinding){
-           val binding = item
+        if (item is ItemSelectBankAccountBinding) {
+            val binding = item
             this.position = position
             binding.uiState = this
             this.bankingAccountListeners = bankAccountsListeners as SelectBankAccountListeners

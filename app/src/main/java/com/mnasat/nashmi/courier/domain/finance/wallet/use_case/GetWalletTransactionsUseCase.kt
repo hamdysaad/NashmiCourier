@@ -50,7 +50,7 @@ class GetWalletTransactionsUseCase  @Inject constructor(
             }
 
             emit(
-                Resource(
+                NetworkResource(
                     status = Status.SUCCESS,
                     message = result.message,
                     data = items

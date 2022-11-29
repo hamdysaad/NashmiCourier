@@ -34,7 +34,7 @@ class HistoryOrderDetailsViewModel @Inject constructor(
                     Status.ERROR -> {
                         _state.value = HistoryOrderDetailsUiState(
                             isError = true,
-                            errorMessage = it.getErrorMessage(wrapper)
+                            errorMessage = it.message
                         )
                     }
                     else -> {}

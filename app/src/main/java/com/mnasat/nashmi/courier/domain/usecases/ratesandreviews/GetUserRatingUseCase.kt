@@ -1,22 +1,22 @@
 package com.mnasat.nashmi.courier.domain.usecases.ratesandreviews
 
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import com.shgardi.basecore.data.IoDispatcher
-import com.shgardi.network.NetworkResource
 import base.shgardi.basestructure.data_layer.repositories.reviews.ReviewsRepository
 import com.mnasat.nashmi.courier.presentation.side_menu.UserRateUiState
+import com.shgardi.basecore.data.IoDispatcher
+import com.shgardi.network.NetworkResource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-class GetUserRatingUseCase  @Inject constructor(
+class GetUserRatingUseCase @Inject constructor(
     private val ratingRepository: ReviewsRepository,
     private val profilePref: ProfilePref,
-   @IoDispatcher private val dispatcher: CoroutineDispatcher
+    @IoDispatcher private val dispatcher: CoroutineDispatcher
 ) {
 
 
-    suspend operator fun invoke(): Resource<UserRateUiState> {
+    suspend operator fun invoke(): NetworkResource<UserRateUiState> {
         return withContext(dispatcher) {
             profilePref.getUserInfo().id?.let { userId ->
                 ratingRepository.getUserRate(userId).map { response ->

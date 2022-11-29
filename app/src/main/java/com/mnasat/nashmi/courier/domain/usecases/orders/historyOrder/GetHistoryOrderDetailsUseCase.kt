@@ -2,8 +2,8 @@ package com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder
 
 import com.shgardi.basecore.data.IoDispatcher
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
-import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.image_url.imageOrderingURL
+import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.data.utils.imageCatalogUrl
 import base.shgardi.basestructure.presentation.rate.OrderType
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.DATE_WITH_DASHES_
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
+import com.shgardi.basecore.data.utils.imageOrderingURL
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flow
@@ -78,7 +79,7 @@ class GetHistoryOrderDetailsUseCase @Inject constructor(
                                 id = id,
                                 name = fullName,
                                 image = profilePictureURL?.let { url ->
-                                    base.shgardi.basestructure.image_url.imageIdentityURL.plus(
+                                    imageIdentityURL.plus(
                                         url
                                     )
                                 },

@@ -20,12 +20,12 @@ class GetCourierRewardProgressUseCase  @Inject constructor(
     private val rewardPopupVisibilityUseCase: RewardPopupVisibilityUseCase
 ) {
 
-    fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.Default): Flow<Resource<CourierRewardItemUiState>> =
+    fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.Default): Flow<NetworkResource<CourierRewardItemUiState>> =
         flow {
             emit(NetworkResource.loading())
             val result = repository.getCourierRewardProgress()
             emit(
-                Resource(
+                NetworkResource(
                     status = Status.SUCCESS,
                     data = result.response?.mapToRewardUiState().also {
                         if (it?.status == RewardStatues.IN_PROGRESS.value && it.policyTypeId == RewardTypes.WELCOME.value)

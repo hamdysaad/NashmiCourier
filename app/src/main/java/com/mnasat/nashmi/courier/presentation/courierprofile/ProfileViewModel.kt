@@ -3,16 +3,18 @@ package com.mnasat.nashmi.courier.presentation.courierprofile
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.data_layer.DataLayerError
-import com.shgardi.network.NetworkResource
-import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
-import base.shgardi.basestructure.image_url.imageIdentityURL
-import com.mnasat.nashmi.courier.domain.models.responses.*
+import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
+import com.mnasat.nashmi.courier.domain.models.responses.Image
+import com.mnasat.nashmi.courier.domain.models.responses.UpdateDocumentResponse
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.network.DataLayerError
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.deferred.CallDeferedDataLayer
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
@@ -23,18 +25,17 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
-    val updateProfileDocuments: UpdateProfileDocuments,
-    val profilePref: ProfilePref
+    val updateProfileDocuments: UpdateProfileDocuments, val profilePref: ProfilePref
 ) : BaseViewModel() {
 
-    val updateDocumentsLiveData: MutableLiveData<Resource<UpdateDocumentResponse>> =
-        MutableLiveData<Resource<UpdateDocumentResponse>>()
-    val getDocumentsLiveData: MutableLiveData<Resource<List<Image>>> =
-        MutableLiveData<Resource<List<Image>>>()
+    val updateDocumentsLiveData: MutableLiveData<NetworkResource<UpdateDocumentResponse>> =
+        MutableLiveData<NetworkResource<UpdateDocumentResponse>>()
+    val getDocumentsLiveData: MutableLiveData<NetworkResource<List<Image>>> =
+        MutableLiveData<NetworkResource<List<Image>>>()
     val documentsChangeStatuesLiveData: MutableLiveData<Pair<Int, String>> =
         MutableLiveData<Pair<Int, String>>()
 
-    val profileDataLiveData: MutableLiveData<Resource<User>> = MutableLiveData()
+    val profileDataLiveData: MutableLiveData<NetworkResource<User>> = MutableLiveData()
 
 
     init {
@@ -55,10 +56,10 @@ class ProfileViewModel @Inject constructor(
             }
 
             override fun onFetchSuccess(response: UpdateDocumentResponse?) {
-                if (response?.response?.images.isNullOrEmpty())
-                    getDocumentsLiveData.postValue(NetworkResource.success(null))
-                else
-                    getDocumentsLiveData.postValue(NetworkResource.success(response?.response?.images))
+                if (response?.response?.images.isNullOrEmpty()) getDocumentsLiveData.postValue(
+                    NetworkResource.success(null)
+                )
+                else getDocumentsLiveData.postValue(NetworkResource.success(response?.response?.images))
 
                 //// check if contain reject or approve
                 checkEditDocumentsStatues(response, true)
@@ -68,8 +69,7 @@ class ProfileViewModel @Inject constructor(
     }
 
     private fun checkEditDocumentsStatues(
-        response: UpdateDocumentResponse?,
-        isFromGet: Boolean = false
+        response: UpdateDocumentResponse?, isFromGet: Boolean = false
     ) {
 
         saveApprovedImagesInLocal(response)
@@ -77,8 +77,7 @@ class ProfileViewModel @Inject constructor(
         Timber.d("courierConfirmUpdateDocumentDialog is ${profilePref.getUserInfo().courierConfirmUpdateDocumentDialog}")
 
         if (isFromGet) {
-            if (profilePref.getUserInfo().courierConfirmUpdateDocumentDialog == true)
-                return
+            if (profilePref.getUserInfo().courierConfirmUpdateDocumentDialog == true) return
             changeCourierConfirmUpdateDocumentDialog(true)
         }
 
@@ -89,21 +88,17 @@ class ProfileViewModel @Inject constructor(
                     documentsChangeStatuesLiveData.postValue(
                         Pair(
                             first = EditDocumentStatuesEnum.Rejected.value,
-                            second = if (getAppLanguage() == "en-US")
-                                rejectReason.en
-                            else
-                                rejectReason.ar
+                            second = if (getAppLanguage() == "en-US") rejectReason.en
+                            else rejectReason.ar
                         )
                     )
                 }
 
-        } else if (response?.response?.images?.all { it.status == EditDocumentStatuesEnum.Approved.value } == true)
-            documentsChangeStatuesLiveData.postValue(
-                Pair(
-                    first = EditDocumentStatuesEnum.Approved.value,
-                    second = ""
-                )
+        } else if (response?.response?.images?.all { it.status == EditDocumentStatuesEnum.Approved.value } == true) documentsChangeStatuesLiveData.postValue(
+            Pair(
+                first = EditDocumentStatuesEnum.Approved.value, second = ""
             )
+        )
     }
 
     private fun changeCourierConfirmUpdateDocumentDialog(flag: Boolean) {
@@ -115,33 +110,31 @@ class ProfileViewModel @Inject constructor(
     private fun saveApprovedImagesInLocal(data: UpdateDocumentResponse?) {
 
         data?.response?.images?.filter { it.status == EditDocumentStatuesEnum.Approved.value }
-            .takeIf { !it.isNullOrEmpty() }
-            ?.map {
+            .takeIf { !it.isNullOrEmpty() }?.map {
                 when (it.imageType) {
-                    EditDocumentEnum.NatilonalityWithProfileImage.value ->
-                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                    EditDocumentEnum.NatilonalityWithProfileImage.value -> profilePref.setUserInfo(
+                        profilePref.getUserInfo().apply {
                             natilonalityWithProfileImage = imageIdentityURL + it.url
                         })
-                    EditDocumentEnum.LicenceImage.value ->
-                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                            licenseNumberPicture = imageIdentityURL + it.url
-                        })
-                    EditDocumentEnum.VehicleRegistrationImage.value ->
-                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                    EditDocumentEnum.LicenceImage.value -> profilePref.setUserInfo(
+                        profilePref.getUserInfo().apply {
+                                licenseNumberPicture = imageIdentityURL + it.url
+                            })
+                    EditDocumentEnum.VehicleRegistrationImage.value -> profilePref.setUserInfo(
+                        profilePref.getUserInfo().apply {
                             vehicleRegistrationImageURL = imageIdentityURL + it.url
                         })
-                    EditDocumentEnum.NationalityImage.value ->
-                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                            nationalIdImageUrl = imageIdentityURL + it.url
-                        })
+                    EditDocumentEnum.NationalityImage.value -> profilePref.setUserInfo(
+                        profilePref.getUserInfo().apply {
+                                nationalIdImageUrl = imageIdentityURL + it.url
+                            })
                 }
             }
     }
 
     fun updateProfileDocuments(documents: List<EditDocumentItem>) {
         updateDocumentsLiveData.postValue(NetworkResource.loading(null))
-        val builder =
-            MultipartBody.Builder().setType(MultipartBody.FORM)
+        val builder = MultipartBody.Builder().setType(MultipartBody.FORM)
 
         try {
             val updatedList = documents.filter { it.newImageSelected != null }

@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.clean.data.repositories
 
-import base.shgardi.basestructure.socket.SocketService
+import com.shgardi.socket.SocketService
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import dagger.Module

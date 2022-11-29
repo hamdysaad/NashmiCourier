@@ -8,8 +8,6 @@ import androidx.activity.viewModels
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.lifecycleScope
-import com.shgardi.network.Status
-import base.shgardi.basestructure.utils.ImageHandlerSelection
 import base.shgardi.basestructure.utils.ToastUtils
 import com.bumptech.glide.Glide
 import com.daimajia.androidanimations.library.Techniques
@@ -17,9 +15,11 @@ import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAttachInvoiceBinding
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.imageselector.ImageHandlerSelection
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -63,7 +63,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
         imageHandler =
             ImageHandlerSelection(this, binding?.body?.ivInvoicePhoto, onImageSelectedCallback = {
                 issueInvoiceModel?.invoicePictureUrl = null
-                issueInvoiceModel?.invoicePicture =  it?.toBase64(quality = 3)
+                issueInvoiceModel?.invoicePicture = it?.toBase64(quality = 3)
                     ?: ""
                 prepareInvoiceModel()
                 updateUI()
@@ -259,7 +259,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
                 orderId = it.orderId
                 invoicePrice = it.invoicePrice
                 invoicePicture = finalPicEncoded
-            }).observe(this, {
+            }).observe(this) {
 
                 hideDialogLoading()
 
@@ -287,7 +287,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
                     }
                 }
 
-            })
+            }
         }
     }
 

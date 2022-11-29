@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.data.datasource.remote.profile
 
 import com.shgardi.network.NetworkResource
-import base.shgardi.basestructure.data_layer.remoteDataLayerOf
+import com.shgardi.network.remoteDataLayerOf
 import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.PermitService

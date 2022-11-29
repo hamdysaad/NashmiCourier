@@ -2,16 +2,13 @@ package com.mnasat.nashmi.courier.presentation.compensation.compensationdetails
 
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
-import base.shgardi.basestructure.image_url.imageComplaintUrl
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentCompensationDetailsBinding
 import com.mnasat.nashmi.courier.databinding.LayoutCompensationAttachedImagesBinding
@@ -28,12 +25,6 @@ import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeDate
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import com.shgardi.basecore.data.utils.imageComplaintUrl
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_compensation_details.*
-import kotlinx.android.synthetic.main.layout_compensation_attached_images.*
-import kotlinx.android.synthetic.main.layout_compensation_attached_notes.*
-import kotlinx.android.synthetic.main.layout_compensation_questions.*
-import kotlinx.android.synthetic.main.layout_compensation_select_image.*
-import kotlinx.android.synthetic.main.layout_header_compensation.*
 import java.util.*
 
 @AndroidEntryPoint
@@ -120,11 +111,11 @@ class CompensationDetailsFragment : CourierAppBaseAFragment<FragmentCompensation
 
     private fun updateUI(compensation: CompensationItem) {
 
-        tvNumberCompensationDetails.text = getString(R.string.compensation_no)
-            .plus(" ").plus(compensation.compensationNumber)
+        tvNumberCompensationDetails.text =
+            getString(R.string.compensation_no).plus(" ").plus(compensation.compensationNumber)
 
-        tvOrderNumberCompensationDetails.text = getString(R.string.order_number)
-            .plus(" ").plus(compensation.orderNumber)
+        tvOrderNumberCompensationDetails.text =
+            getString(R.string.order_number).plus(" ").plus(compensation.orderNumber)
 
         if (compensation.notes.isNotEmpty()) {
             include_compensation_attached_notes.root.visibility = View.VISIBLE
@@ -140,8 +131,7 @@ class CompensationDetailsFragment : CourierAppBaseAFragment<FragmentCompensation
                 tvCompensationStatusNoteDetails.visibility = View.VISIBLE
                 tvCompensationStatusNoteDetails.setTextColor(
                     ContextCompat.getColor(
-                        requireActivity(),
-                        R.color.kelly_green
+                        requireActivity(), R.color.kelly_green
                     )
                 )
                 tvCompensationStatusNoteDetails.text =
@@ -155,8 +145,7 @@ class CompensationDetailsFragment : CourierAppBaseAFragment<FragmentCompensation
                 tvCompensationStatusNoteDetails.visibility = View.VISIBLE
                 tvCompensationStatusNoteDetails.setTextColor(
                     ContextCompat.getColor(
-                        requireActivity(),
-                        R.color.battleship_grey
+                        requireActivity(), R.color.battleship_grey
                     )
                 )
                 tvCompensationStatusNoteDetails.text = compensation.rejectedNotes
@@ -191,15 +180,14 @@ class CompensationDetailsFragment : CourierAppBaseAFragment<FragmentCompensation
     private fun setOtherImages() {
         include_compensation_attached_image.root.visibility = View.VISIBLE
 
-        if (compensation.images.isEmpty())
-            return
+        if (compensation.images.isEmpty()) return
 
         compensation.images.forEachIndexed { index, compensationImage ->
             if (index == 0) {
                 setImage(
                     imageComplaintUrl + compensationImage.imageUrl,
                     uploadOtherImage1,
-                    context
+                    requireContext()
                 )
 //                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage1)
             }
@@ -208,7 +196,7 @@ class CompensationDetailsFragment : CourierAppBaseAFragment<FragmentCompensation
                 setImage(
                     imageComplaintUrl + compensationImage.imageUrl,
                     uploadOtherImage2,
-                    context!!
+                    requireContext()
                 )
 
             }
@@ -217,7 +205,7 @@ class CompensationDetailsFragment : CourierAppBaseAFragment<FragmentCompensation
                 setImage(
                     imageComplaintUrl + compensationImage.imageUrl,
                     uploadOtherImage3,
-                    context!!
+                    requireContext()
                 )
 
             }
@@ -227,14 +215,15 @@ class CompensationDetailsFragment : CourierAppBaseAFragment<FragmentCompensation
     private fun setDefinedImage() {
         tvCompensationInvoiceImage.text = getString(R.string.invoice_image)
         tvCompensationStoreImage.text = getString(R.string.store_image)
-        tvCompensationOrderImage.text = getString(R.string.order_image)
+        binding.includeSelectedImagesDetails.tvCompensationOrderImage.text =
+            getString(R.string.order_image)
 
-        includeSelectedImagesDetails.visibility = View.VISIBLE
+        binding.includeSelectedImagesDetails.root.visibility = View.VISIBLE
         compensation.images.forEach { image ->
             setImage(
                 imageComplaintUrl + image.imageUrl,
                 getImageViewFromImageType(image.id),
-                context!!
+                requireContext()
             )
 //            Glide.with(this).load(complaintURL + image.imageUrl)
 //                    .into(getImageViewFromImageType(image.id))
@@ -243,22 +232,21 @@ class CompensationDetailsFragment : CourierAppBaseAFragment<FragmentCompensation
 
     private fun getImageViewFromImageType(type: Int): ImageView {
         return when (type) {
-            ImageType.ORDER -> uploadCompensationOrderImage
-            ImageType.STORE -> uploadCompensationStoreImage
-            ImageType.INVOICE -> uploadCompensationInvoiceImage
-            else -> uploadCompensationInvoiceImage
+            ImageType.ORDER -> binding.includeSelectedImagesDetails.uploadCompensationOrderImage
+            ImageType.STORE -> binding.includeSelectedImagesDetails.uploadCompensationStoreImage
+            ImageType.INVOICE -> binding.includeSelectedImagesDetails.uploadCompensationInvoiceImage
+            else -> binding.includeSelectedImagesDetails.uploadCompensationInvoiceImage
         }
     }
 
 
     private fun initQuestionsAdapter() {
-        includeQuestionsDetails.visibility = View.VISIBLE
+        binding.includeQuestionsDetails.root.visibility = View.VISIBLE
         val layoutManager = LinearLayoutManager(activity)
-        val questionsAdapter =
-            CompensationQuestionAdapter(compensation.questions, context!!, this, false)
-        rvCompensationQuestionsList.layoutManager = layoutManager
-        rvCompensationQuestionsList.setHasFixedSize(true)
-        rvCompensationQuestionsList.adapter = questionsAdapter
+        val questionsAdapter = CompensationQuestionAdapter(compensation.questions, this, false)
+        binding.includeQuestionsDetails.rvCompensationQuestionsList.layoutManager = layoutManager
+        binding.includeQuestionsDetails.rvCompensationQuestionsList.setHasFixedSize(true)
+        binding.includeQuestionsDetails.rvCompensationQuestionsList.adapter = questionsAdapter
     }
 
     override fun onAnswerChange(pos: Int, questionId: Int, answer: Boolean) {

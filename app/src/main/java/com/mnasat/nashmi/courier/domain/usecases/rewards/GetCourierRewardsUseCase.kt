@@ -24,7 +24,7 @@ class GetCourierRewardsUseCase  @Inject constructor(
             emit(NetworkResource.loading())
             val result = repository.getCourierRewards()
             emit(
-                Resource(
+                NetworkResource(
                     status = Status.SUCCESS,
                     data = RewardItemsUiState().fromRewardDto(result.response).rewardsList,
                     message = result.getMessageError()

@@ -71,9 +71,9 @@ class OrderProcess @Inject constructor(
         return currentStep
     }
 
-    fun changeOrderState(orderModel: OrderModel?): MediatorLiveData<Resource<AbstractOrderStep?>> {
+    fun changeOrderState(orderModel: OrderModel?): MediatorLiveData<NetworkResource<AbstractOrderStep?>> {
 
-        val liveData = MediatorLiveData<Resource<AbstractOrderStep?>>()
+        val liveData = MediatorLiveData<NetworkResource<AbstractOrderStep?>>()
 
         val nextStep = getCurrenctStep()?.getNextStep(orderModel)
 
@@ -93,15 +93,15 @@ class OrderProcess @Inject constructor(
                 currentStep?.orderType = orderModel?.getOrderTypeEnum() ?: OrderType.NORMAL
                 liveData.value = NetworkResource.success(currentStep)
             } else {
-                liveData.value = Resource(it.status, null, it.message)
+                liveData.value = NetworkResource(it.status, null, it.message)
             }
         }
 
         return liveData
     }
 
-    fun sendIssueInvoice(issueInvoiceModel: IssueInvoiceModel): MediatorLiveData<Resource<AbstractOrderStep?>> {
-        val liveData = MediatorLiveData<Resource<AbstractOrderStep?>>()
+    fun sendIssueInvoice(issueInvoiceModel: IssueInvoiceModel): MediatorLiveData<NetworkResource<AbstractOrderStep?>> {
+        val liveData = MediatorLiveData<NetworkResource<AbstractOrderStep?>>()
 
         val orderModel = currentStep?.orderModel
 
@@ -128,7 +128,7 @@ class OrderProcess @Inject constructor(
                             liveData.value = NetworkResource.success(currentStep)
                             orderRefreshLivedata.value = currentStep
                         } else
-                            liveData.value = Resource(it.status, null, it.message)
+                            liveData.value = NetworkResource(it.status, null, it.message)
                     }
                 else {
                     liveData.value = NetworkResource.success(currentStep)
@@ -137,7 +137,7 @@ class OrderProcess @Inject constructor(
 
 
             } else {
-                liveData.value = Resource(it.status, null, it.message)
+                liveData.value = NetworkResource(it.status, null, it.message)
             }
         }
 

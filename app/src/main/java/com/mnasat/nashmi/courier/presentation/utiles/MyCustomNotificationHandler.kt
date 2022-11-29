@@ -11,14 +11,11 @@ import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.os.Parcelable
-import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.data_layer.getNotificationType
-import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
-import base.shgardi.basestructure.intercom.handlePush
+import base.shgardi.basestructure.push_notification.ShgardiRemoteMessages
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
@@ -27,6 +24,7 @@ import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
+import com.mnasat.nashmi.courier.getNotificationType
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
@@ -41,6 +39,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.intercom.handlePush
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
 import javax.inject.Inject
@@ -54,7 +53,8 @@ class MyCustomNotificationHandler @Inject constructor(
     private val logoutUtils: CourierLogoutManger,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val appLifeCycleEvents: EventLiveDataSingle,
-    private val runningShiftSingle: RunningShiftSingle
+    private val runningShiftSingle: RunningShiftSingle,
+    private val assigningSingle: AssigningSingle
 ) {
 
     private var mNotificationId = 0
@@ -62,28 +62,18 @@ class MyCustomNotificationHandler @Inject constructor(
 
 
     fun handleNotification(
-        context: Context,
-        shgardiRemoteMessages: ShgardiRemoteMessages
+        context: Context, shgardiRemoteMessages: ShgardiRemoteMessages
     ) {
         Timber.e("NEWNOTIFICATION - data ${shgardiRemoteMessages.data}")
         var remoteMessage = shgardiRemoteMessages
         AssigningLog.e(remoteMessage.data)
         NotificationsActivity.sendRefreshUnreadCountBroadCast(
-            context,
-            remoteMessage.getNotificationType()
+            context, remoteMessage.getNotificationType()
         )
 
         //Intercome push
         handlePush(
-            (NashmiApplication.context) as Application,
-            ShgardiRemoteMessages(
-                data = remoteMessage.data,
-                isHasNotification = remoteMessage.isHasNotification,
-                body = remoteMessage.body,
-                title = remoteMessage.title,
-                sound = remoteMessage.sound,
-                image = remoteMessage.image
-            )
+            (NashmiApplication.context) as Application, shgardiRemoteMessages.data
         )
 
         //premium shift
@@ -148,7 +138,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
                 sendNotification(context, remoteMessage, false)
                 AssigningSound.play(remoteMessage.data["orderId"])
-                AssigningSingle.addOrder(remoteMessage.data["orderId"])
+                assigningSingle.addOrder(remoteMessage.data["orderId"])
                 forceOrderRequested(remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -175,21 +165,17 @@ class MyCustomNotificationHandler @Inject constructor(
             try {
                 NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
                 SoundUtils.playReceiveChatMessageSound()
-                val orderId =
-                    remoteMessage.data["message"].toString()
+                val orderId = remoteMessage.data["message"].toString()
                 Timber.d("notification message ${remoteMessage.data}")
                 Timber.d("message body }")
                 CourierChatActivity.sendNewMessagesFromNotificationBroadcast(
-                    context,
-                    orderId
+                    context, orderId
                 )
                 if (!getTopActivity(context).equals("base.shgardi.basestructure.presentation.chat.ChatActivity")) {
                     sendNotification(context, remoteMessage)
-                    context.sendBroadcast(
-                        Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
-                            putExtra(ORDER_ID_TAG, getRealOrderId(orderId))
-                        }
-                    )
+                    context.sendBroadcast(Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
+                        putExtra(ORDER_ID_TAG, getRealOrderId(orderId))
+                    })
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -256,27 +242,25 @@ class MyCustomNotificationHandler @Inject constructor(
                             this.isSuspended = suspended
                         })
 
-                        if (appLifeCycleEvents.isForeGround)
-                            if (auth.isLoggedIn()) {
-                                if (suspended) {
-                                    val objStr = remoteMessage.data["Suspend"]
-                                    val suspend = Gson().fromJson(objStr, Suspend::class.java)
-                                    if (suspend.isTempSuspenden) {
-                                        MainActivity.start(
-                                            context = context,
-                                            showTempSuspendDialog = true,
-                                            tempSuspensionObject = suspend
-                                        )
-                                    } else {
-                                        CourierSuspensionActivity.start(
-                                            context = context,
-                                            loggedIn = true
-                                        )
-                                    }
+                        if (appLifeCycleEvents.isForeGround) if (auth.isLoggedIn()) {
+                            if (suspended) {
+                                val objStr = remoteMessage.data["Suspend"]
+                                val suspend = Gson().fromJson(objStr, Suspend::class.java)
+                                if (suspend.isTempSuspenden) {
+                                    MainActivity.start(
+                                        context = context,
+                                        showTempSuspendDialog = true,
+                                        tempSuspensionObject = suspend
+                                    )
                                 } else {
-                                    MainActivity.start(context, showUnsuspendedDialog = true)
+                                    CourierSuspensionActivity.start(
+                                        context = context, loggedIn = true
+                                    )
                                 }
+                            } else {
+                                MainActivity.start(context, showUnsuspendedDialog = true)
                             }
+                        }
 
                     }
                 }
@@ -295,9 +279,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
 
         //Is dedicated
-        if (remoteMessage.data["notificationType"] == NotificationType.IS_DEDICATED_COURIER
-            && remoteMessage.isHasNotification.not()
-        ) {
+        if (remoteMessage.data["notificationType"] == NotificationType.IS_DEDICATED_COURIER && remoteMessage.isHasNotification.not()) {
             val isDedicated = remoteMessage.data["IsDedicatedCourier"].toBoolean()
             updateDriverLocationSingle.setIsDedicated(isDedicated)
         }
@@ -390,16 +372,14 @@ class MyCustomNotificationHandler @Inject constructor(
             })
 
             sendNotification(
-                context = context,
-                remoteMessage = ShgardiRemoteMessages(
+                context = context, remoteMessage = ShgardiRemoteMessages(
                     data = HashMap<String, String>().toMutableMap(),
                     body = message,
                     title = title,
                     isHasNotification = true,
                     sound = null,
                     image = remoteMessage.image
-                ),
-                withSoundB = true
+                ), withSoundB = true
             )
 
         } catch (e: Exception) {
@@ -442,8 +422,7 @@ class MyCustomNotificationHandler @Inject constructor(
         try {
             courierSignalRService.addToOrderQueue.tryEmit(
                 Gson().fromJson(
-                    remoteMessage.data["order"],
-                    OrderModel::class.java
+                    remoteMessage.data["order"], OrderModel::class.java
                 )
             )
         } catch (ex: java.lang.Exception) {
@@ -459,8 +438,7 @@ class MyCustomNotificationHandler @Inject constructor(
         try {
             courierSignalRService.forceAssigned.tryEmit(
                 Gson().fromJson(
-                    remoteMessage.data["order"],
-                    OrderModel::class.java
+                    remoteMessage.data["order"], OrderModel::class.java
                 )
             )
         } catch (ex: java.lang.Exception) {
@@ -477,9 +455,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
     @SuppressLint("WrongConstant")
     private fun sendNotification(
-        context: Context,
-        remoteMessage: ShgardiRemoteMessages,
-        withSoundB: Boolean = false
+        context: Context, remoteMessage: ShgardiRemoteMessages, withSoundB: Boolean = false
     ) {
         if (!remoteMessage.isHasNotification) return
         else if (remoteMessage.title == null && remoteMessage.body == null) return
@@ -498,17 +474,11 @@ class MyCustomNotificationHandler @Inject constructor(
         if (remoteMessage.data["notificationType"] == NotificationType.PAYMENT) {
             val walletIntent = Intent(context, WalletActivity::class.java)
             pendingIntent = PendingIntent.getActivity(
-                context,
-                0,
-                walletIntent,
-                getPendingIntentFlag()
+                context, 0, walletIntent, getPendingIntentFlag()
             )
         } else {
             pendingIntent = PendingIntent.getActivity(
-                context,
-                0,
-                intent,
-                getPendingIntentFlag()
+                context, 0, intent, getPendingIntentFlag()
             )
         }
 
@@ -531,8 +501,7 @@ class MyCustomNotificationHandler @Inject constructor(
             withSound = false
 
             try {
-                val notificationSound =
-                    Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
+                val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
                 val ringTone =
                     RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
 
@@ -564,14 +533,11 @@ class MyCustomNotificationHandler @Inject constructor(
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val attributes = AudioAttributes.Builder()
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-                    .build()
+                    .setUsage(AudioAttributes.USAGE_NOTIFICATION).build()
 
                 val importance = NotificationManager.IMPORTANCE_MAX
                 val notificationChannel = NotificationChannel(
-                    NOTIFICATION_CHANNEL_ID,
-                    context.getString(R.string.app_name2),
-                    importance
+                    NOTIFICATION_CHANNEL_ID, context.getString(R.string.app_name2), importance
                 )
                 notificationChannel.enableLights(true)
                 notificationChannel.lightColor = Color.RED
@@ -603,45 +569,30 @@ class MyCustomNotificationHandler @Inject constructor(
         pendingIntent: PendingIntent
     ) {
         if (withSound) {
-            notificationBuilder = NotificationCompat.Builder(context, CHANNEL_ID2)
-                .setLargeIcon(
-                    BitmapFactory.decodeResource(
-                        context.resources,
-                        R.mipmap.ic_launcher
-                    )
+            notificationBuilder = NotificationCompat.Builder(context, CHANNEL_ID2).setLargeIcon(
+                BitmapFactory.decodeResource(
+                    context.resources, R.mipmap.ic_launcher
                 )
-                .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(remoteMessage?.title)
-                .setContentText(remoteMessage?.body)
-                .setAutoCancel(true)
-                .setOngoing(false)
+            ).setSmallIcon(R.drawable.ic_notification).setContentTitle(remoteMessage?.title)
+                .setContentText(remoteMessage?.body).setAutoCancel(true).setOngoing(false)
                 .setLights(Color.RED, 1000, 1000)
                 .setDefaults(Notification.DEFAULT_SOUND and Notification.DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
-                .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
-                .setSound(null)
-                .setContentIntent(pendingIntent)
-                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000)).setSound(null)
+                .setContentIntent(pendingIntent).setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(remoteMessage?.body))
 
         } else {
-            notificationBuilder = NotificationCompat.Builder(context, CHANNEL_ID2)
-                .setLargeIcon(
-                    BitmapFactory.decodeResource(
-                        context.resources,
-                        R.mipmap.ic_launcher
-                    )
+            notificationBuilder = NotificationCompat.Builder(context, CHANNEL_ID2).setLargeIcon(
+                BitmapFactory.decodeResource(
+                    context.resources, R.mipmap.ic_launcher
                 )
-                .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(remoteMessage?.title)
-                .setContentText(remoteMessage?.body)
-                .setAutoCancel(true)
-                .setOngoing(false)
+            ).setSmallIcon(R.drawable.ic_notification).setContentTitle(remoteMessage?.title)
+                .setContentText(remoteMessage?.body).setAutoCancel(true).setOngoing(false)
                 .setLights(Color.RED, 1000, 1000)
                 .setDefaults(Notification.DEFAULT_SOUND and Notification.DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
                 .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
-                .setContentIntent(pendingIntent)
-                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                .setContentIntent(pendingIntent).setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(remoteMessage?.body))
 
@@ -717,7 +668,5 @@ class MyCustomNotificationHandler @Inject constructor(
 
 @Parcelize
 data class Suspend(
-    val isTempSuspenden: Boolean,
-    val suspendedTill: Long,
-    val reason: String
+    val isTempSuspenden: Boolean, val suspendedTill: Long, val reason: String
 ) : Parcelable

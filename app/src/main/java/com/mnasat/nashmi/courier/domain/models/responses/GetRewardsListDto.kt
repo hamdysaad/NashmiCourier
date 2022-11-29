@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
 import com.google.gson.annotations.SerializedName
+import com.shgardi.network.AppBaseResponse
 
 class GetRewardsListDto(
     val response: List<CourierRewardItemDto>? = null

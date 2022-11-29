@@ -4,13 +4,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.lifecycle.*
-import com.shgardi.network.NetworkResource
-import com.shgardi.network.Status
-import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
-import base.shgardi.basestructure.domain.entities.OtherSideLocation
-import base.shgardi.basestructure.domain.models.SocketErrorModel
-import base.shgardi.basestructure.domain.usecaes.chat.GetUnreadMessagesUseCase
-import base.shgardi.basestructure.domain.usecaes.socket.SocketErrorListenerUseCase
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderPaymentInfoMapper
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
@@ -23,12 +16,18 @@ import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.ORDER_ID_TAG
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
+import com.shgardi.socket.SocketErrorModel
+import com.shgardi.socket.usecases.SocketErrorListenerUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.conflate
+import shgardi.order.chat.group.domain.GetUnreadMessagesUseCase
+import shgardi.order.chat.group.presentation.ChatOtherSideInfo
+import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -51,11 +50,9 @@ class NewOrderProcessViewModel @Inject constructor(
     private val updateOrderStatusTimerJob = CoroutineScope(Dispatchers.IO)
     private val cancelOrderTimerJob = CoroutineScope(Dispatchers.IO)
 
-    private val storePickupConfirmationListener =
-        socket.storePickupConfirmation.asLiveData()
+    private val storePickupConfirmationListener = socket.storePickupConfirmation.asLiveData()
     private val orderStatusUpdateListener = socket.orderStatusUpdated.asLiveData()
-    private val storeNotConfirmedPickupListener =
-        socket.StoreNotConfirmedPickup.asLiveData()
+    private val storeNotConfirmedPickupListener = socket.StoreNotConfirmedPickup.asLiveData()
     private val orderDropOffUpdated = socket.orderDropOffUpdated.asLiveData()
     private val isDriverChanged = socket.driverChanged.conflate().asLiveData()
     private val isOrderCanceled = socket.orderedCanceled.asLiveData()
@@ -63,14 +60,13 @@ class NewOrderProcessViewModel @Inject constructor(
     private val closeOrderBySystem = socket.closeOrderBySystem.asLiveData()
     private val isPaidConfirmation = socket.userOrderPaidConfirmation.asLiveData()
     val orderReassignedBySupport = socket.orderReassignedBySupport.asLiveData()
-    private val paymentMethodUpdated =
-        socket.userOrderPaymentTypeUpdated.asLiveData()
-    private val userOrderDelivered =
-        socket.userOrderDeliveredConfirmation.asLiveData()
+    private val paymentMethodUpdated = socket.userOrderPaymentTypeUpdated.asLiveData()
+    private val userOrderDelivered = socket.userOrderDeliveredConfirmation.asLiveData()
     private val socketErrorHandler = socket.socketErrorHandler.asLiveData()
 
     val orderModelLD = MutableLiveData<OrderModel?>()
-    val cancelOrderReasonLiveData = MutableLiveData<NetworkResource<MutableList<OrderCancelReason>?>>()
+    val cancelOrderReasonLiveData =
+        MutableLiveData<NetworkResource<MutableList<OrderCancelReason>?>>()
 
     private val _unreadMessagesCount = MutableLiveData(0)
     val unreadMessagesCount: LiveData<Int> = _unreadMessagesCount
@@ -79,8 +75,7 @@ class NewOrderProcessViewModel @Inject constructor(
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.action == MyCustomNotificationHandler.REFRESH_UNREAD_MESSAGES_COUNT_ACTION) {
                 orderModelLD.value?.id?.let {
-                    if (it == intent.getStringExtra(ORDER_ID_TAG))
-                        increaseUnreadMessagesCount()
+                    if (it == intent.getStringExtra(ORDER_ID_TAG)) increaseUnreadMessagesCount()
                 }
             }
         }
@@ -123,8 +118,7 @@ class NewOrderProcessViewModel @Inject constructor(
 
         handleLoading(false)
 
-        if (it.orderUpdateBySupport == true)
-            it.orderUpdateBySupport = false
+        if (it.orderUpdateBySupport == true) it.orderUpdateBySupport = false
 
         if (it.isOrderCompleted()) {
             channel.value = OrderProcessEvent.OrderFinished
@@ -279,10 +273,17 @@ class NewOrderProcessViewModel @Inject constructor(
         handleLoading(true)
         getOrderDetailsUseCase.getCancellationReasons(orderType, orderStatues) {
             handleLoading(false)
-            if (it.status == Status.SUCCESS)
-                cancelOrderReasonLiveData.postValue(Resource(Status.SUCCESS, data = it.data))
-            else if (it.status == Status.ERROR)
-                cancelOrderReasonLiveData.postValue(NetworkResource.error(it.message))
+            if (it.status == Status.SUCCESS) cancelOrderReasonLiveData.postValue(
+                NetworkResource(
+                    Status.SUCCESS,
+                    data = it.data
+                )
+            )
+            else if (it.status == Status.ERROR) cancelOrderReasonLiveData.postValue(
+                NetworkResource.error(
+                    it.message
+                )
+            )
         }
     }
 
@@ -297,42 +298,33 @@ class NewOrderProcessViewModel @Inject constructor(
             OrderType.NORMAL.type -> gson.fromJson(gson.toJson(order), NormalOrderModel::class.java)
             OrderType.FOOD.type -> gson.fromJson(gson.toJson(order), FoodOrderModel::class.java)
             OrderType.GROCERY.type -> gson.fromJson(
-                gson.toJson(order),
-                GroceryOrderModel::class.java
+                gson.toJson(order), GroceryOrderModel::class.java
             )
             OrderType.PHARMACY.type -> gson.fromJson(
-                gson.toJson(order),
-                PharmacyOrderModel::class.java
+                gson.toJson(order), PharmacyOrderModel::class.java
             )
             OrderType.PACKAGE.type -> gson.fromJson(
-                gson.toJson(order),
-                PackageOrderModel::class.java
+                gson.toJson(order), PackageOrderModel::class.java
             )
             OrderType.SEARCH.type -> gson.fromJson(gson.toJson(order), SearchOrderModel::class.java)
             OrderType.SERVE.type -> gson.fromJson(gson.toJson(order), ServeOrderModel::class.java)
             OrderType.MERCHANT.type -> gson.fromJson(
-                gson.toJson(order),
-                MerchantOrderModel::class.java
+                gson.toJson(order), MerchantOrderModel::class.java
             )
             OrderType.SYSTEM_INTEGRATION.type -> gson.fromJson(
-                gson.toJson(order),
-                SystemIntegrationCashOrderModel::class.java
+                gson.toJson(order), SystemIntegrationCashOrderModel::class.java
             )
             OrderType.SYSTEM_INTEGRATION_CASH.type -> gson.fromJson(
-                gson.toJson(order),
-                SystemIntegrationCashOrderModel::class.java
+                gson.toJson(order), SystemIntegrationCashOrderModel::class.java
             )
             OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type -> gson.fromJson(
-                gson.toJson(order),
-                SystemIntegrationCashSilentOrderModel::class.java
+                gson.toJson(order), SystemIntegrationCashSilentOrderModel::class.java
             )
             OrderType.INTEGRATION.type -> gson.fromJson(
-                gson.toJson(order),
-                IntegrationOrderModel::class.java
+                gson.toJson(order), IntegrationOrderModel::class.java
             )
             OrderType.SYSTEM_INTEGRATION_SILENT.type -> gson.fromJson(
-                gson.toJson(order),
-                SystemIntegrationSilentOrderModel::class.java
+                gson.toJson(order), SystemIntegrationSilentOrderModel::class.java
             )
             else -> order
         }
@@ -340,8 +332,7 @@ class NewOrderProcessViewModel @Inject constructor(
 
     fun cancelOrderBySocket(extra: String?, reason: OrderCancelReason, orderid: String) {
         handleLoading(true)
-        cancelOrderUseCase(CancelOrderModel().apply
-        {
+        cancelOrderUseCase(CancelOrderModel().apply {
             if (!extra.isNullOrEmpty()) cancellationReasonDesc = extra
             cancellationReasonId = "" + reason.id
             orderId = orderid
@@ -421,43 +412,41 @@ class NewOrderProcessViewModel @Inject constructor(
         getOrderDetails(orderModelLD.value?.id)
     }
 
-    fun getOrderPaymentInfo() =
-        OrderPaymentInfoMapper.transform(orderModelLD.value)
+    fun getOrderPaymentInfo() = OrderPaymentInfoMapper.transform(orderModelLD.value)
 
     fun getOrderUserInfo() = OrderUserInfoMapper.transform(orderModelLD.value)
 
-    fun showUserConfirmedMode() =
-        showUserConfirmedModeUseCase(ShowUserConfirmedModel().apply {
-            buyerId = orderModelLD.value?.buyerId
-            orderId = orderModelLD.value?.id
-        }) {
-            when (it.status) {
-                Status.LOADING -> handleLoading(true)
-                else -> {
-                    handleLoading(false)
-                    getOrderDetails(orderModelLD.value?.id)
-                }
+    fun showUserConfirmedMode() = showUserConfirmedModeUseCase(ShowUserConfirmedModel().apply {
+        buyerId = orderModelLD.value?.buyerId
+        orderId = orderModelLD.value?.id
+    }) {
+        when (it.status) {
+            Status.LOADING -> handleLoading(true)
+            else -> {
+                handleLoading(false)
+                getOrderDetails(orderModelLD.value?.id)
             }
         }
+    }
 
     fun getChatOtherSideInfo(storeName: String?): ChatOtherSideInfo {
         val order = orderModelLD.value
         return ChatOtherSideInfo(
-            name =
-            (if (order?.orderType == OrderType.FOOD.type) order.buyerInfo?.fullName + " & " + storeName
-            else order?.buyerInfo?.fullName).toString(), order?.buyerInfo?.phoneNumber ?: "",
+            name = (if (order?.orderType == OrderType.FOOD.type) order.buyerInfo?.fullName + " & " + storeName
+            else order?.buyerInfo?.fullName).toString(),
+            order?.buyerInfo?.phoneNumber ?: "",
             OtherSideLocation(
-                order?.dropOffLocation?.latitude ?: 0.0,
-                order?.dropOffLocation?.longitude
+                order?.dropOffLocation?.latitude ?: 0.0, order?.dropOffLocation?.longitude
             )
         )
     }
 
     private fun updateUnreadMessagesCount() {
         orderModelLD.value?.id?.let { orderId ->
-            getUnreadMessagesUseCase.getListOfOrdersUnreadMessagesCount(listOf(orderId)) { list ->
-                if (list.isNotEmpty())
-                    _unreadMessagesCount.postValue(list[0].unReadedMessageCount)
+            viewModelScope.launch {
+                getUnreadMessagesUseCase.getListOfOrdersUnreadMessagesCount(listOf(orderId)) { list ->
+                    if (list.isNotEmpty()) _unreadMessagesCount.postValue(list[0].unReadedMessageCount)
+                }
             }
         }
     }

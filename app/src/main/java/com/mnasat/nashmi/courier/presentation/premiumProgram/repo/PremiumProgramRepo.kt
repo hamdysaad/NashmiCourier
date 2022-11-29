@@ -1,19 +1,16 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.repo
 
-import base.shgardi.basestructure.App
+import com.shgardi.basecore.App
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.data_layer.BaseRepository
-import base.shgardi.basestructure.data_layer.DataLayerFactory
-import base.shgardi.basestructure.data_layer.ErrorString
+import com.shgardi.network.DataLayerFactory
+import com.shgardi.network.ErrorString
 import com.shgardi.network.NetworkResource
-import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toUIState
-import com.shgardi.basecore.App
-import com.shgardi.network.DataLayerFactory
-import com.shgardi.network.ErrorString
+
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.resume

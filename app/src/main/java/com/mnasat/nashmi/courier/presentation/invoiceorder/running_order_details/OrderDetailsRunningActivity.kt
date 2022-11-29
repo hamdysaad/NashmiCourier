@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.presentation.invoiceorder.InvoiceOrderViewModel
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.basecore.data.utils.imageCatalogUrl
 import com.shgardi.basecore.data.utils.imageOrderingURL
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.network.Status

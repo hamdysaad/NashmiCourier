@@ -19,7 +19,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
-import base.shgardi.basestructure.gms_hms.ShgardiLatLng
+import com.shgardi.shgardimap.ShgardiMapLatLng
 import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import com.bumptech.glide.Glide
@@ -471,7 +471,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
 
 
     @SuppressLint("SetTextI18n")
-    private fun updateDistances(orderModel: OrderModel, location: ShgardiLatLng) {
+    private fun updateDistances(orderModel: OrderModel, location: ShgardiMapLatLng) {
         try {
             tvPlaceDistance.text =
                 orderModel.getFromStoreToClientDistanceFormat()//round(distanceToPickup, 1).toString()
@@ -570,7 +570,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
     }
 
 
-    private fun addMarkers(orderModel: OrderModel, location: ShgardiLatLng) {
+    private fun addMarkers(orderModel: OrderModel, location: ShgardiMapLatLng) {
         try {
             map?.clear()
 
@@ -588,14 +588,14 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
             )
 
             //store marker
-            val storeLocation = ShgardiLatLng(
+            val storeLocation = ShgardiMapLatLng(
                 orderModel.pickupLocation?.latitude ?: 0.0,
                 orderModel.pickupLocation?.longitude ?: 0.0
             )
             addMarker(storeLocation, getString(R.string.store), R.drawable.bitmap_store_new_2)
 
             //client marker
-            val clientLocation = ShgardiLatLng(
+            val clientLocation = ShgardiMapLatLng(
                 orderModel.dropOffLocation?.latitude ?: 0.0,
                 orderModel.dropOffLocation?.longitude ?: 0.0
             )
@@ -607,7 +607,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
     }
 
 
-    private fun addMarker(location: ShgardiLatLng, title: String, icon: Int) {
+    private fun addMarker(location: ShgardiMapLatLng, title: String, icon: Int) {
         val marker = ShgardiMarketOption().position(
             ShgardiMapLatLng(location.latitude, location.longitude)
         )

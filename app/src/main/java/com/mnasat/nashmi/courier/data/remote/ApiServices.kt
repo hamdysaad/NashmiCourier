@@ -164,6 +164,9 @@ interface ApiServices {
     fun getGeneralConfigurationAsync()
             : Deferred<Response<GetGeneralConfigurationResponse>>
 
+    @GET(ApiUrlsConstants.GENERAL_CONFIGURATION)
+    suspend fun getGeneralConfiguration(): GetGeneralConfigurationResponse
+
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
     fun getNewRunningOrdersAsync(): Deferred<Response<GetRunningOrdersResponse>>
 

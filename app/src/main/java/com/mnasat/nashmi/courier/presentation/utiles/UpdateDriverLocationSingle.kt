@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.shgardi.basecore.data.BasePreferenceStorage
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
+import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
 import com.shgardi.socket.SocketService
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.*
@@ -29,7 +30,8 @@ class UpdateDriverLocationSingle @Inject constructor(
     private val lastLocationPref: LastLocationPref,
     private val outOfZoneNotification: OutOfZoneNotification,
     private val runningShiftSingle: RunningShiftSingle,
-    @ApplicationContext context: Context
+    @ApplicationContext context: Context,
+    private val checkIsInPolygonAreaUseCase: CheckIsInPolygonAreaUseCase
 ) : BasePreferenceStorage(context) {
 
     private var refreshLocationJop: Job? = null
@@ -62,10 +64,8 @@ class UpdateDriverLocationSingle @Inject constructor(
         CoroutineScope(Dispatchers.Main).launch {
             observerRunningShift()
             auth.getOnAuthenticatedAbservable().observeForever {
-                if (it.accessToken.isNullOrEmpty().not())
-                    updateLocation()
-                else
-                    stopUpdateLocation()
+                if (it.accessToken.isNullOrEmpty().not()) updateLocation()
+                else stopUpdateLocation()
             }
         }
     }
@@ -91,29 +91,28 @@ class UpdateDriverLocationSingle @Inject constructor(
             setCurrentLocationResource(NetworkResource.Companion.error(null))
             return
         }
-        activity.getLocationBuilder()
-            ?.addOnLoading {
-                setCurrentLocationResource(NetworkResource.loading())
-            }?.addOnSuccess {
-                if (it == null) {
-                    updateLocationJob?.cancel()
-                    refreshLocationJop?.cancel()
-                    updateLocation(count + 1)
-                }
-                onLocationSuccess(it)
+        activity.getLocationBuilder()?.addOnLoading {
+            setCurrentLocationResource(NetworkResource.loading())
+        }?.addOnSuccess {
+            if (it == null) {
                 updateLocationJob?.cancel()
                 refreshLocationJop?.cancel()
-                updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
-                    delay(updateLcationDelay)
-                    updateLocation()
-                }
-            }?.addOnError {
-                lastLocationLD.postValue(NetworkResource.error(null))
-                setCurrentLocationResource(lastLocationLD.value)
+                updateLocation(count + 1)
+            }
+            onLocationSuccess(it)
+            updateLocationJob?.cancel()
+            refreshLocationJop?.cancel()
+            updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
+                delay(updateLcationDelay)
                 updateLocation()
-            }?.addOnPermissionDeny {
-                lastLocationLD.postValue(NetworkResource.error(null))
-            }?.getCurrentLocation()
+            }
+        }?.addOnError {
+            lastLocationLD.postValue(NetworkResource.error(null))
+            setCurrentLocationResource(lastLocationLD.value)
+            updateLocation()
+        }?.addOnPermissionDeny {
+            lastLocationLD.postValue(NetworkResource.error(null))
+        }?.getCurrentLocation()
 
         refreshLocationJop?.cancel()
         refreshLocationJop = CoroutineScope(Dispatchers.IO).launch {
@@ -128,7 +127,7 @@ class UpdateDriverLocationSingle @Inject constructor(
         setCurrentLocationResource(lastLocationLD.value)
     }
 
-    private fun setCurrentLocationResource(resource:NetworkResource<Location?>?) {
+    private fun setCurrentLocationResource(resource: NetworkResource<Location?>?) {
         getCurrentLocationResource = resource
         getCurrentLocationResourceJob?.cancel()
         if (resource?.status == Status.LOADING) {
@@ -169,15 +168,16 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     private fun invokeUpdateLocation(location: Location? = lastLocation) {
         lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
-        if (!canUpdateLocation)
-            return
+        if (!canUpdateLocation) return
         CoroutineScope(Dispatchers.IO).launch {
             requestParam.orderId = getOrderId()
             location ?: return@launch
             requestParam.location = LocationLatLng(location.latitude, location.longitude)
             runningShiftSingle.polygonLD.value?.let { polygon ->
                 location.toShgardiLatLng().let { currentLocation ->
-                    requestParam.isInBoundingGeofencing = PolygonFactory.getPolygonInstance(context).containsLocation(currentLocation, polygon.getPoints(), false)
+                    requestParam.isInBoundingGeofencing = checkIsInPolygonAreaUseCase.invoke(
+                        currentLocation.latitude, currentLocation.longitude
+                    )
                 }
             }
             outOfZoneNotification.check(requestParam)

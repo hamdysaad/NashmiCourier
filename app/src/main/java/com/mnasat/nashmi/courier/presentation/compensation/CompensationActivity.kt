@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.compensation
 
 import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.NavController
 import androidx.navigation.Navigation
 import com.mnasat.nashmi.courier.R
@@ -10,7 +11,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.NOTIFICATION_COMPENSATION_I
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class CompensationActivity : BaseActivity() {
+class CompensationActivity : AppCompatActivity() {
 
     var navController: NavController? = null
 

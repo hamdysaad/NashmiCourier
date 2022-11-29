@@ -40,7 +40,7 @@ class ListItemsUtils(val context: Context?,
     }
 
 
-    fun updateData(data: Resource<List<*>?>?) {
+    fun updateData(data: NetworkResource<List<*>?>?) {
         if (data == null || recyclerView == null) return
         (recyclerView.adapter as AppBaseRVAdapter<*, *>).submitData(data)
         updateRefreshIndicator()

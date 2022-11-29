@@ -1,29 +1,27 @@
 package com.mnasat.nashmi.courier.data.repositories.repositries
 
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import base.shgardi.basestructure.App
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.data_layer.BaseRepository
-import base.shgardi.basestructure.data_layer.DataLayerFactory
-import base.shgardi.basestructure.data_layer.ErrorStringRes
-import com.shgardi.network.NetworkResource
-import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.GetOldOrderDetailsResponse
 import com.mnasat.nashmi.courier.presentation.models.BuyerInfo
 import com.mnasat.nashmi.courier.presentation.models.DropOffLocation
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import com.mnasat.nashmi.courier.presentation.models.Order
+import com.shgardi.basecore.App
+import com.shgardi.network.DataLayerFactory
+import com.shgardi.network.ErrorStringRes
+import com.shgardi.network.NetworkResource
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class InvoiceOrderRepo @Inject constructor(
-    authenticate: ShgardiAuthenticate,
-    app: App,
-    private val apiService: ApiServices
+    authenticate: ShgardiAuthenticate, app: App, private val apiService: ApiServices
 ) : BaseRepository(authenticate, app) {
 
     fun getDetails(orderId: String, isRunning: Boolean): LiveData<NetworkResource<FinalOrderDet?>> =

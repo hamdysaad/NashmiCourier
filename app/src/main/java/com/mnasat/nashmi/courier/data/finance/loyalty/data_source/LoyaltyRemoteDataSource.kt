@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.data.finance.loyalty.data_source
 
 import com.shgardi.network.NetworkResource
-import base.shgardi.basestructure.data_layer.remoteDataLayerOf
+import com.shgardi.network.remoteDataLayerOf
 import com.mnasat.nashmi.courier.data.finance.apiservices.FinanceApiServices
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.badges.BadgesResponse
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.my_points.LoyaltyPointsResponseDto

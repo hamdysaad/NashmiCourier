@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier
 
 import android.app.Activity
-import base.shgardi.basestructure.utils.HmsGmsUtil
+import com.shgardi.gms_hms.HmsGmsUtil
 import com.mnasat.nashmi.courier.presentation.utiles.AppUtils
 
 object AppStoreUtils {

@@ -1,8 +1,5 @@
 package com.mnasat.nashmi.courier.clean.data.repositories
 
-import base.shgardi.basestructure.data_layer.*
-import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
-import base.shgardi.basestructure.socket.SocketService
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
@@ -10,11 +7,15 @@ import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
 import com.mnasat.nashmi.courier.domain.models.responses.CancellationReasonResponse
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.network.*
+import com.shgardi.network.deferred.CallDeferedDataLayer
+import com.shgardi.socket.SocketService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import retrofit2.Response
+import shgardi.order.chat.group.utils.fromChatToNetworkResource
 import timber.log.Timber
 
 class OrderProcessRepoImpl(
@@ -53,7 +54,9 @@ class OrderProcessRepoImpl(
         Timber.e("showPartnerConfirmedMode()")
         CoroutineScope(Dispatchers.IO).launch {
             callback?.invoke(NetworkResource.loading(null))
-            callback?.invoke(socketService.invoke(ShowStorePickupConfirmed, it))
+            callback?.invoke(
+                socketService.invoke(ShowStorePickupConfirmed, it).fromChatToNetworkResource()
+            )
         }
     }
 
@@ -65,7 +68,8 @@ class OrderProcessRepoImpl(
             callback?.invoke(NetworkResource.loading(null))
             callback?.invoke(
                 socketService.invoke(UPDATE_ORDER_STATE, updateOrderStatusModel)
-                    .map { updateOrderStatusModel.orderId })
+                    .map { updateOrderStatusModel.orderId }.fromChatToNetworkResource()
+            )
         }
     }
 
@@ -76,13 +80,16 @@ class OrderProcessRepoImpl(
 
         CoroutineScope(Dispatchers.IO).launch {
             callback?.invoke(NetworkResource.loading(null))
-            callback?.invoke(socketService.invoke(ShowUserConfirmed, it))
+            callback?.invoke(
+                socketService.invoke(ShowUserConfirmed, it).fromChatToNetworkResource()
+            )
         }
 
     }
 
-    override suspend fun askUserToPayOrder(orderId: String):NetworkResource<Boolean> {
+    override suspend fun askUserToPayOrder(orderId: String): NetworkResource<Boolean> {
         return socketService.invoke(AskUserToPayOrder, AskUserToPayOrder(orderId))
+            .fromChatToNetworkResource()
     }
 
     override fun getCancelReasons(

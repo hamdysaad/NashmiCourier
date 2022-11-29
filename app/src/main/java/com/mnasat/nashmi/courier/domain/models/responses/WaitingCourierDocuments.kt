@@ -1,7 +1,8 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-class WaitingCourierDocuments : AppBaseResponse() {
+import com.shgardi.network.AppBaseResponse
 
+class WaitingCourierDocuments : AppBaseResponse() {
 
 
 }

@@ -12,7 +12,7 @@ object Versions {
     const val app_distribution = "3.1.0"
     const val google_secrets = "2.0.1"
 
-    const val simpleRatingBar = "1.4.3"
+    const val simpleRatingBar = "1.5.1"
     const val exifinterface = "1.3.4"
     const val pie_chart = "0.7.0"
 
@@ -153,7 +153,6 @@ object Versions {
     const val legacy_android = "1.0.0"
     const val recyclerview = "1.2.1"
     const val easyImage = "2.1.0"
-    const val image_picker = "2.1.0"
     const val hyperSdkVersion = "2.1.0"
     const val chuckerteam = "3.5.2"
     const val tapadoo_alerter = "7.2.4"

@@ -1,14 +1,9 @@
 package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
 import android.content.Context
-import android.location.Location
 import android.view.View
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
-import com.shgardi.network.NetworkResource
-import com.shgardi.network.Status
-import base.shgardi.basestructure.gms_hms.ShgardiLatLng
-import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
@@ -20,15 +15,13 @@ import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDi
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.loadImage
-import kotlinx.android.synthetic.main.fragment_settings.view.*
-import kotlinx.android.synthetic.main.item_queue_order.view.*
-import kotlinx.android.synthetic.main.item_queue_order.view.order_payment_info_container
-import kotlinx.android.synthetic.main.item_queue_order.view.tvOrderType
-import kotlinx.android.synthetic.main.new_order_payment_info.view.*
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
+import com.shgardi.shgardimap.ShgardiMapLatLng
 
 class OrderPanelAdapter(
     val mContext: Context,
-    var currentLatLng: ShgardiLatLng?,
+    var currentLatLng: ShgardiMapLatLng?,
     val refresh: () -> Unit,
     val onItemClick: ((OrderModel?) -> Unit)? = null
 ) : AppBaseRVAdapter<OrderModel?, ItemQueueOrderBinding>(mContext) {
@@ -40,100 +33,101 @@ class OrderPanelAdapter(
         get() = R.layout.item_queue_order
 
     override fun bindDataViewHolder(
-        binding: ItemQueueOrderBinding?,
-        item: OrderModel?,
-        position: Int
+        binding: ItemQueueOrderBinding?, item: OrderModel?, position: Int
     ) {
         binding?.root?.apply {
             val paymentInfo = item?.getOrderPaymentInfo(false)
             paymentInfo?.controlVisibilityContainers(
-                cash_from_user_container_2, cash_to_store_container_2,
-                estimated_cost_container_2
+                binding.orderPaymentInfoContainer.cashFromUserContainer2,
+                binding.orderPaymentInfoContainer.cashToStoreContainer2,
+                binding.orderPaymentInfoContainer.estimatedCostContainer2
             )
 
             binding.orderPaymentInfo = paymentInfo
 
-            tvNameQueueItem.text =
+            binding.tvNameQueueItem.text =
                 item?.getOrderTitle(item.orderType ?: 0, mContext) ?: item?.pickupLocationDetails
 
 
             val orderTypeTheme = OrderTypeTheme(item?.orderType ?: OrderType.FOOD)
-            tvOrderType.text = mContext.getString(orderTypeTheme.stringText)
-            tvOrderType.background =
+            binding.tvOrderType.text = mContext.getString(orderTypeTheme.stringText)
+            binding.tvOrderType.background =
                 AppCompatResources.getDrawable(mContext, orderTypeTheme.backGround)
-            tvOrderType.setCompoundDrawablesRelativeWithIntrinsicBounds(
+            binding.tvOrderType.setCompoundDrawablesRelativeWithIntrinsicBounds(
                 AppCompatResources.getDrawable(
-                    mContext,
-                    orderTypeTheme.drawableStart
+                    mContext, orderTypeTheme.drawableStart
                 ), null, null, null
             )
 
 
             if (item?.orderType == OrderType.MERCHANT) {
                 if (item.deliveryFee == 0.0 && item.distanceTimesR == 0.0) {
-                    ll_dropoff_distance.visibility = View.GONE
-                    ll_integration_determined_later.visibility = View.VISIBLE
+                    binding.llDropoffDistance.visibility = View.GONE
+                    binding.llIntegrationDeterminedLater.visibility = View.VISIBLE
                 } else {
-                    ll_dropoff_distance.visibility = View.VISIBLE
-                    ll_integration_determined_later.visibility = View.GONE
+                    binding.llDropoffDistance.visibility = View.VISIBLE
+                    binding.llIntegrationDeterminedLater.visibility = View.GONE
                 }
-                ivStore.setImageResource(R.drawable.ic_store_location)
+                binding.ivStore.setImageResource(R.drawable.ic_store_location)
             } else {
-                ll_dropoff_distance.visibility = View.VISIBLE
-                ll_integration_determined_later.visibility = View.GONE
-                ivStore.setImageResource(R.drawable.ic_store_location)
+                binding.llDropoffDistance.visibility = View.VISIBLE
+                binding.llIntegrationDeterminedLater.visibility = View.GONE
+                binding.ivStore.setImageResource(R.drawable.ic_store_location)
             }
             if (item?.orderType == OrderType.INTEGRATION) {
-                ivStore.setImageResource(R.drawable.bask)
-                ll_dropoff_distance.visibility = View.GONE
-                ll_integration_determined_later.visibility = View.VISIBLE
+                binding.ivStore.setImageResource(R.drawable.bask)
+                binding.llDropoffDistance.visibility = View.GONE
+                binding.llIntegrationDeterminedLater.visibility = View.VISIBLE
             }
 
-            tvUserName.text =
+            binding.tvUserName.text =
                 item?.buyerInfo?.fullName ?: mContext.getString(R.string.customer_name)
 
-            storeName.text =
+            binding.storeName.text =
                 item?.pickupLocationDetails ?: mContext.getString(R.string.store)
 
 
-            if (item?.buyerInfo?.profilePictureUrl != null)
-                loadImage(tvUserImage, item.buyerInfo?.profilePictureUrl)
+            if (item?.buyerInfo?.profilePictureUrl != null) loadImage(
+                binding.tvUserImage, item.buyerInfo?.profilePictureUrl
+            )
 
-            tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
+            binding.tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
 
-            ll_integration_determined_later.setOnClickListener {
+            binding.llIntegrationDeterminedLater.setOnClickListener {
                 LocationDeterminedLaterDialog(mContext).showDialog(mContext.getString(R.string.location_determined_later_merchant))
             }
 
-            order_payment_info_container.diamondContainer.setOnClickListener {
+            binding.orderPaymentInfoContainer.diamondContainer.setOnClickListener {
                 DialogTipsHint().showDialog(context)
             }
 
 
             currentLatLng?.let {
                 //ADD DISTANCE FROM COURIER TO STORE
-                tvDistanceFromCourierToStore.text = item?.getFromCourierToStoreDistanceFormat(it)
-                distanceFromCourierToStoreLoading.gone()
+                binding.tvDistanceFromCourierToStore.text =
+                    item?.getFromCourierToStoreDistanceFormat(it)
+                binding.distanceFromCourierToStoreLoading.gone()
 
                 //ADD DISTANCE FROM COURIER TO USER
-                tvDistanceFromCourierToClient.text = item?.getFromCourierToClientDistanceFormat(it)
-                distanceFromCourierToClientLoading.gone()
+                binding.tvDistanceFromCourierToClient.text =
+                    item?.getFromCourierToClientDistanceFormat(it)
+                binding.distanceFromCourierToClientLoading.gone()
 
             }
 
             if (item?.orderType in listOf(OrderType.GROCERY, OrderType.PHARMACY, OrderType.SERVE)) {
-                llDistanceFromTo.visibility = View.GONE
-                llDistanceTo.visibility = View.VISIBLE
+                binding.llDistanceFromTo.visibility = View.GONE
+                binding.llDistanceTo.visibility = View.VISIBLE
 
-                tvOrderNearest.isVisible = item?.orderType != OrderType.SERVE
-                tvOrderNearest.text =
+                binding.tvOrderNearest.isVisible = item?.orderType != OrderType.SERVE
+                binding.tvOrderNearest.text =
                     if (item?.orderType == OrderType.GROCERY) mContext.getString(R.string.order_from_nearest_gorcery) else mContext.getString(
                         R.string.order_from_nearest_pharmacy
                     )
 
             } else {
-                llDistanceFromTo.visibility = View.VISIBLE
-                llDistanceTo.visibility = View.GONE
+                binding.llDistanceFromTo.visibility = View.VISIBLE
+                binding.llDistanceTo.visibility = View.GONE
             }
             setOnClickListener {
                 onItemClick?.invoke(item)
@@ -143,8 +137,7 @@ class OrderPanelAdapter(
     }
 
     override fun bindEmptyViewHolder(
-        holder: BaseRVAdapter<*, *>.EmptyItem,
-        resource: Resource<ArrayList<OrderModel?>?>?
+        holder: BaseRVAdapter<*, *>.EmptyItem, resource: NetworkResource<ArrayList<OrderModel?>?>?
     ) {
     }
 
@@ -167,7 +160,7 @@ class OrderPanelAdapter(
         }
     }
 
-    fun setLastLocation(location: ShgardiLatLng?) {
+    fun setLastLocation(location: ShgardiMapLatLng?) {
         currentLatLng = location
     }
 

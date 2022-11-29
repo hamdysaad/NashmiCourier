@@ -1,22 +1,19 @@
 package com.mnasat.nashmi.courier.presentation.addbankaccount
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import android.widget.Filter
 import android.widget.Filterable
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
+import com.mnasat.nashmi.courier.databinding.BanksListItemBinding
 import com.mnasat.nashmi.courier.presentation.utiles.BanksCustomFilter
-import kotlinx.android.synthetic.main.banks_list_item.view.*
-import java.util.*
 
 class BanksListAdapter(
     var banksList: List<BanksList>,
     var myListener: OnBankListAdapterItemClick
-) : RecyclerView.Adapter<BanksListAdapter.ViewHolder>() , Filterable {
+) : RecyclerView.Adapter<BanksListAdapter.ViewHolder>(), Filterable {
 
     var filterList: List<BanksList> = ArrayList()
     var filter: BanksCustomFilter? = null
@@ -35,8 +32,13 @@ class BanksListAdapter(
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        return ViewHolder(LayoutInflater.from(parent.context)
-                .inflate(R.layout.banks_list_item, parent, false))
+        return ViewHolder(
+            BanksListItemBinding.inflate(
+                LayoutInflater.from(parent.context),
+                parent,
+                false
+            )
+        )
     }
 
     override fun getItemCount(): Int {
@@ -46,7 +48,7 @@ class BanksListAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.tvBankName.text = banksList[position].name
         holder.itemView.setOnClickListener {
-            myListener.onBankListItemClick(banksList[position].name , banksList[position].id)
+            myListener.onBankListItemClick(banksList[position].name, banksList[position].id)
         }
     }
 
@@ -54,10 +56,8 @@ class BanksListAdapter(
         fun onBankListItemClick(bankName: String?, bankId: String?)
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-
-        val tvBankName: TextView = itemView.tvBankName
-
+    inner class ViewHolder(binding: BanksListItemBinding) : RecyclerView.ViewHolder(binding.root) {
+        val tvBankName: TextView = binding.tvBankName
     }
 
 

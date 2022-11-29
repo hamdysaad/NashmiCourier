@@ -2,34 +2,25 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder
 
 
 import android.content.Context
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import base.shgardi.basestructure.image_url.imageCatalogUrl
-import base.shgardi.basestructure.image_url.imageOrderingURL
-import com.mnasat.nashmi.courier.R
-import base.shgardi.basestructure.NetworkConstants
 import com.bumptech.glide.Glide
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.OrderListItemBinding
 import com.mnasat.nashmi.courier.presentation.models.Item
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
-import com.mnasat.nashmi.courier.presentation.utiles.extentions.isHasDecimal
-import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.order_list_item.view.*
-import java.util.*
+import com.shgardi.basecore.data.utils.imageCatalogUrl
+import com.shgardi.basecore.data.utils.imageOrderingURL
 
 /**
  * Created by shehab on 1/29/2018.
  */
 
 class InvoiceOrderProductsAdapter(
-    var items: ArrayList<Item>,
-    var mContext: Context,
-    /*  internal var mListener: OnItemClickListener? = null,*/
+    var items: ArrayList<Item>, var mContext: Context,
     val orderType: Int = OrderType.NORMAL
 ) : androidx.recyclerview.widget.RecyclerView.Adapter<InvoiceOrderProductsAdapter.ViewHolder>() {
 
@@ -38,9 +29,11 @@ class InvoiceOrderProductsAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-//        val v = LayoutInflater.from(parent.context).inflate(R.layout.order_details_item, parent, false)
-        val v = LayoutInflater.from(parent.context).inflate(R.layout.order_list_item, parent, false)
-        return ViewHolder(v)
+        return ViewHolder(
+            OrderListItemBinding.inflate(
+                LayoutInflater.from(parent.context), parent, false
+            )
+        )
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
@@ -54,8 +47,7 @@ class InvoiceOrderProductsAdapter(
                     if (!item.note.isNullOrEmpty()) "\n ${mContext.getString(R.string.notes)}: ${item.note}" else ""
 
                 holder.tvOptions.visibility = View.VISIBLE
-                holder.tvOptions.text =
-                    item.itemDetailsModel?.itemDetails?.plus(note)
+                holder.tvOptions.text = item.itemDetailsModel?.itemDetails?.plus(note)
             } else {
                 var textOptions = ""
 
@@ -66,8 +58,7 @@ class InvoiceOrderProductsAdapter(
                             textOptions = "${mContext.getString(R.string.add)} "
                         }
                         textOptions += "${
-                            item.itemDetailsModel?.additions?.get(i)?.localizedName
-                                ?.getName()
+                            item.itemDetailsModel?.additions?.get(i)?.localizedName?.getName()
                         }${if (i != (item.itemDetailsModel?.additions?.size ?: 1) - 1) ", " else ""}"
 
                     }
@@ -75,15 +66,13 @@ class InvoiceOrderProductsAdapter(
 
                 if (!item.itemDetailsModel?.removes.isNullOrEmpty()) {
                     holder.tvOptions.visibility = View.VISIBLE
-                    if (textOptions.isNotEmpty())
-                        textOptions += " \n"
+                    if (textOptions.isNotEmpty()) textOptions += " \n"
                     for (i in item.itemDetailsModel?.removes?.indices!!) {
                         if (i == 0) {
                             textOptions += "${mContext.getString(R.string.without)} "
                         }
                         textOptions += "${
-                            item.itemDetailsModel?.removes?.get(i)?.localizedName
-                                ?.getName()
+                            item.itemDetailsModel?.removes?.get(i)?.localizedName?.getName()
                         }${if (i != (item.itemDetailsModel?.removes?.size ?: 1) - 1) ", " else ""}"
 
                     }
@@ -96,22 +85,21 @@ class InvoiceOrderProductsAdapter(
             }
         }
 
-        holder.tvDetails.text =
-            if ((!item.itemDetailsModel?.getName().isNullOrEmpty()) && orderType == OrderType.FOOD)
-                item.itemDetailsModel?.getName() else item.name
+        holder.tvDetails.text = if ((!item.itemDetailsModel?.getName()
+                .isNullOrEmpty()) && orderType == OrderType.FOOD
+        ) item.itemDetailsModel?.getName() else item.name
 
         holder.tvQuantity.text = items[position].quantity.toString()
-        val imageUrl = if (item.imageUrl?.contains("OrderItemsImages") == true)
-            imageOrderingURL + item.imageUrl
+        val imageUrl =
+            if (item.imageUrl?.contains("OrderItemsImages") == true) imageOrderingURL + item.imageUrl
 //        else if (items[position].imageUrl?.contains("ProductImages") == true)
 //            imageCatalogUrl + items[position].imageUrl
-        else
-           imageCatalogUrl + item.imageUrl
+            else imageCatalogUrl + item.imageUrl
 
 //        if (!imageUrl.isNullOrBlank())
 //            Glide.with(mContext).load(imageUrl).into(holder.ivOrderImage)
-        if (!item.imageUrl.isNullOrEmpty())
-            Glide.with(mContext).load(imageUrl).into(holder.ivOrderImage)
+        if (!item.imageUrl.isNullOrEmpty()) Glide.with(mContext).load(imageUrl)
+            .into(holder.ivOrderImage)
 
         if (orderType == OrderType.MERCHANT) {
             holder.tvQuantity.visibility = View.GONE
@@ -147,15 +135,15 @@ class InvoiceOrderProductsAdapter(
         return items.size
     }
 
-    inner class ViewHolder(itemView: View) :
-        androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
-        val tvQuantity: TextView = itemView.tv_quantity
-        val tvOptions: TextView = itemView.tvOptions
-        val tvExtraDetails: TextView = itemView.tvExtraDetails
-        val separator: View = itemView.view7
-        val tvDetails: TextView = itemView.txtOrderName
-        val ivOrderImage: ImageView = itemView.iv_order_image
-        val view_bottom_separator: View = itemView.view_bottom_separator
+    inner class ViewHolder(binding: OrderListItemBinding) :
+        androidx.recyclerview.widget.RecyclerView.ViewHolder(binding.root) {
+        val tvQuantity: TextView = binding.tvQuantity
+        val tvOptions: TextView = binding.tvOptions
+        val tvExtraDetails: TextView = binding.tvExtraDetails
+        val separator: View = binding.view7
+        val tvDetails: TextView = binding.txtOrderName
+        val ivOrderImage: ImageView = binding.ivOrderImage
+        val view_bottom_separator: View = binding.viewBottomSeparator
     }
 
     interface OnItemClickListener {

@@ -12,7 +12,7 @@ import com.shgardi.basecore.presentation.bases.BaseActivity
 abstract class CourierAppBaseActivity<T : ViewDataBinding> : BaseActivity<T>() {
 
 
-    fun checkInternetConnection(action: (() -> Unit)?, onDisconnected: (() -> Unit)?) {
+    fun checkInternetConnection(action: (() -> Unit)?, onDisconnected: (() -> Unit)? = null) {
         if (!checkInternet(this)) {
             doToast(this, getString(R.string.no_internet_connection))
             onDisconnected?.invoke()

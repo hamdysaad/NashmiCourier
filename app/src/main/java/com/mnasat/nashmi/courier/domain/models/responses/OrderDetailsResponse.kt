@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.domain.models.responses
 
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.shgardi.network.AppBaseResponse
 
 class OrderDetailsResponse : AppBaseResponse() {
 

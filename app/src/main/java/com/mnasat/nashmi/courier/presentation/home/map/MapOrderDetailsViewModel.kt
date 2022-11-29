@@ -4,15 +4,15 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.APICallResult
-import com.shgardi.network.NetworkResource
-import base.shgardi.basestructure.gms_hms.ShgardiLatLng
-import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersHitMapResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.network.APICallResult
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.toErrorMessage
+import com.shgardi.shgardimap.ShgardiMapLatLng
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -25,7 +25,8 @@ class MapOrderDetailsViewModel @Inject constructor(
 ) : ViewModel() {
 
     var orderModel: OrderModel? = null
-    val getHeatMapLiveData = MutableLiveData<Resource<MutableMap<String, ShgardiLatLng>>>()
+    val getHeatMapLiveData =
+        MutableLiveData<NetworkResource<MutableMap<String, ShgardiMapLatLng>>>()
     val errorMessage = MutableLiveData<String>()
 
     //addToHitMap
@@ -41,12 +42,10 @@ class MapOrderDetailsViewModel @Inject constructor(
             when (val response = repo.getHeatPoint(latitude, longitude)) {
                 is APICallResult.Success<*> -> {
                     val ordersHitMapResponse = response.data as GetOrdersHitMapResponse
-                    if (ordersHitMapResponse.response == null)
-                        return@launch
+                    if (ordersHitMapResponse.response == null) return@launch
 
                     val ordersPoints = Parser.getListOfOrdersHitMap(ordersHitMapResponse)
-                    if (ordersPoints.isEmpty())
-                        return@launch
+                    if (ordersPoints.isEmpty()) return@launch
 
                     getHeatMapLiveData.postValue(NetworkResource.success(ordersPoints))
                 }

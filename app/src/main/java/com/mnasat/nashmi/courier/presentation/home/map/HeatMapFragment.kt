@@ -5,29 +5,30 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.gms_hms.ShgardiLatLng
-import com.shgardi.network.Status.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
+import com.shgardi.basecore.presentation.utils.ClickUtils
+import com.shgardi.network.Status.*
 import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
-import com.shgardi.shgardimap.IShgardiMap
+import com.shgardi.polygons.usecases.GetPolygonsMapAreaUseCase
+import com.shgardi.polygons.usecases.GetPolygonsUseCase
+import com.shgardi.shgardimap.*
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_heat_map.*
+import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
 @AndroidEntryPoint
-open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
+open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>() {
 
     private var map: IShgardiMap? = null
-    private var polygon: Any? = null
     private var mPolygon: Polygon? = null
     private val vm by activityViewModels<MapOrderDetailsViewModel>()
 
@@ -38,8 +39,14 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     lateinit var checkIsInPolygonAreaUseCase: CheckIsInPolygonAreaUseCase
 
     @Inject
+    lateinit var getPolygonsMapAreaUseCase: GetPolygonsMapAreaUseCase
+
+    @Inject
+    lateinit var getPolygonsUseCase: GetPolygonsUseCase
+
+    @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
-    private var currentLatLng: ShgardiLatLng? = null
+    private var currentLatLng: ShgardiMapLatLng? = null
     private val mapMarkersModel = MapMarkersModel()
 
     override val layoutRes: Int
@@ -64,37 +71,30 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private fun addProgressBarContainerFragment() {
         ProgressContainerFragment.startFragment(
-            childFragmentManager,
-            R.id.heat_map_progress_container,
-            javaClass.simpleName
+            childFragmentManager, R.id.heat_map_progress_container, javaClass.simpleName
         )
     }
 
     private fun drawPremiumZone(polygon: Polygon) {
         if (!isAdded) return
 
-
-
-
-        val inPolygon = PolygonFactory.getPolygonInstance(context).containsLocation(currentLatLng ?: return, polygon.getPoints(), false)
-        try {
-
-            this.polygon = PolygonFactory.getPolygonInstance(requireContext())
-                .drawPolygon(
-                    map ?: return,
-                    polygon.getPoints(),
-                    polygon.getStrokeColor(inPolygon, requireContext()),
-                    polygon.getFillColor(inPolygon, requireContext()),
-                    2f
-                )
-
-        } catch (e: java.lang.Exception) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val inPolygon = checkIsInPolygonAreaUseCase.invoke(
+                currentLatLng?.latitude ?: return@launch, currentLatLng?.longitude ?: return@launch
+            )
+            try {
+                drawPolygons(map ?: return@launch)
+            } catch (e: java.lang.Exception) {
+                e.printStackTrace()
+            }
         }
 
     }
 
     private fun clearPremiumZone() {
-        PolygonFactory.getPolygonInstance(requireContext()).clearPolygon(polygon)
+        map?.clear()
+        drawCourierMarker()
+        drawHeatMap()
     }
 
     private fun initMap() {
@@ -111,13 +111,12 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         })
     }
 
-    private fun animateCameraToMyLocation(location: ShgardiLatLng?) {
+    private fun animateCameraToMyLocation(location: ShgardiMapLatLng?) {
         try {
             location ?: return
             map?.animateCamera(
-                ShgardiLatLng(
-                    location.latitude,
-                    location.longitude
+                ShgardiMapLatLng(
+                    location.latitude, location.longitude
                 ), 13f
             )
         } catch (e: Exception) {
@@ -125,17 +124,18 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         }
     }
 
-    private fun addMarker(location: ShgardiLatLng?, title: String, icon: Int) {
+    private fun addMarker(location: ShgardiMapLatLng?, title: String, icon: Int) {
         location ?: return
         val marker = ShgardiMarketOption().position(
-            ShgardiLatLng(location.latitude, location.longitude)
+            ShgardiMapLatLng(location.latitude, location.longitude)
         )
         marker.title(title)
-        marker.icon(icon, requireActivity())
+        marker.icon(icon)
         try {
             //   map?.clear()
             map?.addMarker(marker)
         } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 
@@ -154,7 +154,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     @SuppressLint("ClickableViewAccessibility")
     private fun addListeners() {
-        btn_detect_location.setOnClickListener {
+        binding.btnDetectLocation.setOnClickListener {
             ClickUtils.canClick {
                 detectCurrentLocation()
             }
@@ -192,8 +192,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         }
 
         runningShiftSingle.runningShiftLD.observe(viewLifecycleOwner) { runningShift ->
-            if (runningShift == null)
-                clearPremiumZone()
+            if (runningShift == null) clearPremiumZone()
 
         }
 
@@ -212,8 +211,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     hideDialogLoading()
                     nearestHeatPoints.dataLayerError?.getMessage(context)?.let {
                         doToast(
-                            requireContext(),
-                            it
+                            requireContext(), it
                         )
                     }
                 }
@@ -230,7 +228,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private fun isHitMapEmpty(): Boolean = vm.addedToHeatMapLiveData.value.isNullOrEmpty()
 
-    private fun addPointToHeatMap(heatMapPoint: Map<String?, ShgardiLatLng>?) {
+    private fun addPointToHeatMap(heatMapPoint: Map<String?, ShgardiMapLatLng>?) {
         heatMapPoint ?: return
         val mutableMap = mapMarkersModel.heatMaps?.toMutableMap() ?: mutableMapOf()
         mutableMap.putAll(heatMapPoint)
@@ -239,15 +237,26 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
 
+    private fun drawPolygons(map: IShgardiMap) {
+        lifecycleScope.launchWhenResumed {
+            getPolygonsUseCase.loadPolygons()
+            getPolygonsUseCase.polygonsFlowState.collect {
+                map.clear()
+                getPolygonsMapAreaUseCase.invoke(it?.data).forEach {
+                    map.addPolyline(
+                        it.value.map { ShgardiMapLatLng(it.latitude, it.longitude) },
+                        requireContext()
+                    )
+                }
+            }
+        }
+    }
+
     private fun updateMap() {
         try {
             map?.clear()
             drawCourierMarker()
-            drawPolygonsGeometryMap(
-                requireContext(),
-                map ?: return,
-                PolygonUtils.geometries
-            )
+            drawPolygons(map ?: return)
             drawHeatMap()
             mPolygon?.let { drawPremiumZone(it) }
         } catch (ex: Exception) {
@@ -259,9 +268,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         val location = mapMarkersModel.courierLocation
         location ?: return
         addMarker(
-            location,
-            getText(R.string.you).toString(),
-            R.drawable.ic_shgardi_delivery
+            location, getText(R.string.you).toString(), R.drawable.ic_shgardi_delivery
         )
         animateCameraToMyLocation(location)
     }

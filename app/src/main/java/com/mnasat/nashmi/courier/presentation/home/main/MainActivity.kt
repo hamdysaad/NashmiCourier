@@ -111,6 +111,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
+
+    @Inject
+    lateinit var assigningSingle: AssigningSingle
+
     var user: User = User()
     private var job: Job? = null
     lateinit var navOptions: NavOptions
@@ -326,7 +330,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun callActivePremiumShifts() {
-        AssigningSingle.initObservers()
+        assigningSingle.initObservers()
         runningShiftSingle.loadActiveShifts()
     }
 

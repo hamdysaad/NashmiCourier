@@ -227,8 +227,6 @@ object Libraries {
         const val legacy_android = "androidx.legacy:legacy-support-v4:${Versions.legacy_android}"
         const val recyclerview = "androidx.recyclerview:recyclerview:${Versions.recyclerview}"
         const val easyImage = "com.github.jkwiecien:EasyImage:${Versions.easyImage}"
-        const val image_picker =
-            "com.github.esafirm.android-image-picker:imagepicker:${Versions.image_picker}"
         const val chuckerteam = "com.github.chuckerteam.chucker:library:${Versions.chuckerteam}"
         const val tapadoo_alerter = "com.github.tapadoo:alerter:${Versions.tapadoo_alerter}"
         const val ihsanbal_loggingInterceptor =

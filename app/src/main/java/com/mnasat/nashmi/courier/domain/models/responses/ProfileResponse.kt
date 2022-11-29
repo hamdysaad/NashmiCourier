@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
 import androidx.annotation.Keep
-import base.shgardi.basestructure.app_base.data.AppBaseResponse
+import com.shgardi.network.AppBaseResponse
 import com.google.gson.annotations.SerializedName
 @Keep
 class ProfileResponse {

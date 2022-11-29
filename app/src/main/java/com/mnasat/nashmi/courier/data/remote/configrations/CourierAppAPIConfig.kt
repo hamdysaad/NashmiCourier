@@ -1,18 +1,15 @@
 package com.mnasat.nashmi.courier.data.remote.configrations
 
 import android.content.Context
-import base.shgardi.basestructure.App
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
-import base.shgardi.basestructure.data_layer.APIConfig
-import base.shgardi.basestructure.interfaces.NetworkErrorHandler
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.data.remote.ApiServices
+import com.shgardi.basecore.App
+import com.shgardi.network.APIConfig
 import retrofit2.Retrofit
 
 open class CourierAppAPIConfig(
-        private val app : App,
-        authenticate: ShgardiAuthenticate,
-) : APIConfig<ApiServices>(authenticate) {
+    private val app: App,
+) : APIConfig<ApiServices>() {
 
 
     override fun addRetrofitConfig(retrofitBuilder: Retrofit.Builder) {
@@ -20,16 +17,12 @@ open class CourierAppAPIConfig(
         retrofitBuilder.addCallAdapterFactory(RxJava2CallAdapterFactory.create())
     }
 
-    override fun  getApiService(): Class<ApiServices> {
+    override fun getApiService(): Class<ApiServices> {
         return ApiServices::class.java
     }
 
     override fun getBaseUrl(): String {
         return app.getBaseUrl()
-    }
-
-    override fun getErrorHandler(): NetworkErrorHandler? {
-        return NetworkErrorHandlerImp()
     }
 
     override fun getContext(): Context? {

@@ -20,6 +20,7 @@
         android:orientation="vertical">
 
         <include
+            android:id="@+id/layoutToolbar"
             layout="@layout/layout_toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -32,7 +33,7 @@
 
             <fragment
                 android:id="@+id/map"
-                android:name="base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment"
+                android:name="com.shgardi.shgardimap.ShgardiMapFragment"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 

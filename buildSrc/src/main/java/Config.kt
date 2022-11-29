@@ -109,17 +109,20 @@ object Config {
     object LocalModules {
         const val app = ":app"
         const val baseStructure = ":BaseStructure"
-        const val baseCore = ":libs:baseCore"
-        const val libs_imageSelector = ":libs:ImageSelector"
-        const val libs_location = ":libs:location"
-        const val libs_gms_hms = ":libs:gms_hms"
-        const val libs_shgardiMap = ":libs:shgardiMap"
-        const val libs_polygons = ":libs:polygons"
-        const val network = ":libs:network"
-        const val libs_network = network
-        const val features_OrderChatGroup = ":features:OrderChatGroup"
-        const val libs_socket = ":libs:socket"
-        const val intercom = ":libs:intercom"
+
+        //Libs
+        const val baseCore = ":baseLibs:baseCore"
+        const val baseImageSelector = ":baseLibs:ImageSelector"
+        const val baseLocation = ":baseLibs:location"
+        const val baseGmsHms = ":baseLibs:gms_hms"
+        const val baseShgardiMap = ":baseLibs:shgardiMap"
+        const val basePolygons = ":baseLibs:polygons"
+        const val baseNetwork = ":baseLibs:network"
+        const val baseSocket = ":baseLibs:socket"
+        const val baseIntercom = ":baseLibs:intercom"
+
+        //Base features
+        const val baseFeature_orderChatGroup = ":baseFeatures:OrderChatGroup"
     }
 
     object RemoteModules {
@@ -145,7 +148,7 @@ object Config {
         const val baseCore = "com.github.Shgardi.ShgardiBase:base-core:75.252"
         const val baseStructureDebug = base.plus("-debug").plus(base_version)
         //        const val baseStructureDebug = base.plus("-release").plus(base_version
-        const val intercom = "TODO"
+        const val baseIntercom = "TODO"
         const val libs_gms_hms = "TODO"
     }
 }

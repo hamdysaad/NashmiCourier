@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.shgardi.network.DataLayerError
+import com.shgardi.network.NetworkResource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import java.util.*
@@ -183,7 +184,7 @@ class PremiumProgramVM @Inject constructor(
         }
     }
 
-    fun getGuaranteeConfiguration(callback: (Resource<Any>) -> Unit) {
+    fun getGuaranteeConfiguration(callback: (NetworkResource<Any>) -> Unit) {
         viewModelScope.launch {
             callback.invoke(repo.getGuaranteeConfiguration())
         }

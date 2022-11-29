@@ -3,16 +3,10 @@ package com.mnasat.nashmi.courier.data.repositories.repositries
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import base.shgardi.basestructure.App
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.data_layer.BaseRepository
-import base.shgardi.basestructure.data_layer.BasicNetworkBoundResource
-import com.shgardi.network.NetworkResource
-import com.shgardi.network.Status
-import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
-import base.shgardi.basestructure.gms_hms.ShgardiLatLng
-import base.shgardi.basestructure.gms_hms.ShgardiLatLng
-import base.shgardi.basestructure.socket.SocketService
+import com.shgardi.shgardimap.ShgardiMapLatLng
+import com.mnasat.nashmi.courier.data.BasicNetworkBoundResource
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
@@ -27,11 +21,14 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_ORDER_STATE
 import com.shgardi.basecore.App
 import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import com.shgardi.socket.SocketService
+import com.shgardi.socket.SocketStatus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import retrofit2.Call
+import shgardi.order.chat.group.utils.fromChatToNetworkResource
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -44,8 +41,9 @@ class OrderRepo @Inject constructor(
 ) : BaseRepository(authenticate, app) {
 
 
-    fun getOrderQueue(request: OrderQueueRequest): LiveData<NetworkResource<Pair<ShgardiLatLng?, MutableList<OrderModel?>?>>> {
-        val liveData = MutableLiveData<NetworkResource<Pair<ShgardiLatLng?, MutableList<OrderModel?>?>>>()
+    fun getOrderQueue(request: OrderQueueRequest): LiveData<NetworkResource<Pair<ShgardiMapLatLng?, MutableList<OrderModel?>?>>> {
+        val liveData =
+            MutableLiveData<NetworkResource<Pair<ShgardiMapLatLng?, MutableList<OrderModel?>?>>>()
         val map = LinkedHashMap<String, Any>()
         map["Location.Latitude"] = request.shgardiLatLng?.latitude ?: 0.0
         map["Location.Longitude"] = request.shgardiLatLng?.longitude ?: 0.0
@@ -54,8 +52,7 @@ class OrderRepo @Inject constructor(
             override fun onResource(resource: NetworkResource<MutableList<OrderModel?>?>) {
                 CoroutineScope(Dispatchers.Main).launch {
                     var res = resource
-                    if (NetworkResource.status == Status.ERROR)
-                        res = NetworkResource.success(null)
+                    if (resource.status == Status.ERROR) res = NetworkResource.success(null)
                     liveData.setValue(res.map { request.shgardiLatLng to it })
                 }
             }
@@ -76,13 +73,10 @@ class OrderRepo @Inject constructor(
 
     fun acceptOrderSocket(req: AcceptOrderSocketReq, onErrorCallBack: ((String?) -> Unit)) {
         CoroutineScope(Dispatchers.IO).launch {
-            socketService.invoke(
-                ACCEPT_ORDER_FROM_LIST_QUEUE,
-                AcceptOrderModel().apply {
-                    orderId = req.orderModel.id
-                }).let {
-                if (it.status == Status.ERROR)
-                    onErrorCallBack.invoke(it.message)
+            socketService.invoke(ACCEPT_ORDER_FROM_LIST_QUEUE, AcceptOrderModel().apply {
+                orderId = req.orderModel.id
+            }).let {
+                if (it.status == SocketStatus.ERROR) onErrorCallBack.invoke(it.message)
             }
         }
     }
@@ -91,7 +85,9 @@ class OrderRepo @Inject constructor(
         return MutableLiveData<NetworkResource<OrderModel?>>().apply {
             CoroutineScope(Dispatchers.IO).launch {
                 postValue(
-                    socketService.invoke(UPDATE_ORDER_STATE, updateOrderStatusModel).map { null })
+                    socketService.invoke(UPDATE_ORDER_STATE, updateOrderStatusModel).map { null }
+                        .fromChatToNetworkResource()
+                )
             }
         }
     }
@@ -100,7 +96,7 @@ class OrderRepo @Inject constructor(
     fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<NetworkResource<Boolean?>> {
         return MutableLiveData<NetworkResource<Boolean?>>().apply {
             CoroutineScope(Dispatchers.IO).launch {
-                postValue(socketService.invoke(ISSUE_INVOICE, it))
+                postValue(socketService.invoke(ISSUE_INVOICE, it).fromChatToNetworkResource())
             }
         }
     }

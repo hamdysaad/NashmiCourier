@@ -7,8 +7,6 @@ import android.content.Intent
 import android.location.Location
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import androidx.activity.addCallback
 import androidx.core.view.isVisible
@@ -18,14 +16,11 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.shgardi.network.NetworkResource
-import com.shgardi.network.Status
 import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity
-import base.shgardi.basestructure.utils.setSafeClickListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -37,8 +32,9 @@ import com.mnasat.nashmi.courier.presentation.utiles.Suspend
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_order_panel.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -46,7 +42,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() {
+class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding>() {
 
     private var currentLatLng: Location? = null
     private val runningOrderVM by activityViewModels<RunningOrderViewModel>()
@@ -350,8 +346,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             if (filterType != NEARBY) {
                 filterType = NEARBY
                 setActiveAndDimmedViewBackgroundDrawable(
-                    tvNearby,
-                    tvHighestPrice,
+                    binding.tvNearby,
+                    binding.tvHighestPrice,
                     NEARBY,
                     requireActivity()
                 )
@@ -363,8 +359,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             if (filterType != HIGHEST_PRICE) {
                 filterType = HIGHEST_PRICE
                 setActiveAndDimmedViewBackgroundDrawable(
-                    tvHighestPrice,
-                    tvNearby,
+                    binding.tvHighestPrice,
+                    binding.tvNearby,
                     NEARBY,
                     requireActivity()
                 )

@@ -156,21 +156,21 @@ dependencies {
     /*baseCore*/
     implementation(if(Config.localModules) project("path" to Config.LocalModules.baseCore) else Config.RemoteModules.baseCore)
     /*libs_network*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_network) else Config.RemoteModules.network)
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseNetwork) else Config.RemoteModules.network)
     /*libs_imageSelector*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_imageSelector) else Config.RemoteModules.imageSelector)
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseImageSelector) else Config.RemoteModules.imageSelector)
     /*libs_location*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_location) else Config.RemoteModules.location)
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseLocation) else Config.RemoteModules.location)
     /*libs_socket*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_socket) else Config.RemoteModules.socket)
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseSocket) else Config.RemoteModules.socket)
     /*libs_polygons*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_polygons) else Config.RemoteModules.polygons)
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.basePolygons) else Config.RemoteModules.polygons)
     /*libs_shgardiMap*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_shgardiMap) else Config.RemoteModules.shgardiMap)
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseShgardiMap) else Config.RemoteModules.shgardiMap)
     /*libs_gms_hms*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.libs_gms_hms) else Config.RemoteModules.gms_hms)
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseGmsHms) else Config.RemoteModules.gms_hms)
     /*orderChat*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.features_OrderChatGroup) else Config.RemoteModules.orderChat)
+    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseFeature_orderChatGroup) else Config.RemoteModules.orderChat)
 
 
     //=================Android component=====================
@@ -235,9 +235,6 @@ dependencies {
 
     //=================image capture=================
     implementation(Libraries.CoreLibraries.easyImage)
-
-    //=================image picker=================
-    implementation(Libraries.CoreLibraries.image_picker)
 
     // =====================retrofit=====================
     implementation(Libraries.CoreLibraries.retrofit)

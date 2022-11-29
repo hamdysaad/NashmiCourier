@@ -17,6 +17,9 @@ class AssigningFragment : AcceptOrderFragment() {
 
     private var oneToOneCount: Int = 0
 
+    @Inject
+    lateinit var assigningSingle: AssigningSingle
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -45,7 +48,7 @@ class AssigningFragment : AcceptOrderFragment() {
     override fun onOrderDismissed() {
         if (isAdded.not()) return
         AssigningSound.stop(orderId)
-        AssigningSingle.rejectOrder(orderId)
+        assigningSingle.rejectOrder(orderId)
         runningShiftSingle.refreshActiveShifts()
         activity?.finish()
     }
@@ -63,7 +66,7 @@ class AssigningFragment : AcceptOrderFragment() {
             count.text = oneToOneCount.toString()
             root.visible()
 
-            AssigningSingle.getOrder(orderId)?.counter?.counterLD?.observe(
+            assigningSingle.getOrder(orderId)?.counter?.counterLD?.observe(
                 viewLifecycleOwner
             ) { acceptCount ->
                 if (acceptCount == 0) {

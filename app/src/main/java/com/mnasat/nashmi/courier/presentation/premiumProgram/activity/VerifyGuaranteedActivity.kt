@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeC
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.GuaranteeConfigurationType
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationItem
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumTerms
+import com.shgardi.network.NetworkResource
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -71,9 +72,9 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
         showDialogLoading()
         vm.getGuaranteeConfiguration { resource ->
             hideDialogLoading()
-            when (NetworkResource.status) {
+            when (resource.status) {
                 Status.SUCCESS -> {
-                    response = NetworkResource.data as GuaranteeConfigurationResponse
+                    response = resource.data as GuaranteeConfigurationResponse
                     vm.guaranteesConfigs.value =
                         response?.guaranteeConfigurationItemList?.map { it.getUiStr() }
                     updateUI()

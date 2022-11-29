@@ -8,7 +8,7 @@ import androidx.annotation.LayoutRes
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.DialogFragment
-import base.shgardi.basestructure.base.BaseActivity
+import com.shgardi.basecore.presentation.bases.BaseActivity
 
 abstract class BaseDialog<VB : ViewDataBinding> : DialogFragment() {
 
