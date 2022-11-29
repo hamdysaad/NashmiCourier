@@ -39,6 +39,7 @@ import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivit
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShiftNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
+import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils.playOrderIsCancelledSound
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.android.parcel.Parcelize
@@ -217,6 +218,7 @@ class MyCustomNotificationHandler @Inject constructor(
         //order canceled by system
         if (remoteMessage.data["notificationType"] == NotificationType.ORDER_CANCELED_BY_SYSTEM) {
             try {
+                playOrderIsCancelledSound()
                 doHandlerToast(context, context.getString(R.string.order_canceled_by_support))
                 orderCancelledBySystem(remoteMessage)
                 sendNotification(context, remoteMessage)
@@ -231,6 +233,7 @@ class MyCustomNotificationHandler @Inject constructor(
         //order canceled
         if (remoteMessage.data["notificationType"] == NotificationType.ORDER_CANCELED) {
             try {
+                playOrderIsCancelledSound()
                 doHandlerToast(context, context.getString(R.string.order_canceled))
                 orderCancelledBySystem(remoteMessage)
             } catch (e: Exception) {
