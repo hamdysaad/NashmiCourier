@@ -11,4 +11,5 @@
 /BaseStructure
 /libs
 /features
-#/settings.gradle.kts
+/buildSrc/.gradle/
+/buildSrc/build/
