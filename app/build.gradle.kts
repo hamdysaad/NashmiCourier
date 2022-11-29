@@ -133,44 +133,27 @@ val stageReleaseImplementation by configurations.creating
 //}
 
 dependencies {
-    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
-
-    //base
-    val base_version = "75.208"
-    val base = "com.github.Shgardi.ShgardiBase"
-    val base_debug = base.plus(":debug")
-    val base_release = base.plus(":release")
-//    /*For Debug*/
-//    debugImplementation(base_debug.plus(":$base_version"))
-//    devDebugImplementation ("$base_debug:$base_version")
-//    devReleaseImplementation ("$base_debug:$base_version")
-//    prodDebugImplementation("$base_debug:$base_version")
-//    stageDebugImplementation ("$base_debug:$base_version")
-//    stageReleaseImplementation("$base_debug:$base_version")
-//    /*For Deploy*/
-//    prodReleaseImplementation ("$base_release:$base_version")
-//    devDebugImplementation project(path: ':BaseStructure')
 
     /*baseStructure*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseStructure) else Config.RemoteModules.baseStructureDebug)
+    implementation(  project("path" to Config.LocalModules.baseStructure) )
     /*baseCore*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseCore) else Config.RemoteModules.baseCore)
+    implementation(  project("path" to Config.LocalModules.baseCore) )
     /*libs_network*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseNetwork) else Config.RemoteModules.network)
+    implementation(  project("path" to Config.LocalModules.baseNetwork) )
     /*libs_imageSelector*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseImageSelector) else Config.RemoteModules.imageSelector)
+    implementation(  project("path" to Config.LocalModules.baseImageSelector) )
     /*libs_location*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseLocation) else Config.RemoteModules.location)
+    implementation(  project("path" to Config.LocalModules.baseLocation) )
     /*libs_socket*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseSocket) else Config.RemoteModules.socket)
+    implementation(  project("path" to Config.LocalModules.baseSocket) )
     /*libs_polygons*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.basePolygons) else Config.RemoteModules.polygons)
+    implementation(  project("path" to Config.LocalModules.basePolygons) )
     /*libs_shgardiMap*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseShgardiMap) else Config.RemoteModules.shgardiMap)
+    implementation(  project("path" to Config.LocalModules.baseShgardiMap) )
     /*libs_gms_hms*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseGmsHms) else Config.RemoteModules.gms_hms)
+    implementation(  project("path" to Config.LocalModules.baseGmsHms) )
     /*orderChat*/
-    implementation(if(Config.localModules) project("path" to Config.LocalModules.baseFeature_orderChatGroup) else Config.RemoteModules.orderChat)
+    implementation(  project("path" to Config.LocalModules.baseFeature_orderChatGroup) )
 
 
     //=================Android component=====================

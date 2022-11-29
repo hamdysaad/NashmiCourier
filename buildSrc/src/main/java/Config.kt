@@ -108,47 +108,20 @@ object Config {
 
     object LocalModules {
         const val app = ":app"
-        const val baseStructure = ":BaseStructure"
+        const val baseStructure = ":BaseModules:BaseStructure"
 
         //Libs
-        const val baseCore = ":baseLibs:baseCore"
-        const val baseImageSelector = ":baseLibs:ImageSelector"
-        const val baseLocation = ":baseLibs:location"
-        const val baseGmsHms = ":baseLibs:gms_hms"
-        const val baseShgardiMap = ":baseLibs:shgardiMap"
-        const val basePolygons = ":baseLibs:polygons"
-        const val baseNetwork = ":baseLibs:network"
-        const val baseSocket = ":baseLibs:socket"
-        const val baseIntercom = ":baseLibs:intercom"
+        const val baseCore = ":BaseModules:baseLibs:baseCore"
+        const val baseImageSelector = ":BaseModules:baseLibs:ImageSelector"
+        const val baseLocation = ":BaseModules:baseLibs:location"
+        const val baseGmsHms = ":BaseModules:baseLibs:gms_hms"
+        const val baseShgardiMap = ":BaseModules:baseLibs:shgardiMap"
+        const val basePolygons = ":BaseModules:baseLibs:polygons"
+        const val baseNetwork = ":BaseModules:baseLibs:network"
+        const val baseSocket = ":BaseModules:baseLibs:socket"
+        const val baseIntercom = ":BaseModules:baseLibs:intercom"
 
         //Base features
-        const val baseFeature_orderChatGroup = ":baseFeatures:OrderChatGroup"
-    }
-
-    object RemoteModules {
-
-        private const val base_version = ":75.245"
-        private const val base = "com.github.Shgardi.ShgardiBase:base"
-
-        const val network = "com.github.Shgardi.ShgardiBase:network:75.237"
-        const val location = "com.github.Shgardi.ShgardiBase:location:75.237"
-        const val shgardiMap = "com.github.Shgardi.ShgardiBase:shgardimap:75.237"
-        const val polygons = "com.github.Shgardi.ShgardiBase:polygons:75.238"
-        const val gmsLocation = "com.github.Shgardi.ShgardiBase:gms_location:75.238"
-        const val gmsMap = "com.github.Shgardi.ShgardiBase:gms_map:75.238"
-        const val hmsLocation = "com.github.Shgardi.ShgardiBase:hms_location:75.238"
-        const val hmsMap = "com.github.Shgardi.ShgardiBase:hms_map:75.238"
-        const val hmsPolygons = "com.github.Shgardi.ShgardiBase:hms_polygons:75.238"
-        const val gmsPolygons = "com.github.Shgardi.ShgardiBase:gms_polygons:75.238"
-        const val imageSelector = "com.github.Shgardi.ShgardiBase:image_selector:75.237"
-        const val gms_hms = "com.github.Shgardi.ShgardiBase:gms_hms:75.237"
-        const val gmsHmsLocation = "com.github.Shgardi.ShgardiBase:gms_hms_location:75.243"
-        const val socket = "com.github.Shgardi.ShgardiBase:socket:75.243"
-        const val orderChat = "com.github.Shgardi.ShgardiBase:order-chat:75.244"
-        const val baseCore = "com.github.Shgardi.ShgardiBase:base-core:75.252"
-        const val baseStructureDebug = base.plus("-debug").plus(base_version)
-        //        const val baseStructureDebug = base.plus("-release").plus(base_version
-        const val baseIntercom = "TODO"
-        const val libs_gms_hms = "TODO"
+        const val baseFeature_orderChatGroup = ":BaseModules:baseFeatures:OrderChatGroup"
     }
 }
