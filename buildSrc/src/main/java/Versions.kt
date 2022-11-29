@@ -146,7 +146,6 @@ object Versions {
     const val signalr = "5.0.17"
 
 
-
     const val intercom_android = "10.1.1"
     const val rxbinding = "1.0.1"
     const val android_map_services = "18.1.0"
