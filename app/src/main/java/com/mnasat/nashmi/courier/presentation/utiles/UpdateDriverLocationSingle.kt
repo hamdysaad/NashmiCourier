@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.content.Context
 import android.location.Location
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import com.mnasat.nashmi.courier.base.CourierLocationBaseActivity
@@ -159,12 +160,17 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     private fun releaseForceAssign(timer: Int = 0) {
-        CoroutineScope(Dispatchers.IO).launch {
+        CoroutineScope(Dispatchers.Default).launch {
             delay(1000 * timer.toLong())
-            requestParam.hasAssigningOrder = null
-            invokeUpdateLocation()
+            releaseForceAssign()
         }
     }
+
+    fun releaseForceAssign() {
+        requestParam.hasAssigningOrder = null
+        invokeUpdateLocation()
+    }
+
 
     private fun invokeUpdateLocation(location: Location? = lastLocation) {
         lastLocationPref.saveLastLocation(location?.toShgardiLatLng())

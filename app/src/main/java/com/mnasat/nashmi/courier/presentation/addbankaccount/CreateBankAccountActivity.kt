@@ -9,64 +9,44 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.viewModels
-import androidx.appcompat.widget.AppCompatButton
-import androidx.appcompat.widget.AppCompatEditText
-import androidx.appcompat.widget.AppCompatImageView
-import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.data_layer.Status.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
-import com.mnasat.nashmi.courier.databinding.ActivityCreateBankAccountBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
 import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
 import com.mnasat.nashmi.courier.presentation.banklist.BanksListDialog
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
 import com.mnasat.nashmi.courier.presentation.currency.SelectCurrencyDialog
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.shgardi.network.Status
-import com.shgardi.network.Status.*
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.android.synthetic.main.activity_create_bank_account.*
 
 @AndroidEntryPoint
-class CreateBankAccountActivity : CourierAppBaseActivity<ActivityCreateBankAccountBinding>(), View.OnClickListener,
+class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
     BanksListDialog.OnBanksListInteractListener {
+    val dialogBankList = BanksListDialog()
+    val dialogCurrency = SelectCurrencyDialog()
 
-
-    private lateinit var etIBAN: AppCompatEditText
-    private lateinit var etAccountNumber: AppCompatEditText
-    private lateinit var etFullName: AppCompatEditText
-    private lateinit var etBanCurrency: AppCompatEditText
-    private lateinit var btnSave: AppCompatButton
-    private lateinit var ivBack: AppCompatImageView
-    private lateinit var etBankName: AppCompatEditText
-    private lateinit var mainContainerBank: NestedScrollView
-    private val dialogBankList = BanksListDialog()
-    private val dialogCurrency = SelectCurrencyDialog()
-
-
+    override fun onBankListInteraction(bankName: String?, bankId: String?) {
+        etBankName.setText(bankName)
+        etBankName.error = null
+        this.bankId = bankId.toString()
+    }
 
     private val currencyViewModel: CurrencyViewModel by viewModels()
     private val bankAccountViewModel: BankAccountViewModel by viewModels()
+
     private var banksList: ArrayList<BanksList> = ArrayList()
     private var bankId = ""
     var selectedItemInAdapter = ""
     private var selectedCurrencyItem = ""
 
-    override val layoutRes: Int
-        get() = R.layout.activity_create_bank_account
-
-
-    override fun initUI(savedInstanceState: Bundle?) {
-        mainContainerBank = binding.mainContainerBank
-        etBankName = binding.etBankName
-        ivBack = binding.ivBack
-        btnSave = binding.btnSave
-        etBanCurrency = binding.etBanCurrency
-        etFullName = binding.etFullName
-        etAccountNumber = binding.etAccountNumber
-        etIBAN = binding.etIBAN
-
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_create_bank_account)
         mainContainerBank.layoutDirection = setAppViewDirection()
         etBankName.inputType = InputType.TYPE_NULL
         getCurrencies()
@@ -87,13 +67,6 @@ class CreateBankAccountActivity : CourierAppBaseActivity<ActivityCreateBankAccou
         }
 
     }
-
-
-    override fun onBankListInteraction(bankName: String?, bankId: String?) {
-        etBankName.setText(bankName)
-        this.bankId = bankId.toString()
-    }
-
 
     private fun getCurrencies() {
         currencyViewModel.currenciesLiveData.observe(this) {
@@ -131,6 +104,7 @@ class CreateBankAccountActivity : CourierAppBaseActivity<ActivityCreateBankAccou
                         selectedItemInAdapter = currency.id
                         etBanCurrency.setText(currency.name)
                         selectedCurrencyItem = currency.id
+                        etBanCurrency.error = null
                     }
                 },
                 selectedItemInAdapter

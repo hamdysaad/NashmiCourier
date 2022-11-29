@@ -11,6 +11,7 @@ import com.shgardi.network.Status
 import base.shgardi.basestructure.wallet.AbstractWalletActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.dialog.AvailableServicesDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -43,10 +44,15 @@ class WalletActivity : AbstractWalletActivity() {
         get() = intent.getIntExtra(USER_TYPE, UserType.DRIVER.typeId)
 
     override fun openWithdraw() {
-        if (numberOfOrders <= 0)
-            showBottomDialogWithdraw()
+        if (GeneralConfig.instance?.orderRunningWithdrawal == true) {
+            if (numberOfOrders <= 0)
+                showBottomDialogWithdraw()
+            else
+                showErrorMsgDialog(getString(R.string.you_cant_do_that))
+        }
         else
-            showErrorMsgDialog(getString(R.string.you_cant_do_that))
+            showBottomDialogWithdraw()
+
     }
 
     override fun initUI(savedInstanceState: Bundle?) {

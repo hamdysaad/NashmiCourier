@@ -183,6 +183,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
 
     private fun doDismissOrder() {
         orderDetailsViewModel.dismissOrder(orderId)
+        updateDriverLocationSingle.releaseForceAssign()
         onOrderDismissed()
     }
 
