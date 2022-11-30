@@ -236,6 +236,7 @@ class MyCustomNotificationHandler @Inject constructor(
                 playOrderIsCancelledSound()
                 doHandlerToast(context, context.getString(R.string.order_canceled))
                 orderCancelledBySystem(remoteMessage)
+                sendNotification(context, remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
