@@ -39,7 +39,7 @@ object SoundUtils {
     }
 
     fun playOrderIsCancelledSound() {
-        val notificationSound = Uri.parse(uriString + R.raw.order_cancelled)
+        val notificationSound = Uri.parse(uriString + R.raw.close_order_sound)
 
         val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
