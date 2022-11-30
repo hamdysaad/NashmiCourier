@@ -153,14 +153,11 @@ object Parser {
         }
     }
 
-    fun getListOfOrdersHitMap(responseGet: GetOrdersHitMapResponse): MutableMap<String, ShgardiMapLatLng> {
-        val ordersPoints = mutableMapOf<String, ShgardiMapLatLng>()
-
-
+    fun getListOfOrdersHitMap(responseGet: GetOrdersHitMapResponse): MutableMap<String?, ShgardiMapLatLng> {
+        val ordersPoints = mutableMapOf<String?, ShgardiMapLatLng>()
         responseGet.response?.forEach {
             ordersPoints[it.orderId] = ShgardiMapLatLng(it.latitude, it.longitude)
         }
-
         return ordersPoints
     }
 

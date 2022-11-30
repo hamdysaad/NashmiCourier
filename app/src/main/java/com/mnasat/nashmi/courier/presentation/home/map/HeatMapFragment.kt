@@ -12,16 +12,17 @@ import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFra
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
 import com.shgardi.basecore.presentation.utils.ClickUtils
 import com.shgardi.network.Status.*
+import com.shgardi.polygons.PolygonsLatLng
 import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
+import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import com.shgardi.polygons.usecases.GetPolygonsMapAreaUseCase
 import com.shgardi.polygons.usecases.GetPolygonsUseCase
 import com.shgardi.shgardimap.*
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -29,7 +30,6 @@ import javax.inject.Inject
 open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>() {
 
     private var map: IShgardiMap? = null
-    private var mPolygon: Polygon? = null
     private val vm by activityViewModels<MapOrderDetailsViewModel>()
 
     @Inject
@@ -43,6 +43,10 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
     @Inject
     lateinit var getPolygonsUseCase: GetPolygonsUseCase
+
+
+    @Inject
+    lateinit var checkLocationOutSidePolygonUseCase: CheckLocationOutSidePolygonUseCase
 
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
@@ -58,16 +62,9 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initMap()
-        addListeners()
-        addObservers()
         addProgressBarContainerFragment()
     }
 
-    private fun initDetectCurrentLocation() {
-        if (currentLatLng == null || isHitMapEmpty()) {
-            detectCurrentLocation()
-        }
-    }
 
     private fun addProgressBarContainerFragment() {
         ProgressContainerFragment.startFragment(
@@ -75,46 +72,139 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
         )
     }
 
-    private fun drawPremiumZone(polygon: Polygon) {
-        if (!isAdded) return
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            val inPolygon = checkIsInPolygonAreaUseCase.invoke(
-                currentLatLng?.latitude ?: return@launch, currentLatLng?.longitude ?: return@launch
-            )
-            try {
-                drawPolygons(map ?: return@launch)
-            } catch (e: java.lang.Exception) {
-                e.printStackTrace()
-            }
-        }
-
-    }
-
-    private fun clearPremiumZone() {
-        map?.clear()
-        drawCourierMarker()
-        drawHeatMap()
-    }
 
     private fun initMap() {
         val mapFragment =
             childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
-                if (isAdded.not()) return
-                map = iMyMap
-                map?.uiSettingsIsRotateGesturesEnabled = false
-                map?.uiSettingsIsCompassEnabled(false)
-                initDetectCurrentLocation()
+                initOnMapReady(iMyMap)
             }
         })
     }
 
-    private fun animateCameraToMyLocation(location: ShgardiMapLatLng?) {
+    private fun initOnMapReady(iMyMap: IShgardiMap) {
+        if (isAdded.not()) return
+        map = iMyMap
+        map?.uiSettingsIsRotateGesturesEnabled = false
+        map?.uiSettingsIsCompassEnabled(false)
+        initDetectCurrentLocation(iMyMap)
+        initHeadMap(iMyMap)
+        initPolygons(iMyMap)
+        initRunningShift(iMyMap)
+    }
+
+    private fun initRunningShift(iMyMap: IShgardiMap) {
+        runningShiftSingle.runningShiftLD.observe(viewLifecycleOwner) { runningShift ->
+            if (runningShift == null) clearPremiumZone(iMyMap)
+        }
+        runningShiftSingle.polygonLD.observe(viewLifecycleOwner) {
+            mapMarkersModel.mPolygon = it
+            val currentLocation = mapMarkersModel.courierLocation
+            currentLocation ?: return@observe
+            val isInPolygon = checkLocationOutSidePolygonUseCase.isLocationInArea(
+                currentLocation.latitude,
+                currentLocation.longitude,
+                it.getPoints().map { PolygonsLatLng(it.latitude, it.longitude) }
+            )
+            mapMarkersModel.isInPolygon = isInPolygon
+            drawPremiumZone(iMyMap, it, isInPolygon)
+        }
+    }
+
+    private fun drawPremiumZone(iMyMap: IShgardiMap, polygon: Polygon, isInPolygon: Boolean) {
+        if (!isAdded) return
+        iMyMap.addPolygon(
+            polygon.getPoints(),
+            polygon.getStrokeColor(isInPolygon, requireContext()),
+            polygon.getFillColor(isInPolygon, requireContext()),
+            2f
+        )
+    }
+
+    private fun clearPremiumZone(iMyMap: IShgardiMap) {
+        mapMarkersModel.mPolygon = null
+        updateMap(iMyMap)
+    }
+
+    private fun initPolygons(iMyMap: IShgardiMap) {
+        lifecycleScope.launchWhenResumed {
+            vm.polygonsState.collectLatest {
+                when (it.status) {
+                    LOADING -> {}
+                    SUCCESS -> {
+                        mapMarkersModel.polygons = it.data
+                        updateMap(iMyMap)
+                    }
+                    else -> {}
+                }
+            }
+        }
+
+    }
+
+    private fun initHeadMap(iMyMap: IShgardiMap) {
+        vm.getHeatMapLiveData.observe(viewLifecycleOwner) { nearestHeatPoints ->
+            when (nearestHeatPoints.status) {
+                LOADING -> {}
+                SUCCESS -> {
+                    mapMarkersModel.heatMaps = nearestHeatPoints.data
+                    updateMap(iMyMap)
+                }
+
+                ERROR -> {}
+                EMPTY -> {}
+            }
+        }
+
+        vm.addedToHeatMapLiveData.observe(viewLifecycleOwner) { heatMapPoint ->
+            heatMapPoint ?: return@observe
+            val mutableMap = mapMarkersModel.heatMaps?.toMutableMap() ?: mutableMapOf()
+            mutableMap.putAll(heatMapPoint)
+            mapMarkersModel.heatMaps = mutableMap
+            updateMap(iMyMap)
+        }
+    }
+
+    private fun initDetectCurrentLocation(map: IShgardiMap) {
+        updateDriverLocationSingle.refreshGetCurrentLocation()
+        updateDriverLocationSingle.lastLocationLD.observe(viewLifecycleOwner) {
+            when (it.status) {
+                LOADING -> showLoading()
+                SUCCESS -> {
+                    val shgardiMapLatLng = it.data?.toShgardiLatLng() ?: return@observe
+                    mapMarkersModel.courierLocation = shgardiMapLatLng
+                    getHeatPoint(shgardiMapLatLng)
+                    updateMap(map)
+                }
+                else -> showLocationError()
+            }
+        }
+
+        binding.btnDetectLocation.setOnClickListener {
+            ClickUtils.canClick {
+                updateDriverLocationSingle.refreshGetCurrentLocation()
+            }
+        }
+    }
+
+    private fun showLoading() {
+//        TODO("Not yet implemented")
+    }
+
+    private fun hideLoading() {
+//        TODO("Not yet implemented")
+    }
+
+    private fun getHeatPoint(shgardiMapLatLng: ShgardiMapLatLng) {
+        vm.getHeatPoint(shgardiMapLatLng.latitude, shgardiMapLatLng.longitude)
+    }
+
+
+    private fun animateCameraToMyLocation(map: IShgardiMap, location: ShgardiMapLatLng?) {
         try {
             location ?: return
-            map?.animateCamera(
+            map.animateCamera(
                 ShgardiMapLatLng(
                     location.latitude, location.longitude
                 ), 13f
@@ -124,159 +214,76 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
         }
     }
 
-    private fun addMarker(location: ShgardiMapLatLng?, title: String, icon: Int) {
-        location ?: return
+    private fun addMarker(
+        map: IShgardiMap,
+        location: ShgardiMapLatLng?,
+        title: String,
+        icon: Int
+    ): IShgardiMarker? {
+        location ?: return null
         val marker = ShgardiMarketOption().position(
             ShgardiMapLatLng(location.latitude, location.longitude)
         )
         marker.title(title)
         marker.icon(icon)
         try {
-            //   map?.clear()
-            map?.addMarker(marker)
+            return map.addMarker(marker)
         } catch (e: Exception) {
             e.printStackTrace()
+            return null
         }
     }
 
     @SuppressLint("TimberArgCount")
-    private fun drawHeatMap() {
-        val ordersPoints = mapMarkersModel.heatMaps ?: return
+    private fun drawHeatMap(iMyMap: IShgardiMap, heatMaps: Map<String?, ShgardiMapLatLng>?) {
+        val ordersPoints = heatMaps ?: return
         if (ordersPoints.isEmpty()) return
         try {
             val list = ArrayList(ordersPoints.values.toList())
-            map?.drawHitmap(list)
+            iMyMap.drawHitmap(list)
         } catch (e: Exception) {
             Timber.d("xc", e.toString())
         }
     }
 
 
-    @SuppressLint("ClickableViewAccessibility")
-    private fun addListeners() {
-        binding.btnDetectLocation.setOnClickListener {
-            ClickUtils.canClick {
-                detectCurrentLocation()
-            }
+    private fun drawPolygons(map: IShgardiMap, polygons: Map<String, List<PolygonsLatLng>>?) {
+        polygons ?: return
+        polygons.forEach {
+            map.addPolyline(
+                it.value.map { ShgardiMapLatLng(it.latitude, it.longitude) },
+                requireContext()
+            )
         }
     }
 
-    private fun detectCurrentLocation() {
-        getCurrentLocation {
-            when (it.status) {
-                LOADING -> {
-                }
-                SUCCESS -> {
-                    currentLatLng = it.data
-                    mapMarkersModel.courierLocation = it.data
-                    onDetectCurrentLocation()
-                }
-                else -> showLocationError()
-            }
-        }
-    }
-
-    private fun addObservers() {
-        runningShiftSingle.polygonLD.observe(viewLifecycleOwner) {
-            mPolygon = it
-            drawPremiumZone(it ?: return@observe)
-        }
-
-        updateDriverLocationSingle.lastLocationLD.observe(viewLifecycleOwner) {
-            it ?: return@observe
-            if (currentLatLng == null || isHitMapEmpty()) {
-                currentLatLng = it.data?.toShgardiLatLng()
-                mapMarkersModel.courierLocation = currentLatLng
-//                onDetectCurrentLocation()
-            }
-        }
-
-        runningShiftSingle.runningShiftLD.observe(viewLifecycleOwner) { runningShift ->
-            if (runningShift == null) clearPremiumZone()
-
-        }
-
-        vm.getHeatMapLiveData.observe(viewLifecycleOwner) { nearestHeatPoints ->
-            when (nearestHeatPoints.status) {
-                LOADING -> {
-                }
-
-                SUCCESS -> {
-                    hideDialogLoading()
-                    mapMarkersModel.heatMaps = nearestHeatPoints.data?.toMap()
-                    updateMap()
-                }
-
-                ERROR -> {
-                    hideDialogLoading()
-                    nearestHeatPoints.dataLayerError?.getMessage(context)?.let {
-                        doToast(
-                            requireContext(), it
-                        )
-                    }
-                }
-                EMPTY -> {
-                }
-            }
-        }
-
-        vm.addedToHeatMapLiveData.observe(viewLifecycleOwner) { heatMapPoint ->
-            addPointToHeatMap(heatMapPoint)
-        }
-
-    }
-
-    private fun isHitMapEmpty(): Boolean = vm.addedToHeatMapLiveData.value.isNullOrEmpty()
-
-    private fun addPointToHeatMap(heatMapPoint: Map<String?, ShgardiMapLatLng>?) {
-        heatMapPoint ?: return
-        val mutableMap = mapMarkersModel.heatMaps?.toMutableMap() ?: mutableMapOf()
-        mutableMap.putAll(heatMapPoint)
-        mapMarkersModel.heatMaps = mutableMap
-        updateMap()
-    }
-
-
-    private fun drawPolygons(map: IShgardiMap) {
-        lifecycleScope.launchWhenResumed {
-            getPolygonsUseCase.loadPolygons()
-            getPolygonsUseCase.polygonsFlowState.collect {
-                map.clear()
-                getPolygonsMapAreaUseCase.invoke(it?.data).forEach {
-                    map.addPolyline(
-                        it.value.map { ShgardiMapLatLng(it.latitude, it.longitude) },
-                        requireContext()
-                    )
-                }
-            }
-        }
-    }
-
-    private fun updateMap() {
+    private fun updateMap(iMyMap: IShgardiMap) {
         try {
             map?.clear()
-            drawCourierMarker()
-            drawPolygons(map ?: return)
-            drawHeatMap()
-            mPolygon?.let { drawPremiumZone(it) }
+            drawCourierMarker(iMyMap, mapMarkersModel.courierLocation)
+            drawPolygons(iMyMap, mapMarkersModel.polygons)
+            drawHeatMap(iMyMap, mapMarkersModel.heatMaps)
+            mapMarkersModel.mPolygon?.let {
+                drawPremiumZone(iMyMap, it, mapMarkersModel.isInPolygon ?: false)
+            }
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
     }
 
-    private fun drawCourierMarker() {
-        val location = mapMarkersModel.courierLocation
-        location ?: return
+    private fun drawCourierMarker(map: IShgardiMap, location: ShgardiMapLatLng?) {
+        if (location == null) {
+            showLocationError()
+            return
+        }
+        val shgardiMapLatLng = ShgardiMapLatLng(location.latitude, location.longitude)
         addMarker(
-            location, getText(R.string.you).toString(), R.drawable.ic_shgardi_delivery
+            map,
+            shgardiMapLatLng,
+            getText(R.string.you).toString(),
+            R.drawable.ic_shgardi_delivery
         )
-        animateCameraToMyLocation(location)
+        animateCameraToMyLocation(map, shgardiMapLatLng)
     }
 
-    private fun onDetectCurrentLocation() {
-        val location = mapMarkersModel.courierLocation
-        location ?: return
-        vm.getHeatPoint(location.latitude, location.longitude)
-        updateMap()
-    }
 }

@@ -12,9 +12,15 @@ import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.network.APICallResult
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.toErrorMessage
+import com.shgardi.polygons.PolygonsLatLng
+import com.shgardi.polygons.usecases.GetPolygonsMapAreaUseCase
+import com.shgardi.polygons.usecases.GetPolygonsUseCase
 import com.shgardi.shgardimap.ShgardiMapLatLng
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -22,11 +28,12 @@ import javax.inject.Inject
 class MapOrderDetailsViewModel @Inject constructor(
     private val repo: MainFragmentRepo,
     private val courierSignalRService: CourierSocket,
+    private val getPolygonsUseCase: GetPolygonsUseCase,
+    private val getPolygonsMapAreaUseCase: GetPolygonsMapAreaUseCase
 ) : ViewModel() {
 
     var orderModel: OrderModel? = null
-    val getHeatMapLiveData =
-        MutableLiveData<NetworkResource<MutableMap<String, ShgardiMapLatLng>>>()
+    val getHeatMapLiveData = MutableLiveData<NetworkResource<MutableMap<String?, ShgardiMapLatLng>>>()
     val errorMessage = MutableLiveData<String>()
 
     //addToHitMap
@@ -35,18 +42,31 @@ class MapOrderDetailsViewModel @Inject constructor(
     //get Order details
     val orderDetailsLD = MutableLiveData<String>()
 
-    fun getHeatPoint(latitude: Double, longitude: Double) {
+    private val _polygonsState = MutableStateFlow<NetworkResource<Map<String, List<PolygonsLatLng>>>>(NetworkResource.loading())
+    val polygonsState : StateFlow<NetworkResource<Map<String, List<PolygonsLatLng>>>> = _polygonsState
 
+    init {
+        initPolygons()
+    }
+
+    private fun initPolygons() {
+        viewModelScope.launch {
+            getPolygonsUseCase.polygonsFlowState.collectLatest {
+                it ?: return@collectLatest
+                _polygonsState.value = it.map { getPolygonsMapAreaUseCase.invoke(it)}
+            }
+        }
+    }
+
+    fun getHeatPoint(latitude: Double, longitude: Double) {
         getHeatMapLiveData.value = NetworkResource.loading(null)
         viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getHeatPoint(latitude, longitude)) {
                 is APICallResult.Success<*> -> {
                     val ordersHitMapResponse = response.data as GetOrdersHitMapResponse
                     if (ordersHitMapResponse.response == null) return@launch
-
                     val ordersPoints = Parser.getListOfOrdersHitMap(ordersHitMapResponse)
                     if (ordersPoints.isEmpty()) return@launch
-
                     getHeatMapLiveData.postValue(NetworkResource.success(ordersPoints))
                 }
 

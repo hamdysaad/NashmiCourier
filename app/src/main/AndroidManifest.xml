@@ -177,7 +177,6 @@
         </activity>
         <activity android:name=".presentation.photoviewer.PhotoViewActivity" />
         <activity android:name=".presentation.suggestcomplain.SuggestAndComplainActivity" />
-        <activity android:name=".presentation.locationpermission.LocationPermissionActivity" />
         <activity android:name=".presentation.notifications.TestNotificationActivity" />
 
         <uses-library
@@ -236,8 +235,6 @@
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="@string/google_maps_key" />
-
-        <activity android:name=".presentation.base.BaseActivity" />
 
         <meta-data
             android:name="io.fabric.ApiKey"
