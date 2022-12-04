@@ -5,29 +5,13 @@ plugins {
     id(Config.Plugins.kotlinAndroid)
     id(Config.Plugins.kotlinKapt)
     id(Config.Plugins.crashlytics)
-    id(Config.Plugins.google_services)
     id(Config.Plugins.agconnect)
     id(Config.Plugins.navigationSafeArgs)
     id(Config.Plugins.hilt)
-    id(Config.Plugins.google_secrets)
     id(Config.Plugins.kotlin_parcelize)
-//    id("org.gradle.kotlin.kotlin-dsl") version "4.0.0-alpha02"
-//    id(Config.Plugins.checkDependencyUpdates) version "1.5.0"
-
 }
 
 android {
-//    compileSdkVersion 33
-//    defaultConfig {
-//        applicationId "com.mnasat.nashmi.courier"
-//        minSdkVersion 21
-//        targetSdkVersion 33
-//        versionCode 178
-//        versionName "4.42"
-//        multiDexEnabled true
-//        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-//        resConfigs 'en', 'ar'
-//    }
     compileSdk = Config.AppConfig.compileSdkVersion
     defaultConfig {
         applicationId = Config.AppConfig.appId

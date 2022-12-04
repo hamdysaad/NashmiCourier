@@ -1,5 +1,4 @@
 import java.net.URI
-import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
 
 buildscript {
 
@@ -18,8 +17,6 @@ buildscript {
         classpath(Config.Dependencies.crashlytics)
         classpath(Config.Dependencies.hilt)
         classpath(Config.Dependencies.navigationSafeArgs)
-        classpath(Config.Dependencies.google_secrets)
-
     }
 }
 
@@ -36,7 +33,9 @@ allprojects {
 
         maven {
             url = URI.create(Config.Dependencies.jitPackURL)
-            credentials { username = gradleLocalProperties(rootDir).getProperty("auth_token") }
+            credentials {
+                username = "jp_g0om13tkheigjojbakuop6878r"
+            }
         }
 
         // Configure the Maven repository address for the HMS Core SDK.
