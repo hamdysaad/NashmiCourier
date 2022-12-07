@@ -86,6 +86,8 @@ class GeneralConfig {
     @SerializedName(alternate = ["isPremiumProgramAvailable"], value = "IsPremiumProgramAvailable")
     var isPremiumProgramAvailable: Boolean = true
 
+    @SerializedName(alternate = ["orderRunningWithdrawal"], value = "OrderRunningWithdrawal")
+    var orderRunningWithdrawal: Boolean = true
 
     /* @SerializedName("EnableOrderCancelationForUser")
      var enableCancel: Boolean? =  false*/

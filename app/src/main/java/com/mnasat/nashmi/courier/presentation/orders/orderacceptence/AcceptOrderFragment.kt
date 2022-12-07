@@ -130,6 +130,7 @@ open class AcceptOrderFragment : BaseFragment() {
 
     private fun doDismissOrder() {
         orderDetailsViewModel.dismissOrder(orderId)
+        updateDriverLocationSingle.releaseForceAssign()
         onOrderDismissed()
     }
 
