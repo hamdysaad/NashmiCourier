@@ -35,12 +35,13 @@ class OrderPanelViewModel @Inject constructor(
     val orderedCanceledSocket = courierSignalRService.orderedCanceled.asLiveData()
     val orderedUpdatedSocket = courierSignalRService.orderStatusUpdated.asLiveData()
 
-    private val orderPanelState =
-        MutableStateFlow<NetworkResource<OrderPanelUiState>>(DriverStatusUiState())
+    private val _driverStatus = MutableStateFlow(DriverStatusUiState())
     val driverStatus = _driverStatus.asStateFlow()
 
-    val removeOrderFromListQueueSocket =
-        Transformations.map(courierSignalRService.removeOrderFromListQueue.asLiveData()) { orderId ->
+    private val _orderPanelState = MutableStateFlow<OrderPanelUiState>(OrderPanelUiState.DriverStatusLoading)
+    val orderPanelState = _orderPanelState.asStateFlow()
+
+    val removeOrderFromListQueueSocket = Transformations.map(courierSignalRService.removeOrderFromListQueue.asLiveData()) { orderId ->
             Timber.e("removeOrderFromListQueueSocket $orderId")
             orderId ?: return@map null
             val orderList = getOrderListQueue()
@@ -57,32 +58,43 @@ class OrderPanelViewModel @Inject constructor(
 
     fun initOrderPanel(networkResource: NetworkResource<ShgardiMapLatLng>) {
         when (networkResource.status) {
-            Status.LOADING -> orderPanelState.value = NetworkResource.loading()
-            Status.SUCCESS -> initOrderPanelUiState(networkResource.data)
-            else -> orderPanelState.value = NetworkResource(
-                networkResource.status,
-                null,
-                networkResource.message,
-                networkResource.strRes
-            )
+            Status.LOADING -> _orderPanelState.value = OrderPanelUiState.LocationLoading
+            Status.SUCCESS -> {
+                val location = networkResource.data
+                initOrderPanelUiState(location)
+            }
+            else -> _orderPanelState.value =  OrderPanelUiState.LocationError
         }
     }
 
-    private fun initOrderPanelUiState(location : ShgardiMapLatLng) {
+    private fun initOrderPanelUiState(location : ShgardiMapLatLng?) {
        viewModelScope.launch {
+           if(location == null)  {
+               _orderPanelState.value = OrderPanelUiState.LocationError
+               return@launch
+           }
            val driverState = getDriverStatusUseCase.invoke().data
-           if(driverState?.canFetchOrdered() == true){
-               //fetch Order Panel
-               val orderList = getOrdersQueueUseCase.getOrdersQueue(location , filter)
+           val canFetchOrdered = driverState?.canFetchOrdered() ?: false
 
-
+           /*driver off or no active*/
+           if(canFetchOrdered.not()){
+               _orderPanelState.value = OrderPanelUiState.DriverStatusOff(driverState)
+               return@launch
            }
 
+           //fetch Order Panel
+           val orderList = getOrdersQueueUseCase.getOrdersQueue(location , filter).data
+           if(orderList.isNullOrEmpty()) {
+               _orderPanelState.value = OrderPanelUiState.EmptyOrders
+               return@launch
+           }
 
-
-
+           /*Orders List*/
+           _orderPanelState.value = OrderPanelUiState.OrderQueueSuccess(orderList , driverState)
        }
     }
+
+    private fun getCurrentUiState() = _orderPanelState.value
 
     private fun getOrderListQueue() = orderQueueRes.value?.data?.let { it.second }
 

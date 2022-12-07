@@ -21,16 +21,16 @@ class GetOrdersQueueUseCase @Inject constructor(private val authenticate: Shgard
 
     private var filter: Int? = null
     private var location: ShgardiMapLatLng? = null
-    private val _currentOrdersState = MutableStateFlow<NetworkResource<List<OrderModel?>>>(NetworkResource.loading())
-    private val currentOrdersState : StateFlow<NetworkResource<List<OrderModel?>>> = _currentOrdersState
+    private val _currentOrdersState = MutableStateFlow<NetworkResource<List<OrderModel>>>(NetworkResource.loading())
+    private val currentOrdersState : StateFlow<NetworkResource<List<OrderModel>>> = _currentOrdersState
 
 
 
-   suspend fun getOrdersQueue(location: ShgardiMapLatLng,  filter: Int): NetworkResource<List<OrderModel?>> {
+   suspend fun getOrdersQueue(location: ShgardiMapLatLng,  filter: Int): NetworkResource<List<OrderModel>> {
         this.location = location
         this.filter  = filter
         _currentOrdersState.value = NetworkResource.loading()
-        _currentOrdersState.value  = repo.getOrderQueue(OrderQueueRequest(location , filter)).map { it?.response ?: emptyList() }
+        _currentOrdersState.value  = repo.getOrderQueue(OrderQueueRequest(location , filter)).map { it?.response?.filterNotNull() ?: emptyList() }
        return _currentOrdersState.value
 
     }

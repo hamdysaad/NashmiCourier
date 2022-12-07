@@ -70,6 +70,18 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
 
     private fun initOrdersListQueue() {
         getCurrentLocation { orderPanelVM.initOrderPanel(it) }
+        lifecycleScope.launchWhenResumed {
+            orderPanelVM.orderPanelState.collectLatest {
+                when(it){
+                    is OrderPanelUiState.DriverStatusOff -> onDriverOff()
+                    is OrderPanelUiState.LocationError -> onLocationError()
+                    is OrderPanelUiState.EmptyOrders -> onEmptyOrders()
+                    is OrderPanelUiState.LocationLoading -> onLocationLoading()
+                    is OrderPanelUiState.OrderQueueLoading -> orderQueueLoading()
+                    is OrderPanelUiState.OrderQueueSuccess -> orderQueueSuccess()
+                }
+            }
+        }
 
         orderPanelVM.orderQueueRes.observe(viewLifecycleOwner, Observer {
             hideSwipeToRefresh()
