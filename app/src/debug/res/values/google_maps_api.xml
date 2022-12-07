@@ -20,5 +20,5 @@
     Once you have your key (it starts with "AIza"), replace the "google_maps_key"
     string in this file.
     -->
-    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">AIzaSyASrRQ4I7unoxDTlnWlLIjZ2KYOQl2AA0A</string>
+    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">AIzaSyDhPxgO1fuYGweeuWwYtHnYnTy5e_HKu3I</string>
 </resources>
