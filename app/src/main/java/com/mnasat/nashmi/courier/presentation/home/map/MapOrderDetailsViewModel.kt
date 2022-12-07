@@ -4,7 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
-import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.HitMapRepository
 import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersHitMapResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
@@ -26,7 +26,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MapOrderDetailsViewModel @Inject constructor(
-    private val repo: MainFragmentRepo,
+    private val repo: HitMapRepository,
     private val courierSignalRService: CourierSocket,
     private val getPolygonsUseCase: GetPolygonsUseCase,
     private val getPolygonsMapAreaUseCase: GetPolygonsMapAreaUseCase

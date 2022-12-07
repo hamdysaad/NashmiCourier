@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
 import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
+import com.mnasat.nashmi.courier.domain.models.responses.GetRunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.UpdateOrderStatusModel
@@ -22,6 +23,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_ORDER_STATE
 import com.shgardi.basecore.App
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
+import com.shgardi.network.remoteDataLayerOf
 import com.shgardi.socket.SocketService
 import com.shgardi.socket.SocketStatus
 import kotlinx.coroutines.CoroutineScope
@@ -41,34 +43,21 @@ class OrderRepo @Inject constructor(
 ) : BaseRepository(authenticate, app) {
 
 
-    fun getOrderQueue(request: OrderQueueRequest): LiveData<NetworkResource<Pair<ShgardiMapLatLng?, MutableList<OrderModel?>?>>> {
-        val liveData =
-            MutableLiveData<NetworkResource<Pair<ShgardiMapLatLng?, MutableList<OrderModel?>?>>>()
-        val map = LinkedHashMap<String, Any>()
-        map["Location.Latitude"] = request.shgardiLatLng?.latitude ?: 0.0
-        map["Location.Longitude"] = request.shgardiLatLng?.longitude ?: 0.0
-        map["HighestPrice"] = (request.filter == OrdersFilter.HIGHEST_PRICE)
-        object : BasicNetworkBoundResource<MutableList<OrderModel?>?, OrderQueueResponse?>() {
-            override fun onResource(resource: NetworkResource<MutableList<OrderModel?>?>) {
-                CoroutineScope(Dispatchers.Main).launch {
-                    var res = resource
-                    if (resource.status == Status.ERROR) res = NetworkResource.success(null)
-                    liveData.setValue(res.map { request.shgardiLatLng to it })
-                }
-            }
+    suspend fun getRunningOrders(): NetworkResource<GetRunningOrdersResponse?> {
+        return remoteDataLayerOf {
+            apiService.getRunningOrders()
+        }.run()
 
-            override fun saveCallResult(item: OrderQueueResponse?) {
-                itemsData = item?.response
-            }
+    }
 
-            override fun getResult(): MutableList<OrderModel?>? = itemsData
-
-            override fun createCall(): Call<OrderQueueResponse?> {
-                return apiService.getOrderQueueAsyncCall(map)
-            }
-        }
-        return liveData
-
+    suspend fun getOrderQueue(request: OrderQueueRequest): NetworkResource<OrderQueueResponse?> {
+        return remoteDataLayerOf {
+            val map = LinkedHashMap<String, Any>()
+            map["Location.Latitude"] = request.shgardiLatLng?.latitude ?: 0.0
+            map["Location.Longitude"] = request.shgardiLatLng?.longitude ?: 0.0
+            map["HighestPrice"] = (request.filter == OrdersFilter.HIGHEST_PRICE)
+            apiService.getOrderQueue(map)
+        }.run()
     }
 
     fun acceptOrderSocket(req: AcceptOrderSocketReq, onErrorCallBack: ((String?) -> Unit)) {
@@ -91,7 +80,6 @@ class OrderRepo @Inject constructor(
             }
         }
     }
-
 
     fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<NetworkResource<Boolean?>> {
         return MutableLiveData<NetworkResource<Boolean?>>().apply {

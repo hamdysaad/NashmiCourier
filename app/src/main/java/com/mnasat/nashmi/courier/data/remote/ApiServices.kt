@@ -123,10 +123,10 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.ORDERS_HIT_MAP)
-    fun getOrdersHitMapAsync(
+    suspend fun  getOrdersHitMapAsync(
         @Query("latitude") latitude: Double,
         @Query("longitude") longitude: Double
-    ): Deferred<Response<GetOrdersHitMapResponse>>
+    ): GetOrdersHitMapResponse?
 
     @GET(ApiUrlsConstants.GET_COMPENSATION_QUESTIONS)
     fun getCompensationQuestionsAsync(@Query("compensationType") type: Int = 1): Deferred<Response<GetCompensationQuestionsResponse>>
@@ -135,8 +135,7 @@ interface ApiServices {
     fun getMyOrdersTodayAsync(): Deferred<Response<MyOrdersTodayResponse>>
 
     @GET(ApiUrlsConstants.GET_AVAILABLE_CURRENCIES)
-    fun getAvailableCurrenciesAsync():
-            Deferred<BaseResponse<List<CurrenciesResponse>?>>
+    fun getAvailableCurrenciesAsync(): Deferred<BaseResponse<List<CurrenciesResponse>?>>
 
     @GET(ApiUrlsConstants.CLAIM_REQUEST_TYPE)
     fun getAvailableClaimsAsync():
@@ -168,20 +167,17 @@ interface ApiServices {
     suspend fun getGeneralConfiguration(): GetGeneralConfigurationResponse
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
-    fun getNewRunningOrdersAsync(): Deferred<Response<GetRunningOrdersResponse>>
+    suspend fun getRunningOrders(): GetRunningOrdersResponse?
 
     @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
     suspend fun getDriverAreaCity(): DriverAreaCityResponse
 
     @GET("ordering/api/1/Orders/Driver/State")
-    fun getOrderDetailsCall(@QueryMap map: HashMap<String, Any>): Call<OrderDetailsRes?>
-
-    @GET("ordering/api/1/Orders/Driver/State")
-    fun getOrderDetailsCallAsync(@QueryMap map: HashMap<String, Any>): Deferred<Response<OrderDetailsResponse?>>
-
+    suspend fun getOrderDetailsCallAsync(@QueryMap map: HashMap<String, Any>):  OrderDetailsResponse?
 
     @GET("ordering/api/1/Orders/OrderQueue")
-    fun getOrderQueueAsyncCall(@QueryMap map: LinkedHashMap<String, Any>): Call<OrderQueueResponse?>
+    suspend fun getOrderQueue(@QueryMap map: LinkedHashMap<String, Any>): OrderQueueResponse?
+
 
     @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
     fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Deferred<Response<GetOldOrderDetailsResponse?>>

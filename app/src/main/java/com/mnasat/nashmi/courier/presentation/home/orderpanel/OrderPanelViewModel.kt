@@ -3,15 +3,17 @@ package com.mnasat.nashmi.courier.presentation.home.orderpanel
 import androidx.lifecycle.*
 import com.shgardi.network.Status
 import com.shgardi.shgardimap.ShgardiMapLatLng
-import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.HitMapRepository
 import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.SetDriverConnectionStatusUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrdersQueueUseCase
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.network.NetworkResource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,9 +24,10 @@ import javax.inject.Inject
 @HiltViewModel
 class OrderPanelViewModel @Inject constructor(
     val orderRepo: OrderRepo,
-    val repo: MainFragmentRepo,
+    val repo: HitMapRepository,
     val courierSignalRService: CourierSocket,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
+    private val getOrdersQueueUseCase: GetOrdersQueueUseCase,
     private val setDriverConnectionStatus: SetDriverConnectionStatusUseCase
 ) : ViewModel() {
 
@@ -32,7 +35,8 @@ class OrderPanelViewModel @Inject constructor(
     val orderedCanceledSocket = courierSignalRService.orderedCanceled.asLiveData()
     val orderedUpdatedSocket = courierSignalRService.orderStatusUpdated.asLiveData()
 
-    private val _driverStatus = MutableStateFlow(DriverStatusUiState())
+    private val orderPanelState =
+        MutableStateFlow<NetworkResource<OrderPanelUiState>>(DriverStatusUiState())
     val driverStatus = _driverStatus.asStateFlow()
 
     val removeOrderFromListQueueSocket =
@@ -49,6 +53,36 @@ class OrderPanelViewModel @Inject constructor(
 
             null
         }
+
+
+    fun initOrderPanel(networkResource: NetworkResource<ShgardiMapLatLng>) {
+        when (networkResource.status) {
+            Status.LOADING -> orderPanelState.value = NetworkResource.loading()
+            Status.SUCCESS -> initOrderPanelUiState(networkResource.data)
+            else -> orderPanelState.value = NetworkResource(
+                networkResource.status,
+                null,
+                networkResource.message,
+                networkResource.strRes
+            )
+        }
+    }
+
+    private fun initOrderPanelUiState(location : ShgardiMapLatLng) {
+       viewModelScope.launch {
+           val driverState = getDriverStatusUseCase.invoke().data
+           if(driverState?.canFetchOrdered() == true){
+               //fetch Order Panel
+               val orderList = getOrdersQueueUseCase.getOrdersQueue(location , filter)
+
+
+           }
+
+
+
+
+       }
+    }
 
     private fun getOrderListQueue() = orderQueueRes.value?.data?.let { it.second }
 
@@ -70,11 +104,6 @@ class OrderPanelViewModel @Inject constructor(
             null
         }
 
-
-    private val orderQueueReqLD = MutableLiveData<OrderQueueRequest>()
-    val orderQueueRes = Transformations.switchMap(orderQueueReqLD) {
-        orderRepo.getOrderQueue(it)
-    }
 
     private fun isOrderExist(orderModel: OrderModel): Boolean {
         orderQueueRes.value?.let { list ->

@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.home.main
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.HitMapRepository
 import com.mnasat.nashmi.courier.domain.models.responses.GetIsActiveResponse
 import com.mnasat.nashmi.courier.presentation.models.SelectedTabModel
 import com.mnasat.nashmi.courier.socket.CourierSocket
@@ -13,7 +13,7 @@ import javax.inject.Inject
 @HiltViewModel
 class MainFragmentViewModel @Inject constructor(
     val socket: CourierSocket,
-    val repo: MainFragmentRepo
+    val repo: HitMapRepository
 ) : ViewModel() {
 
     val selectedTab = MutableLiveData<SelectedTabModel>()

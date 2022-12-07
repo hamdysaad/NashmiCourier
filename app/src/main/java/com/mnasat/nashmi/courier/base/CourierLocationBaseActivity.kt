@@ -59,23 +59,21 @@ abstract class CourierLocationBaseActivity<T : ViewDataBinding> : CourierAppBase
         }
 
         var observer : Observer<NetworkResource<Location?>>? = null
-         observer = Observer<NetworkResource<Location?>>{
+        observer = Observer<NetworkResource<Location?>>{
+
+            if(it.status != Status.LOADING)
+                observer?.let { it1 -> updateDriverLocationSingle.lastLocationLD.removeObserver(it1) }
+
              when(it.status){
                  Status.LOADING->{function(NetworkResource.loading())}
                  Status.SUCCESS -> {
                      it?.data?.toShgardiLatLng()?.let { it1 -> function(NetworkResource.success(it1)) }
-                     observer?.let { it1 ->
-                         updateDriverLocationSingle.lastLocationLD.removeObserver(it1)
-                     }
                  }
                  else -> {
                      function(NetworkResource.error(null))
                  }
              }
         }
-
-        updateDriverLocationSingle.refreshGetCurrentLocation()
-
         updateDriverLocationSingle.lastLocationLD.observe(this , observer)
     }
 

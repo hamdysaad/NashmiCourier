@@ -7,7 +7,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.HitMapRepository
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
@@ -27,7 +27,7 @@ import kotlin.collections.set
 @HiltViewModel
 class RunningOrderViewModel @Inject constructor(
     val courierSignalRService: CourierSocket,
-    val repo: MainFragmentRepo,
+    val repo: HitMapRepository,
     private val unreadMessageUsecase: GetUnreadMessagesUseCase,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle
 ) : ViewModel() {

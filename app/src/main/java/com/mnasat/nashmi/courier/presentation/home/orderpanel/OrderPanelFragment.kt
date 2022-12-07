@@ -61,10 +61,34 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         super.onViewCreated(view, savedInstanceState)
         observeDriverConnectionStatus()
         addListeners()
+        initOrdersListQueue()
         addObservers()
         initQueueAdapter()
         bindUI()
         addProgressBarContainerFragment()
+    }
+
+    private fun initOrdersListQueue() {
+        getCurrentLocation { orderPanelVM.initOrderPanel(it) }
+
+        orderPanelVM.orderQueueRes.observe(viewLifecycleOwner, Observer {
+            hideSwipeToRefresh()
+            when (it.status) {
+                Status.LOADING -> showSwipeToRefresh()
+                Status.EMPTY, Status.SUCCESS -> {
+                    lifecycleScope.launch {
+                        if (it.data != null) {
+                            mAdapter.setLastLocation(it.data?.first)
+                            queueUtils?.updateData(it.map { it.second })
+                        }
+                    }
+                }
+                else -> {
+                }
+            }
+
+            it ?: return@Observer
+        })
     }
 
     private fun addProgressBarContainerFragment() {
@@ -267,26 +291,6 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     }
 
     private fun addObservers() {
-
-        orderPanelVM.orderQueueRes.observe(viewLifecycleOwner, Observer {
-            hideSwipeToRefresh()
-            when (it.status) {
-                Status.LOADING -> showSwipeToRefresh()
-                Status.EMPTY, Status.SUCCESS -> {
-                    lifecycleScope.launch {
-                        if (it.data != null) {
-                            mAdapter.setLastLocation(it.data?.first)
-                            queueUtils?.updateData(it.map { it.second })
-                        }
-                    }
-                }
-                else -> {
-                }
-            }
-
-            it ?: return@Observer
-        })
-
         runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner) {
             val runningOrdersCount = it.data?.size
             binding.toggleSwitch.isEnabled = ((runningOrdersCount ?: 0) > 0).not()
