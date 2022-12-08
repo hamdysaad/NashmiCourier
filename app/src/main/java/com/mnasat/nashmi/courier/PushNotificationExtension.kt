@@ -1,9 +1,9 @@
 package com.mnasat.nashmi.courier
 
-import base.shgardi.basestructure.data_layer.NotificationType
-import base.shgardi.basestructure.push_notification.ShgardiRemoteMessages
-import base.shgardi.basestructure.push_notification.inboxTypes
 import com.mnasat.nashmi.courier.presentation.utiles.FCM_NOTIFICATION_TYPE
+import com.shgardi.notifications.NotificationType
+import com.shgardi.notifications.inboxTypes
+import com.shgardi.notifications.push_notification.ShgardiRemoteMessages
 import com.google.firebase.messaging.RemoteMessage as GmsRemoteMessage
 import com.huawei.hms.push.RemoteMessage as HmsRemoteMessage
 

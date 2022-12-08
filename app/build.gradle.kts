@@ -138,6 +138,8 @@ dependencies {
     implementation(  project("path" to Config.LocalModules.baseGmsHms) )
     /*orderChat*/
     implementation(  project("path" to Config.LocalModules.baseFeature_orderChatGroup) )
+    /*notifications*/
+    implementation(  project("path" to Config.LocalModules.baseFeature_notifications))
 
 
     //=================Android component=====================

@@ -159,5 +159,6 @@ object Versions {
     const val jncryptor = "1.2.0"
     const val multidex_support = "1.0.3"
     const val work = "2.7.1"
+    const val swipeRefreshLayout = "1.1.0"
 
 }

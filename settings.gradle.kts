@@ -10,4 +10,4 @@ include (":BaseModules:baseFeatures:OrderChatGroup")
 include (":BaseModules:baseLibs:socket")
 include (":BaseModules:baseLibs:baseCore")
 include (":BaseModules:baseLibs:intercom")
-
+include (":BaseModules:baseFeatures:notifications")
