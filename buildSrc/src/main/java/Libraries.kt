@@ -234,6 +234,7 @@ object Libraries {
         const val jncryptor = "org.cryptonode.jncryptor:jncryptor:${Versions.jncryptor}"
         const val multidex_support = "com.android.support:multidex:${Versions.multidex_support}"
         const val work = "androidx.work:work-runtime-ktx:${Versions.work}"
+        const val swipeRefreshLayout = "androidx.swiperefreshlayout:swiperefreshlayout:${Versions.swipeRefreshLayout}"
 
 
     }

@@ -68,5 +68,6 @@ object Config {
 
         //Base features
         const val baseFeature_orderChatGroup = ":BaseModules:baseFeatures:OrderChatGroup"
+        const val baseFeature_notifications = ":BaseModules:baseFeatures:notifications"
     }
 }

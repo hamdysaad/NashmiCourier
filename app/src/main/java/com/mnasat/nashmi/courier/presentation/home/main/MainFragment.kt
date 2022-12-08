@@ -15,9 +15,6 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.Navigation
 import androidx.viewpager2.widget.ViewPager2
-import base.shgardi.basestructure.presentation.notifications.AbstractNotificationsActivity
-import base.shgardi.basestructure.presentation.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_POSITION
-import base.shgardi.basestructure.presentation.notifications.NotificationsPagerAdapter.Companion.NOTIFICATIONS_TAB_POSITION
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.mnasat.nashmi.courier.R
@@ -31,6 +28,9 @@ import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivit
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.shgardi.basecore.presentation.utils.ClickUtils
+import com.shgardi.notifications.AbstractNotificationsActivity
+import com.shgardi.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_POSITION
+import com.shgardi.notifications.NotificationsPagerAdapter.Companion.NOTIFICATIONS_TAB_POSITION
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 

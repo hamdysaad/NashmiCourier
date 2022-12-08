@@ -15,7 +15,6 @@ import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.push_notification.ShgardiRemoteMessages
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
@@ -40,6 +39,7 @@ import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.intercom.handlePush
+import com.shgardi.notifications.push_notification.ShgardiRemoteMessages
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
 import javax.inject.Inject
