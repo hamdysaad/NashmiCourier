@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.clean.domain.repositories
 
 import base.shgardi.basestructure.data_layer.Resource
+import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeResponse
 import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
@@ -34,6 +36,8 @@ interface OrderProcessRepo {
     )
 
     suspend fun setOrderIsReady(setOrderIsReady: SetOrderIsReady): Resource<AppBaseResponse?>
+
+    suspend fun getCourierWaitingTime(): Resource<CourierWaitingTimeResponse?>
 
     suspend fun askUserToPayOrder(orderId: String): Resource<Boolean?>
 

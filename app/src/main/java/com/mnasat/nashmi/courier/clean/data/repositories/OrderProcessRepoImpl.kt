@@ -4,6 +4,7 @@ import base.shgardi.basestructure.data_layer.*
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.socket.SocketService
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
+import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeResponse
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
@@ -109,5 +110,8 @@ class OrderProcessRepoImpl(
 
     override suspend fun setOrderIsReady(setOrderIsReady: SetOrderIsReady): Resource<AppBaseResponse?> =
         remoteDataLayerOf { apiServices.setOrderIsReady(setOrderIsReady) }.run()
+
+    override suspend fun getCourierWaitingTime(): Resource<CourierWaitingTimeResponse?> =
+        remoteDataLayerOf { apiServices.getCourierWaitingTime() }.run()
 
 }

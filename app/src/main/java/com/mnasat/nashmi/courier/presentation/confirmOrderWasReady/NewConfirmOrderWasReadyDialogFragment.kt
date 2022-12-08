@@ -3,14 +3,24 @@ package com.mnasat.nashmi.courier.presentation.confirmOrderWasReady
 import android.app.AlertDialog
 import android.app.Dialog
 import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.NewConfirmOrderWasReadyDialogFragmentBinding
+import dagger.hilt.android.AndroidEntryPoint
+import timber.log.Timber
 
+@AndroidEntryPoint
 class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
     private lateinit var binding: NewConfirmOrderWasReadyDialogFragmentBinding
     private lateinit var mListener: ConfirmOrderWasReadyInterface
+
+    private val viewModel by viewModels<ConfirmOrderWasReadyViewModel>()
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         binding = NewConfirmOrderWasReadyDialogFragmentBinding.inflate(layoutInflater)
@@ -22,6 +32,23 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
             mListener.skip()
         }
         return dialog
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        lifecycleScope.launchWhenResumed {
+            viewModel.waitingTimeList.collect {
+                Timber.d(it.data.toString())
+            }
+        }
     }
 
     companion object {

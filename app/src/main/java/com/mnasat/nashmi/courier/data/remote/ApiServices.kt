@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_det
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
+import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeResponse
 import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
@@ -275,4 +276,6 @@ interface ApiServices {
     @PUT("commonquery/api/1/Orders/SetOrderIsReady")
     suspend fun setOrderIsReady(@Body setOrderIsReady: SetOrderIsReady): AppBaseResponse?
 
+    @GET("ordering/api/1/GeneralReason/GeneralReasonList?input=3")
+    suspend fun getCourierWaitingTime(): CourierWaitingTimeResponse
 }
