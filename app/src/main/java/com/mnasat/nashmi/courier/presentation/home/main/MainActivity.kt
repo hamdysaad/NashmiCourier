@@ -337,9 +337,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     override fun onStart() {
         super.onStart()
 
-        matchDriverConnectionStatusWithServer()
-
-        refreshCurrentOrders()
+//        matchDriverConnectionStatusWithServer()
+//
+//        refreshCurrentOrders()
 
         registerReceiver(userStatusReceiver, IntentFilter().apply {
             addAction(USER_ACTIVATED_INTENT_FILTER)
@@ -439,22 +439,22 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun matchDriverConnectionStatusWithServer() {
-        lifecycleScope.launch {
-            getCurrentLocation { location ->
-                orderPanelVM.getDriverStatus(onSuccess = {
-                    if (it.driverStatus?.canFetchOrdered() == true) {
-                        fetchOrderQueue()
-                    }
-                    orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                        isOnline = it.driverStatus?.isOn ?: false
-                        latitude = location.data?.latitude
-                        longitude = location.data?.longitude
-                    })
-                }, onError = {
-                    toast(it ?: getString(R.string.anErrorOccured))
-                })
-            }
-        }
+//        lifecycleScope.launch {
+//            getCurrentLocation { location ->
+//                orderPanelVM.getDriverStatus(onSuccess = {
+//                    if (it.driverStatus?.canFetchOrdered() == true) {
+//                        fetchOrderQueue()
+//                    }
+//                    orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+//                        isOnline = it.driverStatus?.isOn ?: false
+//                        latitude = location.data?.latitude
+//                        longitude = location.data?.longitude
+//                    })
+//                }, onError = {
+//                    toast(it ?: getString(R.string.anErrorOccured))
+//                })
+//            }
+//        }
     }
 
 
@@ -476,10 +476,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
-        Timber.e("fetchOrderQueue")
-        getCurrentLocation {
-            orderPanelVM.getOrderQueue(it.data, filter)
-        }
+//        Timber.e("fetchOrderQueue")
+//        getCurrentLocation {
+//            orderPanelVM. getOrderQueue(it.data, filter)
+//        }
     }
 
     private fun addObserve() {
@@ -625,13 +625,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                         showWaitingForReviewDialog()
                     }
 
-                    getLocationBuilder()?.addOnSuccess { currentLatLng ->
+                    getCurrentLocation { currentLatLng ->
                         orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
                             isOnline = isActive
-                            latitude = currentLatLng?.latitude
-                            longitude = currentLatLng?.longitude
                         })
-                    }?.getLocation()
+                    }
                 }
                 SHOW_WAITING_FOR_REVIEW_DIALOG_FILTER -> {
                     showWaitingForReviewDialog()
@@ -674,15 +672,13 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         profilePref.setUserInfo(profilePref.getUserInfo().apply {
             isSuspended = false
         })
-        getLocationBuilder()?.addOnSuccess { currentLatLng ->
+        getCurrentLocation { currentLatLng ->
             orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
                 isOnline = isActive
-                latitude = currentLatLng?.latitude
-                longitude = currentLatLng?.longitude
             }) {
                 if (it.driverStatus?.isActive == true) showUnSuspendDialog()
             }
-        }?.getLocation()
+        }
     }
 
     private fun showWaitingForReviewDialog() {

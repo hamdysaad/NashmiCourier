@@ -17,30 +17,30 @@ class MainActivityRepo @Inject constructor(
 
 
     suspend fun getDriverStates(orderId: String, responseListener: ResponseListener) {
-        try {
-            withTimeout(TIMEOUT) {
-                val result = networkInterface.getDriverStateAsync(orderId).await()
-                when {
-                    result.code() == 200 -> responseListener.onSuccess(result)
-                    result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-                    else -> responseListener.onFailure(result)
-                }
-            }
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: Throwable) {
-            e.printStackTrace()
-        } catch (e: TimeoutCancellationException) {
-            e.printStackTrace()
-        } catch (e: SSLHandshakeException) {
-            e.printStackTrace()
-        } catch (e: UnknownHostException) {
-            e.printStackTrace()
-        } catch (e: SSLException) {
-            e.printStackTrace()
-        } catch (e: ConnectException) {
-            e.printStackTrace()
-        }
+//        try {
+//            withTimeout(TIMEOUT) {
+//                val result = networkInterface.getDriverStateAsync(orderId).await()
+//                when {
+//                    result.code() == 200 -> responseListener.onSuccess(result)
+//                    result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+//                    else -> responseListener.onFailure(result)
+//                }
+//            }
+//        } catch (e: RuntimeException) {
+//            e.printStackTrace()
+//        } catch (e: Throwable) {
+//            e.printStackTrace()
+//        } catch (e: TimeoutCancellationException) {
+//            e.printStackTrace()
+//        } catch (e: SSLHandshakeException) {
+//            e.printStackTrace()
+//        } catch (e: UnknownHostException) {
+//            e.printStackTrace()
+//        } catch (e: SSLException) {
+//            e.printStackTrace()
+//        } catch (e: ConnectException) {
+//            e.printStackTrace()
+//        }
 
     }
 

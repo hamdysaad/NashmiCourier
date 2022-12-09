@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
 import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
@@ -20,13 +21,13 @@ class GetOrdersQueueUseCase @Inject constructor(private val authenticate: Shgard
 
 
     private var filter: Int? = null
-    private var location: ShgardiMapLatLng? = null
+    private var location: ShgardiLatLng? = null
     private val _currentOrdersState = MutableStateFlow<NetworkResource<List<OrderModel>>>(NetworkResource.loading())
     private val currentOrdersState : StateFlow<NetworkResource<List<OrderModel>>> = _currentOrdersState
 
 
 
-   suspend fun getOrdersQueue(location: ShgardiMapLatLng,  filter: Int): NetworkResource<List<OrderModel>> {
+   suspend fun getOrdersQueue(location: ShgardiLatLng, filter: Int): NetworkResource<List<OrderModel>> {
         this.location = location
         this.filter  = filter
         _currentOrdersState.value = NetworkResource.loading()

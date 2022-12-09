@@ -60,40 +60,40 @@ class RunningOrderViewModel @Inject constructor(
     }
 
     fun getRunningOrders(refreshUnreadCount: Boolean = false) {
-        clearMessageChat()
-        viewModelScope.launch(Dispatchers.IO) {
-            when (val response = repo.getNewRunningOrders()) {
-                is APICallResult.Success<*> -> {
-                    viewModelScope.launch {val data = response.data
-                    if (data is GetRunningOrdersResponse) {
-                        val currentRunningOrders = checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
-                        updateDriverLocationSingle.setOrderId(currentRunningOrders.firstOrNull()?.id)
-                        runningOrdersLiveData.setValue(NetworkResource.success(currentRunningOrders))
-                        if (refreshUnreadCount && currentRunningOrders.isNotEmpty())
-                            getUnreadMessages(currentRunningOrders)
-                    } else
-                        runningOrdersLiveData.setValue(NetworkResource.success(null))
-
-
-                        //Handle Selected tab
-                        val it = runningOrdersLiveData.value?.data ?: emptyList()
-                        if (it.isNullOrEmpty()) {
-                            setSelectedPosition(0)
-                        } else
-                            setSelectedPosition(1)
-                    }
-                }
-                is APICallResult.Error<*> -> {
-                    runningOrdersLiveData.postValue(
-                            NetworkResource.error(
-                                    response.toErrorMessage().toString()
-                            )
-                    )
-
-                    setSelectedPosition(0)
-                }
-            }
-        }
+//        clearMessageChat()
+//        viewModelScope.launch(Dispatchers.IO) {
+//            when (val response = repo.getNewRunningOrders()) {
+//                is APICallResult.Success<*> -> {
+//                    viewModelScope.launch {val data = response.data
+//                    if (data is GetRunningOrdersResponse) {
+//                        val currentRunningOrders = checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
+//                        updateDriverLocationSingle.setOrderId(currentRunningOrders.firstOrNull()?.id)
+//                        runningOrdersLiveData.setValue(NetworkResource.success(currentRunningOrders))
+//                        if (refreshUnreadCount && currentRunningOrders.isNotEmpty())
+//                            getUnreadMessages(currentRunningOrders)
+//                    } else
+//                        runningOrdersLiveData.setValue(NetworkResource.success(null))
+//
+//
+//                        //Handle Selected tab
+//                        val it = runningOrdersLiveData.value?.data ?: emptyList()
+//                        if (it.isNullOrEmpty()) {
+//                            setSelectedPosition(0)
+//                        } else
+//                            setSelectedPosition(1)
+//                    }
+//                }
+//                is APICallResult.Error<*> -> {
+//                    runningOrdersLiveData.postValue(
+//                            NetworkResource.error(
+//                                    response.toErrorMessage().toString()
+//                            )
+//                    )
+//
+//                    setSelectedPosition(0)
+//                }
+//            }
+//        }
     }
 
 

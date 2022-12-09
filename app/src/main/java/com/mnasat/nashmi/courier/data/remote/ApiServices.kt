@@ -32,10 +32,6 @@ interface ApiServices {
     @GET(ApiUrlsConstants.FAQ)
     fun faqAsync(): Deferred<BaseResponse<List<FaqResponse>>>
 
-    @Deprecated("Use getDriverStatus fun instead")
-    @GET(ApiUrlsConstants.DRIVER_STATUS)
-    fun getDriverStatusAsync(): Deferred<Response<GetDriverStatusResponse>>
-
     @GET(ApiUrlsConstants.DRIVER_STATUS)
     suspend fun getDriverStatus(): DriverStatusResponse
 
@@ -44,9 +40,6 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.IS_DRIVER_ACTIVE)
     fun isDriverActiveAsync(): Deferred<Response<GetIsActiveResponse>>
-
-    @POST(ApiUrlsConstants.DRIVER_STATUS)
-    fun postDriverStatusAsync(@Body driverStatusModel: ChangeDriverStatusModel): Deferred<Response<GetDriverStatusResponse>>
 
     @POST(ApiUrlsConstants.COMPLAINS)
     fun complainsAsync(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>
@@ -78,10 +71,6 @@ interface ApiServices {
 
     @POST(ApiUrlsConstants.RATE)
     fun rateUserAsync(@Body rateUserRequest: RateBody): Deferred<Response<RateUserResponse>>
-
-    @GET(ApiUrlsConstants.DRIVER_STATE)
-    fun getDriverStateAsync(@Query("orderId") orderId: String): Deferred<Response<GetDriverOrderStatesResponse>>
-
 
     @POST("payments/api/1/BalanceClaim/UserClaimRequest")
     fun claimMoneyAsync(@Body request: UserClaimRequest): Deferred<Response<GetUserClaimResponse>>
@@ -172,19 +161,18 @@ interface ApiServices {
     @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
     suspend fun getDriverAreaCity(): DriverAreaCityResponse
 
-    @GET("ordering/api/1/Orders/Driver/State")
-    suspend fun getOrderDetailsCallAsync(@QueryMap map: HashMap<String, Any>):  OrderDetailsResponse?
+    @GET(ApiUrlsConstants.DRIVER_STATE)
+    suspend fun getRunningOrderDetails(@QueryMap map: HashMap<String, Any>):  OrderDetailsResponse?
+
+
+  @GET(ApiUrlsConstants.DRIVER_STATE)
+  fun getOrderDetailsCallAsync(@QueryMap map: HashMap<String, Any>):  Deferred<Response<OrderDetailsResponse?>>
 
     @GET("ordering/api/1/Orders/OrderQueue")
     suspend fun getOrderQueue(@QueryMap map: LinkedHashMap<String, Any>): OrderQueueResponse?
 
-
     @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
     fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Deferred<Response<GetOldOrderDetailsResponse?>>
-
-
-    @GET(ApiUrlsConstants.DRIVER_STATE)
-    fun getRunningOrderDetailsAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Deferred<Response<FinalOrderDet?>>
 
     @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
     suspend fun getOrderHistoryDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): OrderHistoryDetailsDTO?

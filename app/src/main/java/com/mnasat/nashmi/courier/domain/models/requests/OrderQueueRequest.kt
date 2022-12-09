@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.models.requests
 
-import com.shgardi.shgardimap.ShgardiMapLatLng
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 
-class OrderQueueRequest(var shgardiLatLng: ShgardiMapLatLng?, val filter: Int) {
+class OrderQueueRequest(var shgardiLatLng: ShgardiLatLng?, val filter: Int) {
 }

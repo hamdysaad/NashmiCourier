@@ -7,6 +7,7 @@ import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.Keep
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.shgardi.shgardimap.ShgardiMapLatLng
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
@@ -229,7 +230,7 @@ open class OrderModel(
         return String.format(Locale.ENGLISH, "%.1f", distanceTimesR)
     }
 
-    fun getFromCourierToStoreDistanceFormat(currentLocaion: ShgardiMapLatLng): CharSequence? {
+    fun getFromCourierToStoreDistanceFormat(currentLocaion: ShgardiLatLng): CharSequence? {
         val distance = calcDistanceBetweenTwoLocations(
             pickupLocation?.latitude,
             pickupLocation?.longitude,
@@ -239,7 +240,7 @@ open class OrderModel(
         return String.format(Locale.ENGLISH, "%.1f", distance.times(1.7))
     }
 
-    fun getFromCourierToClientDistanceFormat(currentLocaion: ShgardiMapLatLng): CharSequence? {
+    fun getFromCourierToClientDistanceFormat(currentLocaion: ShgardiLatLng): CharSequence? {
         val distance = calcDistanceBetweenTwoLocations(
             dropOffLocation?.latitude ?: pickupLocation?.latitude,
             dropOffLocation?.longitude ?: pickupLocation?.longitude,
@@ -587,6 +588,8 @@ open class OrderModel(
     }
 
     fun isPaymentOnline(): Boolean = paymentType != PaymentType.Cash
+
+    fun getOrderId()  = orderId
 }
 
 

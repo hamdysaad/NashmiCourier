@@ -5,6 +5,7 @@ import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
 import com.mnasat.nashmi.courier.domain.models.responses.CancellationReasonResponse
+import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsResponse
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.network.*
@@ -23,18 +24,11 @@ class OrderProcessRepoImpl(
     val socketService: SocketService
 ) : OrderProcessRepo {
 
-    override fun getOrderDetails(orderId: String?, callback: ((OrderModel?) -> Unit)?) {
-        DataLayerFactory.withCall {
+    override suspend fun getOrderDetails(orderId: String?): NetworkResource<OrderModel?> = remoteDataLayerOf{
             val map = HashMap<String, Any>()
-
             map["orderId"] = orderId.orEmpty()
-            apiServices.getOrderDetailsCall(map)
-        }.addOnSuccess {
-            callback?.invoke(it?.response?.order)
-        }.addOnError {
-            callback?.invoke(null)
-        }.run()
-    }
+            apiServices.getRunningOrderDetails(map)
+        }.run().map { it?.response?.order }
 
     override fun cancelOrderBySocket(
         it: CancelOrderModel,

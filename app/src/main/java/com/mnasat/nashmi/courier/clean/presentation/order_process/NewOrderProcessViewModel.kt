@@ -242,30 +242,28 @@ class NewOrderProcessViewModel @Inject constructor(
 
 
     fun getOrderDetails(orderId: String?, callback: ((OrderModel?) -> Unit)? = null) {
-        if (orderId.isNullOrEmpty()) {
-            viewModelScope.launch {
-                orderModelLD.value = null
+        viewModelScope.launch {
+            if (orderId.isNullOrEmpty()) {
+                viewModelScope.launch {
+                    orderModelLD.value = null
+                }
+                return@launch
             }
-            return
-        }
-        handleLoading(true)
-        getOrderDetailsUseCase.invoke(orderId = orderId) {
+            handleLoading(true)
+            val orderDetailsResource = getOrderDetailsUseCase.invoke(orderId = orderId)
+            val it = orderDetailsResource.data
             handleLoading(false)
-
             val order = mapOrderType(it)
-
             if (order?.updateOrderStatusIfInvoiceIssued() == true) {
                 invokeOrderUpdateStatus()
-                return@invoke
+                return@launch
             }
 
-            viewModelScope.launch {
-                orderModelLD.value = order
-                callback?.invoke(order)
-            }
-
+            orderModelLD.value = order
+            callback?.invoke(order)
             updateUnreadMessagesCount()
         }
+
     }
 
 

@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.annotation.CallSuper
 import androidx.databinding.ViewDataBinding
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.shgardi.shgardimap.ShgardiMapLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
@@ -51,7 +52,7 @@ abstract class CourierLocationBaseActivity<T : ViewDataBinding> : CourierAppBase
         shgardiLocationHandler.resumeLocationUpdates()
     }
 
-    fun getCurrentLocation(function: (NetworkResource<ShgardiMapLatLng>) -> Unit) {
+    fun getCurrentLocation(function: (NetworkResource<ShgardiLatLng>) -> Unit) {
         val lastLocation = getCurrentLocation()
         if (lastLocation != null) {
             function(NetworkResource.success(lastLocation))
@@ -77,7 +78,7 @@ abstract class CourierLocationBaseActivity<T : ViewDataBinding> : CourierAppBase
         updateDriverLocationSingle.lastLocationLD.observe(this , observer)
     }
 
-    fun getCurrentLocation(): ShgardiMapLatLng? = updateDriverLocationSingle.getLastLocation()
+    fun getCurrentLocation(): ShgardiLatLng? = updateDriverLocationSingle.getLastLocation()
 
     fun showLocationError() {
         showErrorMsgDialog(getString(R.string.cant_get_location))

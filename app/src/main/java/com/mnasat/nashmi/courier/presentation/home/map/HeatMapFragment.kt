@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
@@ -61,7 +62,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        initMap()
+//        initMap()
         addProgressBarContainerFragment()
     }
 
@@ -172,9 +173,9 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
             when (it.status) {
                 LOADING -> showLoading()
                 SUCCESS -> {
-                    val shgardiMapLatLng = it.data?.toShgardiLatLng() ?: return@observe
-                    mapMarkersModel.courierLocation = shgardiMapLatLng
-                    getHeatPoint(shgardiMapLatLng)
+                    val shgardiLatLng = it.data?.toShgardiLatLng() ?: return@observe
+                    mapMarkersModel.courierLocation = shgardiLatLng
+                    getHeatPoint(ShgardiMapLatLng(shgardiLatLng.latitude , shgardiLatLng.longitude))
                     updateMap(map)
                 }
                 else -> showLocationError()
@@ -271,7 +272,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
         }
     }
 
-    private fun drawCourierMarker(map: IShgardiMap, location: ShgardiMapLatLng?) {
+    private fun drawCourierMarker(map: IShgardiMap, location: ShgardiLatLng?) {
         if (location == null) {
             showLocationError()
             return

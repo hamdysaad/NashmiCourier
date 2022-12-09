@@ -30,17 +30,17 @@ class InvoiceOrderRepo @Inject constructor(
 
     fun getRunningOrderDetails(orderId: String): LiveData<NetworkResource<FinalOrderDet?>> {
         return MutableLiveData<NetworkResource<FinalOrderDet?>>().apply {
-            postValue(NetworkResource.loading())
-            DataLayerFactory.withDeferred {
-                apiService.getRunningOrderDetailsAsync(orderId)
-            }.addOnSuccess {
-                it?.response?.order?.let { order ->
-                    order.orderExtraInfoParsed = order.parseStoreInfo()
-                }
-                postValue(NetworkResource.success(it))
-            }.addOnError {
-                postValue(NetworkResource.error(it ?: ErrorStringRes(R.string.anErrorOccured)))
-            }.run()
+//            postValue(NetworkResource.loading())
+//            DataLayerFactory.withDeferred {
+//                apiService.getRunningOrderDetailsAsync(orderId)
+//            }.addOnSuccess {
+//                it?.response?.order?.let { order ->
+//                    order.orderExtraInfoParsed = order.parseStoreInfo()
+//                }
+//                postValue(NetworkResource.success(it))
+//            }.addOnError {
+//                postValue(NetworkResource.error(it ?: ErrorStringRes(R.string.anErrorOccured)))
+//            }.run()
         }
     }
 
