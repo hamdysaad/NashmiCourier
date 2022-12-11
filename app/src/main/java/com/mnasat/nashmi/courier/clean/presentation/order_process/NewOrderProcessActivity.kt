@@ -26,7 +26,6 @@ import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
-import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.ConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.NewConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
@@ -561,14 +560,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     }
 
     // implement ConfirmOrderWasReadyInterface
-    override fun onYesClicked() {
-        orderProcessViewModel.setOrderIsReady(true, myOrderId)
-        confirmOrderWasReadyDialogFragment?.dismiss()
-        orderProcessViewModel.invokeOrderUpdateStatus()
-    }
-
-    override fun onNoClicked() {
-        orderProcessViewModel.setOrderIsReady(false, myOrderId)
+    override fun onSubmitClicked(reasondId: String) {
+        orderProcessViewModel.createOrderCourierWaitingTime(reasondId, myOrderId)
         confirmOrderWasReadyDialogFragment?.dismiss()
         orderProcessViewModel.invokeOrderUpdateStatus()
     }

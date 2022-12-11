@@ -27,26 +27,24 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         binding = NewConfirmOrderWasReadyDialogFragmentBinding.inflate(layoutInflater)
-        val builder = AlertDialog.Builder(context)
-            .setView(binding.root)
+        val builder = AlertDialog.Builder(context).setView(binding.root)
         val dialog = builder.create()
         dialog.window?.decorView?.setBackgroundResource(R.drawable.white_border_cornered_bg)
-        binding.ivClose.setOnClickListener {
-            mListener.skip()
-        }
+
         return dialog
     }
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        initListeners()
+
         lifecycleScope.launchWhenResumed {
             viewModel.waitingTimeList.collect {
                 Timber.d("TimesPeriod/Response: ${it.data.toString()}")
@@ -61,6 +59,7 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
     }
 
     private fun initAdapter(list: List<UiState>?) {
+
         val similarLocationsAdapter = PeriodTimesAdapter(list, object : PeriodTimesListener {
             override fun onItemClickListener(uiState: UiState?) {
                 selectedTime = uiState?.getModel()?.id
@@ -73,10 +72,19 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
         binding.rv.adapter = similarLocationsAdapter
     }
 
+    private fun initListeners() {
+        binding.ivClose.setOnClickListener {
+            mListener.skip()
+        }
+
+        binding.btnConfirm.setOnClickListener {
+            mListener.onSubmitClicked(selectedTime ?: return@setOnClickListener)
+        }
+    }
+
     companion object {
         fun start(
-            activity: AppCompatActivity,
-            listener: ConfirmOrderWasReadyInterface
+            activity: AppCompatActivity, listener: ConfirmOrderWasReadyInterface
         ): NewConfirmOrderWasReadyDialogFragment {
             val dialog = NewConfirmOrderWasReadyDialogFragment()
             dialog.mListener = listener
@@ -88,8 +96,7 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
     }
 
     interface ConfirmOrderWasReadyInterface {
-        fun onYesClicked()
-        fun onNoClicked()
+        fun onSubmitClicked(reasondId: String)
         fun skip()
     }
 

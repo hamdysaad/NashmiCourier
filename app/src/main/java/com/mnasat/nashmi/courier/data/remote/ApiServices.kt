@@ -273,8 +273,8 @@ interface ApiServices {
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getShiftDetailsForDate))
     fun getShiftDetailsForDateAsync(@QueryMap map: HashMap<String, Any>): Deferred<Response<GetShiftDetailsForDateResponse>>
 
-    @PUT("commonquery/api/1/Orders/SetOrderIsReady")
-    suspend fun setOrderIsReady(@Body setOrderIsReady: SetOrderIsReady): AppBaseResponse?
+    @POST("ordering/api/OrderExtend/CreateOrderCourierWaitingTime")
+    suspend fun createOrderCourierWaitingTime(@Body createOrderCourierWaitingTimeRequestBody: CreateOrderCourierWaitingTimeRequestBody): AppBaseResponse?
 
     @GET("ordering/api/1/GeneralReason/GeneralReasonList?input=3")
     suspend fun getCourierWaitingTime(): CourierWaitingTimeResponse

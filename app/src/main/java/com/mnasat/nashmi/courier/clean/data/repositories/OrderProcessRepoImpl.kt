@@ -8,7 +8,7 @@ import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeRespons
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
-import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
+import com.mnasat.nashmi.courier.domain.models.requests.CreateOrderCourierWaitingTimeRequestBody
 import com.mnasat.nashmi.courier.domain.models.responses.CancellationReasonResponse
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -108,8 +108,8 @@ class OrderProcessRepoImpl(
         }
     }
 
-    override suspend fun setOrderIsReady(setOrderIsReady: SetOrderIsReady): Resource<AppBaseResponse?> =
-        remoteDataLayerOf { apiServices.setOrderIsReady(setOrderIsReady) }.run()
+    override suspend fun createOrderCourierWaitingTime(createOrderCourierWaitingTimeRequestBody: CreateOrderCourierWaitingTimeRequestBody): Resource<AppBaseResponse?> =
+        remoteDataLayerOf { apiServices.createOrderCourierWaitingTime(createOrderCourierWaitingTimeRequestBody) }.run()
 
     override suspend fun getCourierWaitingTime(): Resource<CourierWaitingTimeResponse?> =
         remoteDataLayerOf { apiServices.getCourierWaitingTime() }.run()
