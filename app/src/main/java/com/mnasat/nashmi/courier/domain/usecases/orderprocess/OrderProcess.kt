@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.domain.usecases.orderprocess
 import android.util.Log
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.asLiveData
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
@@ -15,7 +16,7 @@ import javax.inject.Singleton
 
 @Singleton
 class OrderProcess @Inject constructor(
-    val orderRepo: OrderRepo,
+    val orderRepo: OrdersRepository,
     val courierSignalRService: CourierSocket
 ) {
 
@@ -66,7 +67,7 @@ class OrderProcess @Inject constructor(
         }
     }
 
-    fun getCurrenctStep(): AbstractOrderStep? {
+    private fun getCurrenctStep(): AbstractOrderStep? {
         return currentStep
     }
 

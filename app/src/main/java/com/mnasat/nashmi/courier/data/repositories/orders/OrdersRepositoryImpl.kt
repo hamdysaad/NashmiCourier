@@ -29,7 +29,7 @@ class OrdersRepositoryImpl @Inject constructor(
     private val socketService: SocketService
 ) : OrdersRepository {
 
-    override  suspend fun getOrderDetailsAsync(orderId: String): Deferred<Response<OrderDetailsResponse?>> {
+    override  fun getOrderDetailsAsync(orderId: String): Deferred<Response<OrderDetailsResponse?>> {
         return dataSource.getRunningOrderDetails(orderId)
     }
 
@@ -66,7 +66,7 @@ class OrdersRepositoryImpl @Inject constructor(
         }.run()
     }
 
-    override suspend fun acceptOrderSocket(req: AcceptOrderSocketReq, onErrorCallBack: ((String?) -> Unit)) {
+    override fun acceptOrderSocket(req: AcceptOrderSocketReq, onErrorCallBack: ((String?) -> Unit)) {
         CoroutineScope(Dispatchers.IO).launch {
             socketService.invoke(ACCEPT_ORDER_FROM_LIST_QUEUE, AcceptOrderModel().apply {
                 orderId = req.orderModel.id
@@ -76,7 +76,7 @@ class OrdersRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<NetworkResource<OrderModel?>> {
+    override fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<NetworkResource<OrderModel?>> {
         return MutableLiveData<NetworkResource<OrderModel?>>().apply {
             CoroutineScope(Dispatchers.IO).launch {
                 postValue(
@@ -87,7 +87,7 @@ class OrdersRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<NetworkResource<Boolean?>> {
+    override fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<NetworkResource<Boolean?>> {
         return MutableLiveData<NetworkResource<Boolean?>>().apply {
             CoroutineScope(Dispatchers.IO).launch {
                 postValue(socketService.invoke(ISSUE_INVOICE, it).fromChatToNetworkResource())

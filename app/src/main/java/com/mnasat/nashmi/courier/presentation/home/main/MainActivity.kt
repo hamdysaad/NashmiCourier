@@ -99,11 +99,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     var orderPanelFragment: OrderPanelFragment? = null
     val sharedViewModel by viewModels<SharedViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModels()
-    val mainFragmentModel by viewModels<MainFragmentViewModel>()
     val walletVM by viewModels<WalletVM>()
     val homeViewModel by viewModels<HomeViewModel>()
     private val runningOrderVM by viewModels<RunningOrderViewModel>()
-    private val orderPanelVM by viewModels<OrderPanelViewModel>()
     lateinit var navController: NavController
 
     @Inject
@@ -198,6 +196,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private fun initDriverStatus() {
         lifecycleScope.launch {
             mainActivityViewModel.driverStatusState.collectLatest {
+                Timber.e("driverStatusState.collectLatest $it")
                 when (it.status) {
                     Status.LOADING -> showDriverStatusLoading()
                     Status.SUCCESS -> {
@@ -214,7 +213,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun hideDriverStatusLoading() {
-        TODO("Not yet implemented")
+
     }
 
     private fun handleDriverStatus(driverStatus: DriverStatusUiState.DriverStatus?) {
@@ -245,7 +244,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         }
 
         /*if unsuspended*/
-        showUnSuspendDialog()
+//        showUnSuspendDialog()
     }
 
     private fun onSuspensionTimeFinished() {
@@ -274,7 +273,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun showDriverStatusLoading() {
-        TODO("Not yet implemented")
+//        TODO("Not yet implemented")
     }
 
     private fun initUpdateLocation() {

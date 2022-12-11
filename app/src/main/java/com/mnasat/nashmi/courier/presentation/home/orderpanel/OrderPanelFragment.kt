@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.Suspend
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -39,8 +40,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding>(),
-    OrderPanelListener {
+class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding>(), OrderPanelListener {
 
     private var orderPanelAdapter: OrderPanelAdapter? = null
     private var currentLatLng: Location? = null
@@ -65,12 +65,31 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         initUiState()
         initSwipeToRefresh()
         initOrdersListRecyclarView()
-        initGetLocation()
         initOfflineToggle()
+        initDriverStatusState()
     }
 
-    private fun initGetLocation() {
-        getCurrentLocation { orderPanelVM.initOrderPanel(it) }
+    private fun initDriverStatusState() {
+        lifecycleScope.launchWhenResumed {
+            orderPanelVM.driverStatusStatus.collectLatest {
+                Timber.e("driverStatusStatus.collectLatest $it")
+                when(it.status){
+                    Status.LOADING -> onDriverStatusLoading()
+                    Status.SUCCESS -> {
+                        hideDriverStatusLoading()
+                        onDriverStatusChanged(it.data)
+                    }
+                    else -> {
+                        hideDriverStatusLoading()
+                        toast(it.getErrorMessage(requireContext()))
+                    }
+                }
+            }
+        }
+    }
+
+    private fun hideDriverStatusLoading() {
+       hideSwipeToRefresh()
     }
 
     private fun initUiState() {
@@ -78,14 +97,11 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
             orderPanelVM.orderPanelState.collectLatest {
                 Timber.e("orderPanelVM.orderPanelState.collectLatest $it")
                 when (it) {
-                    is OrderPanelUiState.GetDriverStatusLoading -> onDriverStatusLoading()
                     is OrderPanelUiState.LocationLoading -> onLocationLoading()
                     is OrderPanelUiState.LocationError -> onLocationError()
                     is OrderPanelUiState.OrderQueueLoading -> orderQueueLoading()
                     is OrderPanelUiState.OrderQueueSuccess -> {
                         hideSwipeToRefresh()
-                        val driverStatus = it.driverStatus
-                        onDriverStatusChanged(driverStatus)
                         setOrderQueueItems(it.ordersList)
                     }
                 }
@@ -93,11 +109,15 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         }
     }
 
+    private fun setDriverStatusLoading() {
+        showDialogLoading()
+    }
+
     private fun onDriverStatusChanged(driverStatus: DriverStatusUiState.DriverStatus?) {
         driverStatus ?: return
         val isOn = driverStatus.isOn
-        setOfflineToggle(isOn)
         enableOfflineToggle(driverStatus.enabled)
+        setOfflineToggle(isOn)
         updateNotConnectedText(isOn , driverStatus.enabled)
         stopTimer()
     }
@@ -118,9 +138,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     }
 
     private fun onRefresh() {
-        getCurrentLocation {
-            orderPanelVM.refresh(it)
-        }
+        orderPanelVM.refresh()
     }
 
     private fun initOrdersListRecyclarView() {
@@ -129,13 +147,11 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     }
 
     private fun onDriverStatusLoading() {
-        enableOfflineToggle(false)
         showSwipeToRefresh()
     }
 
 
     private fun onLocationLoading() {
-        enableOfflineToggle(false)
         showSwipeToRefresh()
     }
 
@@ -152,7 +168,26 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
 
     private fun initOfflineToggle() {
         binding.toggleSwitch.setOnToggledListener {  _ , b->
-            orderPanelVM.onOfflineStatusChanged(b)
+            onOfflineToggled(b)
+        }
+    }
+
+    private fun onOfflineToggled(b: Boolean) {
+        lifecycleScope.launchWhenResumed {
+            orderPanelVM.changeDriverStatus(b).collectLatest {
+                when(it.status){
+                    Status.LOADING -> {
+                        showDialogLoading()
+                    }
+                    Status.SUCCESS -> {
+                        hideDialogLoading()
+                    }
+                    else -> {
+                        hideDialogLoading()
+                        showErrorMsgDialog(it.getErrorMessage(requireContext()))
+                    }
+                }
+            }
         }
     }
 
@@ -171,74 +206,6 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
 
     private fun bindUI() {
         binding.fragment = this
-    }
-
-
-    private fun changeDriverConnectionStatus() {
-        orderPanelVM.changeDriverStatus(
-            ChangeDriverStatusModel(
-                orderPanelVM.driverStatus.value.driverStatus?.isOn?.not() ?: false,
-                currentLatLng?.latitude,
-                currentLatLng?.longitude
-            )
-        )
-    }
-
-    private fun observeDriverConnectionStatus() {
-//        binding.toggleSwitch.setOnToggledListener { _, _ ->
-//            val savedOnState = orderPanelVM.driverStatus.value.driverStatus?.isOn ?: false
-//            if (binding.toggleSwitch.isOn != savedOnState)
-//                changeDriverConnectionStatus()
-//        }
-//
-//        //observeLoading state
-//        viewLifecycleOwner.lifecycleScope.launch {
-//            repeatOnLifecycle(Lifecycle.State.RESUMED) {
-//                orderPanelVM.driverStatus.map { it.isLoading }
-//                    .distinctUntilChanged()
-//                    .collectLatest {
-//                        if (it)
-//                            showSwipeToRefresh()
-//                        else {
-//                            hideSwipeToRefresh()
-//                            hideDialogLoading()
-//                        }
-//                    }
-//            }
-//        }
-//
-//        viewLifecycleOwner.lifecycleScope.launch {
-//            repeatOnLifecycle(Lifecycle.State.RESUMED) {
-//                orderPanelVM.driverStatus.mapNotNull { it.driverStatus?.isOn }.collectLatest {
-//                    binding.toggleSwitch.isOn = it
-//                    onToggleSwitchChanged(it)
-//                }
-//            }
-//        }
-
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.CREATED) {
-                orderPanelVM.driverStatus.filter { it.isLoading.not() }
-                    .mapNotNull { it.driverStatus }.collectLatest { driverStatus ->
-                        stopTimer()
-                        if (driverStatus.isActive.not()) {
-                            requireContext().sendBroadcast(Intent(MainActivity.SHOW_WAITING_FOR_REVIEW_DIALOG_FILTER))
-                        } else if (driverStatus.isTempSuspended) {
-                            prepareTimer(driverStatus.suspensionTime)
-                            requireContext().sendBroadcast(Intent(MainActivity.SHOW_TEMP_SUSPENDED_DIALOG).apply {
-                                putExtra(
-                                    MainActivity.TEMP_SUSPENSION_OBJECT, Suspend(
-                                        isTempSuspenden = true,
-                                        reason = driverStatus.reason,
-                                        suspendedTill = driverStatus.suspensionTime
-                                    )
-                                )
-                            })
-                        }
-                    }
-            }
-        }
     }
 
     private fun prepareTimer(time: Long) {
@@ -344,21 +311,6 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
 //        queueUtils?.listAdapter = mAdapter
 //        queueUtils?.refresh = { refresh() }
 //    }
-
-
-    private fun onOrderItemClick(it: OrderModel?) {
-        if (it == null) {
-            doToast(requireContext(), getString(R.string.orderNotFound))
-            return
-        }
-
-        it.id?.let { it1 -> navigateToMapOrderDetails(it1, it.deliveryFee) }
-    }
-
-    private fun refresh() {
-        MainActivity.sendRefreshOrderPanelBoradCast(context, filterType)
-    }
-
     private fun addObservers() {
 //        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner) {
 //            val runningOrdersCount = it.data?.size
@@ -413,7 +365,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
                     NEARBY,
                     requireActivity()
                 )
-                refresh()
+               onFilterClick(filterType)
             }
         }
 
@@ -426,9 +378,13 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
                     NEARBY,
                     requireActivity()
                 )
-                refresh()
+                onFilterClick(filterType)
             }
         }
+    }
+
+    private fun onFilterClick(filterType: Int) {
+        orderPanelVM.onFilterChange( filterType)
     }
 
     private fun navigateToMapOrderDetails(orderId: String, integrationDeliveryFee: Double?) {
@@ -451,7 +407,15 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     }
 
     override fun onOrderItemClick(item: OrderPanelItemUiState) {
-        TODO("Not yet implemented")
+
+        val orderId = item.getModel().id
+        val deliveryFee = item.getModel().deliveryFee
+
+        if(orderId.isNullOrEmpty()) {
+            toast(R.string.orderNotFound)
+            return
+        }
+        navigateToMapOrderDetails(orderId, deliveryFee)
     }
 
 }

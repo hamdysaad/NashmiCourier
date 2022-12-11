@@ -7,10 +7,13 @@ import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.wallet.WalletRepo
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
+import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrdersQueueUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.GetRunningOrdersUseCase
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
@@ -34,15 +37,17 @@ import kotlin.collections.set
 
 @HiltViewModel
 class OrderDetailsViewModel @Inject constructor(
-    val orderRepo: OrderRepo,
+    val orderRepo: OrdersRepository,
     val getOrderDetails: GetOrderDetails,
     private val walletRepo: WalletRepo,
     val courierSocket: CourierSocket,
     private val socketErrorListenerUseCase: SocketErrorListenerUseCase,
-    private val socketService: SocketService
+    private val socketService: SocketService,
+    private val getRunningOrdersUseCase: GetRunningOrdersUseCase,
+    private val getOrderPanelUseCase: GetOrdersQueueUseCase
 ) : ViewModel() {
 
-    val orderDetailsRequest = MutableLiveData<String?>()
+    private val orderDetailsRequest = MutableLiveData<String?>()
     val orderDetailsResult = MutableLiveData<NetworkResource<OrderModel>>()
     val canAcceptOrderLiveData = SingleLiveEvent<NetworkResource<Int>>()
     val orderAcceptedLiveData = SingleLiveEvent<NetworkResource<String>>()
@@ -235,5 +240,10 @@ class OrderDetailsViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) {
             socketService.invoke(DECLINE_ORDER, DeclineOrderModel(orderId))
         }
+    }
+
+    fun refreshCurrentOrders() {
+        getOrderPanelUseCase.refresh()
+        getRunningOrdersUseCase.refresh()
     }
 }

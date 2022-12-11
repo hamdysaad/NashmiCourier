@@ -30,7 +30,6 @@ class MainActivityViewModel @Inject constructor(
 ) : ViewModel() {
 
     var driverStateResponse = GetDriverOrderStatesResponse()
-    var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse?>()
     var isDriverHasOrderLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
     var rateStatusCode = MutableLiveData<Int>()
     var observerRateResponse = MutableLiveData<RateUserResponse?>()
@@ -51,29 +50,6 @@ class MainActivityViewModel @Inject constructor(
         }
     }
 
-
-    fun getDriverStates(orderId: String) {
-//        myJob = CoroutineScope(Dispatchers.IO).launch {
-//            mainActivityRepo.getDriverStates(orderId, object : ResponseListener {
-//                override fun onSuccess(response: Response<*>) {
-//                    driverStateResponse = response.body() as GetDriverOrderStatesResponse
-//                    mLDDriverStateResponse.postValue(response.body() as GetDriverOrderStatesResponse?)
-//                }
-//
-//                override fun onFailure(response: Response<*>) {
-//                    error.postValue(response.code().toString())
-//                    if (response.body() != null) {
-//                        driverStateResponse = response.body() as GetDriverOrderStatesResponse
-//                        mLDDriverStateResponse.postValue(driverStateResponse)
-//                    }
-//                }
-//
-//                override fun onFailure() {
-//                }
-//            })
-//        }
-    }
-
     override fun onCleared() {
         super.onCleared()
         myJob?.cancel()
@@ -91,7 +67,7 @@ class MainActivityViewModel @Inject constructor(
         }
     }
 
-    fun initDriverStatus() {
+    private fun initDriverStatus() {
         viewModelScope.launch {
             getDriverStatusUseCase.loadDriverStatus()
         }

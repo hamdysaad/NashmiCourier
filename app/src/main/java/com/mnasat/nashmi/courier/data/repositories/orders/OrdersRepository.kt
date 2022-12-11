@@ -27,16 +27,14 @@ import retrofit2.Response
 import shgardi.order.chat.group.utils.fromChatToNetworkResource
 
 interface OrdersRepository {
-    suspend fun getOrderDetailsAsync(orderId: String): Deferred<Response<OrderDetailsResponse?>>
+     fun getOrderDetailsAsync(orderId: String): Deferred<Response<OrderDetailsResponse?>>
     suspend fun getOrdersHistory(PageIndex: Int, PageSize: Int): NetworkResource<List<OrderHistoryApiModel>>
     suspend fun getHistoryOrderDetails(orderId: String): NetworkResource<HistoryOrderDetails?>
     suspend fun getRunningOrders(): NetworkResource<GetRunningOrdersResponse?>
     suspend fun getOrderQueue(request: OrderQueueRequest): NetworkResource<OrderQueueResponse?>
-    suspend fun acceptOrderSocket(req: AcceptOrderSocketReq, onErrorCallBack: ((String?) -> Unit))
-    suspend fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<NetworkResource<OrderModel?>>
-    suspend fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<NetworkResource<Boolean?>>
-
-
+    fun acceptOrderSocket(req: AcceptOrderSocketReq, onErrorCallBack: ((String?) -> Unit))
+    fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<NetworkResource<OrderModel?>>
+     fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<NetworkResource<Boolean?>>
     suspend fun getOrderDetails(orderId: String?) : NetworkResource<OrderModel?>
     fun cancelOrderBySocket(it: CancelOrderModel, callback: ((NetworkResource<Boolean?>) -> Unit)? = null)
     fun showPartnerConfirmedMode(it: ShowPartnerConfirmedModel, callback: ((NetworkResource<Boolean?>) -> Unit)? = null)

@@ -4,7 +4,9 @@ import android.content.Context
 import android.location.Location
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Observer
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
@@ -22,6 +24,8 @@ import kotlinx.coroutines.*
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
 import kotlin.math.absoluteValue
 
 @Singleton
@@ -225,4 +229,21 @@ class UpdateDriverLocationSingle @Inject constructor(
     fun setIsDedicated(isDedicatedCourier: Boolean) {
         requestParam.isDedicatedCourier = if (isDedicatedCourier) true else null
     }
+
+    suspend fun getCurrentLocation() = suspendCoroutine { continuation ->
+        val lastLocation = getLastLocation()
+        if (lastLocation != null) {
+            continuation.resume(lastLocation)
+            return@suspendCoroutine
+        }
+        var observer : Observer<NetworkResource<Location?>> ?= null
+        observer = Observer<NetworkResource<Location?>>{
+            if(it.status != Status.LOADING){
+                observer?.let { it1 -> lastLocationLD.removeObserver(it1) }
+                continuation.resume(it?.data?.toShgardiLatLng())
+            }
+        }
+        lastLocationLD.observeForever(observer)
+    }
+
 }

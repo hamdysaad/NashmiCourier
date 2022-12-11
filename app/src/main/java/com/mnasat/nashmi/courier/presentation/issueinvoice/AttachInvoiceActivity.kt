@@ -29,7 +29,6 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
     var issueInvoiceModel: AttachInvoiceModel? = null
 
-    private val mainActivityVM: MainActivityViewModel by viewModels()
 
     val viewModel by viewModels<IssueInvoiceViewModel>()
 
@@ -61,7 +60,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
     private fun initImageHandler() {
         imageHandler =
-            ImageHandlerSelection(this, binding?.body?.ivInvoicePhoto, onImageSelectedCallback = {
+            ImageHandlerSelection(this, binding.body.ivInvoicePhoto, onImageSelectedCallback = {
                 issueInvoiceModel?.invoicePictureUrl = null
                 issueInvoiceModel?.invoicePicture = it?.toBase64(quality = 3)
                     ?: ""
@@ -72,7 +71,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     }
 
     private fun updateUI() {
-        binding?.model = issueInvoiceModel
+        binding.model = issueInvoiceModel
     }
 
     private fun setIssuedInvoicePhoto() {
@@ -84,7 +83,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
                 return
 
             invoicePictureUrl?.let { url ->
-                binding?.body?.ivInvoicePhoto?.let { iv ->
+                binding.body.ivInvoicePhoto.let { iv ->
                     Glide.with(this@AttachInvoiceActivity)
                         .load(getInvoicePictureFullUrl())
                         .into(iv)
@@ -94,32 +93,36 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     }
 
     private fun addObservers() {
-        mainActivityVM.mLDDriverStateResponse.observe(this, { response ->
-            hideDialogLoading()
-            response?.driverOrderResponse?.driverStatuesOrder?.let { order ->
-                issueInvoiceModel = AttachInvoiceModel().apply {
-                    orderType = order.orderType?.toIntOrNull() ?: OrderType.PACKAGE.type
-                    orderId = order.id
-                    orderNumber = order.orderNumber
+        viewModel.mLDDriverStateResponse.observe(this) { response ->
+            when (response.status) {
+                Status.LOADING -> showDialogLoading()
+                Status.SUCCESS -> {
+                    hideDialogLoading()
+                    response?.data?.let { order ->
+                        issueInvoiceModel = AttachInvoiceModel().apply {
+                            orderType = order.orderType ?: OrderType.PACKAGE.type
+                            orderId = order.id
+                            orderNumber = order.orderNumber
 
-                    isInvoiceIssued = order.price != -1.0
+                            isInvoiceIssued = order.price != -1.0
 
-                    if (isInvoiceIssued) {
-                        invoicePrice = order.price?.toFloat()
-                        invoicePictureUrl = order.invoiceImageUrl
+                            if (isInvoiceIssued) {
+                                invoicePrice = order.price?.toFloat()
+                                invoicePictureUrl = order.invoiceImageUrl
+                            }
+
+                        }
+                        updateUI()
+                        setIssuedInvoicePhoto()
                     }
-
                 }
-                updateUI()
-                setIssuedInvoicePhoto()
+                else -> {
+                    hideDialogLoading()
+                    toast(response.getErrorMessage(this) ?: getString(R.string.anErrorOccured))
+                    finish()
+                }
             }
-        })
-
-        mainActivityVM.error.observe(this, {
-            ToastUtils.showErrorToast(this, it)
-            finish()
-        })
-
+        }
 
     }
 
@@ -183,11 +186,11 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
         }
 
-        binding?.cancel?.setOnClickListener {
+        binding.cancel.setOnClickListener {
             finish()
         }
 
-        binding?.body?.ibUpload?.setOnClickListener {
+        binding.body.ibUpload.setOnClickListener {
             imageHandler?.openPickupImageDialog()
         }
     }
@@ -195,21 +198,21 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     private fun validateData(): Boolean {
         issueInvoiceModel?.let {
 
-            if (binding?.body?.etPrice?.text.isNullOrEmpty()) {
-                YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.linearPrice)
+            if (binding.body.etPrice.text.isNullOrEmpty()) {
+                YoYo.with(Techniques.Shake).duration(500).playOn(binding.body.linearPrice)
                 doToast(this, getString(R.string.enter_invoice_price))
                 return false
             }
 
-            if (binding?.body?.etPrice?.text.toString().toFloatOrNull() ?: 0f > 2000f) {
-                YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.linearPrice)
+            if ((binding.body.etPrice.text.toString().toFloatOrNull() ?: 0f) > 2000f) {
+                YoYo.with(Techniques.Shake).duration(500).playOn(binding.body.linearPrice)
                 doToast(this, getString(R.string.order_price_exceed))
                 return false
             }
 
 
             if (!it.hasUploadedPhoto()) {
-                YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.cardPhoto)
+                YoYo.with(Techniques.Shake).duration(500).playOn(binding.body.cardPhoto)
                 doToast(this, getString(R.string.please_upload_invoice_image))
                 return false
             }
@@ -241,7 +244,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
         }
 
         intent.getStringExtra(ARG_ORDER_ID)?.let { orderId ->
-            mainActivityVM.getDriverStates(orderId)
+            viewModel.getRunningOrderDetails(orderId)
             this.orderId = orderId
             showDialogLoading()
         }

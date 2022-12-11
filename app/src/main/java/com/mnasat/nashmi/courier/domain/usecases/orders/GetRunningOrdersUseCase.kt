@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.shgardi.network.NetworkResource
 import kotlinx.coroutines.*
@@ -15,17 +16,15 @@ import kotlin.coroutines.CoroutineContext
 @Singleton
 class GetRunningOrdersUseCase @Inject constructor(
     private val authenticate: ShgardiAuthenticate,
-    private val repo: OrderRepo
+    private val repo: OrdersRepository
 ) {
 
 
     val mutex = Mutex()
     val coroutineScope = CoroutineScope(Dispatchers.Default)
 
-    private val _currentOrdersState =
-        MutableStateFlow<NetworkResource<List<RunningOrdersResponse>>>(NetworkResource.loading())
-    val currentOrdersState: StateFlow<NetworkResource<List<RunningOrdersResponse>>> =
-        _currentOrdersState
+    private val _currentOrdersState = MutableStateFlow<NetworkResource<List<RunningOrdersResponse>>>(NetworkResource.loading())
+    val currentOrdersState: StateFlow<NetworkResource<List<RunningOrdersResponse>>> = _currentOrdersState
 
     init {
         initRunningOrders()
@@ -43,8 +42,7 @@ class GetRunningOrdersUseCase @Inject constructor(
     private fun loadRunningOrders() {
         CoroutineScope(Dispatchers.Default).launch {
             _currentOrdersState.value = NetworkResource.loading()
-            _currentOrdersState.value =
-                repo.getRunningOrders().map { it?.response?.filterNotNull() ?: emptyList() }
+            getRunningOrders()
         }
     }
 

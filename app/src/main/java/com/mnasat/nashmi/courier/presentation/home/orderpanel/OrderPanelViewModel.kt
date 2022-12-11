@@ -15,36 +15,38 @@ import com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelEmptyU
 import com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelItemUiState
 import com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelNotConnectedUiState
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.network.NetworkResource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
 class OrderPanelViewModel @Inject constructor(
-    val orderRepo: OrderRepo,
     val repo: HitMapRepository,
     val courierSignalRService: CourierSocket,
     private val getRunningOrdersUseCase: GetRunningOrdersUseCase,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     private val getOrdersQueueUseCase: GetOrdersQueueUseCase,
-    private val setDriverConnectionStatus: SetDriverConnectionStatusUseCase
+    private val setDriverConnectionStatus: SetDriverConnectionStatusUseCase,
+    private val updateDriverLocationSingle: UpdateDriverLocationSingle
 ) : ViewModel() {
 
-    private val filter: Int = OrdersFilter.NEARBY
+    private var filter: Int = OrdersFilter.NEARBY
 
     val errorMessage = MutableLiveData<String>()
     val orderedCanceledSocket = courierSignalRService.orderedCanceled.asLiveData()
     val orderedUpdatedSocket = courierSignalRService.orderStatusUpdated.asLiveData()
 
-    private val _driverStatus = MutableStateFlow(DriverStatusUiState())
-    val driverStatus = _driverStatus.asStateFlow()
+    val driverStatusStatus = getDriverStatusUseCase.driverStatusState
 
-    private val _orderPanelState = MutableStateFlow<OrderPanelUiState>(OrderPanelUiState.GetDriverStatusLoading)
+    private val _orderPanelState =
+        MutableStateFlow<OrderPanelUiState>(OrderPanelUiState.OrderQueueLoading)
     val orderPanelState = _orderPanelState.asStateFlow()
 
 
@@ -63,25 +65,13 @@ class OrderPanelViewModel @Inject constructor(
 //        }
 
 
-    fun initOrderPanel(networkResource: NetworkResource<ShgardiLatLng>) {
-        Timber.e("initOrderPanel $networkResource")
-        when (networkResource.status) {
-            Status.LOADING -> _orderPanelState.value = OrderPanelUiState.LocationLoading
-            Status.SUCCESS -> {
-                val location = networkResource.data
-                initOrderPanelUiState(location)
-            }
-            else -> _orderPanelState.value = OrderPanelUiState.LocationError
-        }
+    init {
+        initOrderPanelUiState()
     }
 
-    private fun initOrderPanelUiState(location: ShgardiLatLng?) {
-        Timber.e("initOrderPanelUiState $location")
+    private fun initOrderPanelUiState() {
+        Timber.e("initOrderPanelUiState")
         viewModelScope.launch {
-            if (location == null) {
-                setOrderPanelState(OrderPanelUiState.LocationError)
-                return@launch
-            }
 
             val driverState = getDriverStatusUseCase.invoke().data
             val canFetchOrdered = driverState?.canFetchOrdered() ?: false
@@ -90,12 +80,20 @@ class OrderPanelViewModel @Inject constructor(
             /*driver off or no active*/
             if (canFetchOrdered.not()) {
                 ordersListUiState.add(OrderPanelNotConnectedUiState())
-                setOrderPanelState(OrderPanelUiState.OrderQueueSuccess(ordersListUiState, driverState))
+                setOrderPanelState(OrderPanelUiState.OrderQueueSuccess(ordersListUiState))
                 return@launch
             }
 
-            val runningOrders = getRunningOrdersUseCase.getRunningOrders()
-            driverState?.enabled = runningOrders.data?.isEmpty() ?: true
+            /*Set location location*/
+            setOrderPanelState(OrderPanelUiState.LocationLoading)
+            /*Get current location*/
+            val location = updateDriverLocationSingle.getCurrentLocation()
+
+            if (location == null) {
+                setOrderPanelState(OrderPanelUiState.LocationError)
+                return@launch
+            }
+
 
             //fetch Order Panel
             val orderPanelListUiState = getOrderPanelListUiState(location)
@@ -103,7 +101,7 @@ class OrderPanelViewModel @Inject constructor(
             /*If Empty order panel*/
             if (orderPanelListUiState.isEmpty()) {
                 ordersListUiState.add(OrderPanelEmptyUiState())
-                setOrderPanelState(OrderPanelUiState.OrderQueueSuccess(ordersListUiState, driverState))
+                setOrderPanelState(OrderPanelUiState.OrderQueueSuccess(ordersListUiState))
                 return@launch
             }
 
@@ -111,7 +109,7 @@ class OrderPanelViewModel @Inject constructor(
             ordersListUiState.addAll(orderPanelListUiState)
 
             /*Orders Panel List*/
-            setOrderPanelState(OrderPanelUiState.OrderQueueSuccess(ordersListUiState, driverState))
+            setOrderPanelState(OrderPanelUiState.OrderQueueSuccess(ordersListUiState))
 
         }
     }
@@ -161,36 +159,25 @@ class OrderPanelViewModel @Inject constructor(
     }
 
     @Synchronized
-    fun changeDriverStatus(model: ChangeDriverStatusModel) {
-        viewModelScope.launch {
-            setOrderPanelState(OrderPanelUiState.setDriverStatusLoading)
-            val result = setDriverConnectionStatus.invoke(model)
-            _driverStatus.value = DriverStatusUiState.driverStatus(result.data!!)
-
-
-//            if (result.status == Status.SUCCESS && result.data != null) {
-//                _driverStatus.value = DriverStatusUiState.driverStatus(result.data!!) }
-        }
-    }
-
-    fun getDriverStatus(onSuccess: (DriverStatusUiState) -> Unit, onError: (String?) -> Unit) {
-        viewModelScope.launch {
-            _driverStatus.value = DriverStatusUiState.loadingState()
-            val result = getDriverStatusUseCase.invoke()
-            if (result.status == Status.SUCCESS && result.data != null) {
-                _driverStatus.value = DriverStatusUiState.driverStatus(result.data!!)
-                onSuccess.invoke(DriverStatusUiState.driverStatus(result.data!!))
-            } else {
-                onError.invoke(result.message)
+    fun changeDriverStatus(isOn : Boolean): MutableStateFlow<NetworkResource<Boolean>> {
+        return MutableStateFlow<NetworkResource<Boolean>>(NetworkResource.loading()).apply {
+            viewModelScope.launch {
+                val result = setDriverConnectionStatus.invoke(ChangeDriverStatusModel(isOn))
+                value = result.map { isOn }
+                getDriverStatusUseCase.loadDriverStatus()
+                initOrderPanelUiState()
             }
         }
     }
 
-    fun refresh(networkResource: NetworkResource<ShgardiLatLng>) {
-       initOrderPanel(networkResource)
+
+    fun refresh() {
+        initOrderPanelUiState()
     }
 
-    fun onOfflineStatusChanged(isOnline: Boolean?) {
-        changeDriverStatus(ChangeDriverStatusModel(isOnline))
+
+    fun onFilterChange(filterType: Int) {
+        this.filter = filterType
+        initOrderPanelUiState()
     }
 }

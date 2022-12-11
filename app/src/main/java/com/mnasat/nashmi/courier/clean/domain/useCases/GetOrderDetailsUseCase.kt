@@ -1,14 +1,13 @@
 package com.mnasat.nashmi.courier.clean.domain.useCases
 
-import com.shgardi.network.NetworkResource
-import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.shgardi.network.NetworkResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-class GetOrderDetailsUseCase  @Inject constructor(private val orderProcessRepo: OrderProcessRepo)  {
+class GetOrderDetailsUseCase  @Inject constructor(private val orderProcessRepo: OrdersRepository)  {
 
     suspend operator fun invoke(orderId: String?) = withContext(Dispatchers.Default) {
         orderProcessRepo.getOrderDetails(orderId)

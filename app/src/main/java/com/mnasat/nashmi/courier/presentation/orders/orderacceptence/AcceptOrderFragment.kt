@@ -296,7 +296,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
     }
 
     private fun refreshOrderPanel() {
-        MainActivity.sendRefreshOrderPanelBoradCast(requireContext())
+        orderDetailsViewModel.refreshCurrentOrders()
     }
 
 
@@ -538,7 +538,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
             Status.SUCCESS -> {
                 hideDialogLoading()
                 navigateToOrderProcess(it.data)
-                MainActivity.sendRefreshOrderPanelBoradCast(context)
+                refreshOrderPanel()
             }
             else -> {
                 if (!checkInternet(requireContext())) {
