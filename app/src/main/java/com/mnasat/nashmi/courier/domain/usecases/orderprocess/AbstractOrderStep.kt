@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.domain.usecases.orderprocess
 
 import androidx.lifecycle.LiveData
 import com.shgardi.network.NetworkResource
-import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.presentation.listeners.OrderStepViewHandler
 import com.mnasat.nashmi.courier.presentation.listeners.OrderTypeView
 import com.mnasat.nashmi.courier.presentation.models.OrderModel

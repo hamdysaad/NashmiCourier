@@ -2,12 +2,9 @@ package com.mnasat.nashmi.courier.domain.usecases.orders
 
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
-import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
-import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.shgardi.network.NetworkResource
-import com.shgardi.shgardimap.ShgardiMapLatLng
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -4,7 +4,6 @@ import androidx.lifecycle.*
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.data.repositories.repositries.HitMapRepository
-import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.SetDriverConnectionStatusUseCase

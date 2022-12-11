@@ -1,10 +1,8 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
-import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.shgardi.network.NetworkResource
-import com.shgardi.network.Status
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

@@ -98,26 +98,8 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         val isOn = driverStatus.isOn
         setOfflineToggle(isOn)
         enableOfflineToggle(driverStatus.enabled)
-        updateDriverLocationSingle.enableUpdateLocation(isOn)
         updateNotConnectedText(isOn , driverStatus.enabled)
         stopTimer()
-        if (driverStatus.isActive.not()) {
-            requireContext().sendBroadcast(Intent(MainActivity.SHOW_WAITING_FOR_REVIEW_DIALOG_FILTER))
-            return
-        }
-
-        if (driverStatus.isTempSuspended) {
-            prepareTimer(driverStatus.suspensionTime)
-            requireContext().sendBroadcast(Intent(MainActivity.SHOW_TEMP_SUSPENDED_DIALOG).apply {
-                putExtra(
-                    MainActivity.TEMP_SUSPENSION_OBJECT, Suspend(
-                        isTempSuspenden = true,
-                        reason = driverStatus.reason,
-                        suspendedTill = driverStatus.suspensionTime
-                    )
-                )
-            })
-        }
     }
 
     private fun setOfflineToggle(isOn: Boolean) {
@@ -203,6 +185,37 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     }
 
     private fun observeDriverConnectionStatus() {
+//        binding.toggleSwitch.setOnToggledListener { _, _ ->
+//            val savedOnState = orderPanelVM.driverStatus.value.driverStatus?.isOn ?: false
+//            if (binding.toggleSwitch.isOn != savedOnState)
+//                changeDriverConnectionStatus()
+//        }
+//
+//        //observeLoading state
+//        viewLifecycleOwner.lifecycleScope.launch {
+//            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+//                orderPanelVM.driverStatus.map { it.isLoading }
+//                    .distinctUntilChanged()
+//                    .collectLatest {
+//                        if (it)
+//                            showSwipeToRefresh()
+//                        else {
+//                            hideSwipeToRefresh()
+//                            hideDialogLoading()
+//                        }
+//                    }
+//            }
+//        }
+//
+//        viewLifecycleOwner.lifecycleScope.launch {
+//            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+//                orderPanelVM.driverStatus.mapNotNull { it.driverStatus?.isOn }.collectLatest {
+//                    binding.toggleSwitch.isOn = it
+//                    onToggleSwitchChanged(it)
+//                }
+//            }
+//        }
+
 
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.CREATED) {
@@ -223,7 +236,6 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
                                 )
                             })
                         }
-
                     }
             }
         }
@@ -310,6 +322,29 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     private fun updateConnectionStatusText(text: String) {
         binding.tvNotConnected.text = text
     }
+
+//    @Synchronized
+//    private fun onToggleSwitchChanged(isOn: Boolean) {
+//        updateDriverLocationSingle.enableUpdateLocation(isOn)
+//        updateNotConnectedText()
+//        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.Main) {
+//            handleConnectedLayout(isOn)
+//        }
+//    }
+//
+//    private fun initQueueAdapter() {
+//        queueUtils = ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)
+//        mAdapter = OrderPanelAdapter(
+//            mContext = requireContext(),
+//            currentLatLng = getCurrentLocation(),
+//            refresh = { refresh() }) { onOrderItemClick(it) }
+//        binding.rvListQueue.apply {
+//            layoutManager = LinearLayoutManager(activity)
+//        }
+//        queueUtils?.listAdapter = mAdapter
+//        queueUtils?.refresh = { refresh() }
+//    }
+
 
     private fun onOrderItemClick(it: OrderModel?) {
         if (it == null) {
