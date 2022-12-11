@@ -10,7 +10,7 @@ data class CourierWaitingTimeResponse(
 
 
 data class Response(
-    @SerializedName("generalType") val generalType: Int?,
+    @SerializedName("generalType") val generalType: String?,
     @SerializedName("id") val id: String?,
     @SerializedName("nameAr") val nameAr: String?,
     @SerializedName("nameEn") val nameEn: String?,

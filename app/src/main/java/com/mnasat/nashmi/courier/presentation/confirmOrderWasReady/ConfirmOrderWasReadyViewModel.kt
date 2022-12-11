@@ -16,13 +16,17 @@ class ConfirmOrderWasReadyViewModel @Inject constructor(private val getCourierWa
     ViewModel() {
 
     private val _waitingTimeList =
-        MutableStateFlow<Resource<CourierWaitingTimeResponse?>>(Resource.loading())
+        MutableStateFlow<Resource<List<UiState>?>>(Resource.loading())
     val waitingTimeList = _waitingTimeList.asStateFlow()
 
     init {
         viewModelScope.launch {
-            getCourierWaitingTimeUseCase.invoke().collect {
-                _waitingTimeList.value = it
+            getCourierWaitingTimeUseCase.invoke().collect { res ->
+                _waitingTimeList.value = res.map { item ->
+                    item?.response?.map {
+                        UiState(it)
+                    }
+                }
             }
         }
     }
