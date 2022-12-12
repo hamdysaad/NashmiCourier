@@ -133,9 +133,9 @@ object DateUtils {
             SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale(LocalizationUtils.getAppLanguage()))
         spf.timeZone = TimeZone.getTimeZone("UTC")
         val newDate = spf.parse(date)
-        spf = SimpleDateFormat("MMM dd , yyyy hh:mm aa", Locale(LocalizationUtils.getAppLanguage()))
+        spf = SimpleDateFormat("dd MMM , yyyy hh:mm aa", Locale(LocalizationUtils.getAppLanguage()))
         spf.timeZone = TimeZone.getDefault()
-        date = spf.format(newDate)
+        date = newDate?.let { spf.format(it) } ?: " "
         return date
     }
 
