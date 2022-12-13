@@ -12,38 +12,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.mnasat.nashmi.courier.presentation.odrd
+package com.mnasat.nashmi.courier.presentation.odrd.utils
 
-import android.annotation.SuppressLint
-import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
-import android.view.WindowManager
-import android.widget.Button
-import android.widget.TextView
-import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
-import androidx.cardview.widget.CardView
-import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.GoogleMap.CameraPerspective
-import com.google.android.libraries.mapsplatform.transportation.driver.api.ridesharing.RidesharingDriverApi
-import com.google.android.libraries.navigation.NavigationApi
-import com.google.android.libraries.navigation.NavigationApi.NavigatorListener
-import com.google.android.libraries.navigation.Navigator
 import com.google.android.libraries.navigation.SupportNavigationFragment
-import com.google.android.material.snackbar.BaseTransientBottomBar
-import com.google.android.material.snackbar.Snackbar
-import com.google.common.util.concurrent.FutureCallback
-import com.google.common.util.concurrent.Futures
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.odrd.dialog.VehicleDialogFragment
-import com.mnasat.nashmi.courier.presentation.odrd.state.TripStatus
-import java.net.ConnectException
-import java.util.Objects
-import java.util.concurrent.Executors
 
 /*
  * NOTE: BEFORE BUILDING THIS APPLICATION YOU MUST COPY THE GOOGLE NAVIGATION API

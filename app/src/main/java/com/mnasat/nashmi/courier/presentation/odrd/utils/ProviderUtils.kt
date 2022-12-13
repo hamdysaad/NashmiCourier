@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.mnasat.nashmi.courier.presentation.odrd
+package com.mnasat.nashmi.courier.presentation.odrd.utils
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
@@ -20,7 +20,6 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
 import java.lang.IllegalStateException
-import java.util.Objects
 
 /** Provides local provider related utilities. */
 object ProviderUtils {

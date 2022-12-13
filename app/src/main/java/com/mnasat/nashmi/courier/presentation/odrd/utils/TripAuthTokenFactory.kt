@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.mnasat.nashmi.courier.presentation.odrd
+package com.mnasat.nashmi.courier.presentation.odrd.utils
 
 import android.app.Application
 import com.google.android.libraries.mapsplatform.transportation.driver.api.base.data.AuthTokenContext
