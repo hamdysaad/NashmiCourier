@@ -47,6 +47,7 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
                 mNavigator = navigator
                 navigateToPlace(mockPlace())
                 startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
+                customNavigator()
             }
 
             override fun onError(@NavigationApi.ErrorCode errorCode: Int) {
@@ -62,6 +63,10 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
             mGoogleMap = googleMap
             startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
         }
+    }
+
+    private fun customNavigator() {
+
     }
 
     @SuppressLint("MissingPermission")
