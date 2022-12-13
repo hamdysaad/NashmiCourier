@@ -36,6 +36,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 
+            <FrameLayout
+                android:id="@+id/navFragment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginBottom="50dp"/>
+
             <include
                 android:id="@+id/include_final_activity_layout"
                 layout="@layout/final_activity_new_order_process"

@@ -130,7 +130,7 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
     }
 
     private fun showToast(errorMessage: String) {
-        Toast.makeText(requireContext(), errorMessage, Toast.LENGTH_LONG).show()
+        //Toast.makeText(activity ?: return, errorMessage, Toast.LENGTH_LONG).show()
     }
 
 

@@ -12,6 +12,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
@@ -32,6 +33,7 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdNavFragment
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -54,6 +56,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private val orderProcessViewModel by viewModels<NewOrderProcessViewModel>()
     private var startForResult: ActivityResultLauncher<Intent>? = null
     private var startForCancelResult: ActivityResultLauncher<Intent>? = null
+    private var mapFragment: Fragment? = null
     private val chatActivityResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             orderProcessViewModel.clearUnreadMessagesCount()
@@ -116,7 +119,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             binding?.includeFinalActivityLayout?.root
                 ?: return
         ).apply {
-            peekHeight = (getScreenHeight() * 0.3).toInt()
+            peekHeight = (getScreenHeight() * 0.17).toInt()
             state = BottomSheetBehavior.STATE_EXPANDED
         }
     }
@@ -265,6 +268,14 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     }
 
 
+    private fun replaceNavFragment() {
+        supportFragmentManager
+            .beginTransaction()
+            .replace(R.id.map, OdrdNavFragment(), null)
+            .setReorderingAllowed(true)
+            .commit()
+    }
+
     private fun initMap() {
         val mapFragment =
             supportFragmentManager.findFragmentById(R.id.map) as? ShgardiMapFragment
@@ -275,11 +286,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
-
-
             }
-
         })
+        replaceNavFragment()
     }
 
     private fun addMarkersAndAnimate(orderModel: OrderModel?) {
