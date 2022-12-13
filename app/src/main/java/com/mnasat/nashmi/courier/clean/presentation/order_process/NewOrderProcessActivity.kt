@@ -274,6 +274,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             .replace(R.id.navFragment, OdrdNavFragment(), null)
             .setReorderingAllowed(true)
             .commit()
+
+        behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
     }
 
     private fun initMap() {
@@ -288,7 +290,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 map?.uiSettingsIsCompassEnabled(false)
             }
         })
-        replaceNavFragment()
     }
 
     private fun addMarkersAndAnimate(orderModel: OrderModel?) {
@@ -322,25 +323,14 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     fun showPickupToDropOff() {
         ClickUtills.canClick {
-            checkInternetConnection {
-                orderModel?.showGoogleMapPickupToDropOff(this@NewOrderProcessActivity)
-            }
+            replaceNavFragment()
         }
 
     }
 
     fun showCurrentToPickup() {
         ClickUtills.canClick {
-
-            getLocationBuilder()
-                ?.addOnError {
-                    finish()
-                }
-                ?.addOnSuccess {
-                    checkInternetConnection {
-                        orderModel?.showCurrentToPickup(this, it)
-                    }
-                }?.getCurrentLocation()
+            replaceNavFragment()
         }
     }
 
