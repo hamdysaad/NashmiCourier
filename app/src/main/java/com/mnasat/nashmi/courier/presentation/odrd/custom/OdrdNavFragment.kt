@@ -58,7 +58,7 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
             }
         })
 
-        mNavFragment!!.getMapAsync { googleMap ->
+        mNavFragment?.getMapAsync { googleMap ->
             mGoogleMap = googleMap
             startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
         }
