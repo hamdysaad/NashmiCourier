@@ -271,7 +271,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private fun replaceNavFragment() {
         supportFragmentManager
             .beginTransaction()
-            .replace(R.id.map, OdrdNavFragment(), null)
+            .replace(R.id.navFragment, OdrdNavFragment(), null)
             .setReorderingAllowed(true)
             .commit()
     }
