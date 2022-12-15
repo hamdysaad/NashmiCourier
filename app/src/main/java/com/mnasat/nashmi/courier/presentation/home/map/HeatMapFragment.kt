@@ -57,15 +57,10 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     override val layoutRes: Int
         get() = R.layout.fragment_heat_map
 
-    override fun initUI(savedInstanceState: Bundle?) {}
-
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-//        initMap()
+    override fun initUI(savedInstanceState: Bundle?) {
+        initMap()
         addProgressBarContainerFragment()
     }
-
 
     private fun addProgressBarContainerFragment() {
         ProgressContainerFragment.startFragment(
