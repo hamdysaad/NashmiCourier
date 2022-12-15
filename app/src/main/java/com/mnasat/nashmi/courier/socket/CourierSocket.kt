@@ -30,7 +30,10 @@ class CourierSocket private constructor() : BaseSocket() {
         )
     }
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
-    val orderDeclined by lazy { PublishSubject.create<String?>() }
+    val orderDeclined by lazy { MutableSharedFlow<String?>(
+        0, extraBufferCapacity = 10
+    ) }
+
     val isCourierSuspended by lazy {
         MutableSharedFlow<IsCourierSuspended?>(
             0, extraBufferCapacity = 10
@@ -83,7 +86,7 @@ class CourierSocket private constructor() : BaseSocket() {
     var receivedOrderCallback: ((Any?) -> Unit)? = null
     var forceAssignedCallback: ((Any?) -> Unit)? = null
     var storePickupConfirmationCallback: ((Any?) -> Unit)? = null
-    var StoreNotConfirmedPickupCallback: ((Any?) -> Unit)? = null
+    var storeNotConfirmedPickupCallback: ((Any?) -> Unit)? = null
     var orderRequestedCallback: ((Any?) -> Unit)? = null
     var orderStatusUpdatedCallback: ((Any?) -> Unit)? = null
     var orderHitMapCallback: ((Any?) -> Unit)? = null
@@ -114,9 +117,9 @@ class CourierSocket private constructor() : BaseSocket() {
 //        socketErrorListenerUseCase.subscribe{
 //            socketErrorHandler.tryEmit(it)
 //        }
-        ReceiveOrderUseCase(this).subscribe {
-            receivedOrder.tryEmit(it)
-        }
+//        ReceiveOrderUseCase(this).subscribe {
+//            receivedOrder.tryEmit(it)
+//        }
 
         ForceAssignedUseCase(this).subscribe() {
             forceAssigned.tryEmit(it)
@@ -135,7 +138,7 @@ class CourierSocket private constructor() : BaseSocket() {
 
         OrderDeclinedUseCase(this).subscribe() {
             it ?: return@subscribe
-            orderDeclined.onNext(it)
+            orderDeclined.tryEmit(it)
         }
 
         ReceiveIsSuspendedUseCase(this).subscribe() {
@@ -213,7 +216,7 @@ class CourierSocket private constructor() : BaseSocket() {
         SocketMethodListener.RECEIVED_ORDER to { receivedOrderCallback },
         SocketMethodListener.FORCE_ASSIGNED to { forceAssignedCallback },
         SocketMethodListener.STORE_PICKUP_CONFIRMATION to { storePickupConfirmationCallback },
-        SocketMethodListener.StoreNotConfirmedPickup to { StoreNotConfirmedPickupCallback },
+        SocketMethodListener.StoreNotConfirmedPickup to { storeNotConfirmedPickupCallback },
         SocketMethodListener.OrderRequested to { orderRequestedCallback },
         SocketMethodListener.ORDER_STATUS_UPDATED to { orderStatusUpdatedCallback },
         SocketMethodListener.ORDERS_HIT_MAP to { orderHitMapCallback },

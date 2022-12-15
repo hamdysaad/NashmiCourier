@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.clean.domain.entities.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
+import com.mnasat.nashmi.courier.domain.usecases.orders.OnOrderCancelledUseCase
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.ORDER_ID_TAG
@@ -42,7 +43,8 @@ class NewOrderProcessViewModel @Inject constructor(
     private val socketErrorListenerUseCase: SocketErrorListenerUseCase,
     private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase,
     private val askUserToPayOrderUseCase: AskUserToPayOrderUseCase,
-    private val setOrderIsReadyUseCase: SetOrderIsReadyUseCase
+    private val setOrderIsReadyUseCase: SetOrderIsReadyUseCase,
+    private val onOrderCancelledUseCase: OnOrderCancelledUseCase
 ) : ViewModel() {
 
 
@@ -340,6 +342,10 @@ class NewOrderProcessViewModel @Inject constructor(
             channel.value = OrderProcessEvent.OrderCanceled
         }
 
+    }
+
+    private fun onOrderCancelled(orderid: String) {
+        onOrderCancelledUseCase.notifyOrderCancelled(orderid)
     }
 
     override fun onCleared() {

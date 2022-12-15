@@ -1,7 +1,10 @@
 package com.mnasat.nashmi.courier.domain.usecases.courierprofile
 
+import androidx.lifecycle.asLiveData
 import base.shgardi.basestructure.data.identity.repositories.AuthenticationRepository
+import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
+import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetRunningOrdersUseCase
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.shgardi.network.NetworkResource
@@ -23,6 +26,23 @@ private val getRunningOrdersUseCase: GetRunningOrdersUseCase) {
     private val mutex = Mutex()
     private val _driverStatusState = MutableStateFlow<NetworkResource<DriverStatusUiState.DriverStatus>>(NetworkResource.loading())
     val driverStatusState = _driverStatusState.asStateFlow()
+
+    init {
+        initRunningOrders()
+    }
+
+    private fun initRunningOrders() {
+        getRunningOrdersUseCase.currentOrdersState.asLiveData().observeForever {
+            if(it.status != Status.LOADING){
+                val currentStateResource = getCurrentDriverState()
+                val currentState = currentStateResource.data
+                currentState?.enabled = isEnabled(it.data , currentState?.isOn)
+                _driverStatusState.value = currentStateResource.copy(data = currentState)
+            }
+        }
+    }
+
+    private fun getCurrentDriverState() = _driverStatusState.value
 
     suspend operator fun invoke(): NetworkResource<DriverStatusUiState.DriverStatus> =
         mutex.withLock {
@@ -48,7 +68,6 @@ private val getRunningOrdersUseCase: GetRunningOrdersUseCase) {
                 if (driverStatus.status != Status.SUCCESS)
                     return@withContext NetworkResource.error(driverStatus.message)
 
-
                 _driverStatusState.value = NetworkResource.success(
                     DriverStatusUiState.DriverStatus(
                         isOn = driverStatus.data?.isOnline ?: false,
@@ -57,12 +76,19 @@ private val getRunningOrdersUseCase: GetRunningOrdersUseCase) {
                         isTempSuspended = userStatus.data?.suspend?.isTempSuspenden ?: false,
                         suspensionTime = userStatus.data?.suspend?.suspendedTill ?: 0L,
                         reason = userStatus.data?.suspend?.reason ?: "",
-                        enabled = runningOrders.data?.isEmpty() ?: true
+                        enabled = isEnabled(runningOrders.data , driverStatus.data?.isOnline)
                     )
                 )
 
                 _driverStatusState.value
         }
+
+    private fun isEnabled(
+        runningOrders: List<RunningOrdersResponse>?,
+        isOn : Boolean?
+    ): Boolean {
+        return (runningOrders ?: emptyList()).isEmpty() || (isOn?.not() ?: true )
+    }
 
     fun refresh(){
         CoroutineScope(Dispatchers.Default).launch {
@@ -70,5 +96,7 @@ private val getRunningOrdersUseCase: GetRunningOrdersUseCase) {
             invoke()
         }
     }
+
+
 }
 

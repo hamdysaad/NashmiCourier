@@ -43,11 +43,7 @@ import javax.inject.Inject
 class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding>(), OrderPanelListener {
 
     private var orderPanelAdapter: OrderPanelAdapter? = null
-    private var currentLatLng: Location? = null
-    private val runningOrderVM by activityViewModels<RunningOrderViewModel>()
     private val orderPanelVM by activityViewModels<OrderPanelViewModel>()
-    private var queueUtils: ListItemsUtils? = null
-    private lateinit var mAdapter: OrderPanelAdapter
     private var filterType = NEARBY
 
     @Inject
@@ -59,7 +55,6 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         addListeners()
-        addObservers()
         bindUI()
         addProgressBarContainerFragment()
         initUiState()
@@ -120,6 +115,8 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         setOfflineToggle(isOn)
         updateNotConnectedText(isOn , driverStatus.enabled)
         stopTimer()
+        if (driverStatus.isTempSuspended)
+            prepareTimer(driverStatus.suspensionTime)
     }
 
     private fun setOfflineToggle(isOn: Boolean) {
@@ -288,57 +285,6 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     @Synchronized
     private fun updateConnectionStatusText(text: String) {
         binding.tvNotConnected.text = text
-    }
-
-//    @Synchronized
-//    private fun onToggleSwitchChanged(isOn: Boolean) {
-//        updateDriverLocationSingle.enableUpdateLocation(isOn)
-//        updateNotConnectedText()
-//        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.Main) {
-//            handleConnectedLayout(isOn)
-//        }
-//    }
-//
-//    private fun initQueueAdapter() {
-//        queueUtils = ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)
-//        mAdapter = OrderPanelAdapter(
-//            mContext = requireContext(),
-//            currentLatLng = getCurrentLocation(),
-//            refresh = { refresh() }) { onOrderItemClick(it) }
-//        binding.rvListQueue.apply {
-//            layoutManager = LinearLayoutManager(activity)
-//        }
-//        queueUtils?.listAdapter = mAdapter
-//        queueUtils?.refresh = { refresh() }
-//    }
-    private fun addObservers() {
-//        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner) {
-//            val runningOrdersCount = it.data?.size
-//            binding.toggleSwitch.isEnabled = ((runningOrdersCount ?: 0) > 0).not()
-//            updateNotConnectedText()
-//        }
-//
-//        orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
-//            Timber.e("$it")
-//            it ?: return@Observer
-//            mAdapter.setLastLocation(it.first)
-//            queueUtils?.updateData(NetworkResource.success(it.second))
-//        })
-//
-//        orderPanelVM.removeOrderFromListQueueSocket.observe(viewLifecycleOwner, Observer {
-//            Timber.e("$it")
-//            it ?: return@Observer
-//            mAdapter.setLastLocation(it.first)
-//            queueUtils?.updateData(NetworkResource.success(it.second))
-//        })
-//
-//        orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner) {
-//            orderPanelVM.refresh()
-//        }
-//
-//        orderPanelVM.orderedUpdatedSocket.observe(viewLifecycleOwner) {
-//            orderPanelVM.refresh()
-//        }
     }
 
     private fun hideSwipeToRefresh() {

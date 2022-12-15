@@ -26,7 +26,7 @@ class StorePickupNotConfirmationUseCase @Inject constructor(socket: CourierSocke
         socketSocketListener: (Any?) -> Unit,
         socket: CourierSocket
     ) {
-        socket.StoreNotConfirmedPickupCallback = socketSocketListener
+        socket.storeNotConfirmedPickupCallback = socketSocketListener
     }
 
 

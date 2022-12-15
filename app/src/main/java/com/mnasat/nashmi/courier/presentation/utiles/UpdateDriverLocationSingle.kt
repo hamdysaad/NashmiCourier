@@ -243,7 +243,8 @@ class UpdateDriverLocationSingle @Inject constructor(
                 continuation.resume(it?.data?.toShgardiLatLng())
             }
         }
-        lastLocationLD.observeForever(observer)
+        CoroutineScope(Dispatchers.Main).launch {   lastLocationLD.observeForever(observer) }
+
     }
 
 }

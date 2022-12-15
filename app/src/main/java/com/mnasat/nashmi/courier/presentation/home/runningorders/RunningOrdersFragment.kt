@@ -80,10 +80,7 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
             .observe(viewLifecycleOwner, Observer {
                 getRunningOrders()
             })
-        runningOrderViewModel.courierSignalRService.orderStatusUpdated.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                getRunningOrders()
-            })
+
 
         runningOrderViewModel.courierSignalRService.orderedCanceled.asLiveData()
             .observe(viewLifecycleOwner, Observer {
