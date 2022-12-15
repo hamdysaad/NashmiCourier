@@ -96,6 +96,7 @@ const val ORDER_STATUS_CANCELLED = 7
 const val ORDER_CANCELLED_BY_SYSTEM = 8
 const val ORDER_CANCELLED_BY_SUPPORT = 9
 const val ORDER_CANCELLED_BY_PARTNER = 10
+const val CancelledByShgardi = 11
 
 
 const val EXTRA_FEES = 3
