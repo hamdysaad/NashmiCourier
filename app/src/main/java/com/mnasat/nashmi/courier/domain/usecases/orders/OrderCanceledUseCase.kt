@@ -25,6 +25,7 @@ class OrderCanceledUseCase @Inject constructor(socket: CourierSocket) : BaseSock
         socket: CourierSocket
     ) {
         socket.orderedCanceledCallback = socketSocketListener
+        socket.orderCanceledByDriverCallback = socketSocketListener
     }
 
 

@@ -110,6 +110,7 @@ class CourierSocket private constructor() : BaseSocket() {
     var userOrderDeliveredConfirmationCallback: ((Any?) -> Unit)? = null
     var userOrderPaymentTypeUpdatedCallback: ((Any?) -> Unit)? = null
     var userOrderPaidConfirmationCallback: ((Any?) -> Unit)? = null
+    var orderCanceledByDriverCallback: ((Any?) -> Unit)? = null
 
 
     //   private val  socketErrorListenerUseCase  : SocketErrorListenerUseCase by inject()
@@ -177,7 +178,6 @@ class CourierSocket private constructor() : BaseSocket() {
             closeOrderBySystem.tryEmit(it)
         }
 
-
         OrderReAssignedBySupportUseCase(this).subscribe() {
             it ?: return@subscribe
             orderReassignedBySupport.tryEmit(it)
@@ -194,6 +194,7 @@ class CourierSocket private constructor() : BaseSocket() {
         AddToHitMapUseCase(this).subscribe() {
             addToHitMap.tryEmit(it)
         }
+
         DriverAcceptedOrderUseCase(this).subscribe() {
             driverAcceptedOrder.tryEmit(it)
         }
@@ -242,6 +243,7 @@ class CourierSocket private constructor() : BaseSocket() {
         SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION to { userOrderDeliveredConfirmationCallback },
         SocketMethodListener.USER_ORDER_PAYMENT_TYPE_UPDATED to { userOrderPaymentTypeUpdatedCallback },
         SocketMethodListener.USER_ORDER__PAID_CONFIRMATION to { userOrderPaidConfirmationCallback },
+        SocketMethodListener.OrderCanceledByDriver to { userOrderPaidConfirmationCallback },
     )
 
     override fun getMethodsListeners(): List<Pair<String, () -> ((Any?) -> Unit)?>> {

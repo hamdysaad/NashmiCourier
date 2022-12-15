@@ -68,8 +68,7 @@ class GetOrdersQueueUseCase @Inject constructor(
 
     private fun initOnOrderCancelled() {
         onOrderCancelledUseCase.setOnOrderCancelCallback {
-            getAllOrderQueueMap().remove(it)
-            location?.let { it1 -> notifyOrdersQueue(it1) }
+            loadOrdersQueue()
         }
     }
 
@@ -184,7 +183,6 @@ class GetOrdersQueueUseCase @Inject constructor(
                 fetchOrdersQueue(it)
                 notifyOrdersQueue(it)
             }
-
         }
     }
 

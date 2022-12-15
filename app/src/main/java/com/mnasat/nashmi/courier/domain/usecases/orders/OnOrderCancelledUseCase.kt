@@ -81,7 +81,6 @@ class OnOrderCancelledUseCase @Inject constructor(
 
     fun onOrderCancelledFromPushNotification(orderId: String?, soundKey: String?) =
         synchronized(this) {
-            orderId?.let { onOrderCancelledCallback?.invoke(it) }
             handleOnOrderCancelled(orderId)
         }
 
