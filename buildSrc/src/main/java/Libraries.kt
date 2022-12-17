@@ -11,6 +11,8 @@ object Libraries {
     const val android_map_services =
         "com.google.android.gms:play-services-maps:${Versions.android_map_services}"
     const val google_map_services = "com.google.maps:google-maps-services:${Versions.map_services}"
+    const val lifecycle_viewmodel_ktx =
+        "androidx.lifecycle:lifecycle-viewmodel-ktx:${Versions.lifecycle_viewmodel}"
 
     const val glide = "com.github.bumptech.glide:glide:${Versions.glide}"
     const val picasso = "com.squareup.picasso:picasso:${Versions.picasso}"
