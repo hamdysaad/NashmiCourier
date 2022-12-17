@@ -15,13 +15,16 @@ import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAttachInvoiceBinding
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
+import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.imageselector.ImageHandlerSelection
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -56,6 +59,20 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
         setIssuedInvoicePhoto()
 
         observeSocket()
+        initOrderCancellationState()
+    }
+
+    private fun initOrderCancellationState() {
+        lifecycleScope.launchWhenResumed {
+            viewModel.orderCancellationState.collectLatest {
+                onOrderCancelled(it)
+            }
+        }
+    }
+
+    private fun onOrderCancelled(it: OrderCancellationStatus?) {
+       showInfoMsgDialog(OrderCancellationMessage().getCancelMessage(it))
+        finish()
     }
 
     private fun initImageHandler() {
@@ -127,25 +144,6 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     }
 
     private fun observeSocket() {
-        viewModel.isDriverChanged.observe(this@AttachInvoiceActivity) {
-            if (isSameOrder(it))
-                finish()
-        }
-
-        viewModel.isOrderCanceled.observe(this@AttachInvoiceActivity) {
-            if (isSameOrder(it))
-                finish()
-        }
-
-        viewModel.isStoreCanceled.observe(this@AttachInvoiceActivity) {
-            if (isSameOrder(it))
-                finish()
-        }
-        viewModel.closeOrderBySystem.observe(this@AttachInvoiceActivity) {
-            if (isSameOrder(it))
-                finish()
-
-        }
         viewModel.isPaidConfirmation.observe(this@AttachInvoiceActivity) {
             if (isSameOrder(it))
                 finish()

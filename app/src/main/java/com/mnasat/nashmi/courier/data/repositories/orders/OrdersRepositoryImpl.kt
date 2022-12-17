@@ -14,14 +14,12 @@ import com.shgardi.network.*
 import com.shgardi.network.deferred.CallDeferedDataLayer
 import com.shgardi.socket.SocketService
 import com.shgardi.socket.SocketStatus
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
 import retrofit2.Response
 import shgardi.order.chat.group.utils.fromChatToNetworkResource
 import timber.log.Timber
 import javax.inject.Inject
+import kotlin.coroutines.CoroutineContext
 
 class OrdersRepositoryImpl @Inject constructor(
     private val dataSource: OrdersRemoteDataSource,
@@ -29,7 +27,7 @@ class OrdersRepositoryImpl @Inject constructor(
     private val socketService: SocketService
 ) : OrdersRepository {
 
-    override  fun getOrderDetailsAsync(orderId: String): Deferred<Response<OrderDetailsResponse?>> {
+    override fun getOrderDetailsAsync(orderId: String): Deferred<Response<OrderDetailsResponse?>> {
         return dataSource.getRunningOrderDetails(orderId)
     }
 
@@ -66,15 +64,11 @@ class OrdersRepositoryImpl @Inject constructor(
         }.run()
     }
 
-    override fun acceptOrderSocket(req: AcceptOrderSocketReq, onErrorCallBack: ((String?) -> Unit)) {
-        CoroutineScope(Dispatchers.IO).launch {
-            socketService.invoke(ACCEPT_ORDER_FROM_LIST_QUEUE, AcceptOrderModel().apply {
-                orderId = req.orderModel.id
-            }).let {
-                if (it.status == SocketStatus.ERROR) onErrorCallBack.invoke(it.message)
-            }
+    override suspend fun acceptOrderSocket(orderId: String, coroutineContext: CoroutineContext) =
+        withContext(coroutineContext) {
+            val arg = AcceptOrderModel(orderId)
+            socketService.invoke(ACCEPT_ORDER_FROM_LIST_QUEUE, arg).map { orderId }
         }
-    }
 
     override fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<NetworkResource<OrderModel?>> {
         return MutableLiveData<NetworkResource<OrderModel?>>().apply {
@@ -96,23 +90,19 @@ class OrdersRepositoryImpl @Inject constructor(
     }
 
 
+    override suspend fun getOrderDetails(orderId: String?): NetworkResource<OrderModel?> =
+        remoteDataLayerOf {
+            val map = HashMap<String, Any>()
+            map["orderId"] = orderId.orEmpty()
+            apiService.getRunningOrderDetails(map)
+        }.run().map { it?.response?.order }
 
-    override suspend fun getOrderDetails(orderId: String?): NetworkResource<OrderModel?> = remoteDataLayerOf{
-        val map = HashMap<String, Any>()
-        map["orderId"] = orderId.orEmpty()
-        apiService.getRunningOrderDetails(map)
-    }.run().map { it?.response?.order }
-
-    override fun cancelOrderBySocket(
-        it: CancelOrderModel,
-        callback: ((NetworkResource<Boolean?>) -> Unit)?
-    ) {
-        CoroutineScope(Dispatchers.IO).launch {
-            callback?.invoke(NetworkResource.loading(null))
-            socketService.invoke(DRIVER_CANCEL_ORDER, it)
-            callback?.invoke(NetworkResource.success(true))
-        }
-    }
+    override suspend fun cancelOrderBySocket(
+        cancelOrderModel: CancelOrderModel,
+        coroutineContext: CoroutineContext
+    ) = withContext(coroutineContext) {
+        socketService.invoke(DRIVER_CANCEL_ORDER, cancelOrderModel)
+    }.map { cancelOrderModel }
 
     override fun showPartnerConfirmedMode(
         it: ShowPartnerConfirmedModel,

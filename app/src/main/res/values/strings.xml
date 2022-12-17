@@ -616,6 +616,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="redeemed_point_success_cashback">The voucher is transferred successfully to the user account</string>
     <string name="error">Error</string>
     <string name="successfully">Successfully</string>
+    <string name="order_pickup_location_not_found">The order pickup location not valid</string>
 
 </resources>
 

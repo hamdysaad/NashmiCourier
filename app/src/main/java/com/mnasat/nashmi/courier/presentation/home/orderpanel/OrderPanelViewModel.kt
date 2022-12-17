@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.SetDriverConnectionStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrdersQueueUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.orders.OrderItemUiState
 import com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelItemUiState
@@ -22,14 +23,14 @@ class OrderPanelViewModel @Inject constructor(
     val repo: HitMapRepository,
     val courierSignalRService: CourierSocket,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
-    private val getOrdersQueueUseCase: GetOrdersQueueUseCase,
+    private val ordersQueue: OrdersQueue,
     private val setDriverConnectionStatus: SetDriverConnectionStatusUseCase,
 ) : ViewModel() {
 
 
     val errorMessage = MutableLiveData<String>()
     val driverStatusStatus = getDriverStatusUseCase.driverStatusState
-    val orderPanelState = getOrdersQueueUseCase.orderPanelState
+    val orderPanelState = ordersQueue.orderPanelState
 
     init {
         initOrderPanelUiState()
@@ -37,7 +38,7 @@ class OrderPanelViewModel @Inject constructor(
 
     private fun initOrderPanelUiState() {
         viewModelScope.launch {
-            getOrdersQueueUseCase.initOrderPanelUiState()
+            ordersQueue.initOrderPanelUiState()
         }
     }
 
@@ -59,6 +60,6 @@ class OrderPanelViewModel @Inject constructor(
 
 
     fun onFilterChange(filterType: Int) {
-        getOrdersQueueUseCase.onFilterChange(filterType)
+        ordersQueue.onFilterChange(filterType)
     }
 }

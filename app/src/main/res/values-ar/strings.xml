@@ -636,6 +636,8 @@
     <string name="message_enable_notifications">يرجى تفعيل الإشعارات يود شقردي أن يرسل لك إشعارات.</string>
     <string name="btn_settings">الإعدادات</string>
     <string name="btn_not_now">ليس الان</string>
-
+    <string name="order_pickup_location_not_found">The order pickup location not valid</string>
+    <string name="cash">Cash</string>
+    <string name="redeem_with_cash">You can redeem available points with cash into your wallet .</string>
 
 </resources>

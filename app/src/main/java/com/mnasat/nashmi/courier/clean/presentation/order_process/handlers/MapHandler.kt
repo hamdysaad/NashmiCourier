@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process.handlers
 
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.CourierLocationBaseActivity
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.isShgardiLatLngEmpty

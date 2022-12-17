@@ -6,6 +6,7 @@ import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetRunningOrdersUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
@@ -21,7 +22,7 @@ import javax.inject.Singleton
 class GetDriverStatusUseCase @Inject constructor(
     private val profileRelatedRepository: CourierProfileRelatedRepository,
     private val authenticationRepository: AuthenticationRepository,
-private val getRunningOrdersUseCase: GetRunningOrdersUseCase) {
+private val runningOrders: RunningOrders) {
 
     private val mutex = Mutex()
     private val _driverStatusState = MutableStateFlow<NetworkResource<DriverStatusUiState.DriverStatus>>(NetworkResource.loading())
@@ -32,7 +33,7 @@ private val getRunningOrdersUseCase: GetRunningOrdersUseCase) {
     }
 
     private fun initRunningOrders() {
-        getRunningOrdersUseCase.currentOrdersState.asLiveData().observeForever {
+        runningOrders.currentOrdersState.asLiveData().observeForever {
             if(it.status != Status.LOADING){
                 val currentStateResource = getCurrentDriverState()
                 val currentState = currentStateResource.data
@@ -56,7 +57,7 @@ private val getRunningOrdersUseCase: GetRunningOrdersUseCase) {
                 _driverStatusState.value = NetworkResource.loading()
                 val userStatusJob = async { authenticationRepository.getUserStatus() }
                 val driverStatusJob = async { profileRelatedRepository.getDriverStatus() }
-                val runningOrdersJob = async { getRunningOrdersUseCase.getRunningOrders() }
+                val runningOrdersJob = async { runningOrders.getRunningOrders() }
 
                 val userStatus = userStatusJob.await()
                 val driverStatus = driverStatusJob.await()

@@ -5,8 +5,8 @@ import android.util.Log
 import com.shgardi.gms_hms.HmsGmsUtil
 import com.huawei.agconnect.config.AGConnectServicesConfig
 import com.huawei.hms.aaid.HmsInstanceId
-import com.mnasat.nashmi.courier.base.NashmiApplication
-import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.notifications.huawei.HsmMessageUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

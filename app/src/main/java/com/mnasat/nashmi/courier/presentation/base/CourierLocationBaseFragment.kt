@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.base
 import androidx.databinding.ViewDataBinding
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.shgardi.shgardimap.ShgardiMapLatLng
-import com.mnasat.nashmi.courier.base.CourierLocationBaseActivity
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.shgardi.network.NetworkResource
 
 abstract class CourierLocationBaseFragment<T : ViewDataBinding> : CourierAppBaseAFragment<T>() {

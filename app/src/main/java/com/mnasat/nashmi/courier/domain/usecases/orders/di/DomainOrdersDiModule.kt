@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders.di
 
-import com.mnasat.nashmi.courier.domain.usecases.orders.*
+import com.mnasat.nashmi.courier.domain.usecases.orders.socket.*
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import dagger.Module
 import dagger.Provides
@@ -13,56 +13,56 @@ object DomainOrdersDiModule {
 
     @Provides
     fun provideAddOrderToOrderQueueUseCase(courierSocket: CourierSocket) =
-        AddOrderToOrderQueueUseCase(courierSocket)
+        AddOrderToOrderQueueSocketListener(courierSocket)
 
     @Provides
     fun provideDriverAcceptedOrderUseCase(courierSocket: CourierSocket) =
-        DriverAcceptedOrderUseCase(courierSocket)
+        DriverAcceptedOrderSocketListener(courierSocket)
 
     @Provides
     fun provideForceAssignedUseCase(courierSocket: CourierSocket) =
-        ForceAssignedUseCase(courierSocket)
+        ForceAssignedSocketListener(courierSocket)
 
     @Provides
     fun provideOrderCanceledUseCase(courierSocket: CourierSocket) =
-        OrderCanceledUseCase(courierSocket)
+        OrderCanceledSocketListener(courierSocket)
 
     @Provides
     fun provideOrderClosedBySystemUseCase(courierSocket: CourierSocket) =
-        OrderClosedBySystemUseCase(courierSocket)
+        OrderClosedBySystemSocketListener(courierSocket)
 
     @Provides
     fun provideOrderDeclinedUseCase(courierSocket: CourierSocket) =
-        OrderDeclinedUseCase(courierSocket)
+        OrderDeclinedSocketListener(courierSocket)
 
 
     @Provides
     fun provideOrderDeliveredConfirmationUseCase(courierSocket: CourierSocket) =
-        OrderDeliveredConfirmationUseCase(courierSocket)
+        OrderDeliveredConfirmationSocketListener(courierSocket)
 
     @Provides
     fun provideOrderDriverChangedUseCase(courierSocket: CourierSocket) =
-        OrderDriverChangedUseCase(courierSocket)
+        OrderDriverChangedSocketListener(courierSocket)
 
 
     @Provides
     fun provideOrderInvoiceUpdatedUseCase(courierSocket: CourierSocket) =
-        OrderInvoiceUpdatedUseCase(courierSocket)
+        OrderInvoiceUpdatedSocketListener(courierSocket)
 
 
     @Provides
     fun provideOrderPaidUseCase(courierSocket: CourierSocket) =
-        OrderPaidUseCase(courierSocket)
+        OrderPaidSocketListener(courierSocket)
 
 
 
     @Provides
     fun provideOrderPaymentTypeUpdatedUseCase(courierSocket: CourierSocket) =
-        OrderPaymentTypeUpdatedUseCase(courierSocket)
+        OrderPaymentTypeUpdatedSocketListener(courierSocket)
 
     @Provides
     fun provideOrderReAssignedBySupportUseCase(courierSocket: CourierSocket) =
-        OrderReAssignedBySupportUseCase(courierSocket)
+        OrderReAssignedBySupportSocketListener(courierSocket)
 
 
 //    @Provides
@@ -72,25 +72,25 @@ object DomainOrdersDiModule {
 
     @Provides
     fun provideReceiveOrderUseCase(courierSocket: CourierSocket) =
-        ReceiveOrderUseCase(courierSocket)
+        ReceiveOrderSocketListener(courierSocket)
 
     @Provides
     fun provideRemoveOrderFromQueueListUseCase(courierSocket: CourierSocket) =
-        RemoveOrderFromQueueListUseCase(courierSocket)
+        RemoveOrderFromQueueListSocketListener(courierSocket)
 
 
     @Provides
     fun provideStoreOrderCanceledUseCase(courierSocket: CourierSocket) =
-        StoreOrderCanceledUseCase(courierSocket)
+        StoreOrderCanceledSocketListener(courierSocket)
 
     @Provides
     fun provideStorePickupConfirmationUseCase(courierSocket: CourierSocket) =
-        StorePickupConfirmationUseCase(courierSocket)
+        StorePickupConfirmationSocketListener(courierSocket)
 
 
     @Provides
     fun provideStorePickupNotConfirmationUseCase(courierSocket: CourierSocket) =
-        StorePickupNotConfirmationUseCase(courierSocket)
+        StorePickupNotConfirmationSocketListener(courierSocket)
 
 
 }

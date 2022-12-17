@@ -15,7 +15,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.CourierLocationBaseActivity
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
@@ -29,6 +29,7 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -72,11 +73,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         binding.includeFinalActivityLayout.orderPaymentInfoContainer.diamondContainer.setOnClickListener {
             DialogTipsHint().showDialog(this)
         }
-    }
-
-    override fun onRestart() {
-        super.onRestart()
-        refreshApi()
     }
 
     override fun onResume() {
@@ -131,32 +127,16 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
     private fun collectChannelEvents() {
 
-        lifecycleScope.launchWhenStarted {
-
+        lifecycleScope.launchWhenResumed {
             orderProcessViewModel.channel.collectLatest { event ->
-
+                Timber.e("channel $event")
                 try {
                     when (event) {
                         is NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
                             finishOrder()
                         }
 
-                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
-                            MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
-                            // doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
-                            hideDialogLoading()
-                            onBackPressed()
-                        }
-
-                        is NewOrderProcessViewModel.OrderProcessEvent.OrderReAssignedBySupport -> {
-                            MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
-                            doToast(
-                                this@NewOrderProcessActivity,
-                                getString(R.string.order_reassigned_by_support)
-                            )
-                            hideDialogLoading()
-                            onBackPressed()
-                        }
+                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> onOrderCancelled(event)
 
                         is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
                             if (event.isLoading) showDialogLoading() else hideDialogLoading()
@@ -177,6 +157,12 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
             }
         }
+    }
+
+    private fun onOrderCancelled(event: NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled) {
+        showInfoMsgDialog(OrderCancellationMessage().getCancelMessage(event.orderCancellationStatus))
+        hideDialogLoading()
+        onBackPressed()
     }
 
     private fun observeOrderDetails() {
@@ -261,13 +247,9 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
-
                 map = iMyMap
-
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
-
-
             }
 
         })
@@ -323,7 +305,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     }
 
     fun cancelOrder() {
-
         ClickUtills.canClick {
             if (checkOrderIsNull()) return@canClick
             checkInternetConnection(action = {
@@ -479,10 +460,7 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
 
             }
-
         }
-
-
     }
 
     private fun showConfirmOrderWasReadyDialog() {

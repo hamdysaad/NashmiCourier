@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_ORDER_STATE
 import com.shgardi.network.AppBaseResponse
 import com.shgardi.network.remoteDataLayerOf
+import com.shgardi.socket.SocketResource
 import com.shgardi.socket.SocketStatus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -25,6 +26,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import retrofit2.Response
 import shgardi.order.chat.group.utils.fromChatToNetworkResource
+import kotlin.coroutines.CoroutineContext
 
 interface OrdersRepository {
      fun getOrderDetailsAsync(orderId: String): Deferred<Response<OrderDetailsResponse?>>
@@ -32,11 +34,11 @@ interface OrdersRepository {
     suspend fun getHistoryOrderDetails(orderId: String): NetworkResource<HistoryOrderDetails?>
     suspend fun getRunningOrders(): NetworkResource<GetRunningOrdersResponse?>
     suspend fun getOrderQueue(request: OrderQueueRequest): NetworkResource<OrderQueueResponse?>
-    fun acceptOrderSocket(req: AcceptOrderSocketReq, onErrorCallBack: ((String?) -> Unit))
+    suspend fun acceptOrderSocket(orderId: String  , coroutineContext: CoroutineContext = Dispatchers.Default) : SocketResource<String>
     fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<NetworkResource<OrderModel?>>
      fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<NetworkResource<Boolean?>>
     suspend fun getOrderDetails(orderId: String?) : NetworkResource<OrderModel?>
-    fun cancelOrderBySocket(it: CancelOrderModel, callback: ((NetworkResource<Boolean?>) -> Unit)? = null)
+    suspend fun cancelOrderBySocket(cancelOrderModel: CancelOrderModel, coroutineContext: CoroutineContext = Dispatchers.Default) : SocketResource<CancelOrderModel>
     fun showPartnerConfirmedMode(it: ShowPartnerConfirmedModel, callback: ((NetworkResource<Boolean?>) -> Unit)? = null)
     fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel, callback: ((NetworkResource<String?>) -> Unit)? = null)
     fun showUserConfirmedMode(it: ShowUserConfirmedModel, callback: ((NetworkResource<Boolean?>) -> Unit)? = null)
