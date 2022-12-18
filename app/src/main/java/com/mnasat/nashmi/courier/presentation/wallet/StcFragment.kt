@@ -243,7 +243,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
             return false
         }
 
-        if (binding.etAmountStc.text.isEmpty()) {
+        if (binding.etAmountStc.text?.isEmpty() == true) {
             binding.etAmountStc.error =
                 getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
@@ -302,7 +302,6 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
 
     override fun initUI(savedInstanceState: Bundle?) {
         binding.countryUiState = CountryUiState.createKSAObject()
-        Log.e("initUI", "initUI: " + binding.countryUiState?.countryCode)
         getStc()
 
         initView()
