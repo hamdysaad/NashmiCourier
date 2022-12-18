@@ -30,8 +30,9 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
     }
 
     private fun mockPlace(): Place {
-        return Place.builder().setId("ChIJUzZvoPFHWBQRB4gtdk-PJpI")
-            .setLatLng(LatLng(29.9595079, 31.2539873)).setName("Al Horia Square").build()
+        return Place.builder()
+            .setLatLng(LatLng(29.9595079, 31.2539873))
+            .setName("Al Horia Square").build()
     }
 
     override fun onDestroy() {
@@ -94,8 +95,7 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
 
     private fun navigateToPlace(place: Place) {
         val waypoint = Waypoint.builder()
-            .setPlaceIdString(place.id)
-            //.setLatLng(place.latLng?.latitude ?: 0.0, place.latLng?.longitude ?: 0.0)
+            .setLatLng(place.latLng?.latitude ?: 0.0, place.latLng?.longitude ?: 0.0)
             .build()
 
 
