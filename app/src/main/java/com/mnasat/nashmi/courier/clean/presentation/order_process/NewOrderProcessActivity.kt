@@ -17,6 +17,7 @@ import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
 import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
+import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
@@ -34,6 +35,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdNavFragment
+import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdNavFragmentArguments
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -269,9 +271,22 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
 
     private fun replaceNavFragment() {
+        val args = OdrdNavFragmentArguments(
+            LatLng(
+                orderModel?.pickupLocation?.latitude ?: return,
+                orderModel?.pickupLocation?.latitude ?: return
+            )
+        )
+
+        val bundle = Bundle()
+        bundle.putParcelable(OdrdNavFragmentArguments.key, args)
+
+        val fragment = OdrdNavFragment()
+        fragment.arguments = bundle
+
         supportFragmentManager
             .beginTransaction()
-            .replace(R.id.navFragment, OdrdNavFragment(), null)
+            .replace(R.id.navFragment, fragment, null)
             .setReorderingAllowed(true)
             .commit()
 

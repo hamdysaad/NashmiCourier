@@ -3,9 +3,7 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.WindowManager
-import android.widget.Toast
 import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.model.LatLng
 import com.google.android.libraries.navigation.*
 import com.google.android.libraries.places.api.model.Place
 import com.mnasat.nashmi.courier.BuildConfig
@@ -17,22 +15,26 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
     var mGoogleMap: GoogleMap? = null
     var mNavigator: Navigator? = null
     var mNavFragment: SupportNavigationFragment? = null
+    var mDestinationPlace: Place? = null
 
     override val layoutRes: Int
         get() = R.layout.fragment_nav_odrd
 
     override fun initUI(savedInstanceState: Bundle?) {
-
+        getPassedArgs()
         mNavFragment =
             requireActivity().supportFragmentManager.findFragmentById(R.id.navigation_fragment) as SupportNavigationFragment?
         requireActivity().window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         initializeNavigationApi()
     }
 
-    private fun mockPlace(): Place {
-        return Place.builder()
-            .setLatLng(LatLng(29.9595079, 31.2539873))
-            .setName("Al Horia Square").build()
+    private fun getPassedArgs() {
+        arguments?.getParcelable<OdrdNavFragmentArguments>(OdrdNavFragmentArguments.key).let {
+            mDestinationPlace = Place.builder()
+                .setLatLng(it?.latLng)
+                .setName("Al Horia Square")
+                .build()
+        }
     }
 
     override fun onDestroy() {
@@ -46,7 +48,7 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
         NavigationApi.getNavigator(requireActivity(), object : NavigationApi.NavigatorListener {
             override fun onNavigatorReady(navigator: Navigator) {
                 mNavigator = navigator
-                navigateToPlace(mockPlace())
+                navigateToPlace(mDestinationPlace ?: return)
                 startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
                 customNavigator()
             }
