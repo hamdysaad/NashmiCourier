@@ -35,7 +35,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdNavFragment
-import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdNavFragmentArguments
+import com.mnasat.nashmi.courier.presentation.odrd.custom.NavArguments
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -271,13 +271,10 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
 
     private fun startNavigation(latLng: LatLng) {
-        val args = OdrdNavFragmentArguments(latLng)
-
-        val bundle = Bundle()
-        bundle.putParcelable(OdrdNavFragmentArguments.key, args)
-
         val fragment = OdrdNavFragment()
-        fragment.arguments = bundle
+        fragment.arguments = Bundle().apply {
+            putParcelable(NavArguments.key, NavArguments(latLng))
+        }
 
         supportFragmentManager
             .beginTransaction()

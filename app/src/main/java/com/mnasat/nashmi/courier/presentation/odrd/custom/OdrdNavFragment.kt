@@ -29,7 +29,7 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
     }
 
     private fun getPassedArgs() {
-        arguments?.getParcelable<OdrdNavFragmentArguments>(OdrdNavFragmentArguments.key).let {
+        arguments?.getParcelable<NavArguments>(NavArguments.key).let {
             mDestinationPlace = Place.builder()
                 .setLatLng(it?.latLng)
                 .setName("Al Horia Square")

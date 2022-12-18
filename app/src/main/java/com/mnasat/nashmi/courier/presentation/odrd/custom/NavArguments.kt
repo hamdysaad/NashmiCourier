@@ -5,7 +5,7 @@ import com.google.android.gms.maps.model.LatLng
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
-class OdrdNavFragmentArguments(
+class NavArguments(
     val latLng: LatLng? = null
 ) : Parcelable {
     companion object {
