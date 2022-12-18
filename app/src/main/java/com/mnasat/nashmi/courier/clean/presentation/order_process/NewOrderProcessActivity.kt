@@ -313,9 +313,15 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     fun showPickupToDropOff() {
         ClickUtills.canClick {
-            checkInternetConnection {
-                orderModel?.showGoogleMapPickupToDropOff(this@NewOrderProcessActivity)
-            }
+            getLocationBuilder()
+                ?.addOnError {
+                    finish()
+                }
+                ?.addOnSuccess {
+                    checkInternetConnection {
+                        orderModel?.showGoogleMapPickupToDropOff(this, it)
+                    }
+                }?.getCurrentLocation()
         }
 
     }

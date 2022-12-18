@@ -334,12 +334,12 @@ open class OrderModel(
             context?.getText(R.string.you_not_pay_to_store).toString()
     }
 
-    fun showGoogleMapPickupToDropOff(activity: Activity) {
+    fun showGoogleMapPickupToDropOff(activity: Activity, currentLocation: Location?) {
 
         try {
             loadNavigationView(
-                "" + pickupLocation?.latitude,
-                "" + pickupLocation?.longitude,
+                "" + currentLocation?.latitude,
+                "" + currentLocation?.longitude,
                 "" + dropOffLocation?.latitude,
                 "" + dropOffLocation?.longitude, activity
             )
