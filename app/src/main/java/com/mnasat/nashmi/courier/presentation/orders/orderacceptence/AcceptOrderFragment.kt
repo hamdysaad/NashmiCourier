@@ -22,7 +22,6 @@ import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.shgardi.shgardimap.ShgardiMapLatLng
 import base.shgardi.basestructure.utils.ToastUtils
-import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
@@ -46,6 +45,7 @@ import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAd
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.chargewallet.presentation.ChargeWalletActivity
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.shgardimap.*

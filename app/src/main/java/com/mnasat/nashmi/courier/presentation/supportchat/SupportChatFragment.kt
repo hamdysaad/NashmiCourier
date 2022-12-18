@@ -8,7 +8,6 @@ import android.view.View
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.RecyclerView
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSupportChatBinding
 import com.mnasat.nashmi.courier.domain.models.requests.SendMessageRequest
@@ -29,6 +28,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.player
 import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.recorder
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.hideKeyboardFromFragment
+import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.imageselector.ImageHandlerSelection
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope

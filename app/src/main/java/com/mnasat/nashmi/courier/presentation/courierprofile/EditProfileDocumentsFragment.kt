@@ -10,7 +10,6 @@ import androidx.fragment.app.viewModels
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
 import com.shgardi.basecore.presentation.bases.BaseFragment
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.shgardi.network.Status
 import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.shgardi.imageselector.ImageHandlerSelection
@@ -23,6 +22,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
+import com.shgardi.basecore.pref.ProfilePref
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

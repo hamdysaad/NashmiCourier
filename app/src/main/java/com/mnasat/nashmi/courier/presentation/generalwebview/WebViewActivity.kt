@@ -7,8 +7,8 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import base.shgardi.basestructure.databinding.WebviewPolicyBinding
 import com.mnasat.nashmi.courier.R
+import com.shgardi.basecore.databinding.WebviewPolicyBinding
 import com.shgardi.basecore.presentation.bases.toolbar.BackToolbarActivity
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber

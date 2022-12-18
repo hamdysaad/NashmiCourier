@@ -77,6 +77,7 @@ object Config {
         const val baseFeature_orderChatGroup = ":BaseModules:baseFeatures:OrderChatGroup"
         const val baseFeature_authentication = ":BaseModules:baseFeatures:Authentication"
         const val baseFeature_notifications = ":BaseModules:baseFeatures:notifications"
+        const val baseFeature_rating = ":BaseModules:baseFeatures:Rating"
 
         object FinanceModule {
             const val wallet = ":features:wallet"

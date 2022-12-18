@@ -1,10 +1,10 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
 import androidx.lifecycle.asLiveData
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.NetworkResource
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow

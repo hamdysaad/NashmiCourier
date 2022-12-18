@@ -1,14 +1,13 @@
 package com.mnasat.nashmi.courier.domain.usecases.courierprofile
 
 import com.shgardi.basecore.data.IoDispatcher
-import base.shgardi.basestructure.data.identity.repositories.AuthenticationRepository
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
+import com.shgardi.auth.data.repositories.AuthenticationRepository
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 

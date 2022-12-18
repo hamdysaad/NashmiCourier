@@ -3,8 +3,8 @@ package com.mnasat.nashmi.courier.presentation.side_menu.donation
 import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
 import base.shgardi.basestructure.presentation.base_donation.donate.AbstractDonationActivity
-import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import com.mnasat.nashmi.courier.R
+import com.shgardi.chargewallet.presentation.ChargeWalletActivity
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

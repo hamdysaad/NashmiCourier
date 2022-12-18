@@ -119,25 +119,32 @@ val stageReleaseImplementation by configurations.creating
 dependencies {
 
     /*baseStructure*/
-    implementation(  project("path" to Config.LocalModules.baseStructure) )
+    implementation(project("path" to Config.LocalModules.baseStructure))
     /*baseCore*/
-    implementation(  project("path" to Config.LocalModules.baseCore) )
+    implementation(project("path" to Config.LocalModules.baseCore))
     /*libs_network*/
-    implementation(  project("path" to Config.LocalModules.baseNetwork) )
+    implementation(project("path" to Config.LocalModules.baseNetwork))
     /*libs_imageSelector*/
-    implementation(  project("path" to Config.LocalModules.baseImageSelector) )
+    implementation(project("path" to Config.LocalModules.baseImageSelector))
     /*libs_location*/
-    implementation(  project("path" to Config.LocalModules.baseLocation) )
+    implementation(project("path" to Config.LocalModules.baseLocation))
     /*libs_socket*/
-    implementation(  project("path" to Config.LocalModules.baseSocket) )
+    implementation(project("path" to Config.LocalModules.baseSocket))
     /*libs_polygons*/
-    implementation(  project("path" to Config.LocalModules.basePolygons) )
+    implementation(project("path" to Config.LocalModules.basePolygons))
     /*libs_shgardiMap*/
-    implementation(  project("path" to Config.LocalModules.baseShgardiMap) )
+    implementation(project("path" to Config.LocalModules.baseShgardiMap))
     /*libs_gms_hms*/
-    implementation(  project("path" to Config.LocalModules.baseGmsHms) )
+    implementation(project("path" to Config.LocalModules.baseGmsHms))
     /*orderChat*/
-    implementation(  project("path" to Config.LocalModules.baseFeature_orderChatGroup) )
+    implementation(project("path" to Config.LocalModules.baseFeature_orderChatGroup))
+
+    implementation(project("path" to Config.LocalModules.baseAuth))
+    implementation(project("path" to Config.LocalModules.baseFeature_authentication))
+    implementation(project("path" to Config.LocalModules.baseFeature_notifications))
+    implementation(project("path" to Config.LocalModules.baseFeature_rating))
+    implementation(project("path" to Config.LocalModules.FinanceModule.chargeWallet))
+    implementation(project("path" to Config.LocalModules.FinanceModule.wallet))
 
 
     //=================Android component=====================

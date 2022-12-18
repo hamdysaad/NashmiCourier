@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.settings
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.domain.usecaes.authentication.ChangeLanguageUseCase
+import com.shgardi.auth.domain.ChangeLanguageUseCase
 import com.shgardi.basecore.data.utils.localization.LocalizationUtils
 import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.basecore.presentation.bases.BaseViewModel2

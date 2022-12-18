@@ -1,7 +1,5 @@
 package com.mnasat.nashmi.courier.data.remote
 
-import base.shgardi.basestructure.app_base.data.identity.IdentityApiServices
-import base.shgardi.basestructure.data.identity.Encryptor
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryDTO
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.OrderHistoryDetailsDTO
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
@@ -20,6 +18,8 @@ import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
+import com.shgardi.auth.data.identity.IdentityApiServices
+import com.shgardi.basecore.pref.Encryptor
 import com.shgardi.network.AppBaseResponse
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
