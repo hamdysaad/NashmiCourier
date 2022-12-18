@@ -358,7 +358,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         val deliveryFee = item.getModel().deliveryFee
 
         if(orderId.isNullOrEmpty()) {
-            toast(R.string.orderNotFound)
+            toast(getString(R.string.orderNotFound))
             return
         }
         navigateToMapOrderDetails(orderId, deliveryFee)

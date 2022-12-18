@@ -24,7 +24,7 @@ import com.mnasat.nashmi.courier.presentation.notifications.TestNotificationActi
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.shgardi.basecore.presentation.setSafeClickListener
+import com.shgardi.basecore.presentation.utils.setSafeClickListener
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import org.json.JSONObject

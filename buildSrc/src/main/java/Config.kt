@@ -80,6 +80,7 @@ object Config {
 
         object FinanceModule {
             const val wallet = ":features:wallet"
+            const val withDraw = ":features:withDraw"
             const val loyalty = ":features:loyalty"
             const val walletLibrary = ":BaseModules:baseLibs:wallet"
             const val wallet_transactions = ":BaseModules:baseFeatures:wallet:walletTransactions"
