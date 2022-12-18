@@ -270,13 +270,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     }
 
 
-    private fun replaceNavFragment() {
-        val args = OdrdNavFragmentArguments(
-            LatLng(
-                orderModel?.pickupLocation?.latitude ?: return,
-                orderModel?.pickupLocation?.latitude ?: return
-            )
-        )
+    private fun startNavigation(latLng: LatLng) {
+        val args = OdrdNavFragmentArguments(latLng)
 
         val bundle = Bundle()
         bundle.putParcelable(OdrdNavFragmentArguments.key, args)
@@ -336,16 +331,19 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
     }
 
-    fun showPickupToDropOff() {
+    fun navigateToUser() {
         ClickUtills.canClick {
-            replaceNavFragment()
+            orderModel?.dropOffLocation?.let {
+                startNavigation(LatLng(it.latitude ?: return@let, it.longitude ?: return@let))
+            }
         }
-
     }
 
-    fun showCurrentToPickup() {
+    fun navigateToStore() {
         ClickUtills.canClick {
-            replaceNavFragment()
+            orderModel?.pickupLocation?.let {
+                startNavigation(LatLng(it.latitude, it.longitude))
+            }
         }
     }
 
