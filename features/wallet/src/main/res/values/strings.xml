@@ -1,0 +1,28 @@
+<resources>
+    <string name="enable_wallet_first">Pay with wallet first</string>
+    <string name="total_balance">Total Balance</string>
+    <string name="transactions">Transactions</string>
+    <string name="transfer">Transfer</string>
+    <string name="charge_wallat">Charge Wallet</string>
+    <string name="charge_code">Charge code</string>
+    <string name="saved_cards">Saved Cards</string>
+    <string name="wallet">Wallet</string>
+    <string name="balance_not_enough">Sorry, Your balance is not enough \n Please, charge your wallet</string>
+    <string name="withdraw_via">You can withdraw via</string>
+    <string name="withdraw">Withdraw</string>
+    <string name="configuration_">Congratulations!</string>
+    <string name="wallet_card_charged">Your Wallet Charged successfully .</string>
+    <string name="charge_amount">Charge amount : </string>
+    <string name="cant_withdraw">Sorry, You have no enough balance to withdraw</string>
+    <string name="withdrawal_via">Withdraw via</string>
+    <string name="bank_account">Bank accounts</string>
+    <string name="no_transaction_fee">without any transaction fee</string>
+    <string name="transaction_fee">Transaction fee %s</string>
+    <string name="STC_pay">STC Pay</string>
+    <string name="confirm">Confirm</string>
+    <string name="NCB" translatable="false">NCB</string>
+    <string name="STC" translatable="false">STC</string>
+    <string name="service_isnt_available_now">Service is not available now</string>
+    <string name="please_try_again_later">Please try again later</string>
+
+</resources>

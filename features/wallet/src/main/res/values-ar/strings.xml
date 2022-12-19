@@ -1,0 +1,26 @@
+<resources>
+    <string name="enable_wallet_first">الدفع بالمحفظة اولا </string>
+    <string name="total_balance">الرصيد الكلي </string>
+    <string name="transactions">  المعاملات</string>
+    <string name="transfer">تحويل</string>
+    <string name="charge_wallat">شحن المحفظة</string>
+    <string name="charge_code">اشحن بالكود</string>
+    <string name="saved_cards">البطاقات المحفوظة</string>
+    <string name="wallet">المحفظة</string>
+    <string name="balance_not_enough"> نعتذر. رصيدك لايكفي   \n  من فضلك اشحن محفظتك </string>
+    <string name="withdraw_via"> يمكنك السحب بواسطة </string>
+    <string name="withdraw">السحب</string>
+    <string name="configuration_">تهانينا !</string>
+    <string name="wallet_card_charged">تم شحن المحفظة بنجاح</string>
+    <string name="charge_amount">"قيمة الشحن : "</string>
+    <string name="cant_withdraw">نعتذر.ليس لديك رصيد كافي للسحب  </string>
+    <string name="withdrawal_via">السحب من خلال </string>
+    <string name="bank_account">حساب البنك</string>
+    <string name="no_transaction_fee">لا يوجد عمولة تحويل</string>
+    <string name="transaction_fee">عمولة التحويل %s</string>
+    <string name="STC_pay">STC Pay</string>
+    <string name="confirm">تاكيد</string>
+    <string name="service_isnt_available_now">الخدمة غير متاحة الان</string>
+    <string name="please_try_again_later">من فضلك حاول مرة اخري لاحقا</string>
+
+</resources>

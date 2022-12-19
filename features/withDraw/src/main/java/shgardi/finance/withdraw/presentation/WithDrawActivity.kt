@@ -1,0 +1,64 @@
+package shgardi.finance.withdraw.presentation
+
+import android.os.Bundle
+import androidx.core.content.res.ResourcesCompat
+import androidx.navigation.NavController
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.ui.AppBarConfiguration
+import androidx.navigation.ui.setupWithNavController
+import com.shgardi.basecore.presentation.bases.BaseActivity
+import dagger.hilt.android.AndroidEntryPoint
+import androidx.navigation.ui.navigateUp
+import shgardi.finance.withDraw.R
+import shgardi.finance.withDraw.databinding.ActivityWithDrawBinding
+
+@AndroidEntryPoint
+class WithDrawActivity : BaseActivity<ActivityWithDrawBinding>() {
+
+    override val layoutRes: Int
+        get() = R.layout.activity_with_draw
+    lateinit var nav: NavController
+
+    private lateinit var appBarConfiguration: AppBarConfiguration
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        super.init()
+        val navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.with_draw_host_container) as NavHostFragment
+        nav = navHostFragment.findNavController()
+        appBarConfiguration = AppBarConfiguration(
+            topLevelDestinationIds = setOf(),
+            fallbackOnNavigateUpListener = ::onSupportNavigateUp
+        )
+        binding.toolbar.setupWithNavController(nav, appBarConfiguration)
+        navChangeListener()
+    }
+
+    private fun navChangeListener() {
+        nav.addOnDestinationChangedListener { _, destination, _ ->
+            setupToolBar()
+        }
+    }
+
+    private fun setupToolBar() {
+        binding.toolbar.navigationIcon =
+            ResourcesCompat.getDrawable(resources, R.drawable.arrow_donate_back, null)
+        binding.toolbar.setNavigationIconTint(
+            ResourcesCompat.getColor(
+                resources,
+                R.color.black,
+                null
+            )
+        )
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        return if (nav.navigateUp())
+            nav.navigateUp(appBarConfiguration) || super.onSupportNavigateUp()
+        else {
+            finish()
+            false
+        }
+    }
+}
