@@ -27,12 +27,26 @@ class WithDrawActivity : BaseActivity<ActivityWithDrawBinding>() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.with_draw_host_container) as NavHostFragment
         nav = navHostFragment.findNavController()
+
+        changeStartDestination()
+
         appBarConfiguration = AppBarConfiguration(
             topLevelDestinationIds = setOf(),
             fallbackOnNavigateUpListener = ::onSupportNavigateUp
         )
         binding.toolbar.setupWithNavController(nav, appBarConfiguration)
         navChangeListener()
+
+    }
+
+    private fun changeStartDestination() {
+        val navGraph = nav.navInflater.inflate(R.navigation.nav_withdraw)
+        if (intent.getStringExtra("destination") == "StcFragment")
+            navGraph.setStartDestination(R.id.stcWithDrawFragment)
+        else
+           //TODO add new destination of withdraw with bank account
+
+        nav.graph = navGraph
     }
 
     private fun navChangeListener() {

@@ -59,4 +59,5 @@
             android:name="errorString"
             app:argType="string" />
     </dialog>
+
 </navigation>
