@@ -14,8 +14,10 @@
         <entry key="download-3" value="download_3" />
         <entry key="frame-1" value="transaction_pending" />
         <entry key="group" value="ic_cash" />
-        <entry key="group-1" value="diamond_yellow" />
+        <entry key="group-1" value="redeem_to_cash" />
         <entry key="group-2" value="ic_electroinc" />
+        <entry key="group-3" value="redeem_to_cashback" />
+        <entry key="group-4" value="group_4" />
         <entry key="group_218823" value="ic_diamond_hint" />
         <entry key="group_21952" value="documents_will_reviewed" />
         <entry key="group_21972" value="reject_document_icon" />
@@ -41,6 +43,7 @@
         <entry key="icon_ionic_ios_camera-3" value="icon_ionic_ios_camera_3" />
         <entry key="icon_ionic_md_time" value="ic_time_yellow" />
         <entry key="icon_ionic_md_time-2" value="ic_time_icon" />
+        <entry key="mask_group" value="withdraw_rejection" />
         <entry key="mask_group-1" value="mask_group_1" />
         <entry key="mask_group-2" value="ic_stc_withdraw" />
         <entry key="send" value="ic_send_green" />

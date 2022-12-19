@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.content.Context
 import android.location.Location
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.App
 import base.shgardi.basestructure.app_base.AppBaseActivity
@@ -87,9 +88,9 @@ class UpdateDriverLocationSingle @Inject constructor(
         updateLocation()
     }
 
-    private fun updateLocation(count : Int = 1) {
+    private fun updateLocation(count: Int = 1) {
         val activity = activity ?: return
-        if(count > 5){
+        if (count > 5) {
             setCurrentLocationResource(Resource.Companion.error(null))
             return
         }
@@ -97,10 +98,10 @@ class UpdateDriverLocationSingle @Inject constructor(
             ?.addOnLoading {
                 setCurrentLocationResource(Resource.loading())
             }?.addOnSuccess {
-                if(it == null){
+                if (it == null) {
                     updateLocationJob?.cancel()
                     refreshLocationJop?.cancel()
-                    updateLocation(count+1)
+                    updateLocation(count + 1)
                 }
                 onLocationSuccess(it)
                 updateLocationJob?.cancel()
@@ -143,7 +144,8 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     private fun observerRunningShift() {
         runningShiftSingle.runningShiftLD.observeForever {
-            requestParam.isInGuaranteeShift = it != null
+            val hasRunningShift = if (it != null) true else null
+            requestParam.isInGuaranteeShift = hasRunningShift
             requestParam.zoneId = it?.zoneId
         }
     }
@@ -161,12 +163,17 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     private fun releaseForceAssign(timer: Int = 0) {
-        CoroutineScope(Dispatchers.IO).launch {
+        CoroutineScope(Dispatchers.Default).launch {
             delay(1000 * timer.toLong())
-            requestParam.hasAssigningOrder = null
-            invokeUpdateLocation()
+            releaseForceAssign()
         }
     }
+
+    fun releaseForceAssign() {
+        requestParam.hasAssigningOrder = null
+        invokeUpdateLocation()
+    }
+
 
     private fun invokeUpdateLocation(location: Location? = lastLocation) {
         lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
@@ -216,5 +223,9 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     fun refreshGetCurrentLocation() {
         updateLocation()
+    }
+
+    fun setIsDedicated(isDedicatedCourier: Boolean) {
+        requestParam.isDedicatedCourier = if (isDedicatedCourier) true else null
     }
 }

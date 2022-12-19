@@ -21,7 +21,6 @@ import com.mnasat.nashmi.courier.presentation.dialog.ClaimResponseDialog
 import com.mnasat.nashmi.courier.presentation.dialog.NewStcConfirmationDialog
 import com.mnasat.nashmi.courier.presentation.models.ClaimType
 import com.mnasat.nashmi.courier.presentation.models.CommisionModel
-import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import dagger.hilt.android.AndroidEntryPoint

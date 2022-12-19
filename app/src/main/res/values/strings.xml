@@ -154,6 +154,7 @@
     <string name="the_complaint_will_be_resolved_as_soon_as_possible">The complaint will be resolved as soon as possible</string>
     <string name="the_complaint_number">The complaint Number</string>
     <string name="submit">Submit</string>
+    <string name="submit_2">Submit</string>
     <string name="select_complain_reason">Please select a complain reason</string>
     <string name="minimum_destrcition">Minimum description is 15 characters</string>
     <string name="nearby">Nearby</string>
@@ -585,5 +586,41 @@ Ask the customer to confirm receiving the order</string>
     <string name="message_enable_notifications">Please enable the notifications Shgardi would like to send you notifications</string>
     <string name="btn_settings">Settings</string>
     <string name="btn_not_now">Not Now</string>
+    <string name="my_points">My points</string>
+    <string name="current_delivery_rate">Current delivery rate</string>
+    <string name="hund_preentage">100%</string>
+    <string name="badges">Badges</string>
+    <string name="history">History</string>
+    <string name="redeem">Redeem</string>
+    <string name="earned_points">Earned</string>
+    <string name="used_points">Used</string>
+    <string name="expired_points">Expired</string>
+    <string name="pts">PTS</string>
+    <string name="point_expired">Expired Points</string>
+    <string name="redeemed">Redeemed</string>
+    <string name="available_points">Available points</string>
+    <string name="available_exchange">Available to exchange</string>
+    <string name="earn_to_lock">Earn to Unlock</string>
+    <string name="redeem_now">Redeem Now</string>
+    <string name="redeemed_point_success">The amount is transferred successfully to your wallet</string>
+    <string name="redeemed_point_failure">Error transferring points\n please try again</string>
+    <string name="current_level">Current level</string>
+    <string name="cash_back">Cashback</string>
+    <string name="get_cashback">Get a cashback voucher from Shgardi </string>
+    <string name="enter_benfit">Enter beneficiary phone number</string>
+    <string name="redeem_point">Redeem Points</string>
+    <string name="cash">Cash</string>
+    <string name="redeem_with_cash">You can redeem available points with cash into your wallet .</string>
+    <string name="redeem_with_cash_back">You can redeem available points with a cashback voucher.</string>
+    <string name="points">Points</string>
+    <string name="emptyAvailablePointsTitle">You don\'t have Earned points</string>
+    <string name="emptyUsedPointsTitle">You dont have any points Used yet.</string>
+    <string name="emptyExpiredPointsTitle">You dont have any points expired yet.</string>
+    <string name="redeemed_point_success_cashback">The voucher is transferred successfully to the user account</string>
+    <string name="redeemed_point_failure_cashback">Failed to transfer the voucher to the user account , Please Try again</string>
+    <string name="error">Error</string>
+    <string name="successfully">Successfully</string>
+    <string name="was_ready_description">How long have you been waiting to order at the restaurant?</string>
+
 </resources>
 

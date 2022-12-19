@@ -18,8 +18,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 33
-        versionCode 66
-        versionName "174"
+        versionCode 178
+        versionName "4.42"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resConfigs 'en', 'ar'
@@ -88,7 +88,7 @@ android {
 }
 
 
-configurations{
+configurations {
     devDebugImplementation
     prodDebugImplementation
     stageDebugImplementation
@@ -101,18 +101,18 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    def base_version = '75.199'
+    def base_version = '75.208.dev'
     def base = "com.github.Shgardi.ShgardiBase"
     def base_debug = base + ":debug"
     def base_release = base + ":release"
     /*For Debug*/
-    devDebugImplementation      base_debug + ":$base_version"
-    devReleaseImplementation    base_debug + ":$base_version"
-    prodDebugImplementation     base_debug + ":$base_version"
-    stageDebugImplementation    base_debug + ":$base_version"
-    stageReleaseImplementation  base_debug + ":$base_version"
+    devDebugImplementation base_debug + ":$base_version"
+    devReleaseImplementation base_debug + ":$base_version"
+    prodDebugImplementation base_debug + ":$base_version"
+    stageDebugImplementation base_debug + ":$base_version"
+    stageReleaseImplementation base_debug + ":$base_version"
     /*For Deploy*/
-    prodReleaseImplementation   base_release + ":$base_version"
+    prodReleaseImplementation base_release + ":$base_version"
 //    devDebugImplementation project(path: ':BaseStructure')
 
     implementation 'androidx.appcompat:appcompat:1.5.1'
@@ -121,6 +121,8 @@ dependencies {
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'com.google.android.gms:play-services-maps:18.1.0'
     implementation 'com.android.support.constraint:constraint-layout:2.0.4'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.5.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1'
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test:runner:1.4.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
@@ -289,7 +291,8 @@ dependencies {
     implementation "io.grpc:grpc-okhttp:1.44.1"
 
     //intercom
-    implementation 'io.intercom.android:intercom-sdk-base:10.6.0'
+    def intercom_version = "14.0.0"
+    implementation "io.intercom.android:intercom-sdk-base:$intercom_version"
 
     //viewpager2
     implementation "com.google.android.material:material:1.8.0-alpha01"
@@ -312,6 +315,8 @@ dependencies {
 
     //indicator
     implementation("com.tbuonomo:dotsindicator:4.3")
+    implementation("io.coil-kt:coil:2.1.0")
+    implementation("io.coil-kt:coil-svg:2.2.2")
 
 
 }

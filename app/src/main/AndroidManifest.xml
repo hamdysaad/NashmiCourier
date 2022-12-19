@@ -171,7 +171,10 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
 
-        <activity android:name=".presentation.addbankaccount.CreateBankAccountActivity" />
+        <activity android:name=".presentation.addbankaccount.CreateBankAccountActivity"
+            android:windowSoftInputMode="adjustResize"
+            >
+        </activity>
         <activity android:name=".presentation.photoviewer.PhotoViewActivity" />
         <activity android:name=".presentation.suggestcomplain.SuggestAndComplainActivity" />
         <activity android:name=".presentation.locationpermission.LocationPermissionActivity" />
@@ -318,6 +321,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <activity
+            android:name=".presentation.finance.loyalty.LoyaltyActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"/>
+
     </application>
 
 </manifest>

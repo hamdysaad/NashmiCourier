@@ -26,6 +26,10 @@ class SendDriverLocationModel(
 
     @SerializedName("hasAssigningOrder")
     @Expose
-    var hasAssigningOrder: Boolean? = null
+    var hasAssigningOrder: Boolean? = null,
+
+    @SerializedName("isDedicatedCourier")
+    @Expose
+    var isDedicatedCourier: Boolean? = null
 
 )

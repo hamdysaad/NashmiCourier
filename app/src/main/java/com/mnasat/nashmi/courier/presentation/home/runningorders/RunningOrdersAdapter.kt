@@ -199,7 +199,7 @@ class RunningOrdersAdapter(
             OrderType.GROCERY -> mContext.getText(R.string.nearest_supermarket).toString()
             OrderType.SERVE -> mContext.getText(R.string.serve_you).toString()
             OrderType.PACKAGE -> mContext.getText(R.string.send_package).toString()
-            OrderType.NORMAL -> mContext.getText(R.string.anything).toString()
+            OrderType.NORMAL -> pickupName
             else -> null
         }
     }

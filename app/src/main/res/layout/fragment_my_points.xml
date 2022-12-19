@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="eventListener"
+            type="com.mnasat.nashmi.courier.presentation.finance.loyalty.listeners.MyPointsListeners" />
+
+        <variable
+            name="myPointsUiState"
+            type="com.mnasat.nashmi.courier.domain.finance.loyalty.entity.my_points.LoyaltyPointsModel" />
+    </data>
+
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/colorCardView">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <View
+                android:id="@+id/view8"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_260sdp"
+                android:layout_margin="@dimen/_14sdp"
+                android:background="@drawable/bg_rounded_light_yellow_5"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tv_level"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:text="@{myPointsUiState.categoryName}"
+                android:textAlignment="center"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="@+id/view8"
+                app:layout_constraintStart_toStartOf="@+id/view8"
+                app:layout_constraintTop_toTopOf="@id/view8" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ic_level"
+                android:layout_width="@dimen/_100sdp"
+                android:layout_height="@dimen/_100sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:src="@drawable/ic_gold_level"
+                app:layout_constraintEnd_toEndOf="@id/view8"
+                app:layout_constraintStart_toStartOf="@id/view8"
+                app:layout_constraintTop_toBottomOf="@id/tv_level"
+                app:loadCoilImage="@{myPointsUiState.updateImageUrl}"
+                tools:ignore="ImageContrastCheck" />
+
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tv_my_points"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:text="@{myPointsUiState.myPoints.concat(` `).concat(@string/points)}"
+                android:textAlignment="center"
+                android:textAppearance="@style/TextAppearance.AppCompat.Display1"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="@+id/view8"
+                app:layout_constraintStart_toStartOf="@id/view8"
+                app:layout_constraintTop_toBottomOf="@id/ic_level"
+                tools:text="8520 Points" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/delivery_rate_container"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:background="@drawable/cornered_white_bg"
+                app:layout_constraintEnd_toEndOf="@id/view8"
+                app:layout_constraintStart_toStartOf="@id/view8"
+                app:layout_constraintTop_toBottomOf="@id/tv_my_points">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ic_rate_level"
+                    android:layout_width="@dimen/_25sdp"
+                    android:layout_height="@dimen/_25sdp"
+                    android:src="@drawable/ic_gold_level"
+                    app:loadCoilImage="@{myPointsUiState.updateImageUrl}"
+                    tools:ignore="ImageContrastCheck" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tv_rate_level_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text="@{myPointsUiState.categoryName}"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    tools:text="Sliver" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tv_rate_level_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="(Level 2) "
+                    android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                    android:textColor="@color/manatee"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    tools:ignore="TextContrastCheck" />
+
+                <androidx.constraintlayout.helper.widget.Flow
+                    android:id="@+id/flow_rate_level"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/_10sdp"
+                    app:constraint_referenced_ids="ic_rate_level,tv_rate_level_name,tv_rate_level_count"
+                    app:flow_horizontalBias="0"
+                    app:flow_horizontalGap="@dimen/_4sdp"
+                    app:flow_horizontalStyle="packed"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tv_current_delivery_rate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/current_delivery_rate"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                    android:textColor="@color/black"
+                    app:layout_constraintEnd_toEndOf="@id/flow_rate_level"
+                    app:layout_constraintStart_toStartOf="@id/flow_rate_level"
+                    app:layout_constraintTop_toBottomOf="@id/flow_rate_level" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progress"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginBottom="@dimen/_20sdp"
+                    android:progress="@{myPointsUiState.deliveryRate}"
+                    app:indicatorColor="@color/light_yellow_only"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="@id/flow_rate_level"
+                    app:layout_constraintStart_toStartOf="@id/flow_rate_level"
+                    app:layout_constraintTop_toBottomOf="@id/tv_current_delivery_rate"
+                    app:trackColor="@color/cosmic_color"
+                    app:trackCornerRadius="@dimen/_4sdp"
+                    app:trackThickness="@dimen/_6sdp"
+                    tools:progress="30" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/start_preentage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{myPointsUiState.updateDeliveryRate(),default=`0%`}"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="@+id/progress"
+                    app:layout_constraintTop_toBottomOf="@id/progress"
+                    tools:text="30%" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/hund_preentage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/hund_preentage"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                    android:textColor="@color/black"
+                    app:layout_constraintEnd_toEndOf="@+id/progress"
+                    app:layout_constraintTop_toBottomOf="@id/progress" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tv_badges"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/cornered_white_bg"
+                android:drawableEnd="@drawable/arrow_left"
+                android:onClick="@{()-> eventListener.openBadges()}"
+                android:padding="@dimen/_10sdp"
+                android:text="@string/badges"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14ssp"
+                app:drawableTint="@color/black" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tv_history"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/cornered_white_bg"
+                android:drawableEnd="@drawable/arrow_left"
+                android:onClick="@{()-> eventListener.openPointsHistory()}"
+                android:padding="@dimen/_10sdp"
+                android:text="@string/history"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14ssp"
+                app:drawableTint="@color/black" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tv_redeem"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/cornered_white_bg"
+                android:drawableStart="@drawable/ic_redeem"
+                android:drawableEnd="@drawable/arrow_left"
+                android:drawablePadding="@dimen/_6sdp"
+                android:onClick="@{()-> eventListener.openRedeemPoints()}"
+                android:padding="@dimen/_10sdp"
+                android:text="@string/redeem"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14ssp"
+                app:drawableTint="@color/black" />
+
+            <androidx.constraintlayout.helper.widget.Flow
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
+                app:constraint_referenced_ids="tv_badges,tv_history,tv_redeem"
+                app:flow_horizontalGap="@dimen/_6sdp"
+                app:flow_horizontalStyle="packed"
+                app:flow_maxElementsWrap="2"
+                app:flow_verticalGap="@dimen/_6sdp"
+                app:flow_wrapMode="chain"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/view8"
+                app:layout_constraintStart_toStartOf="@id/view8"
+                app:layout_constraintTop_toBottomOf="@id/delivery_rate_container" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+
+</layout>

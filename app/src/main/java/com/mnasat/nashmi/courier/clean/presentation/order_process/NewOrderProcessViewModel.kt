@@ -17,7 +17,7 @@ import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
 import com.mnasat.nashmi.courier.clean.domain.entities.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
-import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
+import com.mnasat.nashmi.courier.domain.models.requests.CreateOrderCourierWaitingTimeRequestBody
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.ORDER_ID_TAG
@@ -26,7 +26,6 @@ import com.mnasat.nashmi.courier.socket.CourierSocket
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.conflate
 import timber.log.Timber
@@ -43,7 +42,7 @@ class NewOrderProcessViewModel @Inject constructor(
     private val socketErrorListenerUseCase: SocketErrorListenerUseCase,
     private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase,
     private val askUserToPayOrderUseCase: AskUserToPayOrderUseCase,
-    private val setOrderIsReadyUseCase: SetOrderIsReadyUseCase
+    private val createOrderCourierWaitingTimeUseCase: CreateOrderCourierWaitingTimeUseCase
 ) : ViewModel() {
 
 
@@ -481,10 +480,15 @@ class NewOrderProcessViewModel @Inject constructor(
         }
     }
 
-    fun setOrderIsReady(orderIsReady: Boolean?, orderId: String?) {
+    fun createOrderCourierWaitingTime(reasonId: String?, orderId: String?) {
         viewModelScope.launch {
-            setOrderIsReadyUseCase.invoke(SetOrderIsReady(orderIsReady, orderId)).collectLatest {
-                Timber.d("setOrderIsReadyUseCase: $it")
+            createOrderCourierWaitingTimeUseCase.invoke(
+                CreateOrderCourierWaitingTimeRequestBody(
+                    reasonId = reasonId,
+                    orderId = orderId
+                )
+            ).collectLatest {
+                Timber.d("createOrderCourierWaitingTimeUseCase: $it")
             }
         }
     }

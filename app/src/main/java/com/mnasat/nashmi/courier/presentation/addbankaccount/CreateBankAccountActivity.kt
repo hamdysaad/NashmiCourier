@@ -32,6 +32,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
 
     override fun onBankListInteraction(bankName: String?, bankId: String?) {
         etBankName.setText(bankName)
+        etBankName.error = null
         this.bankId = bankId.toString()
     }
 
@@ -62,6 +63,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
 
         etBanCurrency.setOnClickListener {
             currencyViewModel.getAvailableCurrencies()
+            showDialogLoading()
         }
 
     }
@@ -69,10 +71,15 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
     private fun getCurrencies() {
         currencyViewModel.currenciesLiveData.observe(this) {
             when (it.status) {
-                Status.SUCCESS ->
+                Status.SUCCESS ->{
+                    hideDialogLoading()
                     showCurrenciesDialog(it.data)
-                ERROR ->
+                }
+                ERROR ->{
+                    hideDialogLoading()
                     it.message?.let { it1 -> doToast(baseContext, it1, Toast.LENGTH_SHORT) }
+                }
+
                 LOADING -> TODO()
                 EMPTY -> TODO()
             }
@@ -97,6 +104,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
                         selectedItemInAdapter = currency.id
                         etBanCurrency.setText(currency.name)
                         selectedCurrencyItem = currency.id
+                        etBanCurrency.error = null
                     }
                 },
                 selectedItemInAdapter

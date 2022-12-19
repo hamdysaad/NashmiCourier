@@ -4,6 +4,7 @@
     <color name="colorPrimaryDark">#00574B</color>
     <color name="colorAccent">#faaf3b</color>
     <color name="white">#ffffff</color>
+    <color name="white_badges">@color/white</color>
     <color name="black">#000000</color>
     <color name="ruddy_pink">#80E88E8E</color>
     <color name="Shamrock">#BFF5CA5D</color>
@@ -40,6 +41,7 @@
     <color name="taupe">#333333</color>
     <color name="taupe_3">#FF393939</color>
     <color name="taupe_2">#3c3c3c</color>
+    <color name="taupe_4">#393939</color>
     <color name="orange_yellow2">#FFF5CB5E</color>
     <color name="timber_wolf">#FFD9D9D9</color>
     <color name="dimgray_1">#656565</color>
@@ -59,6 +61,9 @@
     <color name="colorCardView">#f7f7f7</color>
     <color name="grey_200">#EEEEEE</color>
     <color name="light_yellow">#f5cb5e</color>
+    <color name="light_yellow_op">#fffbeb</color>
+    <color name="usc_gold">#ffc900</color>
+    <color name="light_yellow_only">#f5cb5e</color>
     <color name="yellow_orange">#FFFAAF3B</color>
     <color name="slate_gray">#777c8e</color>
     <color name="boston_university">#B3C00000</color>
@@ -72,6 +77,8 @@
     <color name="cool_gray">#FF8890A9</color>
     <color name="battleship_grey">#838383</color>
     <color name="dimgray_opcity">#546c6c6c</color>
+    <color name="dimgray_2">#6c6c6c</color>
+    <color name="medium_sea_green">#31af67</color>
     <color name="darkjunglegreen_3">#1f1f1f</color>
     <color name="snow_1">#fcfcfc</color>
     <color name="snow_2">#fdfdfd</color>
@@ -108,6 +115,7 @@
     <color name="orange_dimmed">#A3FBB200</color>
     <color name="uclagold">#ffb300</color>
     <color name="dim_gray">#6E6E6E</color>
+    <color name="maya_blue">#6bb5ff</color>
     <color name="inactive_gray">#DAD8D8</color>
     <color name="order_anything_tips">#9b9b9b</color>
     <color name="color_card_food_item">#ffffff</color>
@@ -156,6 +164,14 @@
     <color name="gainsboro_2">#6FD9D9D9</color>
     <color name="dollar_bill">#89b35d</color>
     <color name="onyx_black">#171717</color>
+    <color name="cosmic_color">#fffff7e3</color>
+    <color name="loading_color">#EBEBEB</color>
+    <color name="expired">#ff5a5a</color>
+    <color name="platinum_5">#99EDEDED</color>
+    <color name="flavescent">#FDE5A9</color>
+    <color name="medium_aquamarine">#31AF67</color>
+    <color name="saffron">#feb32a</color>
+    <color name="pastal_orange">#fffbc343</color>
 
 </resources>
 
