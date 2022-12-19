@@ -334,12 +334,12 @@ open class OrderModel(
             context?.getText(R.string.you_not_pay_to_store).toString()
     }
 
-    fun showGoogleMapPickupToDropOff(activity: Activity) {
+    fun showGoogleMapPickupToDropOff(activity: Activity, currentLocation: Location?) {
 
         try {
             loadNavigationView(
-                "" + pickupLocation?.latitude,
-                "" + pickupLocation?.longitude,
+                "" + currentLocation?.latitude,
+                "" + currentLocation?.longitude,
                 "" + dropOffLocation?.latitude,
                 "" + dropOffLocation?.longitude, activity
             )
@@ -402,7 +402,7 @@ open class OrderModel(
 
     open fun clientShouldConfirmPickup() = !isDelivered && paymentType != PaymentType.Cash
 
-    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.orderCancellation
+    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.orderCancellation ?: false
 
     open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.complainFeature
 
@@ -503,7 +503,8 @@ open class OrderModel(
             finalTotal?.toFloat(),
             cashFromCustomer,
             cashToStore,
-            showPaymentStatues
+            showPaymentStatues,
+            orderStatus = orderStatus
         )
     }
 

@@ -7,10 +7,9 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProces
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.mnasat.nashmi.courier.presentation.utiles.restartApp
 import com.mnasat.nashmi.courier.visible
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class AssigningFragment : AcceptOrderFragment() {
@@ -68,7 +67,7 @@ class AssigningFragment : AcceptOrderFragment() {
             ) { acceptCount ->
                 if (acceptCount == 0) {
                     runningShiftSingle.refreshActiveShifts()
-                    requireActivity().finish()
+                    restartApp(requireActivity())
                     return@observe
                 }
 

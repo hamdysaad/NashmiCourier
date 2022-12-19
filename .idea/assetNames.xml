@@ -43,6 +43,7 @@
         <entry key="icon_ionic_ios_camera-3" value="icon_ionic_ios_camera_3" />
         <entry key="icon_ionic_md_time" value="ic_time_yellow" />
         <entry key="icon_ionic_md_time-2" value="ic_time_icon" />
+        <entry key="mask_group" value="withdraw_rejection" />
         <entry key="mask_group-1" value="mask_group_1" />
         <entry key="mask_group-2" value="ic_stc_withdraw" />
         <entry key="send" value="ic_send_green" />

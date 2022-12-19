@@ -23,14 +23,23 @@ object SoundUtils {
         val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
     }
+
     fun playNewOrder() {
         val notificationSound = Uri.parse(uriString + R.raw.order)
 
         val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
     }
+
     fun playReceiveChatMessageSound() {
         val notificationSound = Uri.parse(uriString + R.raw.client_courier_chat)
+
+        val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
+        ringTone.play()
+    }
+
+    fun playOrderIsCancelledSound() {
+        val notificationSound = Uri.parse(uriString + R.raw.close_order_sound)
 
         val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
