@@ -14,6 +14,9 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
     private var cashToStore: String? =
         if (order?.cashToStore?.toInt() != -1 && order?.cashToStore != 0.0) order?.cashToStore.toString() else null
 
+    private var price: String? =
+        if (order?.price?.toInt() != -1 && order?.price != 0.0) order?.price.toString() else null
+
     private var cashFromCustomer: String? = null
 
     private var walletAction: Float? = order?.walletAction
@@ -54,8 +57,14 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
     fun getCashToStore(context: Context) =
         if (order?.orderType == OrderType.FOOD.type && order?.cashToStore == 0.0) {
             context.getString(R.string.nothing)
-        } else {
+        } else if (order?.orderType == OrderType.FOOD.type) { // if order is food read from cashToStore value
             cashToStore?.plus(" ${context.getString(R.string.sar)}") ?: cashToStoreRes?.let {
+                context.getString(
+                    it
+                )
+            }
+        } else { //if order not food read from price value
+            price?.plus(" ${context.getString(R.string.sar)}") ?: cashToStoreRes?.let {
                 context.getString(
                     it
                 )
