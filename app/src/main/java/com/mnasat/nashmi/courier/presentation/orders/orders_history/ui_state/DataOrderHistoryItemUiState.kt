@@ -95,6 +95,8 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
         ORDER_CANCELLED_BY_SUPPORT ->
             context.getString(R.string.order_cancelled_by_support)
         ORDER_CANCELLED_BY_PARTNER -> context.getString(R.string.order_cancelled_by_partner)
+        CancelledByShgardi ->
+             context.resources.getString(R.string.cancelled_by_shgardi)
         else ->
             context.getString(R.string.order_cancelled)
     }

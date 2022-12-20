@@ -640,6 +640,8 @@
     <string name="btn_not_now">ليس الان</string>
     <string name="was_ready_description">ما المدة التي قضيتها بانتظار الطلب بالمطعم؟</string>
     <string name="submit_2">تأكيد</string>
+    <string name="cancelled_by_shgardi">تم الالغاء بواسطة المندوب</string>
+
 
 
 </resources>
