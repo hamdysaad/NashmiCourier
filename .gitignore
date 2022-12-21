@@ -7,8 +7,5 @@
 /app/stage/
 /local.properties
 /app/build/
-
-BaseStructure
-
 build/
 /settings.gradle
