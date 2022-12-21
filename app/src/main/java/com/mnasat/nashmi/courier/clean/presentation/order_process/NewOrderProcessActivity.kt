@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -13,6 +15,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
+import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
 import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
@@ -313,15 +316,28 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     fun showPickupToDropOff() {
         ClickUtills.canClick {
-            getLocationBuilder()
-                ?.addOnError {
-                    finish()
+            showDialogLoading()
+            getCurrentLocation {
+                if(it.status == Status.LOADING ){
+                    showDialogLoading()
+                    return@getCurrentLocation
                 }
-                ?.addOnSuccess {
-                    checkInternetConnection {
-                        orderModel?.showGoogleMapPickupToDropOff(this, it)
-                    }
-                }?.getCurrentLocation()
+
+                hideDialogLoading()
+                if(it.status == Status.ERROR ) {
+                    showErrorMsgDialog(R.string.cant_get_location)
+                    return@getCurrentLocation
+                }
+
+                val location = it.data
+                if(it.status != Status.LOADING && location == null){
+                    showErrorMsgDialog(R.string.cant_get_location)
+                    return@getCurrentLocation
+                }
+                orderModel?.showGoogleMapPickupToDropOff(this, location)
+            }
+
+            Handler(Looper.getMainLooper()).postDelayed({hideDialogLoading()} , 30*1000)
         }
 
     }
