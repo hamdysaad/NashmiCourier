@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.DATE_WITH_DASHES_AND_TIME_12_FORMAT
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.simpleDateFormat
+import com.mnasat.nashmi.courier.to2DigitString
 
 class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
     OrderHistoryItemUiState {
@@ -59,7 +60,7 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
 
     fun getPickUpDetails(): String = item?.pickupDetails ?: ""
     fun getDropOffDetails(): String = item?.dropOffAddress ?: ""
-    fun getFinalTotal(): String = item?.finalTotal.toString()
+    fun getFinalTotal(): String = item?.finalTotal?.to2DigitString()  ?: "0"
     fun getCourierRate(): String = item?.buyerRateCourierValue?.toString() ?: ""
     fun isCourierRated(): Boolean = item?.buyerRateCourierValue != null
 
