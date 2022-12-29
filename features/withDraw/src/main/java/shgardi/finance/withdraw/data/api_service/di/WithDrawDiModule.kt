@@ -22,6 +22,7 @@ object WithDrawDiModule {
     ): WithDrawRepository {
         return  WithDrawRepositoryImpl(ds)
     }
+
     @Provides
     @Singleton
     fun provideMoneyTransferServices(): WithDrawServices {
