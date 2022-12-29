@@ -20,7 +20,9 @@
             android:id="@+id/fragmentMapHomeFragment"
             android:name="base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            tools:ignore="FragmentTagUsage"
+            tools:layout="@layout/fragment_hms_map" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/accept_tool_bare"
@@ -81,7 +83,8 @@
                     android:layout_height="match_parent"
                     android:padding="8dp"
                     android:scaleType="fitXY"
-                    android:src="@drawable/order_type_pharmacy" />
+                    android:src="@drawable/order_type_pharmacy"
+                    tools:ignore="ImageContrastCheck" />
 
             </androidx.cardview.widget.CardView>
 

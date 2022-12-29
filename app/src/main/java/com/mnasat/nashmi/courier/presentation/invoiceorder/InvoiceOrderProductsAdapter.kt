@@ -101,8 +101,7 @@ class InvoiceOrderProductsAdapter(
                 item.itemDetailsModel?.getName() else item.name
 
         holder.tvQuantity.text = items[position].quantity.toString()
-        val imageUrl = if (item.imageUrl?.contains("OrderItemsImages") == true)
-            imageOrderingURL + item.imageUrl
+        val imageUrl = if (item.imageUrl?.contains("OrderItemsImages") == true) imageOrderingURL + item.imageUrl
 //        else if (items[position].imageUrl?.contains("ProductImages") == true)
 //            imageCatalogUrl + items[position].imageUrl
         else
