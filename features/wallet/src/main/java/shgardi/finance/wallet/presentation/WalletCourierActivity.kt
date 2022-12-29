@@ -8,8 +8,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.lifecycleScope
+import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.presentation.utils.setupStatusBar
+import com.shgardi.chargewallet.presentation.ChargeWalletActivity
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import shgardi.finance.wallet.R
@@ -149,6 +151,6 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
 
 
     override fun chargeWalletWithOnLinePayment() {
-//        ChargeWalletActivity.startActivityForResult(this, chargeWalletResult)
+        ChargeWalletActivity.startActivityForResult(this, UserType.DRIVER.typeId,chargeWalletResult)
     }
 }

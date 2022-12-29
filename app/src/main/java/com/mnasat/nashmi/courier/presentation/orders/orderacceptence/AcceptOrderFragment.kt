@@ -44,6 +44,7 @@ import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.shgardi.chargewallet.presentation.ChargeWalletActivity
 import com.shgardi.network.NetworkResource
@@ -271,7 +272,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
                 Status.ERROR -> {
                     hideDialogLoading()
                     DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
-                        ChargeWalletActivity.startActivityForResult(context, chargeWalletResult)
+                        ChargeWalletActivity.startActivityForResult(context, UserType.DRIVER.typeId,chargeWalletResult)
                         // CourierChargeWalletActivity.startChargeWallet(context)
                     }
                 }

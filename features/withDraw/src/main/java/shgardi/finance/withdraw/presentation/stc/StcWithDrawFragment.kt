@@ -15,7 +15,6 @@ import shgardi.finance.withDraw.databinding.FragmentStcWithdrawBinding
 import shgardi.finance.withdraw.presentation.stc.ui_state.WithDrawStcUiState
 import shgardi.finance.withdraw.presentation.stc.view_model.StcViewModel
 
-@AndroidEntryPoint
 class StcWithDrawFragment : NavigationBaseFragment<FragmentStcWithdrawBinding>(),
     StcWithDrawListener {
 
