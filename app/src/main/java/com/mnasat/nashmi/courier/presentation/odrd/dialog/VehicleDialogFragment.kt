@@ -49,13 +49,13 @@ private constructor(
         editText.setText(vehicleId)
         return AlertDialog.Builder(activity)
             .setView(view)
-            .setPositiveButton(R.string.save_label) { dialog: DialogInterface?, id: Int ->
+            .setPositiveButton(R.string.save) { dialog: DialogInterface?, id: Int ->
                 val newVehicleId = editText.text.toString()
                 if (!TextUtils.isEmpty(newVehicleId)) {
                     listener.onResult(newVehicleId)
                 }
             }
-            .setNegativeButton(R.string.cancel_label) { dialog: DialogInterface?, id: Int -> }
+            .setNegativeButton(R.string.cancel) { dialog: DialogInterface?, id: Int -> }
             .create()
     }
 

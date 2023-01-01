@@ -123,13 +123,7 @@ class OdrdMainActivity : AppCompatActivity(), Presenter {
                 @SuppressLint("ShowToast")
                 override fun onFailure(e: Throwable) {
                     if (e is ConnectException) {
-                        Snackbar.make(
-                            tripCard,
-                            R.string.msg_provider_connection_error,
-                            BaseTransientBottomBar.LENGTH_INDEFINITE
-                        )
-                            .setAction(R.string.button_retry) { initVehicleAndPollTrip() }
-                            .show()
+
                     }
                 }
             },

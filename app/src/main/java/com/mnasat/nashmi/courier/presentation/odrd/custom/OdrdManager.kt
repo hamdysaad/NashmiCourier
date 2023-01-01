@@ -39,12 +39,7 @@ class OdrdManager : Presenter {
 
                 @SuppressLint("ShowToast")
                 override fun onFailure(e: Throwable) {
-                    if (e is ConnectException) {
-                        doToast(
-                            mContext,
-                            mContext.getString(R.string.msg_provider_connection_error)
-                        )
-                    }
+
                 }
             },
             executor

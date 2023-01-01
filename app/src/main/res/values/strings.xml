@@ -608,9 +608,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="get_cashback">Get a cashback voucher from Shgardi </string>
     <string name="enter_benfit">Enter beneficiary phone number</string>
     <string name="redeem_point">Redeem Points</string>
-    <string name="cash">Cash</string>
-    <string name="redeem_with_cash">You can redeem available points with cash into your wallet .</string>
-    <string name="redeem_with_cash_back">You can redeem available points with a cashback voucher.</string>
+    <string name="cash" translatable="false">Cash</string>
+    <string name="redeem_with_cash" translatable="false">You can redeem available points with cash into your wallet .</string>
+    <string name="redeem_with_cash_back" translatable="false">You can redeem available points with a cashback voucher.</string>
     <string name="points">Points</string>
     <string name="emptyAvailablePointsTitle">You don\'t have Earned points</string>
     <string name="emptyUsedPointsTitle">You dont have any points Used yet.</string>
@@ -621,6 +621,25 @@ Ask the customer to confirm receiving the order</string>
     <string name="successfully">Successfully</string>
     <string name="was_ready_description">How long have you been waiting to order at the restaurant?</string>
     <string name="cancelled_by_shgardi">Cancelled by Shgardi</string>
+
+
+
+
+    <!--    odrd-->
+    <string name="msg_require_permissions">App will not function unless the following permissions are granted: %1$s</string>
+    <string name="msg_provider_connection_error">Can\'t connect to Provider backend</string>
+    <!-- Button label to retry to connect to the provider backend [CHAR_LIMIT=50] -->
+    <string name="button_retry">Retry</string>
+
+    <!-- Label for vehicle add on top bar [CHAR_LIMIT=50] -->
+    <string name="vehicle_id_label">Vehicle ID:</string>
+    <!--Label for Trip Match [CHAR_LIMIT=50] -->
+    <string name="trip_id_label" translatable="false">Trip Id: %1$s</string>
+    <!--Label for Next Trip Match [CHAR_LIMIT=50] -->
+    <string name="next_trip_id_label" translatable="false">Next Trip Id: %1$s</string>
+    <!-- Unset vehicle status label [CHAR_LIMIT=50] -->
+    <string name="unset_vehicle_id">unset vehicle</string>
+    <string name="vehicle_state">Vehicle State</string>
 
     <!-- Button label to start a trip [CHAR_LIMIT=50] -->
     <string name="button_start_trip">Start navigation</string>
