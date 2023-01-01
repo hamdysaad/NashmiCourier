@@ -104,7 +104,7 @@ class ConfirmTransactionFragment :
     }
 
     private fun navigateToWallet() {
-        (activity as WalletActivity).navController.popBackStack(R.id.courierWalletFragment, false)
+        (activity as? WalletActivity)?.navController?.popBackStack(R.id.courierWalletFragment, false)
     }
 
     @SuppressLint("NewApi")
@@ -177,13 +177,14 @@ class ConfirmTransactionFragment :
             return false
         }
 
-        if (binding.etAmount.text.toString()
-                .toFloat() !in claimResponse?.getMinTransaction()!!..claimResponse?.getMaxTransaction()!!
-        ) {
+        val minTransaction = claimResponse?.getMinTransaction()?.toFloat()?: 0f
+        val maxTransaction = claimResponse?.getMaxTransaction()?.toFloat() ?: 100f
+
+        if (binding.etAmount.text.toString().toFloat() !in minTransaction..maxTransaction) {
             binding.etAmount.error = String.format(
                 getString(R.string.max_transaction_value),
-                claimResponse?.getMinTransaction(),
-                claimResponse?.getMaxTransaction(),
+                minTransaction,
+                maxTransaction,
             )
             return false
         }

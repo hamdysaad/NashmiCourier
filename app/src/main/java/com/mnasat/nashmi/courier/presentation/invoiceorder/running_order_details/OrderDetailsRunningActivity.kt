@@ -145,7 +145,8 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
                             FinalOrderDetailsAdapter(finalList, this@OrderDetailsRunningActivity)
                     }
                 }
-            } else {
+            }
+            else {
                 rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
                 invoiceOrderProductsAdapter =
                     InvoiceOrderProductsAdapter(items, this, order?.orderType ?: 0)

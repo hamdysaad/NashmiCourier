@@ -13,7 +13,9 @@ import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_NUMBER
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_TYPE
 import com.mnasat.nashmi.courier.presentation.utiles.PHONE_NUMBER
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class ComplaintActivity : BaseActivity<ActivityContainerBinding>() {
     override val layoutRes: Int
         get() = R.layout.activity_container
