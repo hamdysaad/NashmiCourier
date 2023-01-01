@@ -19,6 +19,7 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.getNotificationType
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import base.shgardi.basestructure.intercom.handlePush
+import base.shgardi.basestructure.presentation.chat.ChatActivity
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
@@ -173,6 +174,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
+            val currentActivity = NashmiApplication.getAppInstance()?.mCurrentActivity
             try {
                 NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
                 SoundUtils.playReceiveChatMessageSound()
@@ -184,7 +186,7 @@ class MyCustomNotificationHandler @Inject constructor(
                     context,
                     orderId
                 )
-                if (!getTopActivity(context).equals("base.shgardi.basestructure.presentation.chat.ChatActivity")) {
+                if (currentActivity !is CourierChatActivity || currentActivity.getOrderId() != remoteMessage.data["orderId"]) {
                     sendNotification(context, remoteMessage)
                     context.sendBroadcast(
                         Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
