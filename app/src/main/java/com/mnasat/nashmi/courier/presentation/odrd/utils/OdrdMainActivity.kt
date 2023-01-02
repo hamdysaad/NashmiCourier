@@ -147,7 +147,6 @@ class OdrdMainActivity : AppCompatActivity(), Presenter {
                 object : VehicleDialogFragment.OnDialogResultListener {
                     override fun onResult(vehicleId: String) {
                         textVehicleId.text = vehicleId
-                        vehicleIdStore.save(vehicleId)
                         vehicleController.initVehicleAndReporter(applicationContext as Application)
                     }
                 }

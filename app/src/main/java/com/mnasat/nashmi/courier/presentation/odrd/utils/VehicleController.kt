@@ -194,7 +194,7 @@ class VehicleController(
       registerVehicleFuture,
       object : FutureCallback<VehicleResponse> {
         override fun onSuccess(vehicleResponse: VehicleResponse?) {
-          vehicleResponse?.name?.also { vehicleIdStore.save(extractVehicleId(it)) }
+          vehicleResponse?.name
         }
 
         override fun onFailure(t: Throwable) {}
