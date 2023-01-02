@@ -43,6 +43,7 @@ class LocalProviderService(
     private val roadSnappedLocationProvider: RoadSnappedLocationProvider
 ) {
     fun fetchAuthToken(vehicleId: String): ListenableFuture<TokenResponse> {
+        OdrdLog.i("fetchingAuthToken ",vehicleId)
         return restProvider.getAuthToken(vehicleId)
     }
 
@@ -201,21 +202,25 @@ class LocalProviderService(
                 object : RoadSnappedLocationProvider.LocationListener {
                     override fun onLocationChanged(location: Location) {
                         locationFuture.set(location)
+                        OdrdLog.d("onLocationChanged=", location)
+
                     }
 
                     override fun onRawLocationUpdate(location: Location) {
-                        // Ignore
+                        OdrdLog.d("onRawLocationUpdate=", location)
                     }
                 }
             Futures.addCallback(
                 locationFuture,
                 object : FutureCallback<Location> {
                     override fun onSuccess(result: Location?) {
+                        OdrdLog.d("location success=", result)
                         roadSnappedLocationProvider.removeLocationListener(locationListener)
                     }
 
                     override fun onFailure(t: Throwable) {
                         locationFuture.setException(t)
+                        OdrdLog.e("location failed=", t)
                         roadSnappedLocationProvider.removeLocationListener(locationListener)
                     }
                 },

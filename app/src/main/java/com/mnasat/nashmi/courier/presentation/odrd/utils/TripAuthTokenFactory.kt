@@ -24,47 +24,47 @@ import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executor
 
 internal class TripAuthTokenFactory(
-  application: Application,
-  executor: Executor,
-  roadSnappedLocationProvider: RoadSnappedLocationProvider
+    application: Application,
+    executor: Executor,
+    roadSnappedLocationProvider: RoadSnappedLocationProvider
 ) : AuthTokenContext.AuthTokenFactory {
-  private var token: String? = null
-  private var expiryTimeMs: Long = 0
-  private var vehicleId: String? = null
-  private val providerService: LocalProviderService = LocalProviderService(
-    LocalProviderService.createRestProvider(
-      ProviderUtils.getProviderBaseUrl(application)
-    ),
-    executor,
-    roadSnappedLocationProvider
-  )
+    private var token: String? = null
+    private var expiryTimeMs: Long = 0
+    private var vehicleId: String? = null
+    private val providerService: LocalProviderService = LocalProviderService(
+        LocalProviderService.createRestProvider(
+            ProviderUtils.getProviderBaseUrl(application)
+        ),
+        executor,
+        roadSnappedLocationProvider
+    )
 
-  override fun getToken(context: AuthTokenContext): String {
-    val vehicleId = context.vehicleId!!
-    if (System.currentTimeMillis() > expiryTimeMs || vehicleId != this.vehicleId) {
-      fetchNewToken(vehicleId)
+    override fun getToken(context: AuthTokenContext): String {
+        val vehicleId = context.vehicleId!!
+        if (System.currentTimeMillis() > expiryTimeMs || vehicleId != this.vehicleId) {
+            fetchNewToken(vehicleId)
+        }
+        return token!!
     }
-    return token!!
-  }
 
-  private fun fetchNewToken(vehicleId: String) {
-    try {
-      val tokenResponse = providerService.fetchAuthToken(vehicleId).get()
-      OdrdLog.d("fetchAuthToken success ", tokenResponse.expirationTimestamp)
+    private fun fetchNewToken(vehicleId: String) {
+        try {
+            val tokenResponse = providerService.fetchAuthToken(vehicleId).get()
+            OdrdLog.d("fetchAuthToken success ", tokenResponse.expirationTimestamp)
 
-      token = tokenResponse.token!!
+            token = tokenResponse.token!!
 
-      // The expiry time could be an hour from now, but just to try and avoid
-      // passing expired tokens, we subtract 10 minutes from that time.
-      val tenMinutesInMillis = (10 * 60 * 1000).toLong()
-      expiryTimeMs = tokenResponse.expirationTimestamp.millis - tenMinutesInMillis
-      this.vehicleId = vehicleId
-    } catch (e: InterruptedException) {
-      OdrdLog.e("fetchAuthToken fail ", e)
-      throw RuntimeException("Could not get auth token", e)
-    } catch (e: ExecutionException) {
-      OdrdLog.e("fetchAuthToken fail ", e)
-      throw RuntimeException("Could not get auth token", e)
+            // The expiry time could be an hour from now, but just to try and avoid
+            // passing expired tokens, we subtract 10 minutes from that time.
+            val tenMinutesInMillis = (10 * 60 * 1000).toLong()
+            expiryTimeMs = tokenResponse.expirationTimestamp.millis - tenMinutesInMillis
+            this.vehicleId = vehicleId
+        } catch (e: InterruptedException) {
+            OdrdLog.e("fetchAuthToken fail ", e)
+            throw RuntimeException("Could not get auth token", e)
+        } catch (e: ExecutionException) {
+            OdrdLog.e("fetchAuthToken fail ", e)
+            throw RuntimeException("Could not get auth token", e)
+        }
     }
-  }
 }

@@ -47,7 +47,7 @@ class VehicleStateService(
     }
 
     override fun runOneIteration() {
-        OdrdLog.i("fetchVehicle $vehicleId")
+        OdrdLog.i("fetchingVehicle $vehicleId")
 
         val responseFuture = localProviderService.fetchVehicle(vehicleId)
         Futures.addCallback(
@@ -80,6 +80,6 @@ class VehicleStateService(
 
     companion object {
         /** Delay of next process iteration happens after the current one is done. */
-        private const val DELAY_IN_SECONDS: Long = 10 // 10 seconds
+        private const val DELAY_IN_SECONDS: Long = 100 // 10 seconds
     }
 }
