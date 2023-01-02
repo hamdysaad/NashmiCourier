@@ -50,14 +50,16 @@ internal class TripAuthTokenFactory(
     private fun fetchNewToken(vehicleId: String) {
         try {
             val tokenResponse = providerService.fetchAuthToken(vehicleId).get()
-            OdrdLog.d("fetchAuthToken success ", tokenResponse.expirationTimestamp)
+            OdrdLog.d("fetchAuthToken success ", tokenResponse)
 
             token = tokenResponse.token!!
 
             // The expiry time could be an hour from now, but just to try and avoid
             // passing expired tokens, we subtract 10 minutes from that time.
             val tenMinutesInMillis = (10 * 60 * 1000).toLong()
-            expiryTimeMs = tokenResponse.expirationTimestamp.millis - tenMinutesInMillis
+            expiryTimeMs = tokenResponse.expirationTimestamp.millis //- tenMinutesInMillis
+            OdrdLog.d("tokenResponse.expirationTimestamp.millis= ${tokenResponse.expirationTimestamp.millis} ")
+
             this.vehicleId = vehicleId
         } catch (e: InterruptedException) {
             OdrdLog.e("fetchAuthToken fail ", e)

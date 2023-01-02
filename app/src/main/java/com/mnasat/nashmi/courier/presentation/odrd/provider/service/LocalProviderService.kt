@@ -43,7 +43,7 @@ class LocalProviderService(
     private val roadSnappedLocationProvider: RoadSnappedLocationProvider
 ) {
     fun fetchAuthToken(vehicleId: String): ListenableFuture<TokenResponse> {
-        OdrdLog.i("fetchingAuthToken ",vehicleId)
+        OdrdLog.i("FetchingAuthToken with id=",vehicleId)
         return restProvider.getAuthToken(vehicleId)
     }
 
@@ -100,7 +100,7 @@ class LocalProviderService(
             future,
             object : FutureCallback<TripData> {
                 override fun onSuccess(tripData: TripData?) {
-                    OdrdLog.e(
+                    OdrdLog.d(
                         String.format(
                             "Successfully updated trip %s with %s.",
                             tripId,
@@ -130,23 +130,27 @@ class LocalProviderService(
 
     private fun fetchOrCreateVehicle(vehicleId: String): ListenableFuture<VehicleResponse> {
         val resultFuture = SettableFuture.create<VehicleResponse>()
+        OdrdLog.i("Fetching vehicle ",vehicleId)
         val responseFuture = restProvider.getVehicle(vehicleId)
         Futures.addCallback(
             responseFuture,
             object : FutureCallback<VehicleResponse> {
                 override fun onSuccess(vehicleResponse: VehicleResponse?) {
+                    OdrdLog.d("vehicle fetched successfully  ",vehicleResponse)
                     resultFuture.set(vehicleResponse)
                 }
 
                 override fun onFailure(t: Throwable) {
+                    OdrdLog.e("vehicle fetching failed  ",t)
                     val body=CreateVehicleBody(
                         vehicleId = vehicleId,
                         backToBackEnabled = true
                     )
+
+                    OdrdLog.i("CreatingVehicle ",body.vehicleId)
                     resultFuture.setFuture(
                         restProvider.createVehicle(body)
                     )
-                    OdrdLog.i("createVehicle ",body)
                 }
             },
             executor

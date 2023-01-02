@@ -14,11 +14,11 @@ object OdrdLog {
 
     @SuppressLint("LogNotTimber")
     fun d(title: String, any: Any? = null) {
-        Log.d(tag, title + Gson().toJson(any ?: ""))
+        Log.d(tag, title + Gson().toJson(any ?: "") )
     }
 
     @SuppressLint("LogNotTimber")
     fun i(title: String, any: Any? = null) {
-        Log.i(tag, title + Gson().toJson(any ?: ""))
+        Log.i(tag, "******** " +title + Gson().toJson(any ?: ""))
     }
 }

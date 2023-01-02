@@ -77,6 +77,8 @@ class VehicleController(
 
     override fun onVehicleStateUpdate(vehicleResponse: VehicleResponse) {
         // No trip loaded but there's a paired trip.
+        OdrdLog.d("onVehicleStateUpdate ", vehicleResponse)
+
         if (tripState == null && vehicleResponse.currentTripsIds.isNotEmpty()) {
             val tripId = vehicleResponse.currentTripsIds[0]
             fetchTrip(tripId)
@@ -135,12 +137,13 @@ class VehicleController(
             future,
             object : FutureCallback<Boolean?> {
                 override fun onSuccess(result: Boolean?) {
+                    OdrdLog.d("Vehicle creation cycle success ✌ ")
                     setVehicleOnline()
                     startVehiclePeriodicUpdate()
                 }
 
                 override fun onFailure(t: Throwable) {
-                    OdrdLog.e("initVehicleAndReporter failed ", t)
+                    OdrdLog.e("Vehicle creation cycle failed ")
                 }
             },
             executor
@@ -149,6 +152,7 @@ class VehicleController(
     }
 
     private fun fetchTrip(tripId: String) {
+        OdrdLog.i("fetching trip #", tripId)
         val tripConfigFuture = providerService.fetchTrip(tripId, vehicleIdStore.readOrDefault())
         Futures.addCallback(
             tripConfigFuture,
@@ -200,11 +204,11 @@ class VehicleController(
             object : FutureCallback<VehicleResponse> {
                 override fun onSuccess(vehicleResponse: VehicleResponse?) {
                     vehicleResponse?.name
-                    OdrdLog.d("registerVehicle success ", vehicleResponse)
+                    OdrdLog.d("Vehicle created successfully ", vehicleResponse)
                 }
 
                 override fun onFailure(t: Throwable) {
-                    OdrdLog.e("registerVehicle failed ", t)
+                    OdrdLog.e("Vehicle creation filed ", t)
 
                 }
             },
@@ -222,7 +226,6 @@ class VehicleController(
         // enableLocationTracking() must be called before setting state to Online.
         vehicleReporter.enableLocationTracking()
         vehicleReporter.setVehicleState(VehicleState.ONLINE)
-        OdrdLog.i("setVehicleOnline success ")
     }
 
     /** Updates [TripStatus] to the controller. */
