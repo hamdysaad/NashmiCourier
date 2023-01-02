@@ -5,6 +5,8 @@ plugins {
     id(Config.Plugins.kotlinKapt)
     id(Config.Plugins.hilt)
     id(Config.Plugins.kotlin_parcelize)
+    id(Config.Plugins.navigationSafeArgs)
+
 }
 
 
@@ -44,10 +46,11 @@ dependencies {
     //===================== Base module=====================
     implementation(project("path" to Config.LocalModules.baseCore))
     implementation(project("path" to Config.LocalModules.baseNetwork))
+    implementation(project("path" to Config.LocalModules.baseAuth))
     implementation(project("path" to Config.LocalModules.FinanceModule.walletLibrary))
     implementation(project("path" to Config.LocalModules.FinanceModule.wallet_transactions))
     implementation(project("path" to Config.LocalModules.FinanceModule.chargeWallet))
-    implementation(project("path" to Config.LocalModules.FinanceModule.withDraw))
+//    implementation(project("path" to Config.LocalModules.FinanceModule.withDraw))
 
     //=================Android component=====================
     implementation(Libraries.CoreLibraries.appcompat)

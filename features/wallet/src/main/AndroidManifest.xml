@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application android:supportsRtl="true">
         <activity android:name=".presentation.WalletCourierActivity" />
+        <activity android:name=".presentation.withdraw.WithDrawActivity" />
     </application>
 
 </manifest>

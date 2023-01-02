@@ -8,7 +8,7 @@
 
     <fragment
         android:id="@+id/stcWithDrawFragment"
-        android:name="shgardi.finance.withdraw.presentation.stc.StcWithDrawFragment"
+        android:name="shgardi.finance.wallet.presentation.withdraw.stc.StcWithDrawFragment"
         android:label="@string/STC_pay"
         tools:layout="@layout/fragment_stc_withdraw">
         <action
@@ -20,7 +20,7 @@
     </fragment>
     <dialog
         android:id="@+id/stcConfirmationDialog"
-        android:name="shgardi.finance.withdraw.presentation.stc.StcConfirmationDialog"
+        android:name="shgardi.finance.wallet.presentation.withdraw.stc.StcConfirmationDialog"
         tools:layout="@layout/stc_confirmation_dialog">
         <argument
             android:name="walletValue"
@@ -43,7 +43,7 @@
     </dialog>
     <dialog
         android:id="@+id/claimSuccessDialog"
-        android:name="shgardi.finance.withdraw.presentation.stc.ClaimSuccessDialog"
+        android:name="shgardi.finance.wallet.presentation.withdraw.stc.ClaimSuccessDialog"
         tools:layout="@layout/claim_success_dialog" >
         <argument
             android:name="type"

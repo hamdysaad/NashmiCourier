@@ -1,4 +1,4 @@
-package shgardi.finance.withdraw.presentation.stc
+package shgardi.finance.wallet.presentation.withdraw.stc
 
 import android.os.Bundle
 import android.view.Gravity
@@ -8,10 +8,11 @@ import androidx.fragment.app.setFragmentResult
 import androidx.navigation.fragment.navArgs
 import com.shgardi.basecore.presentation.bases.BaseDialogNew
 import com.shgardi.network.Status
-import shgardi.finance.withDraw.R
-import shgardi.finance.withDraw.databinding.ClaimSuccessDialogBinding
+import shgardi.finance.wallet.R
+import shgardi.finance.wallet.databinding.ClaimSuccessDialogBinding
 
 class ClaimSuccessDialog : BaseDialogNew<ClaimSuccessDialogBinding>() {
+
     private val args: ClaimSuccessDialogArgs by navArgs()
 
     override fun setUpViews() {

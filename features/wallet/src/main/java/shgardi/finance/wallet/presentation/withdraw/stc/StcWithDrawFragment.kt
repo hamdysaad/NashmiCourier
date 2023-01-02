@@ -1,4 +1,4 @@
-package shgardi.finance.withdraw.presentation.stc
+package shgardi.finance.wallet.presentation.withdraw.stc
 
 import android.os.Bundle
 import androidx.fragment.app.setFragmentResultListener
@@ -10,11 +10,12 @@ import com.shgardi.basecore.presentation.extensions.navigateSafe
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
-import shgardi.finance.withDraw.R
-import shgardi.finance.withDraw.databinding.FragmentStcWithdrawBinding
+import shgardi.finance.wallet.R
+import shgardi.finance.wallet.databinding.FragmentStcWithdrawBinding
 import shgardi.finance.withdraw.presentation.stc.ui_state.WithDrawStcUiState
-import shgardi.finance.withdraw.presentation.stc.view_model.StcViewModel
+import shgardi.finance.wallet.presentation.withdraw.stc.view_model.StcViewModel
 
+@AndroidEntryPoint
 class StcWithDrawFragment : NavigationBaseFragment<FragmentStcWithdrawBinding>(),
     StcWithDrawListener {
 

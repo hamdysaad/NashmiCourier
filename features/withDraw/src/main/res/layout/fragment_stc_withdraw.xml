@@ -15,7 +15,7 @@
 
         <variable
             name="event"
-            type="shgardi.finance.withdraw.presentation.stc.StcWithDrawListener" />
+            type="shgardi.finance.wallet.presentation.withdraw.stc.StcWithDrawListener" />
     </data>
 
 

@@ -7,8 +7,8 @@ import com.shgardi.auth.AuthenticationValidator
 import com.shgardi.basecore.pref.COUNTRY_CODE_SAUDI
 import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.basecore.presentation.utils.to2DigitDouble
-import shgardi.finance.withDraw.BR
-import shgardi.finance.withDraw.R
+import shgardi.finance.wallet.R
+import shgardi.finance.wallet.BR
 
 class WithDrawStcUiState(val context: Context) : BaseUiState() {
 

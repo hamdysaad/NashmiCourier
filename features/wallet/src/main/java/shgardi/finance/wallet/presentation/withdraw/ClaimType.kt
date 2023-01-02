@@ -1,4 +1,4 @@
-package shgardi.finance.withdraw.presentation
+package shgardi.finance.wallet.presentation.withdraw
 
 enum class ClaimType(var value: Int) {
     NCBBank(1),

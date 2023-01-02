@@ -16,7 +16,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.data.dto.ClaimResponse
 import shgardi.finance.wallet.presentation.WalletCourierActivity
-import shgardi.finance.withdraw.presentation.WithDrawActivity
+import shgardi.finance.wallet.presentation.withdraw.WithDrawActivity
 
 class WithDrawAvailableServicesDialog(val activity: Activity) {
 

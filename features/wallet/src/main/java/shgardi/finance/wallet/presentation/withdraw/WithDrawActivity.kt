@@ -1,4 +1,4 @@
-package shgardi.finance.withdraw.presentation
+package shgardi.finance.wallet.presentation.withdraw
 
 import android.os.Bundle
 import androidx.core.content.res.ResourcesCompat
@@ -10,8 +10,8 @@ import androidx.navigation.ui.setupWithNavController
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.navigation.ui.navigateUp
-import shgardi.finance.withDraw.R
-import shgardi.finance.withDraw.databinding.ActivityWithDrawBinding
+import shgardi.finance.wallet.R
+import shgardi.finance.wallet.databinding.ActivityWithDrawBinding
 
 @AndroidEntryPoint
 class WithDrawActivity : BaseActivity<ActivityWithDrawBinding>() {

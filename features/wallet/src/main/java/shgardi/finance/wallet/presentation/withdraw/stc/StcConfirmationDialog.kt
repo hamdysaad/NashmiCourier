@@ -1,4 +1,4 @@
-package shgardi.finance.withdraw.presentation.stc
+package shgardi.finance.wallet.presentation.withdraw.stc
 
 import android.os.Bundle
 import android.view.Gravity
@@ -6,10 +6,12 @@ import android.view.Window
 import androidx.fragment.app.setFragmentResult
 import androidx.navigation.fragment.navArgs
 import com.shgardi.basecore.presentation.bases.BaseDialogNew
-import shgardi.finance.withDraw.R
-import shgardi.finance.withDraw.databinding.StcConfirmationDialogBinding
+import shgardi.finance.wallet.R
+import shgardi.finance.wallet.databinding.StcConfirmationDialogBinding
+
 
 class StcConfirmationDialog : BaseDialogNew<StcConfirmationDialogBinding>() {
+
     private val args: StcConfirmationDialogArgs by navArgs()
 
     override fun setUpViews() {
