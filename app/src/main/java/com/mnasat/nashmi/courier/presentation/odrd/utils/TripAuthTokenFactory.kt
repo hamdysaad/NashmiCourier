@@ -17,6 +17,7 @@ package com.mnasat.nashmi.courier.presentation.odrd.utils
 import android.app.Application
 import com.google.android.libraries.mapsplatform.transportation.driver.api.base.data.AuthTokenContext
 import com.google.android.libraries.navigation.RoadSnappedLocationProvider
+import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdLog
 import com.mnasat.nashmi.courier.presentation.odrd.provider.ProviderUtils
 import com.mnasat.nashmi.courier.presentation.odrd.provider.service.LocalProviderService
 import java.util.concurrent.ExecutionException
@@ -49,6 +50,8 @@ internal class TripAuthTokenFactory(
   private fun fetchNewToken(vehicleId: String) {
     try {
       val tokenResponse = providerService.fetchAuthToken(vehicleId).get()
+      OdrdLog.d("fetchAuthToken success ", tokenResponse.expirationTimestamp)
+
       token = tokenResponse.token!!
 
       // The expiry time could be an hour from now, but just to try and avoid
@@ -57,8 +60,10 @@ internal class TripAuthTokenFactory(
       expiryTimeMs = tokenResponse.expirationTimestamp.millis - tenMinutesInMillis
       this.vehicleId = vehicleId
     } catch (e: InterruptedException) {
+      OdrdLog.e("fetchAuthToken fail ", e)
       throw RuntimeException("Could not get auth token", e)
     } catch (e: ExecutionException) {
+      OdrdLog.e("fetchAuthToken fail ", e)
       throw RuntimeException("Could not get auth token", e)
     }
   }
