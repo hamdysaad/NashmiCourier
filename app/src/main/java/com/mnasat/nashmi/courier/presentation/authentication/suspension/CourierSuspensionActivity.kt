@@ -23,11 +23,12 @@ class CourierSuspensionActivity : TempSuspendedActivity() {
     }
 
     override fun onDoneBtnClicked() {
-        if (isLoggedIn) {
-            performLogoutAction()
-        } else {
-            performDoneAction()
-        }
+        performLogoutAction()
+//        if (isLoggedIn) {
+//            performLogoutAction()
+//        } else {
+//            performDoneAction()
+//        }
     }
 
     private fun performDoneAction() {

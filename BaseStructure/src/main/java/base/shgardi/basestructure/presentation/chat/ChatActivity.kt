@@ -371,6 +371,12 @@ open class ChatActivity : AppBaseActivity<ActivityChatBinding>(), ChatClicksList
         chatViewModel.newMessageReceivedLiveData.removeObservers(this)
     }
 
+    fun getOrderId(): String?{
+        return if (this::chatOrderId.isInitialized)
+            chatOrderId
+        else null
+    }
+
     companion object {
         const val NEW_MESSAGE_FROM_NOTIFICATION: String = "NEW_MESSAGE_FROM_NOTIFICATION"
         const val ARG_CHAT_MESSAGE_BODY: String = "argChatMessageBody"

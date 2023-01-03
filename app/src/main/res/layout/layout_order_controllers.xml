@@ -4,11 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="viewModel"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel" />
 
-        <import type="android.content.Context"/>
+        <import type="android.content.Context" />
 
         <variable
             name="activity"
@@ -43,9 +44,11 @@
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="3"
-                android:onClick="@{()-> activity.navigateToUser()}"
+                android:clickable="@{viewModel.orderModelLD.canNavigateToStore()}"
+                android:focusable="@{viewModel.orderModelLD.canNavigateToStore()}"
+                android:onClick="@{()-> activity.showCurrentToPickup()}"
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatImageView
@@ -56,19 +59,19 @@
                     android:layout_marginTop="5dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="5dp"
-                    android:background="@drawable/rounded_bg_outrageo_orange"
+                    android:background="@{viewModel.orderModelLD.canNavigateToStore() ? @drawable/rounded_bg_outrageo_orange: @drawable/btn_cancel_disabled_bg_25_grey, default=`@drawable/btn_cancel_disabled_bg_25_grey`}"
                     android:padding="10dp"
                     app:layout_constraintBottom_toTopOf="@+id/textView3"
                     app:layout_constraintEnd_toStartOf="@+id/appCompatImageView5"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/ic_order_home" />
+                    app:srcCompat="@drawable/ic_order_store" />
 
                 <TextView
                     android:layout_width="70dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="@string/the_way_to_the_customer"
+                    android:text="@string/the_way_to_the_store"
                     android:textAlignment="center"
                     android:textColor="@color/davy_grey"
                     android:textSize="12sp"
@@ -155,22 +158,21 @@
                     android:textColor="@color/davy_grey"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    tools:text="@string/issue_invoice"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/appCompatImageView"
                     app:layout_constraintStart_toStartOf="@+id/appCompatImageView"
-                    app:layout_constraintTop_toBottomOf="@+id/appCompatImageView" />
+                    app:layout_constraintTop_toBottomOf="@+id/appCompatImageView"
+                    tools:text="@string/issue_invoice" />
 
 
             </LinearLayout>
 
+
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_weight="3"
-                android:clickable="@{viewModel.orderModelLD.canNavigateToStore()}"
-                android:focusable="@{viewModel.orderModelLD.canNavigateToStore()}"
-                android:onClick="@{()-> activity.navigateToStore()}"
+                android:onClick="@{()-> activity.showPickupToDropOff()}"
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatImageView
@@ -181,19 +183,19 @@
                     android:layout_marginTop="5dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="5dp"
-                    android:background="@{viewModel.orderModelLD.canNavigateToStore() ? @drawable/rounded_bg_outrageo_orange: @drawable/btn_cancel_disabled_bg_25_grey, default=`@drawable/btn_cancel_disabled_bg_25_grey`}"
+                    android:background="@drawable/rounded_bg_outrageo_orange"
                     android:padding="10dp"
                     app:layout_constraintBottom_toTopOf="@+id/textView3"
                     app:layout_constraintEnd_toStartOf="@+id/appCompatImageView5"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/ic_order_store" />
+                    app:srcCompat="@drawable/ic_order_home" />
 
                 <TextView
                     android:layout_width="70dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="@string/the_way_to_the_store"
+                    android:text="@string/the_way_to_the_customer"
                     android:textAlignment="center"
                     android:textColor="@color/davy_grey"
                     android:textSize="12sp"
@@ -203,9 +205,7 @@
                     app:layout_constraintStart_toStartOf="@+id/appCompatImageView"
                     app:layout_constraintTop_toBottomOf="@+id/appCompatImageView" />
 
-
             </LinearLayout>
-
         </LinearLayout>
     </LinearLayout>
 
