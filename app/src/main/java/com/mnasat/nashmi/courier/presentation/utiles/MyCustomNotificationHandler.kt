@@ -184,7 +184,7 @@ class MyCustomNotificationHandler @Inject constructor(
                     context,
                     orderId
                 )
-                if (currentActivity !is CourierChatActivity || currentActivity.getOrderId() != remoteMessage.data["orderId"]) {
+                if (currentActivity !is CourierChatActivity || (currentActivity as? CourierChatActivity)?.chatOrderId != remoteMessage.data["orderId"]) {
                     sendNotification(context, remoteMessage)
                     context.sendBroadcast(
                         Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
