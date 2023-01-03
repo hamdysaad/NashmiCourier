@@ -24,18 +24,18 @@ import org.joda.time.Instant
  * framework.
  */
 class TokenResponse(
-  /**
-   * Returns a signed JWT valid for Fleet Engine usage on DriverSDK.
-   *
-   * @return signed JWT.
-   */
-  /** String representation of a signed JWT. */
-  @SerializedName("jwt") val token: String? = null,
-  @SerializedName("creationTimestamp") private val creationTimestampMs: Long = 0,
-  @SerializedName("expirationTimestamp") private val expirationTimestampMs: Long = 0
+    /**
+     * Returns a signed JWT valid for Fleet Engine usage on DriverSDK.
+     *
+     * @return signed JWT.
+     */
+    /** String representation of a signed JWT. */
+    @SerializedName("jwt") val token: String? = null,
+    @SerializedName("creationTimestamp") val creationTimestampMs: Long = 0,
+    @SerializedName("expirationTimestamp") val expirationTimestampMs: Long = 0
 ) {
-  val creationTimestamp: Instant
-    get() = Instant(creationTimestampMs)
-  val expirationTimestamp: Instant
-    get() = Instant(expirationTimestampMs)
+//  val creationTimestamp: Instant
+//    get() = Instant(creationTimestampMs)
+//  val expirationTimestamp: Instant
+//    get() = Instant(expirationTimestampMs)
 }

@@ -77,8 +77,6 @@ class VehicleController(
 
     override fun onVehicleStateUpdate(vehicleResponse: VehicleResponse) {
         // No trip loaded but there's a paired trip.
-        OdrdLog.d("onVehicleStateUpdate ", vehicleResponse)
-
         if (tripState == null && vehicleResponse.currentTripsIds.isNotEmpty()) {
             val tripId = vehicleResponse.currentTripsIds[0]
             fetchTrip(tripId)
