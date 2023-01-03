@@ -52,6 +52,10 @@ object DateUtils {
         return month
     }
 
+    fun currentTimeMillis(): Long {
+        return System.currentTimeMillis().toString().dropLast(3).toLong()
+    }
+
     @SuppressLint("SimpleDateFormat")
     fun convertDateToMonthNum(currentDate: String): String {
         val validDate = extractDate(currentDate)
@@ -481,6 +485,7 @@ object DateUtils {
     fun getCurrentTimeAsInt(): Int {
         return getCurrentTime24().replace(":", "").toIntOrNull() ?: 0
     }
+
     fun extractDateWithLang(currentDate: String): String {
         var date = currentDate
         val pattern =

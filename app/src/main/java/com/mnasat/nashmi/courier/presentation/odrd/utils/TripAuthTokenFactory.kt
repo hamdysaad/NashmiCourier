@@ -20,6 +20,7 @@ import com.google.android.libraries.navigation.RoadSnappedLocationProvider
 import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdLog
 import com.mnasat.nashmi.courier.presentation.odrd.provider.ProviderUtils
 import com.mnasat.nashmi.courier.presentation.odrd.provider.service.LocalProviderService
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executor
 
@@ -41,7 +42,7 @@ internal class TripAuthTokenFactory(
 
     override fun getToken(context: AuthTokenContext): String {
         val vehicleId = context.vehicleId!!
-        if (System.currentTimeMillis() > expiryTimeMs || vehicleId != this.vehicleId) {
+        if (DateUtils.currentTimeMillis() > expiryTimeMs || vehicleId != this.vehicleId) {
             fetchNewToken(vehicleId)
         }
         return token!!
