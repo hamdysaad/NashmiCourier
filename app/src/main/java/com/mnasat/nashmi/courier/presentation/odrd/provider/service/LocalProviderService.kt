@@ -17,6 +17,7 @@ package com.mnasat.nashmi.courier.presentation.odrd.provider.service
 import android.location.Location
 import android.util.Log
 import com.google.android.libraries.navigation.RoadSnappedLocationProvider
+import com.google.android.libraries.navigation.Waypoint
 import com.google.common.base.Splitter
 import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
@@ -182,8 +183,8 @@ class LocalProviderService(
         return Futures.transform(
             availableTripFuture,
             { availableTripResponse: GetTripResponse? ->
-                val availableTrip = availableTripResponse!!.tripData
-                val tripName = availableTrip?.name!!
+                val availableTrip = availableTripResponse?.tripData
+                val tripName = availableTrip?.name?:""
                 // Expects trip name to be on format providers/<projectId>/trips/<tripId>
                 val parts = SPLITTER.splitToList(tripName)
                 val projectId = parts[PROJECT_ID_INDEX]
@@ -191,8 +192,8 @@ class LocalProviderService(
                     projectId = projectId,
                     tripId = tripId,
                     vehicleId = vehicleId,
-                    waypoints = availableTrip.waypoints,
-                    routeToken = availableTripResponse.routeToken
+                    waypoints = availableTrip?.waypoints?:listOf(),
+                    routeToken = availableTripResponse?.routeToken
                 )
             },
             executor

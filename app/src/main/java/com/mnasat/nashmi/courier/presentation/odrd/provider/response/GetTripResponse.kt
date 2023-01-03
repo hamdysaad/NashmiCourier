@@ -19,6 +19,6 @@ import com.mnasat.nashmi.courier.presentation.odrd.provider.response.TripData
 
 /** Non-extensive POJO representation of a Trip response object. */
 class GetTripResponse(
-  @SerializedName("trip") val tripData: TripData? = null,
+  @SerializedName("tripData") val tripData: TripData? = null,
   @SerializedName("routeToken") val routeToken: String? = null
 )

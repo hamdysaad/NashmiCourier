@@ -156,11 +156,11 @@ class VehicleController(
             tripConfigFuture,
             object : FutureCallback<DriverTripConfig> {
                 override fun onSuccess(tripConfig: DriverTripConfig?) {
+                    OdrdLog.d("fetchTrip success ", tripConfig)
                     sequentialExecutor.execute {
                         tripConfig?.also { tripState = TripState(it) }
                         tripState?.also { it.setTripMatchedState() }
                         updateServerAndUiTripState()
-                        OdrdLog.d("fetchTrip success ", tripConfig)
                     }
                     presenterRef.get()?.also { presenter ->
                         mainExecutor.execute {
