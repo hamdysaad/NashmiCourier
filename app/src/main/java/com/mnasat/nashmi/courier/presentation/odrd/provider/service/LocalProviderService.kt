@@ -96,28 +96,17 @@ class LocalProviderService(
     }
 
     private fun updateTrip(tripId: String, updateBody: TripUpdateBody) {
+        OdrdLog.i("Updating trip tripId=$tripId",updateBody)
         val future = restProvider.updateTrip(tripId, updateBody)
         Futures.addCallback(
             future,
             object : FutureCallback<TripData> {
                 override fun onSuccess(tripData: TripData?) {
-                    OdrdLog.d(
-                        String.format(
-                            "Successfully updated trip %s with %s.",
-                            tripId,
-                            updateBody.toString()
-                        )
-                    )
+                    OdrdLog.d("Trip updated successfully",tripData)
                 }
 
                 override fun onFailure(t: Throwable) {
-                    OdrdLog.e(
-                        String.format(
-                            "Error updating trip %s with %s.",
-                            tripId,
-                            updateBody.toString()
-                        ), t
-                    )
+                    OdrdLog.e("Trip updating failed",t)
                 }
             },
             executor

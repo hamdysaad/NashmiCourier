@@ -15,16 +15,16 @@
 package com.mnasat.nashmi.courier.presentation.odrd.state
 
 /** A basic state machine with FleetEngine Trip status. */
-enum class TripStatus {
+enum class TripStatus(val value:Int) {
   // Status values are broadcast to indicate current journey state. The values are defined
   // in trips.proto.
-  UNKNOWN_TRIP_STATUS,
-  NEW,
-  ENROUTE_TO_PICKUP,
-  ARRIVED_AT_PICKUP,
-  ARRIVED_AT_INTERMEDIATE_DESTINATION,
-  ENROUTE_TO_INTERMEDIATE_DESTINATION,
-  ENROUTE_TO_DROPOFF,
-  COMPLETE,
-  CANCELED;
+  UNKNOWN_TRIP_STATUS(0),
+  NEW(1),
+  ENROUTE_TO_PICKUP(2),
+  ARRIVED_AT_PICKUP(3),
+  ARRIVED_AT_INTERMEDIATE_DESTINATION(7),
+  ENROUTE_TO_INTERMEDIATE_DESTINATION(8),
+  ENROUTE_TO_DROPOFF(4),
+  COMPLETE(5),
+  CANCELED(6);
 }
