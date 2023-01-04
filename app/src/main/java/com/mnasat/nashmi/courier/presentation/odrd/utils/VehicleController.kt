@@ -250,11 +250,11 @@ class VehicleController(
             if (updatedStatus == TripStatus.ENROUTE_TO_INTERMEDIATE_DESTINATION) {
                 providerService.updateTripStatusWithIntermediateDestinationIndex(
                     tripId,
-                    updatedStatus.toString(),
+                    updatedStatus.value,
                     currentTripState.waypointIndex - 1
                 )
             } else {
-                providerService.updateTripStatus(tripId, updatedStatus.toString())
+                providerService.updateTripStatus(tripId, updatedStatus.value)
             }
         }
         mainExecutor.execute { presenterRef.get()?.apply { showTripStatus(updatedStatus) } }

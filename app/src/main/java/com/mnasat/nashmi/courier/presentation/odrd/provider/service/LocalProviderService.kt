@@ -71,7 +71,7 @@ class LocalProviderService(
      * @param tripId ID of the trip being updated.
      * @param status Fleet-Engine compatible name of the status.
      */
-    fun updateTripStatus(tripId: String, status: String): Unit =
+    fun updateTripStatus(tripId: String, status: Int): Unit =
         updateTrip(tripId, TripUpdateBody(status = status))
 
     /**
@@ -83,7 +83,7 @@ class LocalProviderService(
      */
     fun updateTripStatusWithIntermediateDestinationIndex(
         tripId: String,
-        status: String,
+        status: Int,
         intermediateDestinationIndex: Int
     ) {
         updateTrip(
