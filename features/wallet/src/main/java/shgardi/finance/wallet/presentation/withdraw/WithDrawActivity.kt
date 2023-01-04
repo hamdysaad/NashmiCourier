@@ -44,7 +44,8 @@ class WithDrawActivity : BaseActivity<ActivityWithDrawBinding>() {
         if (intent.getStringExtra("destination") == "StcFragment")
             navGraph.setStartDestination(R.id.stcWithDrawFragment)
         else
-           //TODO add new destination of withdraw with bank account
+            navGraph.setStartDestination(R.id.selectedAccountFragment)
+
 
         nav.graph = navGraph
     }

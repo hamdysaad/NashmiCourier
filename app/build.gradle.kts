@@ -145,6 +145,7 @@ dependencies {
     implementation(project("path" to Config.LocalModules.baseFeature_rating))
     implementation(project("path" to Config.LocalModules.FinanceModule.chargeWallet))
     implementation(project("path" to Config.LocalModules.FinanceModule.wallet))
+    implementation( project("path" to Config.LocalModules.payment))
 
 
     //=================Android component=====================

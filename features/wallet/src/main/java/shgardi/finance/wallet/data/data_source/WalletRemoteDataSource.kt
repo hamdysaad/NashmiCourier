@@ -4,6 +4,9 @@ import com.shgardi.network.NetworkResource
 import com.shgardi.network.remoteDataLayerOf
 import shgardi.finance.wallet.data.api_services.WalletServices
 import shgardi.finance.wallet.data.dto.AvailableClaimsResponse
+import shgardi.finance.wallet.domain.models.BankAccountsResponse
+import shgardi.finance.wallet.domain.models.MakeBankAsPrimaryResponse
+import shgardi.finance.wallet.domain.models.SetBankAccAsPrimaryModel
 import javax.inject.Inject
 
 class WalletRemoteDataSource @Inject constructor(
@@ -12,5 +15,21 @@ class WalletRemoteDataSource @Inject constructor(
     suspend fun getAvailableClaims(): NetworkResource<AvailableClaimsResponse?> =
         remoteDataLayerOf { apiService.getAvailableClaims() }.run()
 
+
+    suspend fun getBankAccount(
+        PageIndex: Int, PageSize: Int
+    ): NetworkResource<BankAccountsResponse?> = remoteDataLayerOf {
+        apiService.getBankAccount(PageIndex, PageSize)
+    }.run()
+
+    suspend fun setPrimaryBankAccount(request: SetBankAccAsPrimaryModel): NetworkResource<MakeBankAsPrimaryResponse?> =
+        remoteDataLayerOf {
+            apiService.setPrimaryBankAccount(request)
+        }.run()
+
+    suspend fun deleteBankAccount(request: SetBankAccAsPrimaryModel): NetworkResource<MakeBankAsPrimaryResponse?> =
+        remoteDataLayerOf {
+            apiService.deleteBankAccount(request)
+        }.run()
 
 }

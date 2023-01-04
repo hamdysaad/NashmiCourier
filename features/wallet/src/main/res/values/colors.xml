@@ -9,4 +9,11 @@
     <color name="silver_2">#bebebe</color>
     <color name="snow">#fafafa</color>
     <color name="medium_jungle_green">#2b2b2b</color>
+    <color name="colorPrimary">#faaf3b</color>
+    <color name="olive_drape">#5a9619</color>
+    <color name="darkgray">#a2a6b3</color>
+    <color name="snow_2">#fdfdfd</color>
+    <color name="dimgray_3">#707070</color>
+    <color name="white_smoke">#f8f8f8</color>
+
 </resources>

@@ -50,7 +50,7 @@ dependencies {
     implementation(project("path" to Config.LocalModules.FinanceModule.walletLibrary))
     implementation(project("path" to Config.LocalModules.FinanceModule.wallet_transactions))
     implementation(project("path" to Config.LocalModules.FinanceModule.chargeWallet))
-//    implementation(project("path" to Config.LocalModules.FinanceModule.withDraw))
+    implementation(Libraries.shimmer)
 
     //=================Android component=====================
     implementation(Libraries.CoreLibraries.appcompat)

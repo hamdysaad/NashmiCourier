@@ -18,7 +18,7 @@
 
         <include
             android:id="@+id/content_loading"
-            layout="@layout/bank_loading_layout"
+            layout="@layout/layout_bank_loading"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="@dimen/_12sdp"

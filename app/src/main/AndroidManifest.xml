@@ -324,7 +324,7 @@
             android:launchMode="singleTask"
             android:screenOrientation="portrait"/>
         <activity
-            android:name=".BaseM"
+            android:name="com.shgardi.payment.presentation.PaymentActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:screenOrientation="portrait"
@@ -339,6 +339,7 @@
             </intent-filter>
 
         </activity>
+
     </application>
 
 </manifest>

@@ -50,5 +50,16 @@
     <string name="tranfer_amount">Transfer Amount</string>
     <string name="money_not_sent">Money transfer failed</string>
     <string name="check_account_number">Please try again and check the account number</string>
+    <string name="next">Next</string>
+    <string name="add_your_account">Add bank account</string>
+    <string name="account_no">account num</string>
+    <string name="no_account_found">No Bank accounts are available</string>
+    <string name="available_balance">Available Balance</string>
+    <string name="example_50_sar">example 50 SAR</string>
+    <string name="money_will_be_transferred_to_the_following_bank_account">Money will be transferred to the following account</string>
+    <string name="bank_name">Bank name</string>
+    <string name="string_ok">Ok</string>
+    <string name="balance_transfer">Balance transfer</string>
+    <string name="primary_account">Primary</string>
 
 </resources>
