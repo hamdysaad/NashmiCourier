@@ -15,7 +15,11 @@
 package com.mnasat.nashmi.courier.presentation.odrd.provider.request
 
 /** Body object for a trip update request. */
-class TripUpdateBody(val status: Int? = null, val intermediateDestinationIndex: Int? = null) {
-  override fun toString(): String =
-    "status: $status" + intermediateDestinationIndex?.let { " intermediateDestinationIndex: $it" }
+class TripUpdateBody(
+    val status: Int? = null,
+    val intermediateDestinationIndex: Int? = null,
+    val vehicleId: String? = ""
+) {
+    override fun toString(): String =
+        "status: $status" + intermediateDestinationIndex?.let { " intermediateDestinationIndex: $it" }
 }

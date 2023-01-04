@@ -41,5 +41,5 @@ interface RestProvider {
   fun createVehicle(@Body body: CreateVehicleBody): ListenableFuture<VehicleResponse>
 
   @PUT("trip/{id}")
-  fun updateTrip(@Path("id") id: String, @Body body: TripUpdateBody): ListenableFuture<TripData>
+  fun updateTrip(@Path("id") id: String, @Body body: TripUpdateBody): ListenableFuture<GetTripResponse>
 }

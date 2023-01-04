@@ -72,7 +72,7 @@ class LocalProviderService(
      * @param status Fleet-Engine compatible name of the status.
      */
     fun updateTripStatus(tripId: String, status: Int): Unit =
-        updateTrip(tripId, TripUpdateBody(status = status))
+        updateTrip(tripId, TripUpdateBody(status = status),)
 
     /**
      * Updates the trip status/intermediateDstinationIndex on a remote provider.
@@ -100,8 +100,8 @@ class LocalProviderService(
         val future = restProvider.updateTrip(tripId, updateBody)
         Futures.addCallback(
             future,
-            object : FutureCallback<TripData> {
-                override fun onSuccess(tripData: TripData?) {
+            object : FutureCallback<GetTripResponse> {
+                override fun onSuccess(tripData: GetTripResponse?) {
                     OdrdLog.d("Trip updated successfully",tripData)
                 }
 
