@@ -73,6 +73,7 @@ import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
+import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
@@ -208,8 +209,14 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         observeSettingsViewModelState()
 
+        initOdrd()
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
             checkNotificationPermission()
+    }
+
+    private fun initOdrd() {
+        OdrdManager().with(this).initializeSDKs()
     }
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)

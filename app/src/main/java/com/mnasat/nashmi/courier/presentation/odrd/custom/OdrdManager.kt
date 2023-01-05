@@ -9,6 +9,7 @@ import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.odrd.state.TripStatus
+import com.mnasat.nashmi.courier.presentation.odrd.utils.OdrdMainActivity
 import com.mnasat.nashmi.courier.presentation.odrd.utils.Presenter
 import com.mnasat.nashmi.courier.presentation.odrd.utils.VehicleController
 import com.mnasat.nashmi.courier.presentation.odrd.utils.VehicleIdStore
@@ -45,6 +46,32 @@ class OdrdManager : Presenter {
             executor
         )
     }
+
+    fun initializeSDKs() {
+        NavigationApi.getNavigator(
+            application(),
+            object : NavigationApi.NavigatorListener {
+                override fun onNavigatorReady(navigator: Navigator) {
+                    val app = application()
+                    vehicleController =
+                        VehicleController(
+                            application(),
+                            navigator,
+                            Objects.requireNonNull(NavigationApi.getRoadSnappedLocationProvider(app)),
+                            executor,
+                            application()
+                        )
+                   // vehicleController.setPresenter(this@OdrdManager as Presenter)
+                    initVehicleAndPollTrip()
+                }
+
+                override fun onError(@NavigationApi.ErrorCode errorCode: Int) {
+                    OdrdLog.e(errorCode.toString())
+                }
+            }
+        )
+    }
+
 
     fun initVehicleController(navigator: Navigator) {
         vehicleController =
