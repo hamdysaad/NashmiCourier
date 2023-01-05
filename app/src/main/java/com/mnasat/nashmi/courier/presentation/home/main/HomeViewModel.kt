@@ -4,13 +4,13 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.domain.usecaes.notifications.UnreadCountUseCase
 import com.mnasat.nashmi.courier.data.repositories.repositries.HomeRepo
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
 import com.shgardi.network.APICallResult
 import com.shgardi.network.Status
 import com.shgardi.network.toErrorMessage
+import com.shgardi.notifications.usecases.UnreadCountUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.catch

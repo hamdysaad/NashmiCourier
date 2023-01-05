@@ -3,12 +3,12 @@ package com.mnasat.nashmi.courier.presentation.rate.rateuser
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
-import base.shgardi.basestructure.presentation.rate.RateOrderListener
-import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityRateUserBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
+import com.shgardi.rating.presentation.rate.RateOrderListener
+import com.shgardi.rating.presentation.rate.UnratedOrderModel
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 
@@ -29,7 +29,8 @@ class RateUserActivity : CourierAppBaseActivity<ActivityRateUserBinding>() {
             finish()
             return
         }
-        RateOrderBottomSheetFragment.show(supportFragmentManager, true, order!!, object :RateOrderListener{
+        RateOrderBottomSheetFragment.show(supportFragmentManager, true, order!!, object :
+            RateOrderListener {
             override fun onFragmentDismissed() {
                 super.onFragmentDismissed()
                 finish()

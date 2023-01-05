@@ -5,12 +5,12 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import com.shgardi.basecore.data.UserType
-import base.shgardi.basestructure.presentation.authentication.AuthScreenName
-import base.shgardi.basestructure.presentation.authentication.LoginAndSignupActivity
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.shgardi.authentication.presentation.AuthScreenName
+import com.shgardi.authentication.presentation.LoginAndSignupActivity
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

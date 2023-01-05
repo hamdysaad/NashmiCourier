@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.shgardi.shgardimap.ShgardiMapLatLng
 import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
+import base.shgardi.basestructure.utils.ToastUtils
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
@@ -43,7 +44,10 @@ import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.chargewallet.presentation.ChargeWalletActivity
+import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.shgardimap.*
 import dagger.hilt.android.AndroidEntryPoint
@@ -131,8 +135,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
         ll_integration_determined_later = order_details_container.llIntegrationDeterminedLater
         tvPlaceDistance = order_details_container.tvPlaceDistance
         addressDistanceLoading = order_details_container.addressDistanceLoading
-        distanceFromCourierToClientLoading =
-            order_details_container.distanceFromCourierToClientLoading
+        distanceFromCourierToClientLoading = order_details_container.distanceFromCourierToClientLoading
         tvDistanceFromCourierToClient = order_details_container.tvDistanceFromCourierToClient
         tvAddressDistance = order_details_container.tvAddressDistance
         rvOrderItems = binding.rvOrderItems
@@ -145,8 +148,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
         initMap()
         listenObserver()
         listenClicksListeners()
-        chargeWalletResult =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { }
+        chargeWalletResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { }
         initViewModel()
         initOrderAccepted()
         initOrderCancellation()

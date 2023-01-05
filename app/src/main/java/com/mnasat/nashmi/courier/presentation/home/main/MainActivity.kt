@@ -28,12 +28,8 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.base.authentication.completeProfile.User
 import com.shgardi.basecore.data.UserType
-import base.shgardi.basestructure.presentation.authentication.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
-import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
 import base.shgardi.basestructure.wallet.WalletVM
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
@@ -45,9 +41,7 @@ import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
-import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.databinding.CourierActivityMainBinding
-import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
@@ -57,11 +51,9 @@ import com.mnasat.nashmi.courier.presentation.authentication.CourierActivatedDia
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.TempSuspensionDialogWrapper
 import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.UpdateProfileActivity
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
-import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
-import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
@@ -76,8 +68,12 @@ import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
+import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.pref.ProfilePref
+import com.shgardi.basecore.pref.User
 import com.shgardi.network.Status
+import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes

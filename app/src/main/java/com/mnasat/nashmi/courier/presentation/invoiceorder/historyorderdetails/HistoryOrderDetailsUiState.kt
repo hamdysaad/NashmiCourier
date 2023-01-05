@@ -4,8 +4,9 @@ import android.content.Context
 import android.view.View
 import androidx.annotation.Keep
 import androidx.annotation.StringRes
-import base.shgardi.basestructure.presentation.rate.OrderType
 import com.mnasat.nashmi.courier.R
+import com.shgardi.basecore.data.OrderType
+
 @Keep
 data class HistoryOrderDetailsUiState(
     val order: OrderUiState? = null,

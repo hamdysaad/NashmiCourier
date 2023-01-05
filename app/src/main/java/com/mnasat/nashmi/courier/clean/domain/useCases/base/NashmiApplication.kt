@@ -13,8 +13,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.Transformations
 import androidx.work.Configuration
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
-import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
@@ -25,7 +23,9 @@ import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
+import com.shgardi.auth.domain.RefreshTokenUseCase
 import com.shgardi.basecore.data.utils.FlavorType
+import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.gms_hms.GmsHmsModule
 import com.shgardi.intercom.initIntercom
 import com.shgardi.network.*

@@ -1,13 +1,12 @@
 package com.mnasat.nashmi.courier.domain.usecases.courierprofile
 
 import androidx.lifecycle.asLiveData
-import base.shgardi.basestructure.data.identity.repositories.AuthenticationRepository
-import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetRunningOrdersUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
+import com.shgardi.auth.data.repositories.AuthenticationRepository
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import kotlinx.coroutines.*

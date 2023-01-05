@@ -1,9 +1,9 @@
 package com.mnasat.nashmi.courier.data
 
-import base.shgardi.basestructure.app_base.auth.Auth
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
-import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
+import com.shgardi.auth.domain.RefreshTokenUseCase
 import com.shgardi.basecore.App
+import com.shgardi.basecore.pref.Auth
+import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.*
 import kotlinx.coroutines.*
 import retrofit2.Call

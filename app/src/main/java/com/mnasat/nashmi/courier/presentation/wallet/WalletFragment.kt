@@ -28,7 +28,6 @@ import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.dialog.AvailableServicesDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import com.mnasat.nashmi.courier.presentation.wallettransactions.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.presentation.wallettransactions.adapters.WalletTransactionAdapter
 import com.mnasat.nashmi.courier.presentation.wallettransactions.listeners.WalletTransactionsListeners
@@ -81,7 +80,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
         }
 
         binding.layoutWalletMain.btnTopupWallet.setOnClickListener {
-            startActivity(Intent(context, CourierChargeWalletActivity::class.java))
+//            startActivity(Intent(context, CourierChargeWalletActivity::class.java))
         }
 
 

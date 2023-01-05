@@ -3,22 +3,18 @@ package com.mnasat.nashmi.courier.presentation.home.main
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.domain.usecaes.rate.GetLastUnratedOrderUseCase
-import base.shgardi.basestructure.gms_hms.ShgardiLatLng
-import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.basecore.data.UserType
-import com.shgardi.network.NetworkResource
+import com.shgardi.rating.domain.usecase.GetLastUnratedOrderUseCase
+import com.shgardi.rating.presentation.rate.UnratedOrderModel
 import com.shgardi.socket.usecases.SocketConnectionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import retrofit2.Response
 import javax.inject.Inject
 
 @HiltViewModel

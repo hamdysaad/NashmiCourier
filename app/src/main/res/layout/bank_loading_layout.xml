@@ -20,17 +20,17 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <include layout="@layout/bank_account_item_loading" />
+                <include layout="@layout/item_bank_account_loading" />
 
-                <include layout="@layout/bank_account_item_loading" />
+                <include layout="@layout/item_bank_account_loading" />
 
-                <include layout="@layout/bank_account_item_loading" />
+                <include layout="@layout/item_bank_account_loading" />
 
-                <include layout="@layout/bank_account_item_loading" />
+                <include layout="@layout/item_bank_account_loading" />
 
-                <include layout="@layout/bank_account_item_loading" />
+                <include layout="@layout/item_bank_account_loading" />
 
-                <include layout="@layout/bank_account_item_loading" />
+                <include layout="@layout/item_bank_account_loading" />
             </LinearLayout>
         </com.facebook.shimmer.ShimmerFrameLayout>
 

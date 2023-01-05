@@ -5,8 +5,6 @@ import android.util.Log
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
-import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.presentation.authentication.verifyaccount.CountryUiState
 import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.addMyCustomTextChangedListener
@@ -21,6 +19,8 @@ import com.mnasat.nashmi.courier.presentation.models.ClaimType
 import com.mnasat.nashmi.courier.presentation.models.CommisionModel
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.shgardi.auth.presentation.CountryUiState
+import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.presentation.bases.toolbar.BackToolbarFragment
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
@@ -243,7 +243,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
             return false
         }
 
-        if (binding.etAmountStc.text.isEmpty()) {
+        if (binding.etAmountStc.text?.isEmpty() == true) {
             binding.etAmountStc.error =
                 getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
@@ -302,7 +302,6 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
 
     override fun initUI(savedInstanceState: Bundle?) {
         binding.countryUiState = CountryUiState.createKSAObject()
-        Log.e("initUI", "initUI: " + binding.countryUiState?.countryCode)
         getStc()
 
         initView()

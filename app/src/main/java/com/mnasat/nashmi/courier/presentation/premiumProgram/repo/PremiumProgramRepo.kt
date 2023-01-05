@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.repo
 
 import com.shgardi.basecore.App
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.data_layer.BaseRepository
 import com.shgardi.network.DataLayerFactory
 import com.shgardi.network.ErrorString
@@ -10,6 +9,7 @@ import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toUIState
+import com.shgardi.basecore.pref.ShgardiAuthenticate
 
 import javax.inject.Inject
 import javax.inject.Singleton

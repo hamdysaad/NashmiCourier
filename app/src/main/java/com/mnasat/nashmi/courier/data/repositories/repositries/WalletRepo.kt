@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.data.repositories.repositries
 
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
+import com.shgardi.basecore.pref.ShgardiAuthenticate
 import base.shgardi.basestructure.data_layer.BaseRepository
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest

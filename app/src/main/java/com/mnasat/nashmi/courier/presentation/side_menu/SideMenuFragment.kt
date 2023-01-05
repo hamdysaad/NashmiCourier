@@ -10,10 +10,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.presentation.dialogs.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
-import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
@@ -35,8 +32,12 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.pref.ProfilePref
+import com.shgardi.basecore.pref.User
 import com.shgardi.network.Status
+import com.shgardi.rating.presentation.review.UserReviewsActivity
 import dagger.hilt.android.AndroidEntryPoint
+import shgardi.finance.wallet.presentation.WalletCourierActivity
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -278,7 +279,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
         }
 
         binding.flFrag.walletContainer.setOnClickListener {
-            WalletActivity.startActivity(requireContext())
+//            WalletActivity.startActivity(requireContext())
+            requireActivity().startActivity(Intent(requireActivity(), WalletCourierActivity::class.java))
             //findNavController().navigate(R.id.walletFragment)
         }
 

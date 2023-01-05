@@ -11,6 +11,8 @@ object Libraries {
     const val android_map_services =
         "com.google.android.gms:play-services-maps:${Versions.android_map_services}"
     const val google_map_services = "com.google.maps:google-maps-services:${Versions.map_services}"
+    const val lifecycle_viewmodel_ktx =
+        "androidx.lifecycle:lifecycle-viewmodel-ktx:${Versions.lifecycle_viewmodel}"
 
     const val glide = "com.github.bumptech.glide:glide:${Versions.glide}"
     const val picasso = "com.squareup.picasso:picasso:${Versions.picasso}"
@@ -234,6 +236,7 @@ object Libraries {
         const val jncryptor = "org.cryptonode.jncryptor:jncryptor:${Versions.jncryptor}"
         const val multidex_support = "com.android.support:multidex:${Versions.multidex_support}"
         const val work = "androidx.work:work-runtime-ktx:${Versions.work}"
+        const val swipeRefreshLayout = "androidx.swiperefreshlayout:swiperefreshlayout:${Versions.swipeRefreshLayout}"
 
 
     }

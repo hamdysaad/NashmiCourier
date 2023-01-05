@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.data.remote.di
 
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import com.mnasat.nashmi.courier.data.finance.apiservices.FinanceApiServices
 import com.mnasat.nashmi.courier.data.remote.*
 import com.mnasat.nashmi.courier.data.remote.configrations.CourierAppAPIConfig
@@ -8,6 +7,7 @@ import com.mnasat.nashmi.courier.data.remote.configrations.FinanceAPIConfig
 import com.mnasat.nashmi.courier.data.remote.configrations.PermitConfig
 import com.shgardi.basecore.App
 import com.shgardi.basecore.data.utils.DebugEnvPrefs
+import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.ApiServiceFactory
 import dagger.Module
 import dagger.Provides

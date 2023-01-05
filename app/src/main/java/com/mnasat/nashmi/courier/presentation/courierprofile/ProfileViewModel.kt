@@ -1,8 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
 import androidx.lifecycle.MutableLiveData
-import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.base.authentication.completeProfile.User
 import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
 import com.mnasat.nashmi.courier.domain.models.responses.Image
 import com.mnasat.nashmi.courier.domain.models.responses.UpdateDocumentResponse
@@ -12,6 +10,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.pref.ProfilePref
+import com.shgardi.basecore.pref.User
 import com.shgardi.network.DataLayerError
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.deferred.CallDeferedDataLayer
