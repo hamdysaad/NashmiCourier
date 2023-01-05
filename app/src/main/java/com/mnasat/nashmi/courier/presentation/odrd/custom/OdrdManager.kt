@@ -7,21 +7,14 @@ import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
 import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.odrd.state.TripStatus
-import com.mnasat.nashmi.courier.presentation.odrd.utils.OdrdMainActivity
-import com.mnasat.nashmi.courier.presentation.odrd.utils.Presenter
 import com.mnasat.nashmi.courier.presentation.odrd.utils.VehicleController
 import com.mnasat.nashmi.courier.presentation.odrd.utils.VehicleIdStore
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import java.net.ConnectException
 import java.util.*
 import java.util.concurrent.Executors
 
-class OdrdManager : Presenter {
+class OdrdManager {
     private lateinit var vehicleController: VehicleController
     private val executor = Executors.newCachedThreadPool()
-    private lateinit var vehicleIdStore: VehicleIdStore
     private lateinit var mContext: Context
 
     fun with(context: Context): OdrdManager {
@@ -61,7 +54,6 @@ class OdrdManager : Presenter {
                             executor,
                             application()
                         )
-                   // vehicleController.setPresenter(this@OdrdManager as Presenter)
                     initVehicleAndPollTrip()
                 }
 
@@ -82,19 +74,6 @@ class OdrdManager : Presenter {
                 executor,
                 mContext
             )
-        vehicleController.setPresenter(this)
         initVehicleAndPollTrip()
     }
-
-    override fun showTripId(tripId: String) {
-
-    }
-
-    override fun showNextTripId(tripId: String) {
-    }
-
-    override fun showTripStatus(status: TripStatus) {
-    }
-
-
 }
