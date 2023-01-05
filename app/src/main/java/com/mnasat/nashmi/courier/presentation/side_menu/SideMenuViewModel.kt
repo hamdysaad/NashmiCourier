@@ -1,13 +1,14 @@
 package com.mnasat.nashmi.courier.presentation.side_menu
 
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.presentation.BaseEvent
-import base.shgardi.basestructure.presentation.BaseUiState
-import base.shgardi.basestructure.presentation.BaseViewModel
+
+import com.shgardi.basecore.presentation.bases.BaseEvent
+import com.shgardi.basecore.presentation.bases.BaseUiState
+import com.shgardi.basecore.presentation.bases.BaseViewModel
 import com.mnasat.nashmi.courier.domain.models.responses.CitcResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.usecases.citc.GetMCITCDriverStatus
+import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

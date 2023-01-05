@@ -11,7 +11,6 @@ import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityCancelOrderBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
@@ -20,8 +19,8 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.activity_cancel_order.*
 import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
 import javax.inject.Inject
@@ -52,11 +51,11 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
         window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
 
 
-        btn_cancel_dialog_reasons.setOnClickListener {
+        binding.btnCancelDialogReasons.setOnClickListener {
             finish()
         }
 
-        btn_confirm_cancel_order.setOnClickListener {
+        binding.btnConfirmCancelOrder.setOnClickListener {
             if (selectedReason.id == 3) {
                 if (mAdapter.textObs.get().isNullOrEmpty()) {
                     doToast(this, getString(R.string.please_add_extra_reason))
@@ -127,14 +126,14 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
     }
 
     private fun bindData(data: MutableList<OrderCancelReason>) {
-        rv_reasons_cancel_order.layoutManager =
+        binding.rvReasonsCancelOrder.layoutManager =
             androidx.recyclerview.widget.LinearLayoutManager(this)
         mAdapter = NewCancelOrderAdapter {
             selectedReason = it
-            btn_confirm_cancel_order.isEnabled = true
+            binding.btnConfirmCancelOrder.isEnabled = true
         }
         mAdapter.submitList(data)
-        rv_reasons_cancel_order.adapter = mAdapter
+        binding.rvReasonsCancelOrder.adapter = mAdapter
     }
 
     override val layoutRes: Int

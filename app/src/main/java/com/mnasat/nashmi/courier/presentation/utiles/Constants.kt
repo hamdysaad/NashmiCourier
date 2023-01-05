@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
-import base.shgardi.basestructure.App
+import com.shgardi.basecore.App
 
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/YzusXluClvo?rel=0"
 const val VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL = "https://www.youtube.com/embed/Kk5BpF3n5H0"

@@ -3,17 +3,15 @@ package com.mnasat.nashmi.courier.presentation.wallet.chargewallet
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.viewModels
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.doToast
 import base.shgardi.basestructure.wallet.charge_wallet.AbstractChargeWalletActivity
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.WalletConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.wallet.CourierWalletViewModel
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -34,7 +32,7 @@ class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
                 Status.LOADING -> showDialogLoading()
                 Status.ERROR -> {
                     hideDialogLoading()
-                    doToast(this, getString(R.string.anErrorOccured), Toast.LENGTH_LONG)
+                    toast(getString(R.string.anErrorOccured))
                 }
                 else -> hideDialogLoading()
 
@@ -46,19 +44,17 @@ class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
     private fun handleUserChargeValue(walletRang: WalletConfigurationResponse?) {
         walletRang ?: return
         val userAmount = super.chargeWalletVM.amount
-        if (userAmount == null || userAmount.trim() == "")
-            YoYo.with(Techniques.Shake).duration(500).playOn(binding?.amountET)
+        if (userAmount == null || userAmount.trim() == "") YoYo.with(Techniques.Shake).duration(500)
+            .playOn(binding?.amountET)
         else {
-            if (userAmount.toFloat() in walletRang.minimumAmount.toFloat()..walletRang.maximumAmount.toFloat())
-                super.onSubmitClick()
-            else
-                showErrorMsgDialog(
-                    String.format(
-                        getString(R.string.wallet_range),
-                        walletRang.minimumAmount,
-                        walletRang.maximumAmount
-                    )
+            if (userAmount.toFloat() in walletRang.minimumAmount.toFloat()..walletRang.maximumAmount.toFloat()) super.onSubmitClick()
+            else showErrorMsgDialog(
+                String.format(
+                    getString(R.string.wallet_range),
+                    walletRang.minimumAmount,
+                    walletRang.maximumAmount
                 )
+            )
         }
     }
 
@@ -69,8 +65,7 @@ class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
         }
 
         fun startActivityForResult(
-            context: Context?,
-            startForResult: ActivityResultLauncher<Intent>?
+            context: Context?, startForResult: ActivityResultLauncher<Intent>?
         ) {
             startForResult?.launch(Intent(context, CourierChargeWalletActivity::class.java))
         }
@@ -78,12 +73,9 @@ class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
 
     override fun initUI(savedInstanceState: Bundle?) {
         walletViewModel.getWalletConfigurations().observe(this) {
-            if (it.status == Status.SUCCESS)
-                binding?.amountET?.hint = String.format(
-                    getString(R.string.wallet_range),
-                    it.data?.minimumAmount,
-                    it.data?.maximumAmount
-                )
+            if (it.status == Status.SUCCESS) binding?.amountET?.hint = String.format(
+                getString(R.string.wallet_range), it.data?.minimumAmount, it.data?.maximumAmount
+            )
         }
         super.initUI(savedInstanceState)
     }

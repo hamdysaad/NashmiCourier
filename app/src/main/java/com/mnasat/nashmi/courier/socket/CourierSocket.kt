@@ -1,27 +1,23 @@
 package com.mnasat.nashmi.courier.socket
 
-import base.shgardi.basestructure.domain.models.SocketErrorModel
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
-import base.shgardi.basestructure.socket.BaseSocket
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.base.signalr.enums.SocketMethodListener
 import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.ReceiveIsSuspendedUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.*
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
+import com.shgardi.shgardimap.ShgardiMapLatLng
+import com.shgardi.socket.BaseSocket
+import com.shgardi.socket.SocketErrorModel
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.flow.MutableSharedFlow
-import javax.inject.Inject
-import javax.inject.Singleton
 
 
-class CourierSocket private constructor(): BaseSocket() {
+class CourierSocket private constructor() : BaseSocket() {
 
     val socketErrorHandler by lazy {
         MutableSharedFlow<SocketErrorModel?>(
-            0,
-            extraBufferCapacity = 10
+            0, extraBufferCapacity = 10
         )
     }
     val receivedOrder by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
@@ -30,16 +26,14 @@ class CourierSocket private constructor(): BaseSocket() {
     val StoreNotConfirmedPickup by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val orderStatusUpdated by lazy {
         MutableSharedFlow<OrderModel?>(
-            0,
-            extraBufferCapacity = 10
+            0, extraBufferCapacity = 10
         )
     }
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDeclined by lazy { PublishSubject.create<String?>() }
     val isCourierSuspended by lazy {
         MutableSharedFlow<IsCourierSuspended?>(
-            0,
-            extraBufferCapacity = 10
+            0, extraBufferCapacity = 10
         )
     }
     val orderDismissed by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
@@ -49,8 +43,7 @@ class CourierSocket private constructor(): BaseSocket() {
     val orderDropOffUpdated by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val invoiceIssued by lazy {
         MutableSharedFlow<String?>(
-            0,
-            extraBufferCapacity = 10
+            0, extraBufferCapacity = 10
         )
     }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<String?>() }
@@ -61,33 +54,28 @@ class CourierSocket private constructor(): BaseSocket() {
     val itemAddedToListQueue by lazy { MutableSharedFlow<JsonObject?>(0, extraBufferCapacity = 10) }
     val addToOrderQueue by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
     val addToHitMap by lazy {
-        MutableSharedFlow<Map<String?, ShgardiLatLng>?>(
-            0,
-            extraBufferCapacity = 10
+        MutableSharedFlow<Map<String?, ShgardiMapLatLng>?>(
+            0, extraBufferCapacity = 10
         )
     }
     val driverAcceptedOrder by lazy {
         MutableSharedFlow<String?>(
-            0,
-            extraBufferCapacity = 10
+            0, extraBufferCapacity = 10
         )
     }
     val userOrderDeliveredConfirmation by lazy {
         MutableSharedFlow<String?>(
-            0,
-            extraBufferCapacity = 10
+            0, extraBufferCapacity = 10
         )
     }
     val userOrderPaymentTypeUpdated by lazy {
         MutableSharedFlow<String?>(
-            0,
-            extraBufferCapacity = 10
+            0, extraBufferCapacity = 10
         )
     }
     val userOrderPaidConfirmation by lazy {
         MutableSharedFlow<String?>(
-            0,
-            extraBufferCapacity = 10
+            0, extraBufferCapacity = 10
         )
     }
 
@@ -263,17 +251,17 @@ class CourierSocket private constructor(): BaseSocket() {
     }
 
 
-    companion object{
-        private var instance : CourierSocket ?= null
+    companion object {
+        private var instance: CourierSocket? = null
+
         @Synchronized
-        fun getInstance() : CourierSocket = synchronized(this){
+        fun getInstance(): CourierSocket = synchronized(this) {
             instance ?: CourierSocket().let {
                 instance = it
                 it
             }
         }
     }
-
 
 
 }

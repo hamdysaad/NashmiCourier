@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
-import base.shgardi.basestructure.socket.BaseSocketMethods
+import com.shgardi.socket.BaseSocketMethods
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.presentation.models.OrderModel

@@ -8,7 +8,8 @@
 /local.properties
 /app/build/
 
-BaseStructure
-
-build/
-/settings.gradle
+/BaseStructure
+/libs
+/features
+/buildSrc/.gradle/
+/buildSrc/build/

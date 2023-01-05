@@ -3,11 +3,11 @@ package com.mnasat.nashmi.courier.presentation.issueinvoice
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
-import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.AbstractOrderStep
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.OrderProcess
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.network.NetworkResource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
@@ -25,7 +25,7 @@ class IssueInvoiceViewModel @Inject constructor(
 
     val isPaidConfirmation = courierSignalRService.userOrderPaidConfirmation.asLiveData()
 
-    fun sendIssueInvoice(issueInvoiceModel: IssueInvoiceModel): MediatorLiveData<Resource<AbstractOrderStep?>> {
+    fun sendIssueInvoice(issueInvoiceModel: IssueInvoiceModel): MediatorLiveData<NetworkResource<AbstractOrderStep?>> {
         return orderProcess.sendIssueInvoice(issueInvoiceModel)
     }
 

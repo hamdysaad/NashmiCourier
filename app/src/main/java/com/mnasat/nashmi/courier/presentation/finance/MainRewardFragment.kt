@@ -14,7 +14,6 @@ import com.mnasat.nashmi.courier.presentation.reward.RewardCompleteDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardFoundDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.main_reward_item.view.*
 
 
 @AndroidEntryPoint
@@ -39,8 +38,8 @@ class MainRewardFragment : CourierAppBaseAFragment<MainRewardItemBinding>() {
             context,
             LinearLayoutManager.HORIZONTAL, false
         )
-        binding.mainContainer.rc_segment.layoutManager = layoutManager
-        binding.mainContainer.rc_segment.adapter = segmentRewardAdapter
+        binding.rcSegment.layoutManager = layoutManager
+        binding.rcSegment.adapter = segmentRewardAdapter
 //        // check popup
         if (courierRewardItemUiState.showAchievedRewardPopup == true) {
 

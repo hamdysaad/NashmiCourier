@@ -5,9 +5,7 @@ import android.util.Log
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
-import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.authentication.verifyaccount.CountryUiState
 import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
@@ -23,8 +21,9 @@ import com.mnasat.nashmi.courier.presentation.models.ClaimType
 import com.mnasat.nashmi.courier.presentation.models.CommisionModel
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.shgardi.basecore.presentation.bases.toolbar.BackToolbarFragment
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -68,8 +67,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
             if (it.transactionValue ?: 0.0 == 0.0) {
                 binding.transferFee.text = "(".plus(
                     String.format(
-                        getString(R.string.withdrawal_fee),
-                        it.commision.toString()
+                        getString(R.string.withdrawal_fee), it.commision.toString()
                     ).plus(" % )")
                 )
                 return@Observer
@@ -104,8 +102,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
                             mobileNumber = binding.countryUiState?.countryCode.plus(binding.etConfirmPhoneNumberStc.text.toString())
                         )
                         binding.btnTransferStc.isEnabled = false
-                        NewStcConfirmationDialog(requireActivity()).showDialog(
-                            binding.etConfirmPhoneNumberStc.text.toString(),
+                        NewStcConfirmationDialog(requireActivity()).showDialog(binding.etConfirmPhoneNumberStc.text.toString(),
                             commisionModel,
                             {
                                 GlobalScope.launch(Dispatchers.Main) {
@@ -114,7 +111,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
                                 }
                             },
                             {
-                                btnTransferStc.isEnabled = true
+                                binding.btnTransferStc.isEnabled = true
                             })
                     }
                 }
@@ -139,7 +136,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
 
 
     private fun initView() {
-        etPhoneNumberStc?.setText(profilePref.getUserInfo().phoneNumber)
+        binding.etPhoneNumberStc?.setText(profilePref.getUserInfo().phoneNumber)
     }
 
     private fun observeWalletValueUpdate() {
@@ -156,13 +153,12 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
 
                     walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
                     commisionViewModel.walletValue.value = walletValue
-                    tv_wallet_value_wallet_stc?.text = walletValue.toString()
+                    binding.tvWalletValueWalletStc.text = walletValue.toString()
 
                 }
 
                 else -> showErrorMsgDialog(
-                    it.message
-                        ?: context?.getString(R.string.anErrorOccured)
+                    it.message ?: context?.getString(R.string.anErrorOccured)
                 )
 
             }
@@ -176,7 +172,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
             hideDialogLoading()
             if (it == null) return@Observer
             showDialog = true
-            btnTransferStc.isEnabled = true
+            binding.btnTransferStc.isEnabled = true
 
             updateWallet()
 
@@ -184,7 +180,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
                 if (showDialog) {
                     claimResponseDialog.showDialog(
                         activity = activity,
-                        amount = etAmountStc.text.toString(),
+                        amount = binding.etAmountStc.text.toString(),
                         remaining = walletValue.toString(),
                         type = CLAIM_SUCCESS,
                         errorString = null
@@ -208,12 +204,11 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
                 amount = null,
                 remaining = null,
                 type = CLAIM_FAILED,
-                errorString = it
-                    ?: context?.getString(R.string.incorrect_phone_number)
+                errorString = it ?: context?.getString(R.string.incorrect_phone_number)
             ) {
                 navigateToWallet()
             }
-            btnTransferStc.isEnabled = true
+            binding.btnTransferStc.isEnabled = true
 
         })
     }
@@ -259,12 +254,11 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
                     getString(R.string.please_insert_the_amount_to_be_transferred)
                 return false
             }
-            if ((etAmountStc.text?.toString()?.toDoubleOrNull()
+            if ((binding.etAmountStc.text?.toString()?.toDoubleOrNull()
                     ?: 0.0) !in commisionModel?.minTransaction!!..commisionModel?.maxTransaction!!
             ) {
                 doToast(
-                    requireContext(),
-                    String.format(
+                    requireContext(), String.format(
                         getString(R.string.max_transaction_value),
                         commisionModel?.minTransaction?.toString().orEmpty(),
                         commisionModel?.maxTransaction?.toString().orEmpty()
@@ -272,7 +266,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
                 )
                 return false
             }
-            if ((etAmountStc.text?.toString()?.toDoubleOrNull() ?: 0.0) > walletValue) {
+            if ((binding.etAmountStc.text?.toString()?.toDoubleOrNull() ?: 0.0) > walletValue) {
                 doToast(requireContext(), getString(R.string.not_enough_balance))
                 binding.etAmountStc.error =
                     getString(R.string.amount_cannot_be_greater_than) + " " + walletValue

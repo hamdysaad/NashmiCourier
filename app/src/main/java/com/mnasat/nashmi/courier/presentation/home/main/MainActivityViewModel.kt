@@ -3,9 +3,7 @@ package com.mnasat.nashmi.courier.presentation.home.main
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.domain.usecaes.rate.GetLastUnratedOrderUseCase
-import base.shgardi.basestructure.domain.usecaes.socket.SocketConnectionUseCase
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainActivityRepo
 import com.mnasat.nashmi.courier.data.repositories.repositries.OrderProcessRepo
@@ -13,6 +11,8 @@ import com.mnasat.nashmi.courier.domain.models.requests.RateBody
 import com.mnasat.nashmi.courier.domain.models.responses.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.basecore.data.UserType
+import com.shgardi.socket.usecases.SocketConnectionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

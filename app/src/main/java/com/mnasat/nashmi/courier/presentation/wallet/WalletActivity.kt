@@ -6,8 +6,8 @@ import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.NavHostFragment
-import base.shgardi.basestructure.data.identity.UserType
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.basecore.data.UserType
+import com.shgardi.network.Status
 import base.shgardi.basestructure.wallet.AbstractWalletActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse

@@ -3,13 +3,12 @@ package com.mnasat.nashmi.courier.clean.presentation.chat
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
-import base.shgardi.basestructure.app_base.CHAT_OTHER_SIDE_INFO
-import base.shgardi.basestructure.app_base.ORDER_ID
-import base.shgardi.basestructure.app_base.PHOTO_URL
-import base.shgardi.basestructure.domain.entities.ChatMessage
-import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
-import base.shgardi.basestructure.image_url.imageOrderingURL
-import base.shgardi.basestructure.presentation.chat.ChatActivity
+import com.shgardi.basecore.data.utils.imageCatalogUrl
+import com.shgardi.basecore.data.utils.imageOrderingURL
+import shgardi.order.chat.group.data.responses.ChatMessage
+import shgardi.order.chat.group.presentation.ChatActivity
+import shgardi.order.chat.group.presentation.ChatOtherSideInfo
+import shgardi.order.chat.group.presentation.OpenPhotoViewActivity.Companion.PHOTO_URL
 
 class CourierChatActivity : ChatActivity() {
 

@@ -5,27 +5,27 @@ import android.content.Intent
 import android.os.Bundle
 import base.shgardi.basestructure.notify_func.testNotificationsFragment.TestNotificationsFragment
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
+import com.mnasat.nashmi.courier.databinding.TestNotificationActivityBinding
 import com.mnasat.nashmi.courier.presentation.utiles.NOTIFICATION_ACTIVITY_REQUEST_CODE
+import com.shgardi.basecore.presentation.bases.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.test_notification_activity.*
 
 @AndroidEntryPoint
-class TestNotificationActivity : BaseActivity() {
-    val notificaitonFragment = TestNotificationsFragment()
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.test_notification_activity)
+class TestNotificationActivity : BaseActivity<TestNotificationActivityBinding>() {
 
-        ib_back.setOnClickListener {
+    override val layoutRes: Int
+        get() = R.layout.test_notification_activity
+
+    val notificaitonFragment = TestNotificationsFragment()
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        binding.ibBack.setOnClickListener {
             setMyResult()
             finish()
         }
 
         replaceFragment(
-                notificaitonFragment,
-                R.id.fl_notification_activity,
-                false
+            notificaitonFragment, R.id.fl_notification_activity, false
         )
     }
 
@@ -36,7 +36,10 @@ class TestNotificationActivity : BaseActivity() {
         }
 
         fun startForResult(context: Activity?) {
-            context?.startActivityForResult(Intent(context, TestNotificationActivity::class.java), NOTIFICATION_ACTIVITY_REQUEST_CODE)
+            context?.startActivityForResult(
+                Intent(context, TestNotificationActivity::class.java),
+                NOTIFICATION_ACTIVITY_REQUEST_CODE
+            )
         }
     }
 
@@ -48,8 +51,10 @@ class TestNotificationActivity : BaseActivity() {
 
     private fun setMyResult() {
         setResult(Activity.RESULT_OK, Intent().apply {
-            putExtra("notification_result", notificaitonFragment.viewModel.statusPassed.value?.data
-                    ?: false)
+            putExtra(
+                "notification_result",
+                notificaitonFragment.viewModel.statusPassed.value?.data ?: false
+            )
         })
     }
 }

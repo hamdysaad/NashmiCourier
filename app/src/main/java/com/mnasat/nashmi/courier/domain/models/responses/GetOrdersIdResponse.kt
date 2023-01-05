@@ -1,8 +1,10 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class GetOrdersIdResponse (
     @SerializedName("status")
     @Expose

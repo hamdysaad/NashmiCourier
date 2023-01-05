@@ -6,7 +6,7 @@ import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentCourierRewardBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment

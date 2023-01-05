@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.settings
 
-import base.shgardi.basestructure.presentation.BaseEvent
+import com.shgardi.basecore.presentation.bases.BaseEvent
+
 
 sealed class SettingsEvent : BaseEvent() {
 

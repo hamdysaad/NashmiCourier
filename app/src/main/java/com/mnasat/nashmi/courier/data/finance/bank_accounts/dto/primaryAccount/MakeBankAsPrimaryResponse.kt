@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount
 
-import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
+import com.shgardi.network.AppBaseResponse
 
 
 data class MakeBankAsPrimaryResponse(

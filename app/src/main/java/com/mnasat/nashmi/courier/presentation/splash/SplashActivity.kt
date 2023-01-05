@@ -10,9 +10,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.dialogs.ForceUpdateDialog
 import base.shgardi.basestructure.presentation.dialogs.SimpleErrorWithRetryDialog
@@ -27,6 +25,9 @@ import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.presentation.utiles.Suspend
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.presentation.utiles.orderId
+import com.shgardi.basecore.presentation.bases.BaseActivity
+import com.shgardi.basecore.presentation.utils.openExternalBrowser
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -47,7 +48,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
-        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         super.onCreate(savedInstanceState)
     }
 
@@ -68,10 +69,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collectLatest {
                     if (it.isError) {
-                        showErrorRetryDialog(
-                            it.errorMessage ?: getString(it.errorResId),
-                            onRetry = { checkShouldShowTutorial() }
-                        )
+                        showErrorRetryDialog(it.errorMessage ?: getString(it.errorResId),
+                            onRetry = { checkShouldShowTutorial() })
                     }
                 }
             }
@@ -93,41 +92,35 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                     is SplashEvents.GoToCompleteProfileScreen -> openCompleteProfileActivity()
                     is SplashEvents.GoToCreatePasswordScreen -> openCreatePasswordActivity()
                     is SplashEvents.GoToUserSuspendedScreen -> openSuspendActivity(
-                        event.reason,
-                        event.isTempSuspension,
-                        event.time
+                        event.reason, event.isTempSuspension, event.time
                     )
                 }
             }
         }
     }
 
-    private fun openTutorialScreen(){
+    private fun openTutorialScreen() {
         startActivity(Intent(this, TutorialActivity::class.java))
         finish()
     }
 
     private fun showVersionUpdateDialog(isForceUpdate: Boolean) {
-        ForceUpdateDialog.showDialog(
-            this,
+        ForceUpdateDialog.showDialog(this,
             isForceUpdate,
             { updateNow() },
-            { checkShouldShowTutorial() }
-        )
+            { checkShouldShowTutorial() })
     }
 
     private fun updateNow() {
         try {
             startActivity(
                 Intent(
-                    Intent.ACTION_VIEW,
-                    Uri.parse("market://details?id=$packageName")
+                    Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")
                 )
             )
         } catch (ex: Exception) {
-            base.shgardi.basestructure.utils.openExternalBrowser(
-                this,
-                "https://play.google.com/store/apps/details?id=$packageName"
+            openExternalBrowser(
+                this, "https://play.google.com/store/apps/details?id=$packageName"
             )
         }
     }
@@ -139,17 +132,19 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
             }
             return
         }
-        viewModel.getGeneralConfig().observe(this) {
-            when (it.status) {
-                Status.LOADING -> {
+        lifecycleScope.launch {
+            viewModel.getGeneralConfig().collectLatest {
+                when (it.status) {
+                    Status.LOADING -> {
 
-                }
-                Status.SUCCESS -> {
-                    hideDialogLoading()
-                    viewModel.start()
-                }
-                else -> showErrorRetryDialog(it.message ?: getString(R.string.anErrorOccured)) {
-                    getConfigThenPrepareApp()
+                    }
+                    Status.SUCCESS -> {
+                        hideDialogLoading()
+                        viewModel.start()
+                    }
+                    else -> showErrorRetryDialog(it.message ?: getString(R.string.anErrorOccured)) {
+                        getConfigThenPrepareApp()
+                    }
                 }
             }
         }
@@ -168,19 +163,13 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     private fun openSuspendActivity(reason: String, isTemp: Boolean, time: Long) {
         if (isTemp) {
             MainActivity.start(
-                context = this,
-                showTempSuspendDialog = true,
-                tempSuspensionObject = Suspend(
-                    isTempSuspenden = true,
-                    suspendedTill = time,
-                    reason = reason
+                context = this, showTempSuspendDialog = true, tempSuspensionObject = Suspend(
+                    isTempSuspenden = true, suspendedTill = time, reason = reason
                 )
             )
-        } else
-            CourierSuspensionActivity.start(
-                context = this,
-                loggedIn = true
-            )
+        } else CourierSuspensionActivity.start(
+            context = this, loggedIn = true
+        )
         finish()
     }
 

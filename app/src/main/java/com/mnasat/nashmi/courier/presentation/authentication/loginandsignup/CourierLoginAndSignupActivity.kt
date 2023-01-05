@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
-import base.shgardi.basestructure.data.identity.UserType
+import com.shgardi.basecore.data.UserType
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.authentication.LoginAndSignupActivity
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog

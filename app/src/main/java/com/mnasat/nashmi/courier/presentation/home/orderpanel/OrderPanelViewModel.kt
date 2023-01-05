@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
 import androidx.lifecycle.*
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import com.shgardi.network.Status
+import com.shgardi.shgardimap.ShgardiMapLatLng
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
@@ -116,7 +116,7 @@ class OrderPanelViewModel @Inject constructor(
     }
 
 
-    fun getOrderQueue(latLng: ShgardiLatLng?, filter: Int = OrdersFilter.NEARBY) {
+    fun getOrderQueue(latLng: ShgardiMapLatLng?, filter: Int = OrdersFilter.NEARBY) {
         if (driverStatus.value.driverStatus?.canFetchOrdered() == true) {
             orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
         }

@@ -1,9 +1,9 @@
 package com.mnasat.nashmi.courier.domain.usecases.courierprofile
 
-import base.shgardi.basestructure.base_di.IoDispatcher
+import com.shgardi.basecore.data.IoDispatcher
 import base.shgardi.basestructure.data.identity.repositories.AuthenticationRepository
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
@@ -19,7 +19,7 @@ class SetDriverConnectionStatusUseCase  @Inject constructor(
 ) {
 
     @Synchronized
-    suspend operator fun invoke(status: ChangeDriverStatusModel): Resource<DriverStatusUiState.DriverStatus> {
+    suspend operator fun invoke(status: ChangeDriverStatusModel): NetworkResource<DriverStatusUiState.DriverStatus> {
         return withContext(dispatcher) {
 
             val userStatus = authenticationRepository.getUserStatus()
@@ -41,9 +41,9 @@ class SetDriverConnectionStatusUseCase  @Inject constructor(
                 //If the user is InActive or Suspended don't change the user status, else change it
                 if (userStatus.status == Status.SUCCESS) {
                     if (userStatus.data?.isActivated == false) {
-                        Resource.success(DriverStatusUiState.DriverStatus(isActive = false))
+                        NetworkResource.success(DriverStatusUiState.DriverStatus(isActive = false))
                     } else if (userStatus.data?.isSuspended == true) {
-                        Resource.success(
+                        NetworkResource.success(
                             DriverStatusUiState.DriverStatus(
                                 isActive = true,
                                 isSuspended = true,
@@ -67,7 +67,7 @@ class SetDriverConnectionStatusUseCase  @Inject constructor(
                         }
                     }
                 } else {
-                    Resource.error(userStatus.message)
+                    NetworkResource.error(userStatus.message)
                 }
             }
         }

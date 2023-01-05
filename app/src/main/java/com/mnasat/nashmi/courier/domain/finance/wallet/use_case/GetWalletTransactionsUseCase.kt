@@ -2,8 +2,8 @@ package com.mnasat.nashmi.courier.domain.finance.wallet.use_case
 
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.domain.AbstractPagingSource
 import com.mnasat.nashmi.courier.domain.finance.wallet.repository.WalletRepository
 import com.mnasat.nashmi.courier.presentation.models.TransactionItem
@@ -24,7 +24,7 @@ class GetWalletTransactionsUseCase  @Inject constructor(
 
     fun getRecentTransactions(dispatcher: CoroutineDispatcher = Dispatchers.Default) =
         flow {
-            emit(Resource.loading(null))
+            emit(NetworkResource.loading(null))
             val result = repository.getTransactionHistory(1, 3)
             val items = mutableListOf<WalletTransactionsUiStateItem>()
             val data = result.data?.transactionsList
@@ -50,7 +50,7 @@ class GetWalletTransactionsUseCase  @Inject constructor(
             }
 
             emit(
-                Resource(
+                NetworkResource(
                     status = Status.SUCCESS,
                     message = result.message,
                     data = items
@@ -126,7 +126,7 @@ class GetWalletTransactionsUseCase  @Inject constructor(
 
 
 //            flow {
-//                emit(Resource.loading(null))
+//                emit(NetworkResource.loading(null))
 //                val result = repository.getTransactionHistory(1, 100000)
 //                val items = mutableListOf<WalletTransactionsUiStateItem>()
 //                val data = result.data?.response

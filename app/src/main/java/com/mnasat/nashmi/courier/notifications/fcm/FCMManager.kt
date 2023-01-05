@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.notifications.fcm
 
 import android.content.Context
 import android.util.Log
-import base.shgardi.basestructure.utils.HmsGmsUtil
+import com.shgardi.gms_hms.HmsGmsUtil
 import com.huawei.agconnect.config.AGConnectServicesConfig
 import com.huawei.hms.aaid.HmsInstanceId
 import com.mnasat.nashmi.courier.base.NashmiApplication

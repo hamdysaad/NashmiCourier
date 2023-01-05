@@ -1,22 +1,21 @@
 package com.mnasat.nashmi.courier.clean.data.repositories
 
-import base.shgardi.basestructure.data_layer.*
-import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
-import base.shgardi.basestructure.socket.SocketService
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
-import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeResponse
 import com.mnasat.nashmi.courier.data.remote.ApiServices
-import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
-import com.mnasat.nashmi.courier.domain.models.requests.CreateOrderCourierWaitingTimeRequestBody
+import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
 import com.mnasat.nashmi.courier.domain.models.responses.CancellationReasonResponse
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.network.*
+import com.shgardi.network.deferred.CallDeferedDataLayer
+import com.shgardi.socket.SocketService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import retrofit2.Response
+import shgardi.order.chat.group.utils.fromChatToNetworkResource
 import timber.log.Timber
 
 class OrderProcessRepoImpl(
@@ -39,59 +38,65 @@ class OrderProcessRepoImpl(
 
     override fun cancelOrderBySocket(
         it: CancelOrderModel,
-        callback: ((Resource<Boolean?>) -> Unit)?
+        callback: ((NetworkResource<Boolean?>) -> Unit)?
     ) {
         CoroutineScope(Dispatchers.IO).launch {
-            callback?.invoke(Resource.loading(null))
+            callback?.invoke(NetworkResource.loading(null))
             socketService.invoke(DRIVER_CANCEL_ORDER, it)
-            callback?.invoke(Resource.success(true))
+            callback?.invoke(NetworkResource.success(true))
         }
     }
 
     override fun showPartnerConfirmedMode(
         it: ShowPartnerConfirmedModel,
-        callback: ((Resource<Boolean?>) -> Unit)?
+        callback: ((NetworkResource<Boolean?>) -> Unit)?
     ) {
         Timber.e("showPartnerConfirmedMode()")
         CoroutineScope(Dispatchers.IO).launch {
-            callback?.invoke(Resource.loading(null))
-            callback?.invoke(socketService.invoke(ShowStorePickupConfirmed, it))
+            callback?.invoke(NetworkResource.loading(null))
+            callback?.invoke(
+                socketService.invoke(ShowStorePickupConfirmed, it).fromChatToNetworkResource()
+            )
         }
     }
 
     override fun invokeOrderUpdateStatus(
         updateOrderStatusModel: UpdateOrderStatusModel,
-        callback: ((Resource<String?>) -> Unit)?
+        callback: ((NetworkResource<String?>) -> Unit)?
     ) {
         CoroutineScope(Dispatchers.IO).launch {
-            callback?.invoke(Resource.loading(null))
+            callback?.invoke(NetworkResource.loading(null))
             callback?.invoke(
                 socketService.invoke(UPDATE_ORDER_STATE, updateOrderStatusModel)
-                    .map { updateOrderStatusModel.orderId })
+                    .map { updateOrderStatusModel.orderId }.fromChatToNetworkResource()
+            )
         }
     }
 
     override fun showUserConfirmedMode(
         it: ShowUserConfirmedModel,
-        callback: ((Resource<Boolean?>) -> Unit)?
+        callback: ((NetworkResource<Boolean?>) -> Unit)?
     ) {
 
         CoroutineScope(Dispatchers.IO).launch {
-            callback?.invoke(Resource.loading(null))
-            callback?.invoke(socketService.invoke(ShowUserConfirmed, it))
+            callback?.invoke(NetworkResource.loading(null))
+            callback?.invoke(
+                socketService.invoke(ShowUserConfirmed, it).fromChatToNetworkResource()
+            )
         }
 
     }
 
-    override suspend fun askUserToPayOrder(orderId: String): Resource<Boolean> {
+    override suspend fun askUserToPayOrder(orderId: String): NetworkResource<Boolean> {
         return socketService.invoke(AskUserToPayOrder, AskUserToPayOrder(orderId))
+            .fromChatToNetworkResource()
     }
 
     override fun getCancelReasons(
         orderType: Int, orderStatues: Int,
-        callback: ((Resource<MutableList<OrderCancelReason>>) -> Unit)?
+        callback: ((NetworkResource<MutableList<OrderCancelReason>>) -> Unit)?
     ) {
-        callback?.invoke(Resource.loading(null))
+        callback?.invoke(NetworkResource.loading(null))
         object : CallDeferedDataLayer<CancellationReasonResponse>() {
 
             override fun fetchData(): Deferred<Response<CancellationReasonResponse>> {
@@ -99,19 +104,16 @@ class OrderProcessRepoImpl(
             }
 
             override fun onError(messageError: DataLayerError) {
-                callback?.let { it(messageError?.let { Resource.error(it) }!!) }
+                callback?.let { it(messageError?.let { NetworkResource.error(it) }!!) }
             }
 
             override fun onFetchSuccess(response: CancellationReasonResponse?) {
-                callback?.let { it(Resource.success(data = response?.response)) }
+                callback?.let { it(NetworkResource.success(data = response?.response)) }
             }
         }
     }
 
-    override suspend fun createOrderCourierWaitingTime(createOrderCourierWaitingTimeRequestBody: CreateOrderCourierWaitingTimeRequestBody): Resource<AppBaseResponse?> =
-        remoteDataLayerOf { apiServices.createOrderCourierWaitingTime(createOrderCourierWaitingTimeRequestBody) }.run()
-
-    override suspend fun getCourierWaitingTime(): Resource<CourierWaitingTimeResponse?> =
-        remoteDataLayerOf { apiServices.getCourierWaitingTime() }.run()
+    override suspend fun setOrderIsReady(setOrderIsReady: SetOrderIsReady): NetworkResource<AppBaseResponse?> =
+        remoteDataLayerOf { apiServices.setOrderIsReady(setOrderIsReady) }.run()
 
 }

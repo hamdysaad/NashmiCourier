@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import com.shgardi.shgardimap.ShgardiMapLatLng
 import com.google.gson.Gson
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject
@@ -153,14 +153,11 @@ object Parser {
         }
     }
 
-    fun getListOfOrdersHitMap(responseGet: GetOrdersHitMapResponse): MutableMap<String, ShgardiLatLng> {
-        val ordersPoints = mutableMapOf<String, ShgardiLatLng>()
-
-
+    fun getListOfOrdersHitMap(responseGet: GetOrdersHitMapResponse): MutableMap<String?, ShgardiMapLatLng> {
+        val ordersPoints = mutableMapOf<String?, ShgardiMapLatLng>()
         responseGet.response?.forEach {
-            ordersPoints[it.orderId] = ShgardiLatLng(it.latitude, it.longitude)
+            ordersPoints[it.orderId] = ShgardiMapLatLng(it.latitude, it.longitude)
         }
-
         return ordersPoints
     }
 
@@ -227,7 +224,7 @@ object Parser {
         return policies
     }
 
-    fun getCompensationDetails(response: CompensationDetailsResponse?): CompensationItem? {
+    fun getCompensationDetails(response: CompensationDetailsResponse?): CompensationItem {
 
         val item = CompensationItem()
         try {

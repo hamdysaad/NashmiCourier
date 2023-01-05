@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.models
 
-import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
+import com.shgardi.network.AppBaseResponse
 
 class FinalOrderDet(
     var response: Response? = Response(),

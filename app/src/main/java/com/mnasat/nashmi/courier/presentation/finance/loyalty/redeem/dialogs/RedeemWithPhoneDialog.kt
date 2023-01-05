@@ -8,7 +8,7 @@ import androidx.navigation.fragment.navArgs
 import base.shgardi.basestructure.app_base.COUNTRY_CODE_EGYPT
 import base.shgardi.basestructure.app_base.COUNTRY_CODE_SAUDI
 import base.shgardi.basestructure.base.authentication.login.dialog.SelectCountryCodeDialog
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.presentation.authentication.verifyaccount.CountryUiState
 import base.shgardi.basestructure.utils.navigateSafe
 import com.mnasat.nashmi.courier.R
@@ -70,11 +70,11 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
     private fun openRedeemSuccessDialog() {
         navigateSafe(
             RedeemWithPhoneDialogDirections.actionRedeemWithPhoneDialogToRedeemDialog(
-                type = Status.SUCCESS.ordinal,
-                icon = R.drawable.ic_success_redeem,
-                title = getString(R.string.successfully),
-                body = getString(R.string.redeemed_point_success_cashback),
-                titleColor = R.color.green
+                Status.SUCCESS.ordinal,
+                R.drawable.ic_success_redeem,
+                getString(R.string.successfully),
+                getString(R.string.redeemed_point_success_cashback),
+                R.color.green
             )
         )
     }
@@ -82,11 +82,11 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
     private fun openRedeemFailureDialog(msg: String) {
         navigateSafe(
             RedeemWithPhoneDialogDirections.actionRedeemWithPhoneDialogToRedeemDialog(
-                type = Status.ERROR.ordinal,
-                icon = R.drawable.ic_error_redeem,
-                title = getString(R.string.error),
-                body = msg,
-                titleColor = R.color.red
+                Status.ERROR.ordinal,
+                R.drawable.ic_error_redeem,
+                getString(R.string.error),
+                msg,
+                R.color.red
             )
         )
     }

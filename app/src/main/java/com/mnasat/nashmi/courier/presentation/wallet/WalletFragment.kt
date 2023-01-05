@@ -19,7 +19,6 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.paging.LoadState
-import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
@@ -35,11 +34,9 @@ import com.mnasat.nashmi.courier.presentation.wallettransactions.adapters.Wallet
 import com.mnasat.nashmi.courier.presentation.wallettransactions.listeners.WalletTransactionsListeners
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.CourierItemTransactionHistory
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.WalletTransactionsUiStateItem
+import com.shgardi.network.Status
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_wallet.*
-import kotlinx.android.synthetic.main.layout_wallet_main_content.*
-import kotlinx.android.synthetic.main.layout_wallet_transaction_history.*
 import timber.log.Timber
 import java.net.UnknownHostException
 
@@ -78,12 +75,12 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 
         getRunningOrders()
 
-        btnWithdraw.setOnClickListener {
+        binding.layoutWalletMain.btnWithdraw.setOnClickListener {
             if (enableWithdraw()) showBottomDialogWithdraw()
             else doToast(requireContext(), getString(R.string.finish_orders_then_withdraw))
         }
 
-        btnTopupWallet?.setOnClickListener {
+        binding.layoutWalletMain.btnTopupWallet.setOnClickListener {
             startActivity(Intent(context, CourierChargeWalletActivity::class.java))
         }
 
@@ -103,7 +100,8 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
         }
         observeWalletTransaction()
 
-        sliding_layout.addPanelSlideListener(object : SlidingUpPanelLayout.PanelSlideListener {
+        binding.slidingLayout.addPanelSlideListener(object :
+            SlidingUpPanelLayout.PanelSlideListener {
             override fun onPanelSlide(panel: View?, slideOffset: Float) {}
 
             override fun onPanelStateChanged(
@@ -113,9 +111,9 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
             ) {
                 if (newState == SlidingUpPanelLayout.PanelState.COLLAPSED) {
                     try {
-                        cl_wallet_panel.setBackgroundResource(R.drawable.top_cornered_yellow)
+                        binding.layoutWalletTransaction.clWalletPanel.setBackgroundResource(R.drawable.top_cornered_yellow)
                         if (isExpanded) {
-                            AnimationsUtils.rotateUp(ic_ic_slide_up_wallet_panel)
+                            AnimationsUtils.rotateUp(binding.layoutWalletTransaction.icIcSlideUpWalletPanel)
                         }
                         isExpanded = false
                     } catch (e: Exception) {
@@ -125,9 +123,9 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 
                 if (newState == SlidingUpPanelLayout.PanelState.EXPANDED) {
                     try {
-                        cl_wallet_panel.setBackgroundResource(R.color.yellow_orange)
+                        binding.layoutWalletTransaction.clWalletPanel.setBackgroundResource(R.color.yellow_orange)
                         if (!isExpanded) {
-                            AnimationsUtils.rotateDown(ic_ic_slide_up_wallet_panel)
+                            AnimationsUtils.rotateDown(binding.layoutWalletTransaction.icIcSlideUpWalletPanel)
                         }
                         isExpanded = true
                     } catch (e: Exception) {
@@ -264,8 +262,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 //                binding.layoutWalletTransaction.allTransactionProgress.visibility = View.GONE
 //            }
 
-            if (loadState.source.refresh is LoadState.NotLoading && loadState.append.endOfPaginationReached && (allTransactionAdapter.itemCount
-                    ?: 0) < 1
+            if (loadState.source.refresh is LoadState.NotLoading && loadState.append.endOfPaginationReached && allTransactionAdapter.itemCount < 1
             ) {
                 // getting the error
                 val error = when {
@@ -340,12 +337,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
         registerBroadcastUpdateWallet(true)
     }
 
-    override fun onStop() {
-        super.onStop()
-//        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-    }
-
-//    @SuppressLint("WrongConstant")
+    //    @SuppressLint("WrongConstant")
 //    private fun displayAllTransactionHistory() {
 //        rvHistory = binding.layoutWalletTransaction.rvTransactionHistory
 //        rvHistory.setHasFixedSize(true)
@@ -416,8 +408,8 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 
         context?.let {
             LocalBroadcastManager.getInstance(it).registerReceiver(
-                    mFCMWalletUpdated, IntentFilter(NotificationType.PAYMENT)
-                )
+                mFCMWalletUpdated, IntentFilter(NotificationType.PAYMENT)
+            )
         }
 
     }
