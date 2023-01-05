@@ -13,7 +13,7 @@ import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 
 class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
     var mGoogleMap: GoogleMap? = null
-    var mNavigator: Navigator? = null
+    var mNavigator: Navigator? = OdrdManager.mNavigator
     var mNavFragment: SupportNavigationFragment? = null
     var mDestinationPlace: Place? = null
 
@@ -45,22 +45,10 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
     }
 
     private fun initializeNavigationApi() {
-        NavigationApi.getNavigator(requireActivity(), object : NavigationApi.NavigatorListener {
-            override fun onNavigatorReady(navigator: Navigator) {
-                mNavigator = navigator
-                navigateToPlace(mDestinationPlace ?: return)
-                startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
-                customNavigator()
-            }
 
-            override fun onError(@NavigationApi.ErrorCode errorCode: Int) {
-                when (errorCode) {
-                    NavigationApi.ErrorCode.NOT_AUTHORIZED -> showToast("Error loading Navigation API: Your API key is " + "invalid or not authorized to use Navigation.")
-                    NavigationApi.ErrorCode.TERMS_NOT_ACCEPTED -> showToast(("Error loading Navigation API: User did not " + "accept the Navigation Terms of Use."))
-                    else -> showToast("Error loading Navigation API: $errorCode")
-                }
-            }
-        })
+        navigateToPlace(mDestinationPlace ?: return)
+        startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
+        customNavigator()
 
         mNavFragment?.getMapAsync { googleMap ->
             mGoogleMap = googleMap

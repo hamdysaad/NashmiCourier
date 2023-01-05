@@ -14,6 +14,7 @@ object OdrdManager {
     private lateinit var vehicleController: VehicleController
     private val executor = Executors.newCachedThreadPool()
     private lateinit var activity: MainActivity
+    var mNavigator: Navigator? = null
 
     fun with(activity: MainActivity): OdrdManager {
         this.activity = activity
@@ -43,6 +44,7 @@ object OdrdManager {
             object : NavigationApi.NavigatorListener {
                 override fun onNavigatorReady(navigator: Navigator) {
                     val app = application()
+                    mNavigator = navigator
                     vehicleController =
                         VehicleController(
                             application(),
