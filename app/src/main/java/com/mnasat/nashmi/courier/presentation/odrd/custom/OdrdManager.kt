@@ -1,28 +1,26 @@
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
-import android.annotation.SuppressLint
 import android.app.Application
-import android.content.Context
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
 import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.odrd.utils.VehicleController
-import com.mnasat.nashmi.courier.presentation.odrd.utils.VehicleIdStore
 import java.util.*
 import java.util.concurrent.Executors
 
-class OdrdManager {
+object OdrdManager {
     private lateinit var vehicleController: VehicleController
     private val executor = Executors.newCachedThreadPool()
-    private lateinit var mContext: Context
+    private lateinit var activity: MainActivity
 
-    fun with(context: Context): OdrdManager {
-        this.mContext = context
+    fun with(activity: MainActivity): OdrdManager {
+        this.activity = activity
         return this
     }
 
-    fun application() = mContext.applicationContext as Application
+    fun application() = activity.applicationContext as Application
 
     private fun initVehicleAndPollTrip() {
         val future = vehicleController.initVehicleAndReporter(application())
@@ -31,7 +29,6 @@ class OdrdManager {
             object : FutureCallback<Boolean?> {
                 override fun onSuccess(result: Boolean?) {}
 
-                @SuppressLint("ShowToast")
                 override fun onFailure(e: Throwable) {
 
                 }
@@ -62,18 +59,5 @@ class OdrdManager {
                 }
             }
         )
-    }
-
-
-    fun initVehicleController(navigator: Navigator) {
-        vehicleController =
-            VehicleController(
-                application(),
-                navigator,
-                Objects.requireNonNull(NavigationApi.getRoadSnappedLocationProvider(application())),
-                executor,
-                mContext
-            )
-        initVehicleAndPollTrip()
     }
 }

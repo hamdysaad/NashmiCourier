@@ -69,7 +69,6 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
     }
 
     private fun customNavigator() {
-        OdrdManager().with(requireContext()).initVehicleController(mNavigator ?: return)
     }
 
     @SuppressLint("MissingPermission")
