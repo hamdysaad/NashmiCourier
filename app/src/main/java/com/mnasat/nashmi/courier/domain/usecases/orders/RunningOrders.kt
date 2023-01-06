@@ -1,14 +1,14 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
-import androidx.lifecycle.asLiveData
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.DriverAcceptedOrderSocketListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderDriverChangedSocketListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderStatusUpdatedSocketListener
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -78,6 +78,7 @@ class RunningOrders @Inject constructor(
     }
 
     private fun loadRunningOrders() {
+        Timber.e("loadRunningOrders")
         CoroutineScope(Dispatchers.Default).launch {
             _currentOrdersState.value = NetworkResource.loading()
             getRunningOrders()
@@ -87,14 +88,17 @@ class RunningOrders @Inject constructor(
     fun refresh() = loadRunningOrders()
 
    suspend fun refreshAwait(): NetworkResource<List<RunningOrdersResponse>> {
+       Timber.e("refreshAwait")
        _currentOrdersState.value = NetworkResource.loading()
       return getRunningOrders()
    }
 
     suspend fun getRunningOrders(coroutineContext: CoroutineContext = Dispatchers.Default) = withContext(coroutineContext){
+        Timber.e("getRunningOrders _currentOrdersState.value : ${_currentOrdersState.value}")
         mutex.withLock {
+            Timber.e("getRunningOrders withLock _currentOrdersState.value : ${_currentOrdersState.value}")
             var runningOrdersResource = _currentOrdersState.value
-            if (runningOrdersResource.data.isNullOrEmpty().not())
+            if (runningOrdersResource.status == Status.SUCCESS && runningOrdersResource.data != null)
                 return@withLock runningOrdersResource
             _currentOrdersState.value = NetworkResource.loading()
             _currentOrdersState.value = getRunningOrdersUseCase.invoke(coroutineContext)

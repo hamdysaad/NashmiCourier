@@ -4,10 +4,7 @@ import android.content.Context
 import android.location.Location
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
-import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
-import com.mnasat.nashmi.courier.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
@@ -237,14 +234,14 @@ class UpdateDriverLocationSingle @Inject constructor(
             continuation.resume(lastLocation)
             return@suspendCoroutine
         }
-        var observer : Observer<NetworkResource<Location?>> ?= null
-        observer = Observer<NetworkResource<Location?>>{
-            if(it.status != Status.LOADING){
+        var observer: Observer<NetworkResource<Location?>>? = null
+        observer = Observer<NetworkResource<Location?>> {
+            if (it.status != Status.LOADING) {
                 observer?.let { it1 -> lastLocationLD.removeObserver(it1) }
                 continuation.resume(it?.data?.toShgardiLatLng())
             }
         }
-        CoroutineScope(Dispatchers.Main).launch {   lastLocationLD.observeForever(observer) }
+        CoroutineScope(Dispatchers.Main).launch { lastLocationLD.observeForever(observer) }
 
     }
 

@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -21,7 +22,7 @@ import javax.inject.Singleton
 class GetDriverStatusUseCase @Inject constructor(
     private val profileRelatedRepository: CourierProfileRelatedRepository,
     private val authenticationRepository: AuthenticationRepository,
-private val runningOrders: RunningOrders) {
+    private val runningOrders: RunningOrders) {
 
     private val mutex = Mutex()
     private val _driverStatusState = MutableStateFlow<NetworkResource<DriverStatusUiState.DriverStatus>>(NetworkResource.loading())
@@ -46,6 +47,7 @@ private val runningOrders: RunningOrders) {
 
     suspend operator fun invoke(): NetworkResource<DriverStatusUiState.DriverStatus> =
         mutex.withLock {
+            Timber.e("invoke _driverStatusState ${_driverStatusState.value} ")
                 if (_driverStatusState.value.data != null)
                     return@withLock _driverStatusState.value
                 return@withLock loadDriverStatus()
@@ -53,6 +55,7 @@ private val runningOrders: RunningOrders) {
 
     suspend fun loadDriverStatus() =
             withContext(Dispatchers.Default) {
+                Timber.e("loadDriverStatus _driverStatusState ${_driverStatusState.value} ")
                 _driverStatusState.value = NetworkResource.loading()
                 val userStatusJob = async { authenticationRepository.getUserStatus() }
                 val driverStatusJob = async { profileRelatedRepository.getDriverStatus() }

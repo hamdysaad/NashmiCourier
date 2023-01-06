@@ -70,8 +70,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
 
     private fun initMap() {
-        val mapFragment =
-            childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
+        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 initOnMapReady(iMyMap)
@@ -80,14 +79,16 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     }
 
     private fun initOnMapReady(iMyMap: IShgardiMap) {
-        if (isAdded.not()) return
-        map = iMyMap
-        map?.uiSettingsIsRotateGesturesEnabled = false
-        map?.uiSettingsIsCompassEnabled(false)
-        initDetectCurrentLocation(iMyMap)
-        initHeadMap(iMyMap)
-        initPolygons(iMyMap)
-        initRunningShift(iMyMap)
+        lifecycleScope.launchWhenResumed {
+            map = iMyMap
+            map?.uiSettingsIsRotateGesturesEnabled = false
+            map?.uiSettingsIsCompassEnabled(false)
+            initDetectCurrentLocation(iMyMap)
+            initHeadMap(iMyMap)
+            initPolygons(iMyMap)
+            initRunningShift(iMyMap)
+        }
+
     }
 
     private fun initRunningShift(iMyMap: IShgardiMap) {
@@ -163,12 +164,12 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     }
 
     private fun initDetectCurrentLocation(map: IShgardiMap) {
-        updateDriverLocationSingle.refreshGetCurrentLocation()
-        updateDriverLocationSingle.lastLocationLD.observe(viewLifecycleOwner) {
+
+        getCurrentLocation {
             when (it.status) {
                 LOADING -> showLoading()
                 SUCCESS -> {
-                    val shgardiLatLng = it.data?.toShgardiLatLng() ?: return@observe
+                    val shgardiLatLng = it.data ?: return@getCurrentLocation
                     mapMarkersModel.courierLocation = shgardiLatLng
                     getHeatPoint(ShgardiMapLatLng(shgardiLatLng.latitude , shgardiLatLng.longitude))
                     updateMap(map)
@@ -182,6 +183,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
                 updateDriverLocationSingle.refreshGetCurrentLocation()
             }
         }
+
     }
 
     private fun showLoading() {

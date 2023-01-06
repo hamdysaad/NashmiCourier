@@ -17,7 +17,6 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.shgardi.shgardimap.ShgardiMapLatLng
-import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import base.shgardi.basestructure.utils.ToastUtils
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -224,7 +223,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
         hideDialogLoading()
        showErrorMsgDialog(R.string.cant_accept_for_wallet)
         DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
-            ChargeWalletActivity.startActivityForResult(context, chargeWalletResult)
+            ChargeWalletActivity.startActivityForResult(context,  UserType.DRIVER.typeId ,chargeWalletResult)
         }
     }
 

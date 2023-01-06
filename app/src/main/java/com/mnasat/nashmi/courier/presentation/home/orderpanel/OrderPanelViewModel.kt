@@ -15,7 +15,9 @@ import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.network.NetworkResource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -43,15 +45,15 @@ class OrderPanelViewModel @Inject constructor(
     }
 
     @Synchronized
-    fun changeDriverStatus(isOn: Boolean): MutableStateFlow<NetworkResource<Boolean>> {
-        return MutableStateFlow<NetworkResource<Boolean>>(NetworkResource.loading()).apply {
+    fun changeDriverStatus(isOn: Boolean) = flow {
             viewModelScope.launch {
+                Timber.e("changeDriverStatus $isOn")
+                emit(NetworkResource.loading())
                 val result = setDriverConnectionStatus.invoke(ChangeDriverStatusModel(isOn))
-                value = result.map { isOn }
-                getDriverStatusUseCase.loadDriverStatus()
+                getDriverStatusUseCase.refresh()
                 refresh()
+                emit(result.map { isOn })
             }
-        }
     }
 
     fun refresh() {

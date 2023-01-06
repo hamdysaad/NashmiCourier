@@ -13,16 +13,13 @@ import com.shgardi.basecore.data.utils.imageBankUrl
 class SelectBankAccountUiState(val item: BankAccountModel) : MainBankAccountUiState {
     var position: Int = 0
     lateinit var bankingAccountListeners: SelectBankAccountListeners
-    override fun getLayoutRes(): Int = R.layout.withdrw_item_select_bank
-
-    override
-    fun bind(
+    override fun getLayoutRes(): Int = R.layout.item_select_bank_account
+    override fun bind(
         item: ViewDataBinding?,
         position: Int,
         context: Context,
         bankAccountsListeners: BankingAccountListeners
     ) {
-
         if (item is ItemSelectBankAccountBinding) {
             val binding = item
             this.position = position
