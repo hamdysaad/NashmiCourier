@@ -46,14 +46,13 @@ class OrderPanelViewModel @Inject constructor(
 
     @Synchronized
     fun changeDriverStatus(isOn: Boolean) = flow {
-            viewModelScope.launch {
-                Timber.e("changeDriverStatus $isOn")
-                emit(NetworkResource.loading())
-                val result = setDriverConnectionStatus.invoke(ChangeDriverStatusModel(isOn))
-                getDriverStatusUseCase.refresh()
-                refresh()
-                emit(result.map { isOn })
-            }
+        Timber.e("changeDriverStatus $isOn")
+        emit(NetworkResource.loading())
+        val result = setDriverConnectionStatus.invoke(ChangeDriverStatusModel(isOn))
+        getDriverStatusUseCase.refresh()
+        refresh()
+        emit(result.map { isOn })
+
     }
 
     fun refresh() {

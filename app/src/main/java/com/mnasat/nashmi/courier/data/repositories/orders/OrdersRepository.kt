@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.HistoryOrderDetails
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryApiModel
+import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeResponse
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.GetRunningOrdersResponse
@@ -43,7 +44,7 @@ interface OrdersRepository {
     fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel, callback: ((NetworkResource<String?>) -> Unit)? = null)
     fun showUserConfirmedMode(it: ShowUserConfirmedModel, callback: ((NetworkResource<Boolean?>) -> Unit)? = null)
     fun getCancelReasons(orderType: Int, orderStatues: Int, callback: ((NetworkResource<MutableList<OrderCancelReason>>) -> Unit)? = null)
-    suspend fun setOrderIsReady(setOrderIsReady: SetOrderIsReady): NetworkResource<AppBaseResponse?>
     suspend fun askUserToPayOrder(orderId: String): NetworkResource<Boolean?>
-
+    suspend fun createOrderCourierWaitingTime(createOrderCourierWaitingTimeRequestBody: CreateOrderCourierWaitingTimeRequestBody): NetworkResource<AppBaseResponse?>
+    suspend fun getCourierWaitingTime(): NetworkResource<CourierWaitingTimeResponse?>
 }

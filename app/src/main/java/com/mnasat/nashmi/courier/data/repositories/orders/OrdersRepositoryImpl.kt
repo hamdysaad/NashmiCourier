@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.OrdersRemoteDataSource
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryApiModel
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.HistoryOrderDetails
+import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeResponse
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
@@ -170,6 +171,12 @@ class OrdersRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun setOrderIsReady(setOrderIsReady: SetOrderIsReady): NetworkResource<AppBaseResponse?> =
-        remoteDataLayerOf { apiService.setOrderIsReady(setOrderIsReady) }.run()
+
+
+    override suspend fun createOrderCourierWaitingTime(createOrderCourierWaitingTimeRequestBody: CreateOrderCourierWaitingTimeRequestBody): NetworkResource<AppBaseResponse?> =
+        remoteDataLayerOf { apiService.createOrderCourierWaitingTime(createOrderCourierWaitingTimeRequestBody) }.run()
+
+    override suspend fun getCourierWaitingTime(): NetworkResource<CourierWaitingTimeResponse?> =
+        remoteDataLayerOf { apiService.getCourierWaitingTime() }.run()
+
 }

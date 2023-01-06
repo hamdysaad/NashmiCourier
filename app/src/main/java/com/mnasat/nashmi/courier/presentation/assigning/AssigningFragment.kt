@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrder
 import com.mnasat.nashmi.courier.presentation.utiles.restartApp
 import com.mnasat.nashmi.courier.visible
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class AssigningFragment : AcceptOrderFragment() {
@@ -21,9 +22,7 @@ class AssigningFragment : AcceptOrderFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         checkOneToOneAssigning()
-
         handleBack()
     }
 

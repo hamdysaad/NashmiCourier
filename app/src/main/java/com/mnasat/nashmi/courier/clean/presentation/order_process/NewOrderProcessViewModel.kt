@@ -10,26 +10,22 @@ import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
 import com.mnasat.nashmi.courier.clean.domain.entities.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
-import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
+import com.mnasat.nashmi.courier.domain.models.requests.CreateOrderCourierWaitingTimeRequestBody
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
 import com.mnasat.nashmi.courier.domain.usecases.orders.running_order_details.GetOrderDetailsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.*
-import com.mnasat.nashmi.courier.domain.models.requests.CreateOrderCourierWaitingTimeRequestBody
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationSubscription
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.ORDER_ID_TAG
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
-import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.socket.SocketMethodObserver
-import com.shgardi.socket.usecases.SocketErrorListenerUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.conflate
 import shgardi.order.chat.group.domain.GetUnreadMessagesUseCase
 import shgardi.order.chat.group.presentation.ChatOtherSideInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
@@ -45,7 +41,6 @@ class NewOrderProcessViewModel @Inject constructor(
     private val showUserConfirmedModeUseCase: ShowUserConfirmedModeUseCase,
     private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase,
     private val askUserToPayOrderUseCase: AskUserToPayOrderUseCase,
-    private val setOrderIsReadyUseCase: SetOrderIsReadyUseCase,
     private val orderCancellationSubscription : OrderCancellationSubscription,
     private val storePickupConfirmationUseCase : StorePickupConfirmationSocketListener,
     private val orderStatusUpdatedSocketListener: OrderStatusUpdatedSocketListener,

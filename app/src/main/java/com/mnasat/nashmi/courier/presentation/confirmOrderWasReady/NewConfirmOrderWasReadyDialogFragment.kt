@@ -11,9 +11,9 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.NewConfirmOrderWasReadyDialogFragmentBinding
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 

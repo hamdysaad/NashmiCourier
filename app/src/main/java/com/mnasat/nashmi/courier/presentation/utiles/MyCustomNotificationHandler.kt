@@ -167,7 +167,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
-            val currentActivity = NashmiApplication.getAppInstance()?.mCurrentActivity
+            val currentActivity = (context as? NashmiApplication )?.mCurrentActivity
             try {
                 NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
                 SoundUtils.playReceiveChatMessageSound()

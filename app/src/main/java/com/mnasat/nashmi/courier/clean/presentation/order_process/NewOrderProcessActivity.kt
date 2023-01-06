@@ -35,6 +35,7 @@ import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellati
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.network.Status
 import com.shgardi.shgardimap.IShgardiMap
 import com.shgardi.shgardimap.ShgardiMapFragment
 import com.shgardi.shgardimap.ShgardiOnMapReadyCallback
