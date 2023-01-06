@@ -37,6 +37,7 @@ import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivit
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShiftNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
+import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils.playOrderIsCancelledSound
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.basecore.pref.ProfilePref
@@ -166,6 +167,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
+            val currentActivity = NashmiApplication.getAppInstance()?.mCurrentActivity
             try {
                 NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
                 SoundUtils.playReceiveChatMessageSound()
@@ -175,7 +177,7 @@ class MyCustomNotificationHandler @Inject constructor(
                 CourierChatActivity.sendNewMessagesFromNotificationBroadcast(
                     context, orderId
                 )
-                if (!getTopActivity(context).equals("base.shgardi.basestructure.presentation.chat.ChatActivity")) {
+                if (currentActivity !is CourierChatActivity || currentActivity.getOrderId() != remoteMessage.data["orderId"]) {
                     sendNotification(context, remoteMessage)
                     context.sendBroadcast(Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
                         putExtra(ORDER_ID_TAG, getRealOrderId(orderId))
@@ -207,6 +209,7 @@ class MyCustomNotificationHandler @Inject constructor(
         //order canceled by system
         if (remoteMessage.data["notificationType"] == NotificationType.ORDER_CANCELED_BY_SYSTEM) {
             try {
+                playOrderIsCancelledSound()
                 doHandlerToast(context, context.getString(R.string.order_canceled_by_support))
                 orderCancelledBySystem(remoteMessage)
                 sendNotification(context, remoteMessage)
@@ -221,8 +224,10 @@ class MyCustomNotificationHandler @Inject constructor(
         //order canceled
         if (remoteMessage.data["notificationType"] == NotificationType.ORDER_CANCELED) {
             try {
+                playOrderIsCancelledSound()
                 doHandlerToast(context, context.getString(R.string.order_canceled))
                 orderCancelledBySystem(remoteMessage)
+                sendNotification(context, remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -234,6 +239,8 @@ class MyCustomNotificationHandler @Inject constructor(
         //Courier SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
             try {
+
+                updateDriverLocationSingle.refreshGetCurrentLocation()
 
                 sendNotification(context, remoteMessage)
 
@@ -360,6 +367,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
     private fun handleUserActivation(context: Context, remoteMessage: ShgardiRemoteMessages) {
         try {
+            updateDriverLocationSingle.refreshGetCurrentLocation()
             val isActivated = remoteMessage.data["isActivated"]?.toBoolean()
             val title = remoteMessage.data["title"]
             val message = remoteMessage.data["message"]
@@ -673,4 +681,5 @@ class MyCustomNotificationHandler @Inject constructor(
 @Parcelize
 data class Suspend(
     val isTempSuspenden: Boolean, val suspendedTill: Long, val reason: String
-) : Parcelable
+) : Parcelable {
+}

@@ -154,6 +154,7 @@
     <string name="the_complaint_will_be_resolved_as_soon_as_possible">The complaint will be resolved as soon as possible</string>
     <string name="the_complaint_number">The complaint Number</string>
     <string name="submit">Submit</string>
+    <string name="submit_2">Submit</string>
     <string name="select_complain_reason">Please select a complain reason</string>
     <string name="minimum_destrcition">Minimum description is 15 characters</string>
     <string name="nearby">Nearby</string>
@@ -617,6 +618,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="error">Error</string>
     <string name="successfully">Successfully</string>
     <string name="order_pickup_location_not_found">The order pickup location not valid</string>
+    <string name="was_ready_description">How long have you been waiting to order at the restaurant?</string>
+    <string name="cancelled_by_shgardi">Cancelled by Shgardi</string>
 
 </resources>
 

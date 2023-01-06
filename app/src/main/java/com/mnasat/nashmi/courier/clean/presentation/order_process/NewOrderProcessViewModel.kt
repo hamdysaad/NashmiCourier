@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
 import com.mnasat.nashmi.courier.domain.usecases.orders.running_order_details.GetOrderDetailsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.*
+import com.mnasat.nashmi.courier.domain.models.requests.CreateOrderCourierWaitingTimeRequestBody
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationSubscription
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
@@ -52,7 +53,8 @@ class NewOrderProcessViewModel @Inject constructor(
     private val orderDropOffUpdatedSocketListener: OrderDropOffUpdatedSocketListener ,
     private val orderPaidSocketListener: OrderPaidSocketListener,
     private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
-    private val orderDeliveredConfirmationSocketListener: OrderDeliveredConfirmationSocketListener
+    private val orderDeliveredConfirmationSocketListener: OrderDeliveredConfirmationSocketListener,
+    private val createOrderCourierWaitingTimeUseCase: CreateOrderCourierWaitingTimeUseCase
 ) : ViewModel() {
 
 
@@ -423,10 +425,15 @@ class NewOrderProcessViewModel @Inject constructor(
         }
     }
 
-    fun setOrderIsReady(orderIsReady: Boolean?, orderId: String?) {
+    fun createOrderCourierWaitingTime(reasonId: String?, orderId: String?) {
         viewModelScope.launch {
-            setOrderIsReadyUseCase.invoke(SetOrderIsReady(orderIsReady, orderId)).collectLatest {
-                Timber.d("setOrderIsReadyUseCase: $it")
+            createOrderCourierWaitingTimeUseCase.invoke(
+                CreateOrderCourierWaitingTimeRequestBody(
+                    reasonId = reasonId,
+                    orderId = orderId
+                )
+            ).collectLatest {
+                Timber.d("createOrderCourierWaitingTimeUseCase: $it")
             }
         }
     }

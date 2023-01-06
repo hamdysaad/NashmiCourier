@@ -159,24 +159,24 @@
                     android:layout_height="wrap_content"
                     android:visibility="gone" />
 
-                <!-- add notes-->
-                <EditText
-                    android:id="@+id/etCompensationNote"
-                    android:layout_width="match_parent"
-                    android:layout_height="100dp"
-                    android:layout_margin="25dp"
-                    android:background="@drawable/gray_border_cornered_bg"
-                    android:elevation="2dp"
-                    android:ems="10"
-                    android:gravity="start"
-                    android:hint="@string/notes"
-                    android:inputType="text"
-                    android:maxLength="500"
-                    android:padding="12dp"
-                    android:textColor="@color/outer_space"
-                    android:textColorHint="@color/ashgrey"
-                    android:textSize="14sp"
-                    tools:ignore="Autofill" />
+            <!-- add notes-->
+            <EditText
+                android:id="@+id/etCompensationNote"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_margin="25dp"
+                android:background="@drawable/white_border_cornered_bg"
+                android:elevation="2dp"
+                android:ems="10"
+                android:gravity="start"
+                android:hint="@string/notes"
+                android:maxLength="500"
+                android:inputType="text"
+                android:padding="12dp"
+                android:textColor="@color/outer_space"
+                android:textColorHint="@color/ashgrey"
+                android:textSize="14sp"
+                tools:ignore="Autofill" />
 
                 <!--confirm-->
                 <Button

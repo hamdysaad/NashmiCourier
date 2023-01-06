@@ -639,5 +639,10 @@
     <string name="order_pickup_location_not_found">The order pickup location not valid</string>
     <string name="cash">Cash</string>
     <string name="redeem_with_cash">You can redeem available points with cash into your wallet .</string>
+    <string name="was_ready_description">ما المدة التي قضيتها بانتظار الطلب بالمطعم؟</string>
+    <string name="submit_2">تأكيد</string>
+    <string name="cancelled_by_shgardi">تم الالغاء بواسطة المندوب</string>
+
+
 
 </resources>

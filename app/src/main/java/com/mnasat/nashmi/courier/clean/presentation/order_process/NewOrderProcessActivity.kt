@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -23,7 +25,7 @@ import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
-import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.ConfirmOrderWasReadyDialogFragment
+import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.NewConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -42,9 +44,9 @@ import timber.log.Timber
 
 @AndroidEntryPoint
 class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderProcessBinding>(),
-    ConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
+    NewConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
     private var myOrderId: String? = null
-    private var confirmOrderWasReadyDialogFragment: ConfirmOrderWasReadyDialogFragment? = null
+    private var confirmOrderWasReadyDialogFragment: NewConfirmOrderWasReadyDialogFragment? = null
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
     private var map: IShgardiMap? = null
     private var behavior: BottomSheetBehavior<*>? = null
@@ -284,9 +286,28 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
     fun showPickupToDropOff() {
         ClickUtills.canClick {
-            checkInternetConnection(action = {
-                orderModel?.showGoogleMapPickupToDropOff(this@NewOrderProcessActivity)
-            })
+            showDialogLoading()
+            getCurrentLocation {
+                if(it.status == Status.LOADING ){
+                    showDialogLoading()
+                    return@getCurrentLocation
+                }
+
+                hideDialogLoading()
+                if(it.status == Status.ERROR ) {
+                    showErrorMsgDialog(R.string.cant_get_location)
+                    return@getCurrentLocation
+                }
+
+                val location = it.data
+                if(it.status != Status.LOADING && location == null){
+                    showErrorMsgDialog(R.string.cant_get_location)
+                    return@getCurrentLocation
+                }
+                orderModel?.showGoogleMapPickupToDropOff(this, location)
+            }
+
+            Handler(Looper.getMainLooper()).postDelayed({hideDialogLoading()} , 30*1000)
         }
 
     }
@@ -464,7 +485,7 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     }
 
     private fun showConfirmOrderWasReadyDialog() {
-        confirmOrderWasReadyDialogFragment = ConfirmOrderWasReadyDialogFragment.start(this, this)
+        confirmOrderWasReadyDialogFragment = NewConfirmOrderWasReadyDialogFragment.start(this, this)
     }
 
     private fun showConfirmDialogAndInvokeUpdateOrderStatus() {
@@ -513,14 +534,8 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     }
 
     // implement ConfirmOrderWasReadyInterface
-    override fun onYesClicked() {
-        orderProcessViewModel.setOrderIsReady(true, myOrderId)
-        confirmOrderWasReadyDialogFragment?.dismiss()
-        orderProcessViewModel.invokeOrderUpdateStatus()
-    }
-
-    override fun onNoClicked() {
-        orderProcessViewModel.setOrderIsReady(false, myOrderId)
+    override fun onSubmitClicked(reasondId: String) {
+        orderProcessViewModel.createOrderCourierWaitingTime(reasondId, myOrderId)
         confirmOrderWasReadyDialogFragment?.dismiss()
         orderProcessViewModel.invokeOrderUpdateStatus()
     }
