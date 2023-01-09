@@ -352,5 +352,6 @@
     <string name="location_permission">Location Permission</string>
     <string name="open_setting_to_location_permission"><![CDATA[Location access has not been granted, Please go to Permissions and grant location access to this app.]]></string>
     <string name="number_is_copied">Number is copied</string>
+    <string name="change_account_number">Change Account Number</string>
 
 </resources>

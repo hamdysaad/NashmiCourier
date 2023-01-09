@@ -351,5 +351,6 @@
     <string name="location_permission">السماح للموقع</string>
     <string name="open_setting_to_location_permission">لم يتم منح الوصول إلى الموقع ، يرجى الانتقال إلى الأذونات ومنح الوصول إلى الموقع لهذا التطبيق</string>
     <string name="number_is_copied">تم نسخ الرقم</string>
+    <string name="change_account_number">تغيير رقم الحساب</string>
 
 </resources>
