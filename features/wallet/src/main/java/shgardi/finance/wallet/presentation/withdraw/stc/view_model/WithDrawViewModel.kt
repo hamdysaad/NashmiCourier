@@ -16,7 +16,7 @@ import shgardi.finance.wallet.presentation.withdraw.stc.ui_state.WithDrawStcUiSt
 import javax.inject.Inject
 
 @HiltViewModel
-class StcViewModel @Inject constructor(
+class WithDrawViewModel @Inject constructor(
     private val claimMoneyUseCase: ClaimMoneyUseCase
 ) : ViewModel() {
     lateinit var withDrawStcUiState: WithDrawStcUiState
@@ -33,6 +33,7 @@ class StcViewModel @Inject constructor(
     }
 
     fun claimMoneyWithStc() {
+
         claimMoney(
             UserClaimRequest(
                 amount = withDrawStcUiState.transactionValue,

@@ -78,11 +78,12 @@ class WithDrawAvailableServicesDialog(val activity: Activity) {
                 intent.putExtra("destination", "accounts")
             if (radioButtonStc?.isChecked == true) {
                 intent.putExtra("destination", "StcFragment")
-                intent.putExtra("finalCommission", stc?.getFinalCommission())
-                intent.putExtra("minTransaction", stc?.getMinTransaction())
-                intent.putExtra("maxTransaction", stc?.getMaxTransaction())
-                intent.putExtra("walletValue", walletValue)
             }
+            intent.putExtra("finalCommission", stc?.getFinalCommission())
+            intent.putExtra("minTransaction", stc?.getMinTransaction())
+            intent.putExtra("maxTransaction", stc?.getMaxTransaction())
+            intent.putExtra("walletValue", walletValue)
+
             (activity as? WalletCourierActivity)?.startActivity(intent)
             dialog?.dismiss()
 

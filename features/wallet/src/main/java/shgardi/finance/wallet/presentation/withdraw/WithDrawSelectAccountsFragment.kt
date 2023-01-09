@@ -2,7 +2,6 @@ package shgardi.finance.wallet.presentation.withdraw
 
 import android.app.Activity
 import android.content.Intent
-import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
@@ -10,19 +9,26 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.fragment.findNavController
 import androidx.paging.LoadState
 import androidx.paging.PagingData
-import com.shgardi.basecore.presentation.bases.BaseFragment
+import com.shgardi.basecore.presentation.bases.NavigationBaseFragment
+import com.shgardi.basecore.presentation.extensions.showErrorMsgDialog
+import com.shgardi.basecore.presentation.extensions.showSuccessMsgDialog
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import shgardi.finance.SELECT_BANK_ACCOUNT_WITH_DRAW
 import shgardi.finance.wallet.R
+import shgardi.finance.wallet.data.dto.ClaimResponse
 import shgardi.finance.wallet.databinding.WithdrawFragmentSelectAccountBinding
+import shgardi.finance.wallet.domain.models.BankAccountModel
 import shgardi.finance.wallet.presentation.bankaccounts.BankAccountViewModel
 
 @AndroidEntryPoint
-class WithDrawSelectAccountsFragment : BaseFragment<WithdrawFragmentSelectAccountBinding>(),SelectBankAccountListeners {
+class WithDrawSelectAccountsFragment :
+    NavigationBaseFragment<WithdrawFragmentSelectAccountBinding>(),
+    SelectBankAccountListeners {
 
     private lateinit var bankAccountsAdapter: BankingAccountsPagedAdapter
     private val bankAccountViewModel by viewModels<BankAccountViewModel>()
@@ -105,8 +111,8 @@ class WithDrawSelectAccountsFragment : BaseFragment<WithdrawFragmentSelectAccoun
     override val layoutRes: Int
         get() = R.layout.withdraw_fragment_select_account
 
-    override fun initUI(savedInstanceState: Bundle?) {
-         binding.eventListeners = this
+    override fun setUpBindings() {
+        binding.eventListeners = this
         bankAccountsAdapter = BankingAccountsPagedAdapter(this)
         bankAccountViewModel.getBankAccountsList(
             SELECT_BANK_ACCOUNT_WITH_DRAW,
@@ -126,15 +132,40 @@ class WithDrawSelectAccountsFragment : BaseFragment<WithdrawFragmentSelectAccoun
     }
 
     override fun openWithDraw() {
+        val intent = requireActivity().intent
+        val walletValue = intent?.getDoubleExtra("walletValue", 0.0) ?: 0.0
+        val claimResponse = ClaimResponse(
+            finalCommission = intent?.getDoubleExtra("finalCommission", 0.0) ?: 0.0,
+            minAmountAllowed = intent?.getDoubleExtra("minTransaction", 0.0) ?: 0.0,
+            maxAmountAllowed = intent?.getDoubleExtra("maxTransaction", 0.0) ?: 0.0,
+        )
+
         if (this::primaryBankItem.isInitialized && primaryBankItem.isPrimary) {
-//            (activity as WalletActivity)
-//                .navController.navigate(
-//                    SelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(
-//                        primaryBankItem
-//                    )
-//                )
+            findNavController().navigate(
+                WithDrawSelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(
+                    walletValue.toString(),claimResponse, primaryBankItem
+                )
+            )
         }
     }
+
+
+    override fun getFragmentArguments() {
+        val intent = (requireActivity() as WithDrawActivity).intent
+        val walletValue = intent?.getDoubleExtra("walletValue", 0.0) ?: 0.0
+        val minTransaction = intent?.getDoubleExtra("minTransaction", 0.0) ?: 0.0
+
+
+//        stcViewModel.withDrawStcUiState.setupUiState(
+//            commission = intent?.getDoubleExtra("finalCommission", 0.0) ?: 0.0,
+//            walletValue = intent?.getDoubleExtra("walletValue", 0.0) ?: 0.0,
+//            minTransaction = intent?.getDoubleExtra("minTransaction", 0.0) ?: 0.0,
+//            maxTransaction = intent?.getDoubleExtra("maxTransaction", 0.0) ?: 0.0,
+//        )
+//        binding.uiState = stcViewModel.withDrawStcUiState
+
+    }
+
 
     override fun setBankAccountPrimary(
         primaryBankItem: SelectBankAccountUiState,
