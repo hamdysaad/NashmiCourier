@@ -171,7 +171,7 @@
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:layout_marginTop="25dp"
-            android:background="@color/color_states_submit"
+            android:background="@color/colorPrimary"
             android:enabled="false"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"

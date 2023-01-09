@@ -7,6 +7,8 @@ import shgardi.finance.wallet.data.dto.AvailableClaimsResponse
 import shgardi.finance.wallet.domain.models.BankAccountsResponse
 import shgardi.finance.wallet.domain.models.MakeBankAsPrimaryResponse
 import shgardi.finance.wallet.domain.models.SetBankAccAsPrimaryModel
+import shgardi.finance.wallet.domain.models.UserClaimRequest
+import shgardi.lib.wallet.domain.entity.responses.GetUserClaimResponse
 import javax.inject.Inject
 
 class WalletRemoteDataSource @Inject constructor(
@@ -31,5 +33,8 @@ class WalletRemoteDataSource @Inject constructor(
         remoteDataLayerOf {
             apiService.deleteBankAccount(request)
         }.run()
+
+    suspend fun makeClaimMoneyRequest(request: UserClaimRequest) : NetworkResource<GetUserClaimResponse?> =
+        remoteDataLayerOf { apiService.makeClaimMoneyRequest(request) }.run()
 
 }

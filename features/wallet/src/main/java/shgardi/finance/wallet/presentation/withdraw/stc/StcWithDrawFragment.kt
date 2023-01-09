@@ -12,30 +12,30 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.databinding.FragmentStcWithdrawBinding
-import shgardi.finance.withdraw.presentation.stc.ui_state.WithDrawStcUiState
-import shgardi.finance.wallet.presentation.withdraw.stc.view_model.StcViewModel
+import shgardi.finance.wallet.presentation.withdraw.stc.ui_state.WithDrawStcUiState
+import shgardi.finance.wallet.presentation.withdraw.stc.view_model.WithDrawViewModel
 
 @AndroidEntryPoint
 class StcWithDrawFragment : NavigationBaseFragment<FragmentStcWithdrawBinding>(),
     StcWithDrawListener {
 
-    private val stcViewModel by viewModels<StcViewModel>()
+    private val withDrawViewModel by viewModels<WithDrawViewModel>()
 
     override fun setUpBindings() {
         binding.event = this
         binding.countryUiState = CountryUiState.createKSAObject()
-        stcViewModel.withDrawStcUiState = WithDrawStcUiState(requireActivity())
+        withDrawViewModel.withDrawStcUiState = WithDrawStcUiState(requireActivity())
     }
 
     override fun getFragmentArguments() {
         val intent = requireActivity().intent
-        stcViewModel.withDrawStcUiState.setupUiState(
+        withDrawViewModel.withDrawStcUiState.setupUiState(
             commission = intent?.getDoubleExtra("finalCommission", 0.0) ?: 0.0,
             walletValue = intent?.getDoubleExtra("walletValue", 0.0) ?: 0.0,
             minTransaction = intent?.getDoubleExtra("minTransaction", 0.0) ?: 0.0,
             maxTransaction = intent?.getDoubleExtra("maxTransaction", 0.0) ?: 0.0,
         )
-        binding.uiState = stcViewModel.withDrawStcUiState
+        binding.uiState = withDrawViewModel.withDrawStcUiState
 
     }
 
@@ -45,11 +45,11 @@ class StcWithDrawFragment : NavigationBaseFragment<FragmentStcWithdrawBinding>()
     override fun claimMoney() {
         navigateSafe(
             StcWithDrawFragmentDirections.actionStcWithDrawFragmentToStcConfirmationDialog(
-                stcViewModel.withDrawStcUiState.walletValue.toFloat(),
-                stcViewModel.withDrawStcUiState.phoneNumber ?: "",
-                stcViewModel.withDrawStcUiState.transactionValue.toFloat(),
-                stcViewModel.withDrawStcUiState.commissionValue.toFloat(),
-                stcViewModel.withDrawStcUiState.commission.toFloat()
+                withDrawViewModel.withDrawStcUiState.walletValue.toFloat(),
+                withDrawViewModel.withDrawStcUiState.phoneNumber ?: "",
+                withDrawViewModel.withDrawStcUiState.transactionValue.toFloat(),
+                withDrawViewModel.withDrawStcUiState.commissionValue.toFloat(),
+                withDrawViewModel.withDrawStcUiState.commission.toFloat()
             )
         )
     }
@@ -58,7 +58,7 @@ class StcWithDrawFragment : NavigationBaseFragment<FragmentStcWithdrawBinding>()
         setFragmentResultListener("action") { _: String, bundle: Bundle ->
             val action: String? = bundle.getString("action")
             if (action != null && action == "start_with_draw")
-                stcViewModel.claimMoney()
+                withDrawViewModel.claimMoneyWithStc()
             if (action != null && action == "wallet")
                 requireActivity().finish()
         }
@@ -66,7 +66,7 @@ class StcWithDrawFragment : NavigationBaseFragment<FragmentStcWithdrawBinding>()
 
     override fun observeAPICall() {
         lifecycleScope.launchWhenResumed {
-            stcViewModel.claimMoneyResponse.collectLatest {
+            withDrawViewModel.claimMoneyResponse.collectLatest {
                 when (it.status) {
                     Status.LOADING -> {
                         showDialogLoading()
@@ -92,8 +92,8 @@ class StcWithDrawFragment : NavigationBaseFragment<FragmentStcWithdrawBinding>()
         navigateSafe(
             StcWithDrawFragmentDirections.actionStcWithDrawFragmentToClaimSuccessDialog(
                 type,
-                stcViewModel.withDrawStcUiState.walletValue.toString(),
-                stcViewModel.withDrawStcUiState.transactionValue.toFloat(),
+                withDrawViewModel.withDrawStcUiState.walletValue.toString(),
+                withDrawViewModel.withDrawStcUiState.transactionValue.toFloat(),
                 errorString
             )
         )

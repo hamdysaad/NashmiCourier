@@ -5,6 +5,7 @@ import androidx.databinding.ViewDataBinding
 import com.shgardi.basecore.data.utils.imageBankUrl
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.databinding.WithdrawItemSelectBankAccountBinding
+import shgardi.finance.wallet.domain.models.BankAccountModel
 
 
 class SelectBankAccountUiState(val item: BankAccountModel) : MainBankAccountUiState {

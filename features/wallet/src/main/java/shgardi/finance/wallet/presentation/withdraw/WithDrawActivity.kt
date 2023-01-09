@@ -20,6 +20,8 @@ class WithDrawActivity : BaseActivity<ActivityWithDrawBinding>() {
         get() = R.layout.activity_with_draw
     lateinit var nav: NavController
 
+     var walletValue: Double = 0.0
+
     private lateinit var appBarConfiguration: AppBarConfiguration
 
     override fun initUI(savedInstanceState: Bundle?) {
@@ -40,6 +42,7 @@ class WithDrawActivity : BaseActivity<ActivityWithDrawBinding>() {
     }
 
     private fun changeStartDestination() {
+        walletValue =  intent?.getDoubleExtra("walletValue", 0.0)!!
         val navGraph = nav.navInflater.inflate(R.navigation.nav_withdraw)
         if (intent.getStringExtra("destination") == "StcFragment")
             navGraph.setStartDestination(R.id.stcWithDrawFragment)
