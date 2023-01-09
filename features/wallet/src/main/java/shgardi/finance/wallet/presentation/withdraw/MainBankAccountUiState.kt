@@ -2,6 +2,7 @@ package shgardi.finance.wallet.presentation.withdraw
 
 import android.content.Context
 import androidx.databinding.ViewDataBinding
+import shgardi.finance.wallet.domain.models.BankAccountModel
 
 interface MainBankAccountUiState {
     fun getLayoutRes(): Int
