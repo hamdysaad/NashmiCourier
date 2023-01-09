@@ -233,11 +233,11 @@
     <string name="topup_up_the_wallet">اشحن المحفظة</string>
     <string name="back_and_change_payment_method">الرجوع وتغيير طريقة الدفع</string>
     <string name="shgardii">شقردي</string>
-    <string name="shgardi_order_anything_now">اطلب أي شيءالأن</string>
+    <string name="shgardi_order_anything_now">أوصل أي شيءالأن</string>
     <string name="please_verify_email">يرجى التحقق من بريدك الالكتروني</string>
-    <string name="secure_account">لتأمين حسابك\nيرجى التحقق من عنوان بريدك الالكتروني الأن</string>
-    <string name="verify">تحقق</string>
-    <string name="verify_later">تحقق لاحقاً</string>
+    <string name="secure_account">لحماية حسابك\nبرجاء تاكيد البريد الالكتروني</string>
+    <string name="verify">تاكيد</string>
+    <string name="verify_later">تاكيد لاحقاً</string>
     <string name="enter_email">ادخل بريدك الالكتروني</string>
     <string name="please_enter_email">تأكيد البريد الالكتروني</string>
     <string name="verification">سوف يصلك كودالتحقق/ رابط التفعيل على هذا البريد برجاء التحقق لكي تتمكن من تفعيل حسابك</string>
