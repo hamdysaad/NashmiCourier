@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompens
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
+import com.mnasat.nashmi.courier.presentation.odrd.provider.response.VehicleResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
@@ -275,4 +276,9 @@ interface ApiServices {
     @PUT("commonquery/api/1/Orders/SetOrderIsReady")
     suspend fun setOrderIsReady(@Body setOrderIsReady: SetOrderIsReady): AppBaseResponse?
 
+    @GET
+    fun getVehicleAsync(
+        vehicleId: String,
+        @Url url: String = ApiUrlsConstants.OdrdUrl.plus(ApiUrlsConstants.getVehicle)
+    ): Deferred<Response<VehicleResponse>>
 }
