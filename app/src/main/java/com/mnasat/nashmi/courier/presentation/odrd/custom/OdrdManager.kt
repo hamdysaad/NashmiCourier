@@ -63,17 +63,15 @@ class OdrdManager @Inject constructor(
 
         getVehicle()
 
+        initNavigator()
+
+    }
+
+    private fun initNavigator() {
         NavigationApi.getNavigator(application(), object : NavigationApi.NavigatorListener {
             override fun onNavigatorReady(navigator: Navigator) {
-                val app = application()
                 mNavigator = navigator
-                vehicleController = VehicleController(
-                    application(),
-                    navigator,
-                    Objects.requireNonNull(NavigationApi.getRoadSnappedLocationProvider(app)),
-                    executor,
-                    application()
-                )
+                initVehicleController()
                 initVehicleAndPollTrip()
             }
 
@@ -81,5 +79,15 @@ class OdrdManager @Inject constructor(
                 OdrdLog.e(errorCode.toString())
             }
         })
+    }
+
+    private fun initVehicleController() {
+        vehicleController = VehicleController(
+            application(),
+            mNavigator ?: return,
+            Objects.requireNonNull(NavigationApi.getRoadSnappedLocationProvider(application())),
+            executor,
+            application()
+        )
     }
 }
