@@ -12,29 +12,45 @@ import shgardi.finance.wallet.data.dto.UserClaimModel
 import shgardi.finance.wallet.domain.models.UserClaimRequest
 import shgardi.finance.wallet.domain.use_case.ClaimMoneyUseCase
 import shgardi.finance.wallet.presentation.withdraw.ClaimType
-import shgardi.finance.withdraw.presentation.stc.ui_state.WithDrawStcUiState
+import shgardi.finance.wallet.presentation.withdraw.stc.ui_state.WithDrawStcUiState
 import javax.inject.Inject
 
 @HiltViewModel
 class StcViewModel @Inject constructor(
-    private val claimMoneyUseCase: ClaimMoneyUseCase,
+    private val claimMoneyUseCase: ClaimMoneyUseCase
 ) : ViewModel() {
     lateinit var withDrawStcUiState: WithDrawStcUiState
 
     val claimMoneyResponse =
-        MutableStateFlow<NetworkResource<UserClaimModel>>(NetworkResource.empty())
+        MutableStateFlow<NetworkResource<UserClaimModel?>>(NetworkResource.empty())
 
-    fun claimMoney() {
-
+    fun claimMoney(request: UserClaimRequest) {
         claimMoneyUseCase.invoke(
-            UserClaimRequest(
-                amount = withDrawStcUiState.transactionValue,
-                claimType = ClaimType.STCPay.value,
-                mobileNumber = withDrawStcUiState.phoneNumber ?: ""
-            ), Dispatchers.IO
+            request, Dispatchers.IO
         ).onEach {
             claimMoneyResponse.emit(it)
         }.launchIn(viewModelScope)
     }
+
+    fun claimMoneyWithStc() {
+        claimMoney(
+            UserClaimRequest(
+                amount = withDrawStcUiState.transactionValue,
+                claimType = ClaimType.STCPay.value,
+                mobileNumber = withDrawStcUiState.phoneNumber ?: ""
+            )
+        )
+    }
+
+    fun claimMoneyWithBankAccount(amount:Double,bankId:String?) {
+        claimMoney(
+            UserClaimRequest(
+                amount = amount,
+                claimType = ClaimType.NCBBank.value,
+                bankAccountId = bankId ?: ""
+            )
+        )
+    }
+
 
 }
