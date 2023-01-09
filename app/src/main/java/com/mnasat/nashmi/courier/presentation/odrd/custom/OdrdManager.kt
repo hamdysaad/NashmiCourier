@@ -7,14 +7,20 @@ import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.odrd.utils.VehicleController
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import java.util.*
 import java.util.concurrent.Executors
+import javax.inject.Inject
 
 object OdrdManager {
     private lateinit var vehicleController: VehicleController
     private val executor = Executors.newCachedThreadPool()
     private lateinit var activity: MainActivity
     var mNavigator: Navigator? = null
+
+//    @Inject
+//    var odrdRepo: OdrdRepo? = null
+
 
     fun with(activity: MainActivity): OdrdManager {
         this.activity = activity

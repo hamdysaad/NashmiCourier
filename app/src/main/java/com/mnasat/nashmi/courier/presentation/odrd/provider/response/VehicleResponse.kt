@@ -14,11 +14,34 @@
  */
 package com.mnasat.nashmi.courier.presentation.odrd.provider.response
 
+import base.shgardi.basestructure.data_layer.BaseResponseModel
 import com.google.gson.annotations.SerializedName
 
 /** Non-extensive POJO representation of a Vehicle response object. */
 class VehicleResponse(
-  @SerializedName("name") val name: String? = null,
-  @SerializedName("vehicleState") val vehicleState: String? = null,
-  @SerializedName("currentTripsIds") val currentTripsIds: List<String> = listOf()
-)
+    @SerializedName("name") val name: String? = null,
+    @SerializedName("vehicleState") val vehicleState: String? = null,
+    @SerializedName("currentTripsIds") val currentTripsIds: List<String> = listOf()
+) : BaseResponseModel(
+
+) {
+    override fun getError(): String? {
+        return null
+    }
+
+    override fun getMessageError(): String? {
+        return null
+    }
+
+    override fun getSuccess(): VehicleResponse? {
+        return this
+    }
+
+    override fun isEmpty(): Boolean? {
+        return null
+    }
+
+    override fun isError(): Boolean {
+        return false
+    }
+}
