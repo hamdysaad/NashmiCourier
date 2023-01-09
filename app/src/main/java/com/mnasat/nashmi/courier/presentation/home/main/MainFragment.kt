@@ -13,6 +13,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.Navigation
 import androidx.viewpager2.widget.ViewPager2
 import base.shgardi.basestructure.image_url.imageIdentityURL
@@ -29,11 +30,14 @@ import com.mnasat.nashmi.courier.presentation.base.CourierBaseTitleToolbarFragme
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
+import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdRepo
 import com.mnasat.nashmi.courier.presentation.odrd.utils.NavFragmentActivity
 import com.mnasat.nashmi.courier.presentation.odrd.utils.OdrdMainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
@@ -46,7 +50,8 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     private val mainFragmentViewModel by activityViewModels<MainFragmentViewModel>()
     private val runningOrderViewModel by activityViewModels<RunningOrderViewModel>()
     private val homeViewModel by activityViewModels<HomeViewModel>()
-
+    @Inject
+    lateinit var odrdRepo: OdrdRepo
 
     //We adding this flag here, as we need to reset every time the main fragment will be created
     private var lastUnreadInboxCount: Int = 0
@@ -220,9 +225,13 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         toolbarBinging.ibNotification.setOnClickListener {
             ClickUtils.canClick {
                 // openNotificationsActivity(NOTIFICATIONS_TAB_POSITION)
-                OdrdMainActivity.start(requireContext())
+              //  OdrdMainActivity.start(requireContext())
                 //SplashScreenActivity.start(requireContext())
                 //OdrdMainActivityTest.start(requireContext())
+
+                lifecycleScope.launch {
+                    odrdRepo.getVehicle()
+                }
             }
         }
 

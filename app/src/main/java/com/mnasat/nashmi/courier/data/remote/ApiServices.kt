@@ -277,8 +277,5 @@ interface ApiServices {
     suspend fun setOrderIsReady(@Body setOrderIsReady: SetOrderIsReady): AppBaseResponse?
 
     @GET
-    fun getVehicleAsync(
-        vehicleId: String,
-        @Url url: String = ApiUrlsConstants.OdrdUrl.plus(ApiUrlsConstants.getVehicle)
-    ): Deferred<Response<VehicleResponse>>
+    fun getVehicleAsync(@Url url: String): Deferred<Response<VehicleResponse>>
 }

@@ -82,11 +82,4 @@ object ApiUrlsConstants {
     const val DriverShiftDetails = "DriverShift/{id}/"
     const val getShiftDetailsForDate = "Drivers/GetShiftDetailsForDate"
 
-    ///////// odrd    ////
-    const val OdrdUrl = "https://fleet-dev.shgardi.app/"
-    const val getVehicle = "{vehicleId}"
-    const val createVehicle = "vehicle/new"
-    const val getToken = "token/driver/{vehicleId}"
-
-
 }
