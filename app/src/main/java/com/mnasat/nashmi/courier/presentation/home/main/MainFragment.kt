@@ -225,13 +225,9 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         toolbarBinging.ibNotification.setOnClickListener {
             ClickUtils.canClick {
                 // openNotificationsActivity(NOTIFICATIONS_TAB_POSITION)
-              //  OdrdMainActivity.start(requireContext())
+                OdrdMainActivity.start(requireContext())
                 //SplashScreenActivity.start(requireContext())
                 //OdrdMainActivityTest.start(requireContext())
-
-                lifecycleScope.launch {
-                    odrdRepo.getVehicle()
-                }
             }
         }
 

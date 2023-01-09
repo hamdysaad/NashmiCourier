@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import android.app.Application
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
 import com.google.common.util.concurrent.FutureCallback
@@ -23,11 +24,12 @@ class OdrdManager @Inject constructor() {
     private lateinit var activity: MainActivity
     var mNavigator: Navigator? = null
 
-//    @Inject
-//    var odrdRepo: OdrdRepo? = null
 
     @Inject
     lateinit var repo: OdrdRepo
+
+    @Inject
+    lateinit var profilePref: ProfilePref
 
 
     fun with(activity: MainActivity): OdrdManager {
@@ -52,10 +54,18 @@ class OdrdManager @Inject constructor() {
         )
     }
 
-    fun initializeSDKs() {
+    private fun getVehicleId() = profilePref.getUserInfo().id
+
+
+    private fun getVehicle() {
         CoroutineScope(Dispatchers.IO).launch {
-            repo.getVehicle()
+            val courierId = getVehicleId() ?: return@launch
+            repo.getVehicle(courierId)
         }
+    }
+
+    fun initializeSDKs() {
+        getVehicle()
 
         NavigationApi.getNavigator(
             application(),

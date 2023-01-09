@@ -27,7 +27,7 @@ class OdrdRepo @Inject constructor(
     val odrdURL = ProviderUtils.getProviderBaseUrl(NashmiApplication.context)
 
 
-    suspend fun getVehicle(vehicleId: String = "ec01a967-f125-47f6-8512-0cd4870cb9be"): Resource<VehicleResponse> {
+    suspend fun getVehicle(vehicleId: String): Resource<VehicleResponse> {
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
                 apiServices.getVehicleAsync(odrdURL + "vehicle/$vehicleId")
