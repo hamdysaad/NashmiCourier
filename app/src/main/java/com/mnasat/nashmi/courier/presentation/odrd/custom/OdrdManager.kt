@@ -8,11 +8,16 @@ import com.google.common.util.concurrent.Futures
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.odrd.utils.VehicleController
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.util.*
 import java.util.concurrent.Executors
 import javax.inject.Inject
+import javax.inject.Singleton
 
-object OdrdManager {
+@Singleton
+class OdrdManager @Inject constructor() {
     private lateinit var vehicleController: VehicleController
     private val executor = Executors.newCachedThreadPool()
     private lateinit var activity: MainActivity
@@ -20,6 +25,9 @@ object OdrdManager {
 
 //    @Inject
 //    var odrdRepo: OdrdRepo? = null
+
+    @Inject
+    lateinit var repo: OdrdRepo
 
 
     fun with(activity: MainActivity): OdrdManager {
@@ -45,6 +53,10 @@ object OdrdManager {
     }
 
     fun initializeSDKs() {
+        CoroutineScope(Dispatchers.IO).launch {
+            repo.getVehicle()
+        }
+
         NavigationApi.getNavigator(
             application(),
             object : NavigationApi.NavigatorListener {

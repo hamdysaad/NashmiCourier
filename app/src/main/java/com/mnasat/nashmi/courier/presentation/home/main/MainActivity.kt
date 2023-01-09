@@ -111,6 +111,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     @Inject
     lateinit var profilePref: ProfilePref
+    @Inject
+    lateinit var odrdManager: OdrdManager
 
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
@@ -216,7 +218,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun initOdrd() {
-        OdrdManager.with(this).initializeSDKs()
+        odrdManager.with(this).initializeSDKs()
     }
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)

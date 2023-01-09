@@ -10,12 +10,19 @@ import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentNavOdrdBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import dagger.hilt.EntryPoint
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
     var mGoogleMap: GoogleMap? = null
-    var mNavigator: Navigator? = OdrdManager.mNavigator
+
+    @Inject
+    lateinit var odrdManager: OdrdManager
     var mNavFragment: SupportNavigationFragment? = null
     var mDestinationPlace: Place? = null
+
 
     override val layoutRes: Int
         get() = R.layout.fragment_nav_odrd
@@ -28,6 +35,8 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
         initializeNavigationApi()
     }
 
+    private fun mNavigator() = odrdManager.mNavigator
+
     private fun getPassedArgs() {
         arguments?.getParcelable<NavArguments>(NavArguments.key).let {
             mDestinationPlace = Place.builder()
@@ -39,8 +48,8 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
 
     override fun onDestroy() {
         super.onDestroy()
-        if (mNavigator != null && BuildConfig.DEBUG) {
-            mNavigator?.simulator?.unsetUserLocation()
+        if (mNavigator() != null && BuildConfig.DEBUG) {
+            mNavigator()?.simulator?.unsetUserLocation()
         }
     }
 
@@ -61,23 +70,23 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
 
     @SuppressLint("MissingPermission")
     private fun startFollowingLocationIfReady(@GoogleMap.CameraPerspective perspective: Int) {
-        if (mGoogleMap != null && mNavigator != null) {
+        if (mGoogleMap != null && mNavigator() != null) {
             mGoogleMap!!.followMyLocation(perspective)
         }
     }
 
     private fun registerNavigationListeners() {
-        mNavigator?.addArrivalListener {
+        mNavigator()?.addArrivalListener {
             showToast("User has arrived at the destination!")
 
-            mNavigator?.stopGuidance()
+            mNavigator()?.stopGuidance()
             startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
 
             if (BuildConfig.DEBUG) {
-                mNavigator?.simulator?.unsetUserLocation()
+                mNavigator()?.simulator?.unsetUserLocation()
             }
         }
-        mNavigator?.addRouteChangedListener {
+        mNavigator()?.addRouteChangedListener {
             showToast("onRouteChanged: the driver's route changed")
         }
     }
@@ -88,7 +97,7 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
             .build()
 
 
-        val pendingRoute = mNavigator?.setDestination(waypoint)
+        val pendingRoute = mNavigator()?.setDestination(waypoint)
 
         pendingRoute?.setOnResultListener { code ->
             when (code) {
@@ -99,17 +108,17 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
 
                     registerNavigationListeners()
 
-                    mNavigator?.setAudioGuidance(Navigator.AudioGuidance.VOICE_ALERTS_AND_GUIDANCE)
+                    mNavigator()?.setAudioGuidance(Navigator.AudioGuidance.VOICE_ALERTS_AND_GUIDANCE)
 
                     if (BuildConfig.DEBUG) {
-                        mNavigator?.simulator?.simulateLocationsAlongExistingRoute(
+                        mNavigator()?.simulator?.simulateLocationsAlongExistingRoute(
                             SimulationOptions().speedMultiplier(5f)
                         )
                     }
 
                     startFollowingLocationIfReady(GoogleMap.CameraPerspective.TILTED)
 
-                    mNavigator?.startGuidance()
+                    mNavigator()?.startGuidance()
                 }
                 Navigator.RouteStatus.ROUTE_CANCELED -> {
                     startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
