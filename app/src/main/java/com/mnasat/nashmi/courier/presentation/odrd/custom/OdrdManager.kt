@@ -2,11 +2,16 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import android.app.Application
 import base.shgardi.basestructure.base.authentication.ProfilePref
+import com.google.android.libraries.mapsplatform.transportation.driver.api.base.data.DriverContext
+import com.google.android.libraries.mapsplatform.transportation.driver.api.ridesharing.RidesharingDriverApi
+import com.google.android.libraries.mapsplatform.transportation.driver.api.ridesharing.vehiclereporter.RidesharingVehicleReporter
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
 import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.odrd.provider.ProviderUtils
+import com.mnasat.nashmi.courier.presentation.odrd.utils.TripAuthTokenFactory
 import com.mnasat.nashmi.courier.presentation.odrd.utils.VehicleController
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
@@ -27,7 +32,9 @@ class OdrdManager @Inject constructor(
     private val executor = Executors.newCachedThreadPool()
     private lateinit var activity: MainActivity
     var mNavigator: Navigator? = null
+    private lateinit var vehicleReporter: RidesharingVehicleReporter
 
+    private var authTokenFactory: TripAuthTokenFactory? = null
 
     fun with(activity: MainActivity): OdrdManager {
         this.activity = activity
@@ -49,6 +56,27 @@ class OdrdManager @Inject constructor(
         )
     }
 
+    fun initVehicleReporter() {
+        vehicleReporter =
+            RidesharingDriverApi.createInstance(
+                DriverContext.builder(application())
+                    .setNavigator(mNavigator ?: return)
+                    .setProviderId(ProviderUtils.getProviderId(application()))
+                    .setVehicleId(getVehicleId() ?: return)
+                    .setAuthTokenFactory(authTokenFactory ?: return)
+                    .setRoadSnappedLocationProvider(
+                        NavigationApi.getRoadSnappedLocationProvider(
+                            application()
+                        )
+                    )
+                    .setStatusListener { statusLevel: DriverContext.StatusListener.StatusLevel,
+                                         statusCode: DriverContext.StatusListener.StatusCode,
+                                         statusMsg: String ->
+                        VehicleController.logLocationUpdate(statusLevel, statusCode, statusMsg)
+                    }.build()
+            ).ridesharingVehicleReporter
+    }
+
     private fun getVehicleId() = profilePref.getUserInfo().id
 
 
@@ -65,6 +93,17 @@ class OdrdManager @Inject constructor(
 
         initNavigator()
 
+        initAuthTokenFactory()
+
+    }
+
+    private fun initAuthTokenFactory() {
+        authTokenFactory =
+            TripAuthTokenFactory(
+                application(),
+                executor,
+                getRoadSnappedLocationProvider() ?: return
+            )
     }
 
     private fun initNavigator() {
@@ -72,6 +111,7 @@ class OdrdManager @Inject constructor(
             override fun onNavigatorReady(navigator: Navigator) {
                 mNavigator = navigator
                 initVehicleController()
+                //initVehicleReporter()
                 initVehicleAndPollTrip()
             }
 
@@ -85,9 +125,15 @@ class OdrdManager @Inject constructor(
         vehicleController = VehicleController(
             application(),
             mNavigator ?: return,
-            Objects.requireNonNull(NavigationApi.getRoadSnappedLocationProvider(application())),
+            getRoadSnappedLocationProvider() ?: return,
             executor,
             application()
         )
     }
+
+
+    private fun getRoadSnappedLocationProvider() =
+        NavigationApi.getRoadSnappedLocationProvider(application())
+
+
 }

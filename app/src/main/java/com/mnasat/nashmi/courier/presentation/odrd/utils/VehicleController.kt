@@ -398,7 +398,7 @@ class VehicleController(
 
         // Location update interval when the vehicle is waiting for a trip match.
         private const val DEFAULT_LOCATION_UPDATE_INTERVAL_SECONDS: Long = 10
-        private fun logLocationUpdate(
+        fun logLocationUpdate(
             statusLevel: StatusLevel,
             statusCode: StatusCode,
             statusMsg: String
