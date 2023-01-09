@@ -1,6 +1,6 @@
 package shgardi.finance.wallet.presentation.listeners
 
-import shgardi.finance.wallet.presentation.withdraw.BankAccountModel
+import shgardi.finance.wallet.domain.models.BankAccountModel
 import shgardi.finance.wallet.presentation.withdraw.BankingAccountListeners
 
 interface BankAccountsListeners : BankingAccountListeners {

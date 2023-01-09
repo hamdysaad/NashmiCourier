@@ -10,9 +10,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
-import shgardi.finance.SELECT_BANK_ACCOUNT_WITH_DRAW
 import shgardi.finance.wallet.domain.use_case.BankAccountUseCase
-import shgardi.finance.wallet.presentation.withdraw.BankAccountModel
+import shgardi.finance.wallet.domain.models.BankAccountModel
 import shgardi.finance.wallet.presentation.withdraw.MainBankAccountUiState
 import javax.inject.Inject
 

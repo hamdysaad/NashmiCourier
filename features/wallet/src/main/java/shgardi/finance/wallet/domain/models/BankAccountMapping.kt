@@ -1,7 +1,7 @@
 package shgardi.finance.wallet.domain.models
 
-import shgardi.finance.wallet.presentation.withdraw.BankAccountModel
-import shgardi.finance.wallet.presentation.withdraw.BankModel
+import shgardi.finance.wallet.data.dto.UserClaimModel
+import shgardi.lib.wallet.domain.entity.responses.UserClaimResponse
 
 fun mapBankAccountsResult(result: List<BankItem>?): List<BankAccountModel> {
     val bankAccountModel: MutableList<BankAccountModel> = mutableListOf()
@@ -38,3 +38,10 @@ fun PrimaryAccountMainData.mapToBankAccountModel() = BankAccountModel(
     number = this.number,
 )
 
+
+fun UserClaimResponse.mapToClaimResponse() = UserClaimModel(
+    status = this.status,
+    title = this.title,
+    traceId = this.traceId,
+    type = this.type
+)

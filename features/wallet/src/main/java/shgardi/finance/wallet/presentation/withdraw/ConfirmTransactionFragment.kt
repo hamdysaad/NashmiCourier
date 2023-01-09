@@ -7,26 +7,26 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.fragment.findNavController
-import com.shgardi.network.Status
-import com.shgardi.basecore.presentation.bases.toolbar.BackToolbarFragment
+import androidx.navigation.fragment.navArgs
+import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.basecore.presentation.extensions.navigateSafe
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import shgardi.finance.hideBankAccountNumber
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.data.dto.ClaimResponse
-import shgardi.finance.wallet.databinding.FragmentConfirmTransactionBinding
+import shgardi.finance.wallet.databinding.FragmentWithdrawConfirmTransactionBinding
+import shgardi.finance.wallet.domain.models.BankAccountModel
 import shgardi.finance.wallet.domain.models.UserClaimRequest
-import shgardi.finance.wallet.presentation.withdraw.stc.StcWithDrawFragmentDirections
-import shgardi.finance.wallet.presentation.withdraw.stc.view_model.StcViewModel
+import shgardi.finance.wallet.presentation.withdraw.stc.view_model.WithDrawViewModel
 
 @AndroidEntryPoint
 class ConfirmTransactionFragment :
-    BackToolbarFragment<FragmentConfirmTransactionBinding>() {
+    BaseFragment<FragmentWithdrawConfirmTransactionBinding>() {
 
     private lateinit var etAmount: EditText
     private lateinit var tvAccountNumber: TextView
@@ -36,12 +36,12 @@ class ConfirmTransactionFragment :
     var claimResponse: ClaimResponse? = null
 
     lateinit var request: UserClaimRequest
-    private var walletValue: Double = 0.0
+    private var currentWalletValue: Double = 0.0
     var amount = ""
-    var chosenBank: BankAccountModel? = null
+    var chosenBankAccount: BankAccountModel? = null
     var showDialog = false
 
-    private val stcViewModel by viewModels<StcViewModel>()
+    private val withDrawViewModel by viewModels<WithDrawViewModel>()
 
     override fun initUI(savedInstanceState: Bundle?) {
         btnTransfer = binding.btnTransfer
@@ -50,6 +50,12 @@ class ConfirmTransactionFragment :
         etAmount = binding.etAmount
         getPassedArgs()
         observeClaimResponse()
+
+        setFragmentResultListener("action") { _: String, bundle: Bundle ->
+            val action: String? = bundle.getString("action")
+            if (action != null && action == "wallet")
+                requireActivity().finish()
+        }
     }
 
 
@@ -57,7 +63,7 @@ class ConfirmTransactionFragment :
     private fun observeClaimResponse() {
 
         lifecycleScope.launchWhenResumed {
-            stcViewModel.claimMoneyResponse.collectLatest {
+            withDrawViewModel.claimMoneyResponse.collectLatest {
                 when (it.status) {
                     Status.LOADING -> {
                         showDialogLoading()
@@ -82,54 +88,53 @@ class ConfirmTransactionFragment :
 
     private fun showClaimDialogStatus(type: Int, errorString: String) {
         navigateSafe(
-            StcWithDrawFragmentDirections.actionStcWithDrawFragmentToClaimSuccessDialog(
+            ConfirmTransactionFragmentDirections.actionConfirmToClaimSuccessDialog(
                 type,
-                stcViewModel.withDrawStcUiState.walletValue.toString(),
-                stcViewModel.withDrawStcUiState.transactionValue.toFloat(),
+                currentWalletValue.toString(),
+                request.amount?.toFloat() ?: 0f,
                 errorString
             )
         )
     }
 
 
-    private fun navigateToWallet() {
-      //  (activity as WalletActivity).navController.popBackStack(R.id.courierWalletFragment, false)
-    }
-
     @SuppressLint("NewApi")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        if (chosenBank != null) {
-            binding.tvBankName.text = chosenBank?.bankName.toString()
-            binding.tvAccountNumber.text = hideBankAccountNumber(chosenBank?.number.toString())
+        if (chosenBankAccount != null) {
+            binding.tvBankName.text = chosenBankAccount?.bankName.toString()
+            binding.tvAccountNumber.text =
+                hideBankAccountNumber(chosenBankAccount?.number.toString())
         }
 
+        binding.tvWalletValueWalletMain.text = currentWalletValue.toString()
+
         binding.btnTransfer.setOnClickListener {
-                lifecycleScope.launchWhenResumed {
-                    if (validate()) {
-                        btnTransfer.isEnabled = false
-                        showDialogLoading()
-                     //   stcViewModel.claimMoney(request)
-                    }
+            lifecycleScope.launchWhenResumed {
+                if (validate()) {
+                    btnTransfer.isEnabled = false
+                    showDialogLoading()
+                    withDrawViewModel.claimMoney(request)
                 }
+            }
         }
 
         ivShowBank.setOnClickListener {
             if (isClicked) {
                 isClicked = false
                 ivShowBank.setImageResource(R.drawable.ic_password_visible)
-                tvAccountNumber.text = hideBankAccountNumber(chosenBank?.number.toString())
+                tvAccountNumber.text = hideBankAccountNumber(chosenBankAccount?.number.toString())
             } else {
                 isClicked = true
                 ivShowBank.setImageResource(R.drawable.ic_password_invisible)
-                tvAccountNumber.text = chosenBank?.number.toString()
+                tvAccountNumber.text = chosenBankAccount?.number.toString()
             }
         }
 
     }
 
     private fun validate(): Boolean {
-        if (walletValue <= 0.0) {
+        if (currentWalletValue <= 0.0) {
             showErrorMsgDialog(getString(R.string.not_enough_balance))
             return false
         }
@@ -155,41 +160,36 @@ class ConfirmTransactionFragment :
             return false
         }
 
-        if (Integer.parseInt(etAmount.text.toString()) > walletValue) {
-             showErrorMsgDialog( getString(R.string.not_enough_balance))
+        if (Integer.parseInt(etAmount.text.toString()) > currentWalletValue) {
+            showErrorMsgDialog(getString(R.string.not_enough_balance))
             binding.etAmount.error =
-                context?.getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
+                context?.getString(R.string.amount_cannot_be_greater_than) + " " + currentWalletValue
             return false
         }
 
-        if (chosenBank == null) {
-            showErrorMsgDialog( "Error choosing bank, please try again!")
+        if (chosenBankAccount == null) {
+            showErrorMsgDialog("Error choosing bank, please try again!")
             return false
         }
         amount = binding.etAmount.text.toString()
         request = UserClaimRequest(
             amount = amount.toDoubleOrNull(),
-            bankAccountId = chosenBank!!.id,
+            bankAccountId = chosenBankAccount!!.id,
             claimType = ClaimType.NCBBank.value
         )
         return true
     }
 
     private fun getPassedArgs() {
-        chosenBank = try {
-            arguments?.getParcelable("chosenBank")
-        } catch (e: Exception) {
-            BankAccountModel()
+        val args: ConfirmTransactionFragmentArgs by navArgs()
+        args.apply {
+            currentWalletValue = walletValue.toDouble()
+            chosenBankAccount = chosenBank
+            claimResponse = claimData
         }
     }
 
-    override val title: String
-        get() = getString(R.string.withdraw)
     override val layoutRes: Int
-        get() = R.layout.fragment_confirm_transaction
-
-    override fun onStartIconClick() {
-        findNavController().popBackStack()
-    }
+        get() = R.layout.fragment_withdraw_confirm_transaction
 
 }

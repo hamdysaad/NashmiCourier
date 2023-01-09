@@ -3,7 +3,6 @@ package shgardi.finance.wallet.domain.models
 import android.content.Context
 import androidx.databinding.ViewDataBinding
 import shgardi.finance.wallet.R
-import shgardi.finance.wallet.presentation.withdraw.BankAccountModel
 import shgardi.finance.wallet.presentation.withdraw.BankingAccountListeners
 import shgardi.finance.wallet.presentation.withdraw.MainBankAccountUiState
 

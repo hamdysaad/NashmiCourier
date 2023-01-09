@@ -7,7 +7,7 @@ import com.shgardi.basecore.data.utils.imageBankUrl
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.databinding.ItemBankAccountsBinding
 import shgardi.finance.wallet.presentation.listeners.BankAccountsListeners
-import shgardi.finance.wallet.presentation.withdraw.BankAccountModel
+import shgardi.finance.wallet.domain.models.BankAccountModel
 import shgardi.finance.wallet.presentation.withdraw.BankingAccountListeners
 import shgardi.finance.wallet.presentation.withdraw.MainBankAccountUiState
 

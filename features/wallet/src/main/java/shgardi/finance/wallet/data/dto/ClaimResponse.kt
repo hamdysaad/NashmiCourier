@@ -1,8 +1,11 @@
 package shgardi.finance.wallet.data.dto
 
+import android.os.Parcelable
 import androidx.annotation.Keep
+import kotlinx.android.parcel.Parcelize
 
 @Keep
+@Parcelize
 data class ClaimResponse(
     val name: String = "",
     val id: String? = "",
@@ -12,7 +15,7 @@ data class ClaimResponse(
     private val maxAmountAllowed: Double? = 0.0,
     private val minAmountAllowed: Double? = 0.0,
     val isAvailable: Boolean = false
-) {
+) :Parcelable {
     fun getFinalCommission() = finalCommission
     fun getMinTransaction() = minAmountAllowed
     fun getMaxTransaction() = maxAmountAllowed
