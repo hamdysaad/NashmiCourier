@@ -55,13 +55,19 @@ class OdrdViewModel @Inject constructor(
     }
 
     fun getToken(vehicleId: String, callback: (TokenResponse?) -> Unit) {
+        OdrdLog.i("fetching Token : ", vehicleId)
         viewModelScope.launch {
             val res = useCase.getToken(vehicleId)
             when (res.status) {
                 Status.SUCCESS -> {
+                    OdrdLog.d("token fetched success : ", res.data)
                     callback.invoke(res.data)
                 }
-                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                Status.ERROR -> {
+                    OdrdLog.e("fetching token  failed : ", res.data)
+                    callback.invoke(res.data)
+                }
+                 Status.LOADING, Status.EMPTY -> {
                     callback.invoke(null)
                 }
             }
