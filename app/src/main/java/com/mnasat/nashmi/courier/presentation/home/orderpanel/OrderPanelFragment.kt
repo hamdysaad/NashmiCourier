@@ -7,8 +7,6 @@ import android.content.Intent
 import android.location.Location
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import androidx.activity.addCallback
 import androidx.core.view.isVisible
@@ -21,7 +19,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity
-import base.shgardi.basestructure.utils.setSafeClickListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
@@ -85,6 +82,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
 
     private fun changeDriverConnectionStatus() {
+        MainActivity.isShowTempSuspendDialog = true
         showDialogLoading()
         orderPanelVM.changeDriverStatus(
             ChangeDriverStatusModel(
@@ -137,17 +135,19 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                             requireContext().sendBroadcast(Intent(MainActivity.SHOW_WAITING_FOR_REVIEW_DIALOG_FILTER))
                         } else if (driverStatus.isTempSuspended) {
                             prepareTimer(driverStatus.suspensionTime)
-                            requireContext().sendBroadcast(Intent(MainActivity.SHOW_TEMP_SUSPENDED_DIALOG).apply {
-                                putExtra(
-                                    MainActivity.TEMP_SUSPENSION_OBJECT, Suspend(
-                                        isTempSuspenden = true,
-                                        reason = driverStatus.reason,
-                                        suspendedTill = driverStatus.suspensionTime
+                            if (MainActivity.isShowTempSuspendDialog) {
+                                MainActivity.isShowTempSuspendDialog = false
+                                requireContext().sendBroadcast(Intent(MainActivity.SHOW_TEMP_SUSPENDED_DIALOG).apply {
+                                    putExtra(
+                                        MainActivity.TEMP_SUSPENSION_OBJECT, Suspend(
+                                            isTempSuspenden = true,
+                                            reason = driverStatus.reason,
+                                            suspendedTill = driverStatus.suspensionTime
+                                        )
                                     )
-                                )
-                            })
+                                })
+                            }
                         }
-
                     }
             }
         }
