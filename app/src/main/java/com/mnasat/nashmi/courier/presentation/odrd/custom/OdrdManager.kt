@@ -22,6 +22,7 @@ import javax.inject.Singleton
 @Singleton
 class OdrdManager @Inject constructor(
     private val viewModel: OdrdViewModel,
+    private val tokenFactory: TokenFactory,
     private val profilePref: ProfilePref
 ) {
     private lateinit var vehicleController: VehicleController
@@ -46,7 +47,7 @@ class OdrdManager @Inject constructor(
                     .setNavigator(mNavigator ?: return)
                     .setProviderId(ProviderUtils.getProviderId(application()))
                     .setVehicleId(getVehicleId() ?: return)
-                    .setAuthTokenFactory(authTokenFactory ?: return)
+                    .setAuthTokenFactory(tokenFactory)
                     .setRoadSnappedLocationProvider(
                         NavigationApi.getRoadSnappedLocationProvider(
                             application()
@@ -60,7 +61,7 @@ class OdrdManager @Inject constructor(
             ).ridesharingVehicleReporter
     }
 
-    private fun getVehicleId() = profilePref.getUserInfo().id
+    fun getVehicleId() = profilePref.getUserInfo().id
 
 
     private fun getVehicle() {

@@ -35,6 +35,7 @@ class OdrdViewModel @Inject constructor(
                     callback.invoke(res.data)
                 }
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                    callback.invoke(null)
                 }
             }
         }

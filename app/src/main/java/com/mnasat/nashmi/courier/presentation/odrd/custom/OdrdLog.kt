@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import android.annotation.SuppressLint
 import android.util.Log
+import com.google.android.libraries.mapsplatform.transportation.driver.api.base.data.DriverContext
 import com.google.gson.Gson
 
 object OdrdLog {
@@ -21,6 +22,7 @@ object OdrdLog {
     fun i(title: String, any: Any? = null) {
         Log.i(tag, "******** " + message(title, any))
     }
+
 
     fun message(title: String, any: Any?): String {
         return try {
