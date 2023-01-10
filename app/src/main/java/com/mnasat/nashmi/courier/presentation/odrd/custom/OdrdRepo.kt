@@ -9,6 +9,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.presentation.odrd.provider.ProviderUtils
+import com.mnasat.nashmi.courier.presentation.odrd.provider.request.CreateVehicleBody
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.TokenResponse
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.VehicleResponse
 import javax.inject.Inject
@@ -44,6 +45,18 @@ class OdrdRepo @Inject constructor(
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
                 apiServices.getFleetTokenAsync(odrdURL + "token/driver/$vehicleId")
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun createVehicle(body: CreateVehicleBody): Resource<VehicleResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.createVehicleAsync(odrdURL + "vehicle/new", body)
             }.addOnSuccess {
                 continuation.resume(Resource.success(it))
             }.addOnError {

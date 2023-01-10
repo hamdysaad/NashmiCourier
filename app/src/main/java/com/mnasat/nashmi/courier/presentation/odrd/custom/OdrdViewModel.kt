@@ -21,7 +21,28 @@ class OdrdViewModel @Inject constructor(
                 Status.SUCCESS -> {
                     callback.invoke(res.data)
                 }
-                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                Status.ERROR -> {
+                    createVehicle(vehicleId){
+                        callback.invoke(res.data)
+                    }
+                }
+                Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    private fun createVehicle(vehicleId: String, callback: (VehicleResponse?) -> Unit) {
+        viewModelScope.launch {
+            val res = useCase.createVehicle(vehicleId)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data)
+                }
+                Status.ERROR -> {
+                    callback.invoke(null)
+                }
+                Status.LOADING, Status.EMPTY -> {
                 }
             }
         }
