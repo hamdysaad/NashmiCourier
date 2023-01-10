@@ -96,7 +96,11 @@ class OdrdManager @Inject constructor(
         )
 
         vehicleReporter.enableLocationTracking()
-        vehicleReporter.setVehicleState(RidesharingVehicleReporter.VehicleState.ONLINE)
+    }
+
+    private fun setVehicleOffline() {
+        vehicleReporter.disableLocationTracking()
+        vehicleReporter.setVehicleState(RidesharingVehicleReporter.VehicleState.OFFLINE)
     }
 
 
