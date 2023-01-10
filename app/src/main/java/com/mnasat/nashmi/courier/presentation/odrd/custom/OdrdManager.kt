@@ -63,12 +63,19 @@ class OdrdManager @Inject constructor(
     private fun getVehicle() {
         CoroutineScope(Dispatchers.IO).launch {
             viewModel.getVehicle(vehicleId) {
-                initializeSDKs()
+                initializeSDK()
             }
         }
     }
 
-    private fun initializeSDKs() {
+    private fun initializeSDK() {
+        if (!NavigationApi.areTermsAccepted(application)) {
+            NavigationApi.showTermsAndConditionsDialog(activity, "") {
+                initializeSDK()
+            }
+            return
+        }
+
         NavigationApi.getNavigator(application, object : NavigationApi.NavigatorListener {
             override fun onNavigatorReady(navigator: Navigator) {
                 mNavigator = navigator
