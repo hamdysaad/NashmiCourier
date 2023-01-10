@@ -74,7 +74,7 @@ class OdrdManager @Inject constructor(
             }
 
             override fun onError(@NavigationApi.ErrorCode errorCode: Int) {
-                OdrdLog.e(errorCode.toString())
+                OdrdLog.e("initializeSDK failed ", "errorCode:$errorCode")
             }
         })
     }
