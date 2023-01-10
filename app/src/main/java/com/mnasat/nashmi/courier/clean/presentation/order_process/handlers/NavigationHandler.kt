@@ -24,9 +24,7 @@ object NavigationHandler {
         context: Context,
         orderId: String?
     ) {
-
         AttachInvoiceActivity.startForResult(startForResult, context, orderId)
-
     }
 
     fun navigateToOrderDetails(activity: Activity?, orderId: String?) {

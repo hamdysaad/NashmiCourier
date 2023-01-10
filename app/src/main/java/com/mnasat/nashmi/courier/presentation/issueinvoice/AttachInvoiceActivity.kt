@@ -17,7 +17,6 @@ import com.mnasat.nashmi.courier.databinding.ActivityAttachInvoiceBinding
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.imageselector.ImageHandlerSelection
@@ -65,13 +64,14 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     private fun initOrderCancellationState() {
         lifecycleScope.launchWhenResumed {
             viewModel.orderCancellationState.collectLatest {
-                onOrderCancelled(it)
+                if (it != null)
+                    onOrderCancelled(it)
             }
         }
     }
 
     private fun onOrderCancelled(it: OrderCancellationStatus?) {
-       showInfoMsgDialog(OrderCancellationMessage().getCancelMessage(it))
+        showInfoMsgDialog(OrderCancellationMessage().getCancelMessage(it))
         finish()
     }
 
@@ -152,7 +152,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
     private fun addListeners() {
 
-        binding?.btnSend?.setOnClickListener {
+        binding.btnSend.setOnClickListener {
             ClickUtills.canClick {
                 if (!validateData())
                     return@canClick
@@ -164,14 +164,14 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
         }
 
 
-        binding?.body?.etPrice?.apply {
-            binding?.btnSend?.apply {
+        binding.body?.etPrice?.apply {
+            binding.btnSend?.apply {
                 isEnabled = false
                 alpha = 0.5f
             }
 
             this.doOnTextChanged { text, start, before, count ->
-                binding?.btnSend?.apply {
+                binding.btnSend?.apply {
                     if (text.isNullOrEmpty()) {
                         isEnabled = false
                         alpha = 0.5f
@@ -221,10 +221,10 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
     private fun prepareInvoiceModel() {
         issueInvoiceModel?.apply {
-            binding?.apply {
+            binding.apply {
                 invoicePrice = body.etPrice.text.toString().toFloatOrNull()
                 if (isInvoiceIssued && invoicePicture == null) {
-                    invoicePicture = binding?.body?.ivInvoicePhoto?.drawable?.toBitmap()?.let {
+                    invoicePicture = binding.body.ivInvoicePhoto?.drawable?.toBitmap()?.let {
                         encodeBitmapToBase64(
                             it
                         )
