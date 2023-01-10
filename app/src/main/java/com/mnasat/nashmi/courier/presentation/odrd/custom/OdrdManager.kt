@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import android.app.Application
+import android.util.Log
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.google.android.libraries.mapsplatform.transportation.driver.api.base.data.DriverContext
 import com.google.android.libraries.mapsplatform.transportation.driver.api.ridesharing.RidesharingDriverApi
@@ -56,7 +57,8 @@ class OdrdManager @Inject constructor(
                     .setStatusListener { statusLevel: DriverContext.StatusListener.StatusLevel,
                                          statusCode: DriverContext.StatusListener.StatusCode,
                                          statusMsg: String ->
-                        VehicleController.logLocationUpdate(statusLevel, statusCode, statusMsg)
+                        OdrdLog.i("STATUS", "$statusLevel $statusCode: $statusMsg")
+
                     }.build()
             ).ridesharingVehicleReporter
     }
