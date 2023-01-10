@@ -945,6 +945,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     companion object {
 
         var isFcmSent = false
+        var isShowTempSuspendDialog = true
         var isNotificationChat = false
         var isOrderFinished = true
         var isBankAccountFragment = false
