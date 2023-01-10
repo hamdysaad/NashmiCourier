@@ -2,9 +2,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.content.Context
 import android.location.Location
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
-import base.shgardi.basestructure.App
 import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.BasePreferenceStorage
@@ -116,7 +114,6 @@ class UpdateDriverLocationSingle @Inject constructor(
             }?.addOnError {
                 lastLocationLD.postValue(Resource.error(null))
                 setCurrentLocationResource(lastLocationLD.value)
-                updateLocation()
             }?.addOnPermissionDeny {
                 lastLocationLD.postValue(Resource.error(null))
             }?.getCurrentLocation()
