@@ -791,9 +791,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         CourierChatActivity.start(this, order.id ?: "", chatOtherSideInfo)
     }
 
-    fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
+/*    fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
         OrderDetailsRunningActivity.start(this, id, isRunning)
-    }
+    }*/
 
     fun navigateToPutPriceFragment(
         id: String?,

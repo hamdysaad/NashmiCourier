@@ -3,16 +3,17 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_detail
 import android.content.Context
 import android.view.View
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.models.Order
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges
+import com.shgardi.basecore.presentation.bases.BaseUiState
 
-data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
+data class RunningOrderDetailsUiState(var order: OrderModel?) : BaseUiState() {
     private var orderType: Int? = order?.orderType
     private val isCash: Boolean? = order?.isCash()
     private var deliveryFee: String? = order?.deliveryFee.toString()
     private var cashToStore: String? =
-        if (order?.cashToStore?.toInt() != -1 && order?.cashToStore != 0.0) order?.cashToStore.toString() else null
+        if (order?.cashToStore?.toInt() != -1 && order?.cashToStore != 0F) order?.cashToStore.toString() else null
 
     private var price: String? =
         if (order?.price?.toInt() != -1 && order?.price != 0.0) order?.price.toString() else null
@@ -38,10 +39,9 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
             }
             OrderType.NORMAL.type, OrderType.PHARMACY.type, OrderType.GROCERY.type -> {
                 if (isCash == true) {
-                    if (order?.isInvoiceIssued == true)
-                        cashFromCustomer = order?.cashFromCustomer.toString()
-                    else
-                        cashFromCustomerRes = R.string.will_be_determined
+                    if (order?.isInvoiceIssued() == true) cashFromCustomer =
+                        order?.cashFromCustomer.toString()
+                    else cashFromCustomerRes = R.string.will_be_determined
                 } else {
                     cashFromCustomerRes = R.string.nothing
                 }
@@ -55,7 +55,7 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
 
     fun getWalletAction() = walletAction
     fun getCashToStore(context: Context) =
-        if (order?.orderType == OrderType.FOOD.type && order?.cashToStore == 0.0) {
+        if (order?.orderType == OrderType.FOOD.type && order?.cashToStore == 0F) {
             context.getString(R.string.nothing)
         } else if (order?.orderType == OrderType.FOOD.type) { // if order is food read from cashToStore value
             cashToStore?.plus(" ${context.getString(R.string.sar)}") ?: cashToStoreRes?.let {
@@ -72,29 +72,27 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
         }
 
     fun getCashFromCustomer(context: Context) =
-        cashFromCustomer?.plus(" ${context.getString(R.string.sar)}")
-            ?: cashFromCustomerRes?.let {
-                context.getString(
-                    it
-                )
-            }
+        cashFromCustomer?.plus(" ${context.getString(R.string.sar)}") ?: cashFromCustomerRes?.let {
+            context.getString(
+                it
+            )
+        }
 
-    fun getDelivery(context: Context) =
-        deliveryFee?.plus(" ${context.getString(R.string.sar)}")
-            ?: "0.0 ${context.getString(R.string.sar)}"
+    fun getDelivery(context: Context) = deliveryFee?.plus(" ${context.getString(R.string.sar)}")
+        ?: "0.0 ${context.getString(R.string.sar)}"
 
     fun getActionWallet(context: Context) =
         walletAction?.toString().plus(" ${context.getString(R.string.sar)}")
 
-    fun getWalletActionLabel(context: Context) = if (walletAction!! < 0f)
-        context.getString(R.string.deduction_from_wallet)
-    else context.getString(R.string.compensation_to_wallet)
+    fun getWalletActionLabel(context: Context) =
+        if (walletAction!! < 0f) context.getString(R.string.deduction_from_wallet)
+        else context.getString(R.string.compensation_to_wallet)
 
     fun getWalletActionVisibility() = if (walletAction!! == 0f) View.GONE else View.VISIBLE
 
 
-    fun getTip(context: Context) = tip?.plus(" ${context.getString(R.string.sar)}")
-        ?: "0.0 ${context.getString(R.string.sar)}"
+    fun getTip(context: Context) =
+        tip?.plus(" ${context.getString(R.string.sar)}") ?: "0.0 ${context.getString(R.string.sar)}"
 
     fun tip() = order?.extraFee
     fun getProfit(context: Context) = profit?.plus(" ${context.getString(R.string.sar)}")

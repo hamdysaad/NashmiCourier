@@ -17,14 +17,12 @@ import com.mnasat.nashmi.courier.domain.models.compensation.policy.CompensationP
 import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
-import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import com.shgardi.auth.data.identity.IdentityApiServices
 import com.shgardi.basecore.pref.Encryptor
 import com.shgardi.network.AppBaseResponse
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
-import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.*
 

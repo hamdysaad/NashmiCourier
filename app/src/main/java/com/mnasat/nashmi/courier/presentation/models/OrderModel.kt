@@ -203,6 +203,10 @@ open class OrderModel(
 
     var orderPaymentInfo: OrderPaymentInfo? = null,
 
+    //Moved from old Order.kt class with setters
+    var walletAction: Float = 0f,
+    var driverProfit: Float = 0f,
+
     ) : Serializable, Parcelable {
 
     val deliveryFeeR: Double? get() = deliveryFee?.roundDecimal()
@@ -408,7 +412,18 @@ open class OrderModel(
         }
     }
 
-    open fun getOrderTitle(context: Context) = pickupLocationDetails
+    open fun getOrderTitle(mContext: Context) : String?{
+        return when (orderType) {
+            OrderType.FOOD -> mContext.getText(R.string.shgardi_partner).toString().plus("-")
+                .plus(pickupLocationDetails)
+            OrderType.PHARMACY -> mContext.getText(R.string.nearest_pharmacy).toString()
+            OrderType.GROCERY -> mContext.getText(R.string.nearest_supermarket).toString()
+            OrderType.SERVE -> mContext.getText(R.string.serve_you).toString()
+            OrderType.PACKAGE -> mContext.getText(R.string.send_package).toString()
+            OrderType.NORMAL -> pickupLocationDetails
+            else -> mContext.getString(R.string.app_name2)
+        }
+    }
 
     open fun needInvoice() = false
 
@@ -589,6 +604,14 @@ open class OrderModel(
     fun isPaymentOnline(): Boolean = paymentType != PaymentType.Cash
 
     fun getOrderId()  = id ?: ""
+
+    fun isCash(): Boolean {
+        return paymentType == PaymentType.Cash
+    }
+
+    fun isFood(): Boolean {
+        return orderType == OrderType.FOOD
+    }
 }
 
 
