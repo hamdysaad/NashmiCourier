@@ -93,7 +93,6 @@ class OdrdManager @Inject constructor(
 
         initNavigator()
 
-        initAuthTokenFactory()
 
     }
 
@@ -111,8 +110,9 @@ class OdrdManager @Inject constructor(
             override fun onNavigatorReady(navigator: Navigator) {
                 mNavigator = navigator
                 initVehicleController()
-                //initVehicleReporter()
-                initVehicleAndPollTrip()
+                initAuthTokenFactory()
+                initVehicleReporter()
+                //initVehicleAndPollTrip()
             }
 
             override fun onError(@NavigationApi.ErrorCode errorCode: Int) {
