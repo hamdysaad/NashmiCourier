@@ -50,6 +50,8 @@ internal class TripAuthTokenFactory(
     }
 
     private fun fetchNewToken(vehicleId: String) {
+
+
         try {
             val tokenResponse = providerService.fetchAuthToken(vehicleId).get()
             OdrdLog.d(

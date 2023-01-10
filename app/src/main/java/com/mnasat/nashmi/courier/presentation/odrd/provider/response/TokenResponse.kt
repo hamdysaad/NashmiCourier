@@ -14,28 +14,36 @@
  */
 package com.mnasat.nashmi.courier.presentation.odrd.provider.response
 
+import base.shgardi.basestructure.data_layer.BaseResponseModel
 import com.google.gson.annotations.SerializedName
 import org.joda.time.Instant
 
-/**
- * Non-extensive POJO representation of a Token response object.
- *
- * Note: This class is implemented with standard setters to allow easier integration with Retrofit
- * framework.
- */
+
+
 class TokenResponse(
-    /**
-     * Returns a signed JWT valid for Fleet Engine usage on DriverSDK.
-     *
-     * @return signed JWT.
-     */
-    /** String representation of a signed JWT. */
     @SerializedName("jwt") val token: String? = null,
     @SerializedName("creationTimestamp") val creationTimestampMs: Long = 0,
     @SerializedName("expirationTimestamp") val expirationTimestampMs: Long = 0
+) : BaseResponseModel(
+
 ) {
-//  val creationTimestamp: Instant
-//    get() = Instant(creationTimestampMs)
-//  val expirationTimestamp: Instant
-//    get() = Instant(expirationTimestampMs)
+    override fun getError(): String? {
+        return null
+    }
+
+    override fun getMessageError(): String? {
+        return null
+    }
+
+    override fun getSuccess(): TokenResponse {
+        return this
+    }
+
+    override fun isEmpty(): Boolean? {
+        return null
+    }
+
+    override fun isError(): Boolean {
+        return false
+    }
 }
