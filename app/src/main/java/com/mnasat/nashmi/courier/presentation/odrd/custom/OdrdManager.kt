@@ -60,7 +60,6 @@ class OdrdManager @Inject constructor(
     private fun getVehicle() {
         CoroutineScope(Dispatchers.IO).launch {
             viewModel.getVehicle(vehicleId) {
-                OdrdLog.d("vehicle response : ", it)
             }
         }
     }

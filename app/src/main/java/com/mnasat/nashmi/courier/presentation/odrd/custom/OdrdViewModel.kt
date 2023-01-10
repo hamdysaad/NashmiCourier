@@ -15,13 +15,16 @@ class OdrdViewModel @Inject constructor(
     ) : ViewModel() {
 
     fun getVehicle(vehicleId: String, callback: (VehicleResponse?) -> Unit) {
+        OdrdLog.i("fetching vehicle : ", vehicleId)
         viewModelScope.launch {
             val res = useCase.getVehicle(vehicleId)
             when (res.status) {
                 Status.SUCCESS -> {
+                    OdrdLog.d("vehicle fetched success : ", res.data)
                     callback.invoke(res.data)
                 }
                 Status.ERROR -> {
+                    OdrdLog.e("vehicle fetching  failed : ", res.data)
                     createVehicle(vehicleId){
                         callback.invoke(res.data)
                     }
@@ -33,13 +36,16 @@ class OdrdViewModel @Inject constructor(
     }
 
     private fun createVehicle(vehicleId: String, callback: (VehicleResponse?) -> Unit) {
+        OdrdLog.i("creating vehicle : ", vehicleId)
         viewModelScope.launch {
             val res = useCase.createVehicle(vehicleId)
             when (res.status) {
                 Status.SUCCESS -> {
+                    OdrdLog.d("vehicle created success : ", res.data)
                     callback.invoke(res.data)
                 }
                 Status.ERROR -> {
+                    OdrdLog.e("vehicle creating  failed : ", res.data)
                     callback.invoke(null)
                 }
                 Status.LOADING, Status.EMPTY -> {
