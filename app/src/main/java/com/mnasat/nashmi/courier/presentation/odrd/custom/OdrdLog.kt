@@ -9,16 +9,25 @@ object OdrdLog {
 
     @SuppressLint("LogNotTimber")
     fun e(title: String, any: Any? = null) {
-        Log.e(tag, title + Gson().toJson(any ?: ""))
+        Log.e(tag, message(title, any))
     }
 
     @SuppressLint("LogNotTimber")
     fun d(title: String, any: Any? = null) {
-        Log.d(tag, title + Gson().toJson(any ?: "") )
+        Log.d(tag, message(title, any))
     }
 
     @SuppressLint("LogNotTimber")
     fun i(title: String, any: Any? = null) {
-        Log.i(tag, "******** " +title + Gson().toJson(any ?: ""))
+        Log.i(tag, "******** " + message(title, any))
+    }
+
+    fun message(title: String, any: Any?): String {
+        return try {
+            title + Gson().toJson(any ?: "")
+        } catch (e: Exception) {
+            "failed to parse message"
+        }
+
     }
 }

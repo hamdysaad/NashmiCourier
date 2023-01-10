@@ -106,6 +106,7 @@ class OdrdManager @Inject constructor(
 
         vehicleReporter.enableLocationTracking()
         vehicleReporter.setVehicleState(RidesharingVehicleReporter.VehicleState.ONLINE)
+        OdrdLog.d("isLocationTrackingEnabled=", vehicleReporter.isLocationTrackingEnabled)
     }
 
     private fun initVehicleController() {
