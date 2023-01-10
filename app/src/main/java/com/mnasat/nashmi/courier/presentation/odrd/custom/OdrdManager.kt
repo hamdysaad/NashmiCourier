@@ -55,7 +55,7 @@ class OdrdManager @Inject constructor(
                     .setAuthTokenFactory(tokenFactory)
                     .setRoadSnappedLocationProvider(roadSnapped)
                     .setStatusListener { _, status, msg ->
-                        OdrdLog.fleetStatus(status, msg)
+                        OdrdLog.fleetUpdate(status, msg)
                     }.build()
             ).ridesharingVehicleReporter
     }
@@ -77,7 +77,7 @@ class OdrdManager @Inject constructor(
             }
 
             override fun onError(@NavigationApi.ErrorCode errorCode: Int) {
-                OdrdLog.e("initializeSDK failed ", "errorCode:$errorCode")
+                OdrdLog.initializeSDK(errorCode)
             }
         })
     }

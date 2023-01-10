@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 import android.annotation.SuppressLint
 import android.util.Log
 import com.google.android.libraries.mapsplatform.transportation.driver.api.base.data.DriverContext
+import com.google.android.libraries.navigation.NavigationApi
+import com.google.android.libraries.navigation.NavigationApi.ErrorCode.*
 import com.google.gson.Gson
 
 object OdrdLog {
@@ -24,13 +26,25 @@ object OdrdLog {
     }
 
     @SuppressLint("LogNotTimber")
-    fun fleetStatus(statusCode: DriverContext.StatusListener.StatusCode, statusMsg: String) {
+    fun fleetUpdate(statusCode: DriverContext.StatusListener.StatusCode, statusMsg: String) {
         val msg = "statusCode:$statusCode , statusMsg:$statusMsg"
         if (statusCode == DriverContext.StatusListener.StatusCode.DEFAULT)
             Log.d(tag, message("Fleet success--> ", msg))
         else
             Log.e(tag, message("Fleet failed--> ", msg))
 
+    }
+
+    @SuppressLint("LogNotTimber")
+    fun initializeSDK(@NavigationApi.ErrorCode errorCode: Int) {
+        val errorType = when (errorCode) {
+            NOT_AUTHORIZED -> "NOT_AUTHORIZED"
+            TERMS_NOT_ACCEPTED -> "TERMS_NOT_ACCEPTED"
+            NETWORK_ERROR -> "NETWORK_ERROR"
+            LOCATION_PERMISSION_MISSING -> "LOCATION_PERMISSION_MISSING"
+            else -> "undefined error"
+        }
+        e("initializeSDK failed  errorCode:$errorCode  errorType:$errorType")
     }
 
 
