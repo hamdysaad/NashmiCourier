@@ -1,4 +1,4 @@
 [submodule "BaseModules"]
 	path = BaseModules
 	url = https://github.com/Shgardi/ShgardiBase.git
-	branch = multimodules/courier_home_enhancement
+	branch = multimodules/merge
