@@ -10,11 +10,9 @@ import com.google.android.libraries.navigation.Navigator
 import com.google.android.libraries.navigation.RoadSnappedLocationProvider
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.odrd.provider.ProviderUtils
-import com.mnasat.nashmi.courier.presentation.odrd.utils.VehicleController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -25,8 +23,6 @@ class OdrdManager @Inject constructor(
     private val tokenFactory: TokenFactory,
     private val profilePref: ProfilePref
 ) {
-    private lateinit var vehicleController: VehicleController
-    private val executor = Executors.newCachedThreadPool()
     private lateinit var activity: MainActivity
     var mNavigator: Navigator? = null
     private lateinit var vehicleReporter: RidesharingVehicleReporter
@@ -74,7 +70,6 @@ class OdrdManager @Inject constructor(
             override fun onNavigatorReady(navigator: Navigator) {
                 mNavigator = navigator
                 getVehicle()
-                initVehicleController()
                 initVehicleReporter()
                 setVehicleOnline()
             }
@@ -93,16 +88,6 @@ class OdrdManager @Inject constructor(
 
         vehicleReporter.enableLocationTracking()
         vehicleReporter.setVehicleState(RidesharingVehicleReporter.VehicleState.ONLINE)
-    }
-
-    private fun initVehicleController() {
-        vehicleController = VehicleController(
-            application,
-            mNavigator ?: return,
-            roadSnapped,
-            executor,
-            application
-        )
     }
 
 
