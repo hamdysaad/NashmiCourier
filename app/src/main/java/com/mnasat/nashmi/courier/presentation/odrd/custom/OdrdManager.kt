@@ -7,19 +7,15 @@ import com.google.android.libraries.mapsplatform.transportation.driver.api.rides
 import com.google.android.libraries.mapsplatform.transportation.driver.api.ridesharing.vehiclereporter.RidesharingVehicleReporter
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
-import com.google.common.util.concurrent.FutureCallback
-import com.google.common.util.concurrent.Futures
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.odrd.provider.ProviderUtils
 import com.mnasat.nashmi.courier.presentation.odrd.utils.TripAuthTokenFactory
 import com.mnasat.nashmi.courier.presentation.odrd.utils.VehicleController
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import java.util.*
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -42,19 +38,6 @@ class OdrdManager @Inject constructor(
     }
 
     fun application() = activity.applicationContext as Application
-
-    private fun initVehicleAndPollTrip() {
-        val future = vehicleController.initVehicleAndReporter(application())
-        Futures.addCallback(
-            future, object : FutureCallback<Boolean?> {
-                override fun onSuccess(result: Boolean?) {}
-
-                override fun onFailure(e: Throwable) {
-
-                }
-            }, executor
-        )
-    }
 
     fun initVehicleReporter() {
         vehicleReporter =
@@ -83,17 +66,27 @@ class OdrdManager @Inject constructor(
     private fun getVehicle() {
         CoroutineScope(Dispatchers.IO).launch {
             val courierId = getVehicleId() ?: return@launch
-            viewModel.getVehicle(courierId) {}
+            viewModel.getVehicle(courierId) {
+                OdrdLog.d("vehicle response : ", it)
+            }
         }
     }
 
     fun initializeSDKs() {
+        NavigationApi.getNavigator(application(), object : NavigationApi.NavigatorListener {
+            override fun onNavigatorReady(navigator: Navigator) {
+                mNavigator = navigator
+                getVehicle()
+                initVehicleController()
+                initAuthTokenFactory()
+                initVehicleReporter()
+                setVehicleOnline()
+            }
 
-        getVehicle()
-
-        initNavigator()
-
-
+            override fun onError(@NavigationApi.ErrorCode errorCode: Int) {
+                OdrdLog.e(errorCode.toString())
+            }
+        })
     }
 
     private fun initAuthTokenFactory() {
@@ -105,20 +98,14 @@ class OdrdManager @Inject constructor(
             )
     }
 
-    private fun initNavigator() {
-        NavigationApi.getNavigator(application(), object : NavigationApi.NavigatorListener {
-            override fun onNavigatorReady(navigator: Navigator) {
-                mNavigator = navigator
-                initVehicleController()
-                initAuthTokenFactory()
-                initVehicleReporter()
-                //initVehicleAndPollTrip()
-            }
+    private fun setVehicleOnline() {
+        vehicleReporter.setLocationReportingInterval(
+            VehicleController.DEFAULT_LOCATION_UPDATE_INTERVAL_SECONDS,
+            TimeUnit.SECONDS
+        )
 
-            override fun onError(@NavigationApi.ErrorCode errorCode: Int) {
-                OdrdLog.e(errorCode.toString())
-            }
-        })
+        vehicleReporter.enableLocationTracking()
+        vehicleReporter.setVehicleState(RidesharingVehicleReporter.VehicleState.ONLINE)
     }
 
     private fun initVehicleController() {

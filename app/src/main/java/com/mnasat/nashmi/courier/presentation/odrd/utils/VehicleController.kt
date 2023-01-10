@@ -397,7 +397,7 @@ class VehicleController(
         private const val TAG = "VehicleController"
 
         // Location update interval when the vehicle is waiting for a trip match.
-        private const val DEFAULT_LOCATION_UPDATE_INTERVAL_SECONDS: Long = 10
+        const val DEFAULT_LOCATION_UPDATE_INTERVAL_SECONDS: Long = 10
         fun logLocationUpdate(
             statusLevel: StatusLevel,
             statusCode: StatusCode,
