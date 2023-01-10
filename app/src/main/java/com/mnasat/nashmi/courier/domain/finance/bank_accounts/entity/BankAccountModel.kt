@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity
 
 import android.os.Parcelable
 import com.mnasat.nashmi.courier.domain.models.responses.Currency
-import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState.MainBankAccountUiState
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize

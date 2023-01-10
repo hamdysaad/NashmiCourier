@@ -86,6 +86,10 @@
                 app:argType="shgardi.finance.wallet.data.dto.ClaimResponse"
                 />
 
+            <argument
+                android:name="chosenBank"
+                app:argType="shgardi.finance.wallet.domain.models.BankAccountModel" />
+
         </action>
     </fragment>
 
@@ -109,7 +113,7 @@
 
         <argument
             android:name="chosenBank"
-            app:argType="shgardi.finance.wallet.presentation.withdraw.BankAccountModel" />
+            app:argType="shgardi.finance.wallet.domain.models.BankAccountModel" />
 
         <action
             android:id="@+id/action_confirm_to_claimSuccessDialog"

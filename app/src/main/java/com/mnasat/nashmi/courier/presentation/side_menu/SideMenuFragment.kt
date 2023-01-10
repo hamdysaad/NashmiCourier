@@ -38,6 +38,7 @@ import com.shgardi.network.Status
 import com.shgardi.rating.presentation.review.UserReviewsActivity
 import dagger.hilt.android.AndroidEntryPoint
 import shgardi.finance.wallet.presentation.WalletCourierActivity
+import shgardi.finance.wallet.presentation.bankaccounts.BankAccountsActivity
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -285,11 +286,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
         }
 
         binding.flFrag.tvSideBankAcc.setOnClickListener {
-            findNavController().navigate(R.id.bankAccountsFragment)
-//                    val bankAccountsFragment = BankAccountsFragment()
-//                    val sideMenuFragment = SideMenuFragment()
-//                    val fragmentManager: FragmentManager = requireActivity().supportFragmentManager
-//                    fragmentManager.beginTransaction().replace(R.id.cl_close,bankAccountsFragment).addToBackStack(null).commit()
+            requireActivity().startActivity(Intent(requireActivity(), BankAccountsActivity::class.java))
         }
         binding.flFrag.tvBankTutorial.setOnClickListener {
 

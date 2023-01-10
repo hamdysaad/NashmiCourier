@@ -93,13 +93,16 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
             walletViewModel.amountFlowState.collect {
                 when (it.status) {
                     Status.ERROR -> {
+                        hideDialogLoading()
                         showErrorMsgDialog(it.message ?: getString(R.string.anErrorOccured))
                         binding.walletAmountProgress.visibility = View.GONE
                     }
                     Status.SUCCESS -> {
+                        hideDialogLoading()
                         binding.walletAmountProgress.visibility = View.GONE
                         binding.tvWalletAmount.text = it.data
                     }
+                    Status.LOADING-> showDialogLoading()
                     else -> {}
                 }
             }

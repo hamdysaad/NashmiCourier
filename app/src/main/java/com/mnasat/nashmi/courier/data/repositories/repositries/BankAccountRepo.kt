@@ -8,7 +8,6 @@ import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksListRespons
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
 import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
 import com.mnasat.nashmi.courier.data.remote.ApiServices
-import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import io.reactivex.disposables.CompositeDisposable
@@ -22,20 +21,6 @@ const val PAGE_SIZE = 10
 @Singleton
 class BankAccountRepo @Inject constructor(val apiServices: ApiServices) {
     private val disposables = CompositeDisposable()
-
-    fun createBankAccountAsync(request: CreateBankAccountRequest): Deferred<Response<CreateBankAccountResponse>> {
-        return  apiServices.createBankAccountAsync(request)
-    }
-
-
-    fun getBankAccountsAsync(): Deferred<BaseResponse<BankAccountsResponse>> {
-      return  apiServices.getBankAccountAsync(PAGE_INDEX, PAGE_SIZE)
-    }
-
-
-    fun getBanksListAsync(): Deferred<BaseResponse<List<BanksList>?>> {
-       return apiServices.getBanksListAsync(HashMap<String , Any>().apply { put("isActive" , true) })
-    }
 
 
     var _deleteBankAccountLiveData : MutableLiveData<BanksListResponse> = MutableLiveData()
