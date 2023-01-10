@@ -23,6 +23,11 @@ object OdrdLog {
         Log.i(tag, "******** " + message(title, any))
     }
 
+    @SuppressLint("LogNotTimber")
+    fun fleetStatus(statusCode: DriverContext.StatusListener.StatusCode, statusMsg: String) {
+        Log.d(tag, message("Fleet Location", "statusCode=$statusCode, statusMsg=$statusMsg"))
+    }
+
 
     fun message(title: String, any: Any?): String {
         return try {

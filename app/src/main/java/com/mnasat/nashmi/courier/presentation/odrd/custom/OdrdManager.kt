@@ -58,7 +58,7 @@ class OdrdManager @Inject constructor(
                     .setStatusListener { _: DriverContext.StatusListener.StatusLevel,
                                          statusCode: DriverContext.StatusListener.StatusCode,
                                          statusMsg: String ->
-                        OdrdLog.d("Fleet Location", "$statusCode: $statusMsg")
+                        OdrdLog.fleetStatus(statusCode, statusMsg)
                     }.build()
             ).ridesharingVehicleReporter
     }
