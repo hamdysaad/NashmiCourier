@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import android.app.Application
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.google.android.libraries.mapsplatform.transportation.driver.api.base.data.DriverContext
 import com.google.android.libraries.mapsplatform.transportation.driver.api.ridesharing.RidesharingDriverApi
 import com.google.android.libraries.mapsplatform.transportation.driver.api.ridesharing.vehiclereporter.RidesharingVehicleReporter
@@ -21,7 +20,7 @@ import javax.inject.Singleton
 class OdrdManager @Inject constructor(
     private val viewModel: OdrdViewModel,
     private val tokenFactory: TokenFactory,
-    private val profilePref: ProfilePref
+    private val odrdPref: OdrdPref
 ) {
     private lateinit var activity: MainActivity
     var mNavigator: Navigator? = null
@@ -39,7 +38,7 @@ class OdrdManager @Inject constructor(
         get() = activity.applicationContext as Application
 
     private val vehicleId: String
-        get() = profilePref.getUserInfo().id ?: String()
+        get() = odrdPref.getVehicleId()
 
 
     fun init() {

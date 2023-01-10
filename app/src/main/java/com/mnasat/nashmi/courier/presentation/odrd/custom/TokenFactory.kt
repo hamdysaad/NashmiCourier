@@ -7,14 +7,14 @@ import javax.inject.Inject
 
 class TokenFactory @Inject constructor(
     private val viewModel: OdrdViewModel,
-    private val profilePref: ProfilePref
+    private val odrdPref: OdrdPref
 ) : AuthTokenContext.AuthTokenFactory {
 
     private var expiryTimeMs: Long = 0
     private var token: String? = null
 
-    val vehicleId: String
-        get() = profilePref.getUserInfo().id ?: ""
+    private val vehicleId: String
+        get() = odrdPref.getVehicleId()
 
     override fun getToken(authTokenContext: AuthTokenContext): String {
         if (DateUtils.currentTimeMillis() > expiryTimeMs || vehicleId != authTokenContext.vehicleId) {
