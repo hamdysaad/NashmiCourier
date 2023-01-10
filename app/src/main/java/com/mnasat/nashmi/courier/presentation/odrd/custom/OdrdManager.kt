@@ -1,16 +1,15 @@
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import android.app.Application
-import android.util.Log
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.google.android.libraries.mapsplatform.transportation.driver.api.base.data.DriverContext
 import com.google.android.libraries.mapsplatform.transportation.driver.api.ridesharing.RidesharingDriverApi
 import com.google.android.libraries.mapsplatform.transportation.driver.api.ridesharing.vehiclereporter.RidesharingVehicleReporter
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
+import com.google.android.libraries.navigation.RoadSnappedLocationProvider
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.odrd.provider.ProviderUtils
-import com.mnasat.nashmi.courier.presentation.odrd.utils.TripAuthTokenFactory
 import com.mnasat.nashmi.courier.presentation.odrd.utils.VehicleController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,56 +31,52 @@ class OdrdManager @Inject constructor(
     var mNavigator: Navigator? = null
     private lateinit var vehicleReporter: RidesharingVehicleReporter
 
-    private var authTokenFactory: TripAuthTokenFactory? = null
-
     fun with(activity: MainActivity): OdrdManager {
         this.activity = activity
         return this
     }
 
-    fun application() = activity.applicationContext as Application
+    private val roadSnapped: RoadSnappedLocationProvider
+        get() = NavigationApi.getRoadSnappedLocationProvider(application)
+
+    private val application: Application
+        get() = activity.applicationContext as Application
+
+    private val vehicleId: String
+        get() = profilePref.getUserInfo().id ?: String()
+
 
     fun initVehicleReporter() {
         vehicleReporter =
             RidesharingDriverApi.createInstance(
-                DriverContext.builder(application())
+                DriverContext.builder(application)
                     .setNavigator(mNavigator ?: return)
-                    .setProviderId(ProviderUtils.getProviderId(application()))
-                    .setVehicleId(getVehicleId() ?: return)
+                    .setProviderId(ProviderUtils.getProviderId(application))
+                    .setVehicleId(vehicleId)
                     .setAuthTokenFactory(tokenFactory)
-                    .setRoadSnappedLocationProvider(
-                        NavigationApi.getRoadSnappedLocationProvider(
-                            application()
-                        )
-                    )
-                    .setStatusListener { statusLevel: DriverContext.StatusListener.StatusLevel,
+                    .setRoadSnappedLocationProvider(roadSnapped)
+                    .setStatusListener { _: DriverContext.StatusListener.StatusLevel,
                                          statusCode: DriverContext.StatusListener.StatusCode,
                                          statusMsg: String ->
-                        OdrdLog.i("STATUS", "$statusLevel $statusCode: $statusMsg")
-
+                        OdrdLog.d("Fleet Location", "$statusCode: $statusMsg")
                     }.build()
             ).ridesharingVehicleReporter
     }
 
-    fun getVehicleId() = profilePref.getUserInfo().id
-
-
     private fun getVehicle() {
         CoroutineScope(Dispatchers.IO).launch {
-            val courierId = getVehicleId() ?: return@launch
-            viewModel.getVehicle(courierId) {
+            viewModel.getVehicle(vehicleId) {
                 OdrdLog.d("vehicle response : ", it)
             }
         }
     }
 
     fun initializeSDKs() {
-        NavigationApi.getNavigator(application(), object : NavigationApi.NavigatorListener {
+        NavigationApi.getNavigator(application, object : NavigationApi.NavigatorListener {
             override fun onNavigatorReady(navigator: Navigator) {
                 mNavigator = navigator
                 getVehicle()
                 initVehicleController()
-                initAuthTokenFactory()
                 initVehicleReporter()
                 setVehicleOnline()
             }
@@ -92,39 +87,25 @@ class OdrdManager @Inject constructor(
         })
     }
 
-    private fun initAuthTokenFactory() {
-        authTokenFactory =
-            TripAuthTokenFactory(
-                application(),
-                executor,
-                getRoadSnappedLocationProvider() ?: return
-            )
-    }
-
     private fun setVehicleOnline() {
         vehicleReporter.setLocationReportingInterval(
-            VehicleController.DEFAULT_LOCATION_UPDATE_INTERVAL_SECONDS,
+            OdrdConfig.DEFAULT_LOCATION_UPDATE_INTERVAL_SECONDS,
             TimeUnit.SECONDS
         )
 
         vehicleReporter.enableLocationTracking()
         vehicleReporter.setVehicleState(RidesharingVehicleReporter.VehicleState.ONLINE)
-        OdrdLog.d("isLocationTrackingEnabled=", vehicleReporter.isLocationTrackingEnabled)
     }
 
     private fun initVehicleController() {
         vehicleController = VehicleController(
-            application(),
+            application,
             mNavigator ?: return,
-            getRoadSnappedLocationProvider() ?: return,
+            roadSnapped,
             executor,
-            application()
+            application
         )
     }
-
-
-    private fun getRoadSnappedLocationProvider() =
-        NavigationApi.getRoadSnappedLocationProvider(application())
 
 
 }

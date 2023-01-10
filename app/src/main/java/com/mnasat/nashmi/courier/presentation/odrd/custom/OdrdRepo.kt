@@ -25,7 +25,7 @@ class OdrdRepo @Inject constructor(
     shgardiAuthenticate,
     app
 ) {
-    val odrdURL = ProviderUtils.getProviderBaseUrl(NashmiApplication.context)
+    private val odrdURL = ProviderUtils.getProviderBaseUrl(NashmiApplication.context)
 
 
     suspend fun getVehicle(vehicleId: String): Resource<VehicleResponse> {
