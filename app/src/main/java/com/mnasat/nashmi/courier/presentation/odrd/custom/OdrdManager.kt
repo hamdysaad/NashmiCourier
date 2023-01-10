@@ -42,7 +42,11 @@ class OdrdManager @Inject constructor(
         get() = profilePref.getUserInfo().id ?: String()
 
 
-    fun initVehicleReporter() {
+    fun init() {
+        getVehicle()
+    }
+
+    private fun initVehicleReporter() {
         vehicleReporter =
             RidesharingDriverApi.createInstance(
                 DriverContext.builder(application)
@@ -60,15 +64,15 @@ class OdrdManager @Inject constructor(
     private fun getVehicle() {
         CoroutineScope(Dispatchers.IO).launch {
             viewModel.getVehicle(vehicleId) {
+                initializeSDKs()
             }
         }
     }
 
-    fun initializeSDKs() {
+    private fun initializeSDKs() {
         NavigationApi.getNavigator(application, object : NavigationApi.NavigatorListener {
             override fun onNavigatorReady(navigator: Navigator) {
                 mNavigator = navigator
-                getVehicle()
                 initVehicleReporter()
                 setVehicleOnline()
             }
