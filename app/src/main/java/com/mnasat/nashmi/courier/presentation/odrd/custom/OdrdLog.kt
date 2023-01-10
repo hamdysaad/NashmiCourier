@@ -25,7 +25,12 @@ object OdrdLog {
 
     @SuppressLint("LogNotTimber")
     fun fleetStatus(statusCode: DriverContext.StatusListener.StatusCode, statusMsg: String) {
-        Log.d(tag, message("Fleet Location", "statusCode=$statusCode, statusMsg=$statusMsg"))
+        val msg = "statusCode:$statusCode , statusMsg:$statusMsg"
+        if (statusCode == DriverContext.StatusListener.StatusCode.DEFAULT)
+            Log.d(tag, message("Fleet success--> ", msg))
+        else
+            Log.e(tag, message("Fleet failed--> ", msg))
+
     }
 
 

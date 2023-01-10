@@ -55,10 +55,8 @@ class OdrdManager @Inject constructor(
                     .setVehicleId(vehicleId)
                     .setAuthTokenFactory(tokenFactory)
                     .setRoadSnappedLocationProvider(roadSnapped)
-                    .setStatusListener { _: DriverContext.StatusListener.StatusLevel,
-                                         statusCode: DriverContext.StatusListener.StatusCode,
-                                         statusMsg: String ->
-                        OdrdLog.fleetStatus(statusCode, statusMsg)
+                    .setStatusListener { _, status, msg ->
+                        OdrdLog.fleetStatus(status, msg)
                     }.build()
             ).ridesharingVehicleReporter
     }
