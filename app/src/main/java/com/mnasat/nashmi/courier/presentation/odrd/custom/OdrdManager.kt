@@ -46,6 +46,9 @@ class OdrdManager @Inject constructor(
     }
 
     private fun initVehicleReporter() {
+        if (RidesharingDriverApi.getInstance() != null)
+            return
+
         vehicleReporter =
             RidesharingDriverApi.createInstance(
                 DriverContext.builder(application)
