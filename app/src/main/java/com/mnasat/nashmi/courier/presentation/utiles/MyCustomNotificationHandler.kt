@@ -60,7 +60,7 @@ class MyCustomNotificationHandler @Inject constructor(
     private val runningShiftSingle: RunningShiftSingle,
     private val assigningSingle: AssigningSingle,
     private val orderCancellation: OrderCancellation,
-    private val ordersQueue: OrdersQueue
+    private val ordersQueue: OrdersQueue,
 ) {
 
     private var mNotificationId = 0
@@ -122,6 +122,10 @@ class MyCustomNotificationHandler @Inject constructor(
 
         //ForceOrderRequested
         if (remoteMessage.data["notificationType"] == NotificationType.FORCE_ORDER_REQUESTED) {
+
+            if (auth.isLoggedIn().not()) return
+            if (profilePref.getUserInfo().isSuspended == true) return
+
             updateDriverLocationSingle.blockForceAssign()
             AssigningLog.e("notification = FORCE_ORDER_REQUESTED")
             try {
@@ -167,7 +171,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
-            val currentActivity = (context as? NashmiApplication )?.mCurrentActivity
+            val currentActivity = (context as? NashmiApplication)?.mCurrentActivity
             try {
                 NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
                 SoundUtils.playReceiveChatMessageSound()
@@ -423,7 +427,11 @@ class MyCustomNotificationHandler @Inject constructor(
     private fun orderCancelledBySystem(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("orderCancelledBySystem $remoteMessage")
         val orderId = remoteMessage.data["orderId"]
-        orderCancellation.onOrderCancelledFromPushNotification(OrderCancellationStatus.OrderCancelled(orderId))
+        orderCancellation.onOrderCancelledFromPushNotification(
+            OrderCancellationStatus.OrderCancelled(
+                orderId
+            )
+        )
 //        val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM).putExtra("fcmOrderId", remoteMessage.data["orderId"])
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
@@ -431,7 +439,7 @@ class MyCustomNotificationHandler @Inject constructor(
     private fun NewOrder(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("NewOrder ${remoteMessage.data}")
         try {
-            val orderModel =  Gson().fromJson(remoteMessage.data["order"], OrderModel::class.java)
+            val orderModel = Gson().fromJson(remoteMessage.data["order"], OrderModel::class.java)
             ordersQueue.newOrderFromPushNotification(orderModel)
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
@@ -459,7 +467,11 @@ class MyCustomNotificationHandler @Inject constructor(
         Timber.e("userChangeCourier ${remoteMessage.data}")
         try {
             val orderId = remoteMessage.data["orderId"]
-            orderCancellation.onOrderCancelledFromPushNotification(OrderCancellationStatus.DriverChanged(orderId))
+            orderCancellation.onOrderCancelledFromPushNotification(
+                OrderCancellationStatus.DriverChanged(
+                    orderId
+                )
+            )
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }

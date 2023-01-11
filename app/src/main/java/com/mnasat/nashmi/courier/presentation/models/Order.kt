@@ -6,9 +6,9 @@ import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toLocalizedDate
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTime
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeDate
 import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 
+@Deprecated("Use OrderModel class")
 class Order(
     var areaId: Int? = 0,
     var areaOfWorkId: Int? = 0,
@@ -113,15 +113,13 @@ class Order(
 
     fun isSystemIntegration(): Boolean {
         return orderType in listOf(
-            OrderType.SYSTEM_INTEGRATION,
-            OrderType.SYSTEM_INTEGRATION_SILENT
+            OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT
         )
     }
 
     fun isSystemIntegrationCash(): Boolean {
         return orderType in listOf(
-            OrderType.SYSTEM_INTEGRATION_CASH,
-            OrderType.SYSTEM_INTEGRATION_CASH_SILENT
+            OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_CASH_SILENT
         )
     }
 

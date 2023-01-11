@@ -235,7 +235,7 @@
     <string name="topup_up_the_wallet">Top up The Wallet</string>
     <string name="back_and_change_payment_method">Back and Change payment method</string>
     <string name="shgardii">SHGARDI</string>
-    <string name="shgardi_order_anything_now">Order Anything Now!</string>
+    <string name="shgardi_order_anything_now">Deliver Anything Now!</string>
     <string name="please_verify_email">Please verify your email</string>
     <string name="secure_account">to secure your account\nplease verify your email address now</string>
     <string name="verify">Verify</string>
@@ -352,5 +352,6 @@
     <string name="location_permission">Location Permission</string>
     <string name="open_setting_to_location_permission"><![CDATA[Location access has not been granted, Please go to Permissions and grant location access to this app.]]></string>
     <string name="number_is_copied">Number is copied</string>
+    <string name="change_account_number">Change Account Number</string>
 
 </resources>

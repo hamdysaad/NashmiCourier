@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.invoiceorder
+package com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details
 
 
 import android.content.Context
@@ -10,7 +10,7 @@ import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.OrderListItemBinding
-import com.mnasat.nashmi.courier.presentation.models.Item
+import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.shgardi.basecore.data.utils.imageCatalogUrl
 import com.shgardi.basecore.data.utils.imageOrderingURL
@@ -20,7 +20,7 @@ import com.shgardi.basecore.data.utils.imageOrderingURL
  */
 
 class InvoiceOrderProductsAdapter(
-    var items: ArrayList<Item>, var mContext: Context,
+    var items: ArrayList<OrderItemModel>, var mContext: Context,
     val orderType: Int = OrderType.NORMAL
 ) : androidx.recyclerview.widget.RecyclerView.Adapter<InvoiceOrderProductsAdapter.ViewHolder>() {
 

@@ -162,4 +162,7 @@ class ChangePhoneNumberFragment : BaseAuthenticationFragment<FragmentChangePhone
         }
     }
 
+    override fun back() {
+        requireActivity().finish()
+    }
 }

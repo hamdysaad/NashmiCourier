@@ -11,11 +11,7 @@
 
         <variable
             name="orderDetails"
-            type="com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.NewRunningOrderDetailsInvoiceUiState" />
-
-        <variable
-            name="order"
-            type="com.mnasat.nashmi.courier.presentation.models.Order" />
+            type="com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.RunningOrderDetailsUiState" />
 
     </data>
 
@@ -67,7 +63,7 @@
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:order="@{order}" />
+                            app:order="@{orderDetails.order}" />
 
 
                         <androidx.constraintlayout.widget.ConstraintLayout
