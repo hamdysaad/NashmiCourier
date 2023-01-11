@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier
 
 import android.content.Context
-import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.socket.BaseSocket
 import dagger.Module

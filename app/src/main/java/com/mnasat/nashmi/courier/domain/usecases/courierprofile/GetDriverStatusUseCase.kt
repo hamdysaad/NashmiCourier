@@ -4,6 +4,7 @@ import androidx.lifecycle.asLiveData
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetRunningOrdersUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.shgardi.auth.data.repositories.AuthenticationRepository
 import com.shgardi.network.NetworkResource
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -20,7 +22,7 @@ import javax.inject.Singleton
 class GetDriverStatusUseCase @Inject constructor(
     private val profileRelatedRepository: CourierProfileRelatedRepository,
     private val authenticationRepository: AuthenticationRepository,
-    private val getRunningOrdersUseCase: GetRunningOrdersUseCase) {
+    private val runningOrders: RunningOrders) {
 
     private val mutex = Mutex()
     private val _driverStatusState = MutableStateFlow<NetworkResource<DriverStatusUiState.DriverStatus>>(NetworkResource.loading())
@@ -31,7 +33,7 @@ class GetDriverStatusUseCase @Inject constructor(
     }
 
     private fun initRunningOrders() {
-        getRunningOrdersUseCase.currentOrdersState.asLiveData().observeForever {
+        runningOrders.currentOrdersState.asLiveData().observeForever {
             if(it.status != Status.LOADING){
                 val currentStateResource = getCurrentDriverState()
                 val currentState = currentStateResource.data
@@ -45,6 +47,7 @@ class GetDriverStatusUseCase @Inject constructor(
 
     suspend operator fun invoke(): NetworkResource<DriverStatusUiState.DriverStatus> =
         mutex.withLock {
+            Timber.e("invoke _driverStatusState ${_driverStatusState.value} ")
                 if (_driverStatusState.value.data != null)
                     return@withLock _driverStatusState.value
                 return@withLock loadDriverStatus()
@@ -52,10 +55,11 @@ class GetDriverStatusUseCase @Inject constructor(
 
     suspend fun loadDriverStatus() =
             withContext(Dispatchers.Default) {
+                Timber.e("loadDriverStatus _driverStatusState ${_driverStatusState.value} ")
                 _driverStatusState.value = NetworkResource.loading()
                 val userStatusJob = async { authenticationRepository.getUserStatus() }
                 val driverStatusJob = async { profileRelatedRepository.getDriverStatus() }
-                val runningOrdersJob = async { getRunningOrdersUseCase.getRunningOrders() }
+                val runningOrdersJob = async { runningOrders.getRunningOrders() }
 
                 val userStatus = userStatusJob.await()
                 val driverStatus = driverStatusJob.await()

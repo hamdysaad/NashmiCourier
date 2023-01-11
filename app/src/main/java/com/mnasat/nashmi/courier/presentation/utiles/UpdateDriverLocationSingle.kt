@@ -4,11 +4,12 @@ import android.content.Context
 import android.location.Location
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
-import com.mnasat.nashmi.courier.base.CourierLocationBaseActivity
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.shgardi.basecore.data.BasePreferenceStorage
@@ -33,6 +34,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     private val lastLocationPref: LastLocationPref,
     private val outOfZoneNotification: OutOfZoneNotification,
     private val runningShiftSingle: RunningShiftSingle,
+    private val getDriverStatusUseCase: GetDriverStatusUseCase,
     @ApplicationContext context: Context,
     private val checkIsInPolygonAreaUseCase: CheckIsInPolygonAreaUseCase
 ) : BasePreferenceStorage(context) {
@@ -79,13 +81,14 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     fun enableUpdateLocation(mCanUpdateLocation: Boolean) {
         canUpdateLocation = mCanUpdateLocation
+        refreshGetCurrentLocation()
     }
 
     fun requestLocationUpdate(activity: CourierLocationBaseActivity<*>) {
         Timber.e("requestLocationUpdate")
         this.activity = activity
         updateLcationDelay = updateLocationDelayDefault
-        updateLocation()
+        refreshGetCurrentLocation()
     }
 
     private fun updateLocation(count: Int = 1) {
@@ -216,12 +219,16 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     fun getLastLocation() = lastLocationLD.value?.data?.toShgardiLatLng()
 
-    fun setLocationLocation(it: Location?) {
-        lastLocationLD.value = NetworkResource.success(it)
-    }
 
     fun refreshGetCurrentLocation() {
-        updateLocation()
+        CoroutineScope(Dispatchers.Default).launch {
+            val driverStatus = getDriverStatusUseCase.invoke()
+            val isOnline = driverStatus.data?.isOn == true
+            val isActive = driverStatus.data?.isActive == true
+            val isSuspended = driverStatus.data?.isSuspended == true
+            if(isOnline && isActive && !isSuspended)
+                updateLocation()
+        }
     }
 
     fun setIsDedicated(isDedicatedCourier: Boolean) {
@@ -234,14 +241,14 @@ class UpdateDriverLocationSingle @Inject constructor(
             continuation.resume(lastLocation)
             return@suspendCoroutine
         }
-        var observer : Observer<NetworkResource<Location?>> ?= null
-        observer = Observer<NetworkResource<Location?>>{
-            if(it.status != Status.LOADING){
+        var observer: Observer<NetworkResource<Location?>>? = null
+        observer = Observer<NetworkResource<Location?>> {
+            if (it.status != Status.LOADING) {
                 observer?.let { it1 -> lastLocationLD.removeObserver(it1) }
                 continuation.resume(it?.data?.toShgardiLatLng())
             }
         }
-        CoroutineScope(Dispatchers.Main).launch {   lastLocationLD.observeForever(observer) }
+        CoroutineScope(Dispatchers.Main).launch { lastLocationLD.observeForever(observer) }
 
     }
 

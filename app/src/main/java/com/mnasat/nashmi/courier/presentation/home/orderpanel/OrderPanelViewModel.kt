@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.SetDriverConnectionStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrdersQueueUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.orders.OrderItemUiState
 import com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelItemUiState
@@ -14,7 +15,9 @@ import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.network.NetworkResource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -22,14 +25,14 @@ class OrderPanelViewModel @Inject constructor(
     val repo: HitMapRepository,
     val courierSignalRService: CourierSocket,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
-    private val getOrdersQueueUseCase: GetOrdersQueueUseCase,
+    private val ordersQueue: OrdersQueue,
     private val setDriverConnectionStatus: SetDriverConnectionStatusUseCase,
 ) : ViewModel() {
 
 
     val errorMessage = MutableLiveData<String>()
     val driverStatusStatus = getDriverStatusUseCase.driverStatusState
-    val orderPanelState = getOrdersQueueUseCase.orderPanelState
+    val orderPanelState = ordersQueue.orderPanelState
 
     init {
         initOrderPanelUiState()
@@ -37,20 +40,19 @@ class OrderPanelViewModel @Inject constructor(
 
     private fun initOrderPanelUiState() {
         viewModelScope.launch {
-            getOrdersQueueUseCase.initOrderPanelUiState()
+            ordersQueue.initOrderPanelUiState()
         }
     }
 
     @Synchronized
-    fun changeDriverStatus(isOn: Boolean): MutableStateFlow<NetworkResource<Boolean>> {
-        return MutableStateFlow<NetworkResource<Boolean>>(NetworkResource.loading()).apply {
-            viewModelScope.launch {
-                val result = setDriverConnectionStatus.invoke(ChangeDriverStatusModel(isOn))
-                value = result.map { isOn }
-                getDriverStatusUseCase.loadDriverStatus()
-                refresh()
-            }
-        }
+    fun changeDriverStatus(isOn: Boolean) = flow {
+        Timber.e("changeDriverStatus $isOn")
+        emit(NetworkResource.loading())
+        val result = setDriverConnectionStatus.invoke(ChangeDriverStatusModel(isOn))
+        getDriverStatusUseCase.refresh()
+        refresh()
+        emit(result.map { isOn })
+
     }
 
     fun refresh() {
@@ -59,6 +61,6 @@ class OrderPanelViewModel @Inject constructor(
 
 
     fun onFilterChange(filterType: Int) {
-        getOrdersQueueUseCase.onFilterChange(filterType)
+        ordersQueue.onFilterChange(filterType)
     }
 }

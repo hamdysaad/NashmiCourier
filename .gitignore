@@ -12,3 +12,5 @@
 /libs
 /buildSrc/.gradle/
 /buildSrc/build/
+build/
+/settings.gradle

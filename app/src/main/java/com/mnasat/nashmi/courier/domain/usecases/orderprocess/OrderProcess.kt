@@ -19,59 +19,13 @@ class OrderProcess @Inject constructor(
     val orderRepo: OrdersRepository,
     val courierSignalRService: CourierSocket
 ) {
-
-
     val orderRefreshLivedata = SingleLiveEvent<AbstractOrderStep?>()
-
     private var currentStep: AbstractOrderStep? = null
-
-    //r E/testSocket: USER_ORDER__PAID_CONFIRMATION listener={"orderId":"cd862bda-ff76-445e-9570-f8d73e965ee6","isPaid":null}
-
-    val orderPaidConfirmation = MediatorLiveData<AbstractOrderStep?>()
-    val orderDeliveredConfirmation = MediatorLiveData<AbstractOrderStep?>()
-
-    init {
-
-        val isPaidConfirmation = courierSignalRService.userOrderPaidConfirmation.asLiveData()
-
-        orderPaidConfirmation.addSource(isPaidConfirmation) {
-
-            val isPaid = it
-                .equals(currentStep?.orderModel?.id)
-
-            if (isPaid) {
-                currentStep?.orderModel?.isPaid = true
-            }
-
-            orderPaidConfirmation.postValue(currentStep)
-
-        }
-
-        orderPaidConfirmation.addSource(courierSignalRService.userOrderPaymentTypeUpdated.asLiveData()) {
-
-            orderPaidConfirmation.postValue(currentStep)
-
-        }
-
-        val isUserOrderRecieveConfirmation = courierSignalRService.userOrderDeliveredConfirmation
-
-        orderDeliveredConfirmation.addSource(isUserOrderRecieveConfirmation.asLiveData()) {
-
-            val isDelivered = it?.equals(currentStep?.orderModel?.id) ?: false
-
-            if (isDelivered) {
-                currentStep?.orderModel?.isDelivered = true
-            }
-
-            orderDeliveredConfirmation.postValue(currentStep)
-        }
-    }
-
     private fun getCurrenctStep(): AbstractOrderStep? {
         return currentStep
     }
 
-    fun changeOrderState(orderModel: OrderModel?): MediatorLiveData<NetworkResource<AbstractOrderStep?>> {
+    private fun changeOrderState(orderModel: OrderModel?): MediatorLiveData<NetworkResource<AbstractOrderStep?>> {
 
         val liveData = MediatorLiveData<NetworkResource<AbstractOrderStep?>>()
 

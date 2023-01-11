@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 import android.media.RingtoneManager
 import android.net.Uri
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 
 
 object SoundUtils {
@@ -23,14 +23,23 @@ object SoundUtils {
         val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
     }
+
     fun playNewOrder() {
         val notificationSound = Uri.parse(uriString + R.raw.order)
 
         val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
     }
+
     fun playReceiveChatMessageSound() {
         val notificationSound = Uri.parse(uriString + R.raw.client_courier_chat)
+
+        val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
+        ringTone.play()
+    }
+
+    fun playOrderIsCancelledSound() {
+        val notificationSound = Uri.parse(uriString + R.raw.close_order_sound)
 
         val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()

@@ -8,11 +8,10 @@ import android.view.View
 import android.widget.TextView
 import androidx.annotation.Keep
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
-import com.shgardi.shgardimap.ShgardiMapLatLng
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.CourierLocationBaseActivity
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -379,12 +378,12 @@ open class OrderModel(
         else context?.getText(R.string.you_not_pay_to_store).toString()
     }
 
-    fun showGoogleMapPickupToDropOff(activity: Activity) {
+    fun showGoogleMapPickupToDropOff(activity: Activity, currentLocation: ShgardiLatLng?) {
 
         try {
             loadNavigationView(
-                "" + pickupLocation?.latitude,
-                "" + pickupLocation?.longitude,
+                "" + currentLocation?.latitude,
+                "" + currentLocation?.longitude,
                 "" + dropOffLocation?.latitude,
                 "" + dropOffLocation?.longitude,
                 activity
@@ -589,7 +588,7 @@ open class OrderModel(
 
     fun isPaymentOnline(): Boolean = paymentType != PaymentType.Cash
 
-    fun getOrderId()  = orderId
+    fun getOrderId()  = id ?: ""
 }
 
 

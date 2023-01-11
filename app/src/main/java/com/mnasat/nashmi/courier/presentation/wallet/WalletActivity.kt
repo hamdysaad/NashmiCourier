@@ -44,7 +44,7 @@ class WalletActivity : AbstractWalletActivity() {
         get() = intent.getIntExtra(USER_TYPE, UserType.DRIVER.typeId)
 
     override fun openWithdraw() {
-        if (GeneralConfig.instance?.orderRunningWithdrawal == true) {
+        if (GeneralConfig.instance?.orderRunningWithdrawal == false) {
             if (numberOfOrders <= 0)
                 showBottomDialogWithdraw()
             else
@@ -74,6 +74,8 @@ class WalletActivity : AbstractWalletActivity() {
         doRequest()
     }
 
+
+    // todo refactor this request
     private fun doRequest() {
         showDialogLoading()
         courierWalletViewModel.getAvailableClaims().observe(this, Observer {
@@ -134,7 +136,12 @@ class WalletActivity : AbstractWalletActivity() {
     override fun onResume() {
         super.onResume()
         getRunningOrders()
+        checkOnWithdrawDialog()
+    }
 
+    private fun checkOnWithdrawDialog() {
+        if (availableServicesDialog?.dialog?.isShowing == true)
+            availableServicesDialog?.dialog?.dismiss()
     }
 
 

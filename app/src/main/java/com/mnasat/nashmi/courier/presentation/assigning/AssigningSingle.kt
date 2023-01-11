@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.assigning
 
 import android.content.Context
-import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -52,13 +52,8 @@ class AssigningSingle @Inject constructor(@ApplicationContext private val contex
 
     private fun launchOrder(orderId: String) {
         AssigningLog.str("newOrderLD" + " has order=" + hasOrder(orderId))
-
         if (getOrderStatus(orderId) == AssigningOrderStatus.DISPLAYED) return
-
-
         if (getOrderStatus(orderId) == AssigningOrderStatus.TIME_OUT) return
-
-
         (context.applicationContext as NashmiApplication).mCurrentActivity?.let {
             AssigningActivity.start(it, orderId)
             updateOrderStatus(orderId, AssigningOrderStatus.DISPLAYED)

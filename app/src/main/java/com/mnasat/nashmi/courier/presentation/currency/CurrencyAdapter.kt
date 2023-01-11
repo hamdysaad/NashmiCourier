@@ -8,7 +8,7 @@ import android.widget.TextView
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.databinding.ItemCurrencyBinding
 import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
 

@@ -10,6 +10,7 @@ import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.repositories.repositries.HitMapRepository
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetRunningOrdersUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
@@ -33,7 +34,7 @@ class RunningOrderViewModel @Inject constructor(
     val repo: HitMapRepository,
     private val unreadMessageUsecase: GetUnreadMessagesUseCase,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
-    private val getRunningOrdersUseCase: GetRunningOrdersUseCase
+    private val runningOrders: RunningOrders
 ) : ViewModel() {
 
     val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
@@ -68,9 +69,9 @@ class RunningOrderViewModel @Inject constructor(
 
     private fun initRunningOrders() {
         viewModelScope.launch {
-            getRunningOrdersUseCase.getRunningOrders()
+            runningOrders.getRunningOrders()
             viewModelScope.launch{
-                getRunningOrdersUseCase.currentOrdersState.collectLatest {
+                runningOrders.currentOrdersState.collectLatest {
                     runningOrdersLiveData.postValue(
                         it.map {
                             val currentRunningOrders = checkOrdersData(it)
@@ -87,7 +88,7 @@ class RunningOrderViewModel @Inject constructor(
     fun getRunningOrders(refreshUnreadCount: Boolean = false) {
         clearMessageChat()
         viewModelScope.launch{
-            val runningOrdersResource  = getRunningOrdersUseCase.refreshAwait()
+            val runningOrdersResource  = runningOrders.refreshAwait()
             val runninglist =  runningOrdersResource.data?: emptyList()
             if (refreshUnreadCount && runninglist.isNotEmpty())
                 getUnreadMessages(runninglist)

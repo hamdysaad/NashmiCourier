@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -15,7 +17,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.CourierLocationBaseActivity
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
@@ -23,15 +25,17 @@ import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
-import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.ConfirmOrderWasReadyDialogFragment
+import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.NewConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.network.Status
 import com.shgardi.shgardimap.IShgardiMap
 import com.shgardi.shgardimap.ShgardiMapFragment
 import com.shgardi.shgardimap.ShgardiOnMapReadyCallback
@@ -41,9 +45,9 @@ import timber.log.Timber
 
 @AndroidEntryPoint
 class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderProcessBinding>(),
-    ConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
+    NewConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
     private var myOrderId: String? = null
-    private var confirmOrderWasReadyDialogFragment: ConfirmOrderWasReadyDialogFragment? = null
+    private var confirmOrderWasReadyDialogFragment: NewConfirmOrderWasReadyDialogFragment? = null
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
     private var map: IShgardiMap? = null
     private var behavior: BottomSheetBehavior<*>? = null
@@ -72,11 +76,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         binding.includeFinalActivityLayout.orderPaymentInfoContainer.diamondContainer.setOnClickListener {
             DialogTipsHint().showDialog(this)
         }
-    }
-
-    override fun onRestart() {
-        super.onRestart()
-        refreshApi()
     }
 
     override fun onResume() {
@@ -131,32 +130,16 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
     private fun collectChannelEvents() {
 
-        lifecycleScope.launchWhenStarted {
-
+        lifecycleScope.launchWhenResumed {
             orderProcessViewModel.channel.collectLatest { event ->
-
+                Timber.e("channel $event")
                 try {
                     when (event) {
                         is NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
                             finishOrder()
                         }
 
-                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
-                            MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
-                            // doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
-                            hideDialogLoading()
-                            onBackPressed()
-                        }
-
-                        is NewOrderProcessViewModel.OrderProcessEvent.OrderReAssignedBySupport -> {
-                            MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
-                            doToast(
-                                this@NewOrderProcessActivity,
-                                getString(R.string.order_reassigned_by_support)
-                            )
-                            hideDialogLoading()
-                            onBackPressed()
-                        }
+                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> onOrderCancelled(event)
 
                         is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
                             if (event.isLoading) showDialogLoading() else hideDialogLoading()
@@ -177,6 +160,12 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
             }
         }
+    }
+
+    private fun onOrderCancelled(event: NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled) {
+        showInfoMsgDialog(OrderCancellationMessage().getCancelMessage(event.orderCancellationStatus))
+        hideDialogLoading()
+        onBackPressed()
     }
 
     private fun observeOrderDetails() {
@@ -261,13 +250,9 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
-
                 map = iMyMap
-
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
-
-
             }
 
         })
@@ -302,9 +287,28 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
     fun showPickupToDropOff() {
         ClickUtills.canClick {
-            checkInternetConnection(action = {
-                orderModel?.showGoogleMapPickupToDropOff(this@NewOrderProcessActivity)
-            })
+            showDialogLoading()
+            getCurrentLocation {
+                if(it.status == Status.LOADING ){
+                    showDialogLoading()
+                    return@getCurrentLocation
+                }
+
+                hideDialogLoading()
+                if(it.status == Status.ERROR ) {
+                    showErrorMsgDialog(R.string.cant_get_location)
+                    return@getCurrentLocation
+                }
+
+                val location = it.data
+                if(it.status != Status.LOADING && location == null){
+                    showErrorMsgDialog(R.string.cant_get_location)
+                    return@getCurrentLocation
+                }
+                orderModel?.showGoogleMapPickupToDropOff(this, location)
+            }
+
+            Handler(Looper.getMainLooper()).postDelayed({hideDialogLoading()} , 30*1000)
         }
 
     }
@@ -323,7 +327,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     }
 
     fun cancelOrder() {
-
         ClickUtills.canClick {
             if (checkOrderIsNull()) return@canClick
             checkInternetConnection(action = {
@@ -479,14 +482,11 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
 
             }
-
         }
-
-
     }
 
     private fun showConfirmOrderWasReadyDialog() {
-        confirmOrderWasReadyDialogFragment = ConfirmOrderWasReadyDialogFragment.start(this, this)
+        confirmOrderWasReadyDialogFragment = NewConfirmOrderWasReadyDialogFragment.start(this, this)
     }
 
     private fun showConfirmDialogAndInvokeUpdateOrderStatus() {
@@ -535,14 +535,8 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     }
 
     // implement ConfirmOrderWasReadyInterface
-    override fun onYesClicked() {
-        orderProcessViewModel.setOrderIsReady(true, myOrderId)
-        confirmOrderWasReadyDialogFragment?.dismiss()
-        orderProcessViewModel.invokeOrderUpdateStatus()
-    }
-
-    override fun onNoClicked() {
-        orderProcessViewModel.setOrderIsReady(false, myOrderId)
+    override fun onSubmitClicked(reasondId: String) {
+        orderProcessViewModel.createOrderCourierWaitingTime(reasondId, myOrderId)
         confirmOrderWasReadyDialogFragment?.dismiss()
         orderProcessViewModel.invokeOrderUpdateStatus()
     }
