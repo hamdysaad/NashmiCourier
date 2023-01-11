@@ -18,7 +18,6 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.getNotificationType
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import base.shgardi.basestructure.intercom.handlePush
-import base.shgardi.basestructure.presentation.chat.ChatActivity
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
@@ -246,6 +245,8 @@ class MyCustomNotificationHandler @Inject constructor(
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
             try {
 
+                updateDriverLocationSingle.refreshGetCurrentLocation()
+
                 sendNotification(context, remoteMessage)
 
                 if (remoteMessage.data.containsKey("Suspend")) {
@@ -366,6 +367,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
     private fun handleUserActivation(context: Context, remoteMessage: ShgardiRemoteMessages) {
         try {
+            updateDriverLocationSingle.refreshGetCurrentLocation()
             val isActivated = remoteMessage.data["isActivated"]?.toBoolean()
             val title = remoteMessage.data["title"]
             val message = remoteMessage.data["message"]
@@ -712,4 +714,5 @@ data class Suspend(
     val isTempSuspenden: Boolean,
     val suspendedTill: Long,
     val reason: String
-) : Parcelable
+) : Parcelable {
+}

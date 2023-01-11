@@ -1,6 +1,8 @@
 package base.shgardi.basestructure.presentation.authentication.changephonenumber.changephonenumber
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.MutableLiveData
@@ -39,8 +41,30 @@ class ChangePhoneNumberFragment : BaseAuthenticationFragment<FragmentChangePhone
     private val viewModel by viewModels<ChangePhoneNumberViewModel>()
     private var selectedCountry = MutableLiveData(CountryUiState.createKSAObject())
 
+    private val editTextWatcher = object : TextWatcher {
+        override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+
+        }
+
+        override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+        }
+
+        override fun afterTextChanged(p0: Editable?) {
+            if ((p0?.length ?: 0) > 9) {
+                binding.btnConfirmChangePhone.isEnabled = true
+                binding.btnConfirmChangePhone.setBackgroundResource(R.drawable.rounded_bg_outrageo_orange)
+            } else {
+                binding.btnConfirmChangePhone.isEnabled = false
+                binding.btnConfirmChangePhone.setBackgroundResource(R.drawable.rounded_bg_dimmed)
+            }
+        }
+
+    }
+
+
     override fun initUI(savedInstanceState: Bundle?) {
         binding.viewInterface = this
+        binding.etConfirmNumber.addTextChangedListener(editTextWatcher)
 
         selectedCountry.observe(viewLifecycleOwner) {
             it?.let {
@@ -115,7 +139,8 @@ class ChangePhoneNumberFragment : BaseAuthenticationFragment<FragmentChangePhone
                 binding.etCurrentNumber.setText(viewModel.setPhoneNumberWithoutCountryCode(it.first))
                 binding.tvCountryCodeOldNumber.text = it.second.countryCode
                 binding.tvCountryCodeOldNumber.setCompoundDrawablesWithIntrinsicBounds(
-                    viewModel.setCountryCodeDrawable(it.second.countryCode), 0, 0, 0)
+                    viewModel.setCountryCodeDrawable(it.second.countryCode), 0, 0, 0
+                )
             },
             onError = {
                 //Must never happen
@@ -150,7 +175,8 @@ class ChangePhoneNumberFragment : BaseAuthenticationFragment<FragmentChangePhone
 
         ClickUtils.canClick {
 
-            val currentPhone = binding.tvCountryCodeOldNumber.text.toString() + binding.etCurrentNumber.text.toString()
+            val currentPhone =
+                binding.tvCountryCodeOldNumber.text.toString() + binding.etCurrentNumber.text.toString()
             val newPhoneNumber = binding.etConfirmNumber.text.toString()
 
             viewModel.changePhoneNumber(
@@ -162,4 +188,7 @@ class ChangePhoneNumberFragment : BaseAuthenticationFragment<FragmentChangePhone
         }
     }
 
+    override fun back() {
+        requireActivity().finish()
+    }
 }

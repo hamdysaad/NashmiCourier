@@ -218,7 +218,8 @@ open class VerifyPhoneNumberFragment :
 
             override fun onFinish() {
                 binding.viewResend.visibility = View.VISIBLE
-                binding.layoutWaitToResned.visibility = View.GONE
+                binding.tvIfDidnotGetCode.visibility = View.VISIBLE
+//                binding.layoutWaitToResned.visibility = View.GONE
             }
         }.start()
     }
