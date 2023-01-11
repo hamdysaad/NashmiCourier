@@ -59,7 +59,7 @@ open class ChatActivity : AppBaseActivity<ActivityChatBinding>(), ChatClicksList
     }
 
     private val chatMessagesAdapterChat: ChatMessageAdapter by lazy {
-        ChatMessageAdapter(this, this)
+        ChatMessageAdapter(this, this , requestPermissionLauncher)
     }
 
     override val layoutRes: Int
@@ -115,14 +115,14 @@ open class ChatActivity : AppBaseActivity<ActivityChatBinding>(), ChatClicksList
                     hideDialogLoading()
                     binding.rvChatMessages.visibility = View.VISIBLE
                     chatMessagesAdapterChat.setData(it.data)
-                    binding.rvChatMessages?.scrollToPosition(it.data?.size!! - 1)
+                    binding.rvChatMessages.scrollToPosition(it.data?.size!! - 1)
                 }
                 LOADING -> showDialogLoading()
                 ERROR -> {
                     hideDialogLoading()
                     if (it.strRes != null)
                         Snackbar.make(
-                            binding.rvChatMessages!!,
+                            binding.rvChatMessages,
                             getText(it.strRes!!).toString(),
                             Snackbar.LENGTH_SHORT
                         ).show()

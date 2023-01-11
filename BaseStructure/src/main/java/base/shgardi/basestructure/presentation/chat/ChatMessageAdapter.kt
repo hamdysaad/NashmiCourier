@@ -8,10 +8,9 @@ import android.text.util.Linkify
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.ProgressBar
-import android.widget.SeekBar
-import android.widget.TextView
+import android.widget.*
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
@@ -24,12 +23,14 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.presentation.utiles.Utils
 import base.shgardi.basestructure.presentation.utiles.Utils.copyText
+import base.shgardi.basestructure.utils.doToast
 import de.hdodenhof.circleimageview.CircleImageView
 
 
 class ChatMessageAdapter(
     private val listener: ChatClicksListener,
     private val context: Context,
+    private val activityLauncher: ActivityResultLauncher<String>
 ) : RecyclerView.Adapter<ChatMessageAdapter.ViewHolder>() {
     var mMessages = ArrayList<ChatMessage>()
 
@@ -60,6 +61,7 @@ class ChatMessageAdapter(
                         Utils.makeCall(
                             context,
                             viewHolder.mMessageView?.text?.toString() ?: return@setOnClickListener,
+                            activityLauncher
                         )
                 }
 
