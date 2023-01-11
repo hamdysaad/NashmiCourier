@@ -1,17 +1,23 @@
 package com.mnasat.nashmi.courier.domain.usecases.courierprofile
 
+import android.content.Context
 import androidx.lifecycle.asLiveData
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
+import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
-import com.mnasat.nashmi.courier.domain.usecases.orders.GetRunningOrdersUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.OnDriverStatusListener
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.shgardi.auth.data.repositories.AuthenticationRepository
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
@@ -22,22 +28,29 @@ import javax.inject.Singleton
 class GetDriverStatusUseCase @Inject constructor(
     private val profileRelatedRepository: CourierProfileRelatedRepository,
     private val authenticationRepository: AuthenticationRepository,
-    private val runningOrders: RunningOrders) {
+    private val runningOrders: RunningOrders,
+    private val setDriverConnectionStatus: SetDriverConnectionStatusUseCase,
+    ) {
+
+    var onDriverStatusListener: OnDriverStatusListener? = null
 
     private val mutex = Mutex()
-    private val _driverStatusState = MutableStateFlow<NetworkResource<DriverStatusUiState.DriverStatus>>(NetworkResource.loading())
+    private val _driverStatusState =
+        MutableStateFlow<NetworkResource<DriverStatusUiState.DriverStatus>>(NetworkResource.loading())
     val driverStatusState = _driverStatusState.asStateFlow()
 
     init {
         initRunningOrders()
     }
 
+
+
     private fun initRunningOrders() {
         runningOrders.currentOrdersState.asLiveData().observeForever {
-            if(it.status != Status.LOADING){
+            if (it.status != Status.LOADING) {
                 val currentStateResource = getCurrentDriverState()
                 val currentState = currentStateResource.data
-                currentState?.enabled = isEnabled(it.data , currentState?.isOn)
+                currentState?.enabled = isEnabled(it.data, currentState?.isOn)
                 _driverStatusState.value = currentStateResource.copy(data = currentState)
             }
         }
@@ -48,58 +61,79 @@ class GetDriverStatusUseCase @Inject constructor(
     suspend operator fun invoke(): NetworkResource<DriverStatusUiState.DriverStatus> =
         mutex.withLock {
             Timber.e("invoke _driverStatusState ${_driverStatusState.value} ")
-                if (_driverStatusState.value.data != null)
-                    return@withLock _driverStatusState.value
-                return@withLock loadDriverStatus()
+            if (_driverStatusState.value.data != null)
+                return@withLock _driverStatusState.value
+            return@withLock loadDriverStatus()
         }
 
     suspend fun loadDriverStatus() =
-            withContext(Dispatchers.Default) {
-                Timber.e("loadDriverStatus _driverStatusState ${_driverStatusState.value} ")
-                _driverStatusState.value = NetworkResource.loading()
-                val userStatusJob = async { authenticationRepository.getUserStatus() }
-                val driverStatusJob = async { profileRelatedRepository.getDriverStatus() }
-                val runningOrdersJob = async { runningOrders.getRunningOrders() }
+        withContext(Dispatchers.Default) {
+            Timber.e("loadDriverStatus _driverStatusState ${_driverStatusState.value} ")
+            _driverStatusState.value = NetworkResource.loading()
+            val userStatusJob = async { authenticationRepository.getUserStatus() }
+            val driverStatusJob = async { profileRelatedRepository.getDriverStatus() }
+            val runningOrdersJob = async { runningOrders.getRunningOrders() }
 
-                val userStatus = userStatusJob.await()
-                val driverStatus = driverStatusJob.await()
-                val runningOrders = runningOrdersJob.await()
+            val userStatus = userStatusJob.await()
+            val driverStatus = driverStatusJob.await()
+            val runningOrders = runningOrdersJob.await()
 
-                if (userStatus.status != Status.SUCCESS)
-                    return@withContext NetworkResource.error(userStatus.message)
+            if (userStatus.status != Status.SUCCESS)
+                return@withContext NetworkResource.error(userStatus.message)
 
-                if (driverStatus.status != Status.SUCCESS)
-                    return@withContext NetworkResource.error(driverStatus.message)
+            if (driverStatus.status != Status.SUCCESS)
+                return@withContext NetworkResource.error(driverStatus.message)
 
-                _driverStatusState.value = NetworkResource.success(
-                    DriverStatusUiState.DriverStatus(
-                        isOn = driverStatus.data?.isOnline ?: false,
-                        isActive = userStatus.data?.isActivated ?: false,
-                        isSuspended = userStatus.data?.isSuspended ?: false,
-                        isTempSuspended = userStatus.data?.suspend?.isTempSuspenden ?: false,
-                        suspensionTime = userStatus.data?.suspend?.suspendedTill ?: 0L,
-                        reason = userStatus.data?.suspend?.reason ?: "",
-                        enabled = isEnabled(runningOrders.data , driverStatus.data?.isOnline)
-                    )
+            _driverStatusState.value = NetworkResource.success(
+                DriverStatusUiState.DriverStatus(
+                    isOn = driverStatus.data?.isOnline ?: false,
+                    isActive = userStatus.data?.isActivated ?: false,
+                    isSuspended = userStatus.data?.isSuspended ?: false,
+                    isTempSuspended = userStatus.data?.suspend?.isTempSuspenden ?: false,
+                    suspensionTime = userStatus.data?.suspend?.suspendedTill ?: 0L,
+                    reason = userStatus.data?.suspend?.reason ?: "",
+                    enabled = isEnabled(runningOrders.data, driverStatus.data?.isOnline)
                 )
+            )
 
-                _driverStatusState.value
+            _driverStatusState.value
         }
 
     private fun isEnabled(
         runningOrders: List<RunningOrdersResponse>?,
-        isOn : Boolean?
+        isOn: Boolean?
     ): Boolean {
-        return (runningOrders ?: emptyList()).isEmpty() || (isOn?.not() ?: true )
+        return (runningOrders ?: emptyList()).isEmpty() || (isOn?.not() ?: true)
     }
 
-    fun refresh(){
+    fun refresh() {
         CoroutineScope(Dispatchers.Default).launch {
             _driverStatusState.value = NetworkResource.loading()
             invoke()
         }
     }
 
+    fun onTempSuspendFromNotificationListener(context: Context) {
+        val mCurrentActivity =
+            (context.applicationContext as NashmiApplication).mCurrentActivity
+        if ((mCurrentActivity is MainActivity).not())
+            MainActivity.start(context)
+        changeStatus(false)
+    }
 
+    fun onUnTempSuspendNotificationListener() {
+        val newDriverStatus = _driverStatusState.value.data?.copy(
+            isTempSuspended = false,
+        )
+        onDriverStatusListener?.onDriverStatusChang(newDriverStatus)
+        changeStatus(true)
+    }
+
+    private fun changeStatus(isOn: Boolean) {
+        CoroutineScope(Dispatchers.Default).launch {
+            val result = setDriverConnectionStatus.invoke(ChangeDriverStatusModel(isOn))
+            _driverStatusState.value = result
+        }
+    }
 }
 

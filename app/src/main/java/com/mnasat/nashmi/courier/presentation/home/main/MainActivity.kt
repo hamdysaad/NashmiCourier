@@ -89,7 +89,7 @@ import kotlin.coroutines.CoroutineContext
 
 @AndroidEntryPoint
 open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>(),
-    CoroutineScope {
+    CoroutineScope, OnDriverStatusListener {
 
     private var callUsHandler: CallHandler? = null
     var orderPanelFragment: OrderPanelFragment? = null
@@ -135,6 +135,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
 //        checkIfShouldShowAnyDialogs()
+        mainActivityViewModel.onDriverStatusChagedListener(this)
+
         user = profilePref.getUserInfo()
         initIntercom(user)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
@@ -218,29 +220,35 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         updateDriverLocationSingle.enableUpdateLocation(isOn)
 
         /*if courier not active*/
-        if(driverStatus.isActive.not()){
+        if (driverStatus.isActive.not()) {
             showWaitingForReviewDialog()
             return
         }
 
         /*If courier suspended*/
-        if(driverStatus.isTempSuspended){
-            TempSuspensionDialogWrapper.getInstance()
-                .showDialog(context = this@MainActivity,
-                    reason = driverStatus.reason ?: "",
-                    suspensionTime = driverStatus.suspensionTime ?: 0L,
-                    onContactUsClicked = {
-                        NavigationHandler.navigateToCustomerSupport(this@MainActivity)
-                    },
-                    onTimerFinished = {
-                        onSuspensionTimeFinished()
-                    })
+        if (driverStatus.isTempSuspended) {
+            showTempSuspendDialog(driverStatus)
 
             return
         }
 
         /*if unsuspended*/
 //        showUnSuspendDialog()
+    }
+
+    private fun showTempSuspendDialog(driverStatus: DriverStatusUiState.DriverStatus?) {
+        lifecycleScope.launchWhenResumed {
+            TempSuspensionDialogWrapper.getInstance()
+                .showDialog(context = this@MainActivity,
+                    reason = driverStatus?.reason ?: "",
+                    suspensionTime = driverStatus?.suspensionTime ?: 0L,
+                    onContactUsClicked = {
+                        NavigationHandler.navigateToCustomerSupport(this@MainActivity)
+                    },
+                    onTimerFinished = {
+                        onSuspensionTimeFinished()
+                    })
+        }
     }
 
     private fun onSuspensionTimeFinished() {
@@ -262,9 +270,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun showUnSuspendDialog() {
-        unSuspendDialog = UnSuspendDialog(this)
-        unSuspendDialog?.showDialog {
-            unSuspendDialog = null
+        lifecycleScope.launchWhenResumed {
+            unSuspendDialog = UnSuspendDialog(this@MainActivity)
+            unSuspendDialog?.showDialog {
+                unSuspendDialog = null
+            }
         }
     }
 
@@ -624,8 +634,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
 
-
-
     private val mSocketOrderReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             Timber.d("Received Order")
@@ -888,6 +896,13 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         }
 
 
+    }
+
+    override fun onDriverStatusChang(driverStatus: DriverStatusUiState.DriverStatus?) {
+        if (driverStatus?.isTempSuspended == true)
+            showTempSuspendDialog(driverStatus)
+        else
+            showUnSuspendDialog()
     }
 }
 

@@ -40,6 +40,9 @@ class MainActivityViewModel @Inject constructor(
         initDriverStatus()
     }
 
+
+    fun getDriverStatusUseCase() = getDriverStatusUseCase
+
     private fun reconnectSocket() {
         viewModelScope.launch {
             socketConnectionUseCase.connect(Dispatchers.IO).collect {}
@@ -67,6 +70,11 @@ class MainActivityViewModel @Inject constructor(
         viewModelScope.launch {
             getDriverStatusUseCase.invoke()
         }
+    }
+
+    fun onDriverStatusChagedListener(listener: OnDriverStatusListener) {
+        getDriverStatusUseCase.onDriverStatusListener = listener
+
     }
 
 }

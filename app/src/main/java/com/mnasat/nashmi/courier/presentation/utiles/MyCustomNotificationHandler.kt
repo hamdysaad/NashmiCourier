@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
@@ -31,6 +32,7 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
@@ -61,6 +63,7 @@ class MyCustomNotificationHandler @Inject constructor(
     private val assigningSingle: AssigningSingle,
     private val orderCancellation: OrderCancellation,
     private val ordersQueue: OrdersQueue,
+    private val getDriverStatusUseCase: GetDriverStatusUseCase
 ) {
 
     private var mNotificationId = 0
@@ -247,38 +250,7 @@ class MyCustomNotificationHandler @Inject constructor(
                 updateDriverLocationSingle.refreshGetCurrentLocation()
 
                 sendNotification(context, remoteMessage)
-
-                if (remoteMessage.data.containsKey("Suspend")) {
-
-                    val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
-                    isSuspended?.let { suspended ->
-
-                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                            this.isSuspended = suspended
-                        })
-
-                        if (appLifeCycleEvents.isForeGround) if (auth.isLoggedIn()) {
-                            if (suspended) {
-                                val objStr = remoteMessage.data["Suspend"]
-                                val suspend = Gson().fromJson(objStr, Suspend::class.java)
-                                if (suspend.isTempSuspenden) {
-                                    MainActivity.start(
-                                        context = context,
-                                        showTempSuspendDialog = true,
-                                        tempSuspensionObject = suspend
-                                    )
-                                } else {
-                                    CourierSuspensionActivity.start(
-                                        context = context, loggedIn = true
-                                    )
-                                }
-                            } else {
-                                MainActivity.start(context, showUnsuspendedDialog = true)
-                            }
-                        }
-
-                    }
-                }
+                handleSuspend(remoteMessage, context)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -361,6 +333,39 @@ class MyCustomNotificationHandler @Inject constructor(
         Timber.d("Message body : %s", remoteMessage.body)
         sendNotification(context, remoteMessage)
 
+    }
+
+    private fun handleSuspend(remoteMessage: ShgardiRemoteMessages, context: Context) {
+        if (remoteMessage.data.containsKey("Suspend")) {
+            val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
+            isSuspended?.let { suspended ->
+
+                profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                    this.isSuspended = suspended
+                })
+
+                if (auth.isLoggedIn()) {
+                    val mCurrentActivity =
+                        (context.applicationContext as NashmiApplication).mCurrentActivity
+                    if (mCurrentActivity is SplashActivity) return
+                    if (suspended) {
+                        val objStr = remoteMessage.data["Suspend"]
+                        val suspend = Gson().fromJson(objStr, Suspend::class.java)
+                        if (suspend.isTempSuspenden) {
+                            getDriverStatusUseCase.onTempSuspendFromNotificationListener(context)
+                        } else {
+                            CourierSuspensionActivity.start(
+                                context = context, loggedIn = true
+                            )
+                        }
+                    } else {
+                        if ((mCurrentActivity is MainActivity).not())
+                            MainActivity.start(context)
+                        getDriverStatusUseCase.onUnTempSuspendNotificationListener()
+                    }
+                }
+            }
+        }
     }
 
     private fun sendActionToDocumentsScreen(context: Context) {
