@@ -16,7 +16,7 @@ class DonationActivity : AbstractDonationActivity() {
         get() = getString(R.string.courierDonationSchemaCallback)
 
     override fun navigateToChargeWallet(chargeWalletResult: ActivityResultLauncher<Intent>?) {
-        ChargeWalletActivity.startActivityForResult(this, UserType.DRIVER.typeId,chargeWalletResult)
+        ChargeWalletActivity.startActivityForResult(this,chargeWalletResult, UserType.DRIVER.typeId)
     }
 
 }

@@ -43,7 +43,6 @@
             android:layout_marginEnd="@dimen/_12sdp"
             android:layout_marginBottom="@dimen/_20sdp"
             android:backgroundTint="@color/yellow_orange"
-            android:visibility="invisible"
             android:onClick="@{()-> eventListeners.addNewBankAccount()}"
             android:padding="@dimen/_10sdp"
             android:text="@string/add_your_account"

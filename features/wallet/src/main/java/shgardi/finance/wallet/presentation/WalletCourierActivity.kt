@@ -154,6 +154,6 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
 
 
     override fun chargeWalletWithOnLinePayment() {
-        ChargeWalletActivity.startActivityForResult(this, UserType.DRIVER.typeId,chargeWalletResult)
+        ChargeWalletActivity.startActivityForResult(this,chargeWalletResult, UserType.DRIVER.typeId,)
     }
 }

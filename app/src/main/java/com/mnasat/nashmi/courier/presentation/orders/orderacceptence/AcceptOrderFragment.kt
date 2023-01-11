@@ -223,13 +223,13 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
         hideDialogLoading()
        showErrorMsgDialog(R.string.cant_accept_for_wallet)
         DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
-            ChargeWalletActivity.startActivityForResult(context,  UserType.DRIVER.typeId ,chargeWalletResult)
+            ChargeWalletActivity.startActivityForResult(context,chargeWalletResult,  UserType.DRIVER.typeId )
         }
     }
 
     private fun orderPickupNotFound() {
         hideDialogLoading()
-        showErrorMsgDialog(R.string.order_pickup_location_not_found)
+        //showErrorMsgDialog(R.string.order_pickup_location_not_found)
     }
 
     private fun orderNotFound() {
