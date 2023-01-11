@@ -63,7 +63,7 @@
 
     <fragment
         android:id="@+id/selectedAccountFragment"
-        android:name="shgardi.finance.wallet.presentation.withdraw.WithDrawSelectAccountsFragment"
+        android:name="shgardi.finance.wallet.presentation.withdraw.bankaccount.WithDrawSelectAccountsFragment"
         android:label="@string/bank_account"
         tools:layout="@layout/withdraw_fragment_select_account">
 
@@ -95,7 +95,7 @@
 
     <fragment
         android:id="@+id/confirmTransactionFragment"
-        android:name="shgardi.finance.wallet.presentation.withdraw.ConfirmTransactionFragment"
+        android:name="shgardi.finance.wallet.presentation.withdraw.bankaccount.ConfirmTransactionFragment"
         android:label="@string/confirm_withdrawal"
         tools:layout="@layout/fragment_withdraw_confirm_transaction">
 

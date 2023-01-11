@@ -13,6 +13,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.LoadState
 import androidx.paging.PagingData
 import com.shgardi.basecore.presentation.bases.BaseActivity
+import com.shgardi.basecore.presentation.bases.toolbar.BackToolbarActivity
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -21,14 +22,17 @@ import shgardi.finance.wallet.R
 import shgardi.finance.wallet.databinding.ActivityBankAccountsBinding
 import shgardi.finance.wallet.domain.models.BankAccountModel
 import shgardi.finance.wallet.presentation.listeners.BankAccountsListeners
-import shgardi.finance.wallet.presentation.withdraw.BankingAccountsPagedAdapter
+import shgardi.finance.wallet.presentation.withdraw.bankaccount.BankingAccountsPagedAdapter
 
 @AndroidEntryPoint
-class BankAccountsActivity : BaseActivity<ActivityBankAccountsBinding>(),
+class BankAccountsActivity : BackToolbarActivity<ActivityBankAccountsBinding>(),
     BankAccountsListeners {
     private val bankAccountViewModel by viewModels<BankAccountViewModel>()
     private lateinit var bankAccountsAdapter: BankingAccountsPagedAdapter
 
+
+    override val titleBold: Boolean
+        get() = true
 
     private fun observeGetBankAccounts() {
         bankAccountsAdapter.addLoadStateListener { loadState ->
@@ -71,6 +75,8 @@ class BankAccountsActivity : BaseActivity<ActivityBankAccountsBinding>(),
                     Status.SUCCESS -> {
                         hideDialogLoading()
                         showSuccessMsgDialog(it.message)
+                        bankAccountsAdapter.submitData(PagingData.empty()) // reset values to load new data
+                        bankAccountsAdapter.refresh()
                         bankAccountViewModel.getBankAccountsList(BANK_ACCOUNTS, lifecycleScope)
                     }
                     Status.ERROR -> {
@@ -97,7 +103,10 @@ class BankAccountsActivity : BaseActivity<ActivityBankAccountsBinding>(),
         bankAccountViewModel.getBankAccountsList(BANK_ACCOUNTS, lifecycleScope)
         observeGetBankAccounts()
         observeActionBankAccount()
+        toolBarTitle = getString(R.string.bank_account)
+
     }
+
 
     override fun addNewBankAccount() {
         CreateBankAccountActivity.startActivityForResult(

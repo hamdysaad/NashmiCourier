@@ -7,7 +7,7 @@
 
         <variable
             name="eventListeners"
-            type="shgardi.finance.wallet.presentation.withdraw.SelectBankAccountListeners" />
+            type="shgardi.finance.wallet.presentation.withdraw.bankaccount.SelectBankAccountListeners" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

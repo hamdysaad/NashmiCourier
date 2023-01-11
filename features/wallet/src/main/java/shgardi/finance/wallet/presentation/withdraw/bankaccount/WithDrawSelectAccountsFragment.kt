@@ -1,4 +1,4 @@
-package shgardi.finance.wallet.presentation.withdraw
+package shgardi.finance.wallet.presentation.withdraw.bankaccount
 
 import android.app.Activity
 import android.content.Intent
@@ -24,6 +24,7 @@ import shgardi.finance.wallet.data.dto.ClaimResponse
 import shgardi.finance.wallet.databinding.WithdrawFragmentSelectAccountBinding
 import shgardi.finance.wallet.domain.models.BankAccountModel
 import shgardi.finance.wallet.presentation.bankaccounts.BankAccountViewModel
+import shgardi.finance.wallet.presentation.bankaccounts.CreateBankAccountActivity
 
 @AndroidEntryPoint
 class WithDrawSelectAccountsFragment :
@@ -142,8 +143,8 @@ class WithDrawSelectAccountsFragment :
 
         if (this::primaryBankItem.isInitialized && primaryBankItem.isPrimary) {
             findNavController().navigate(
-                WithDrawSelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(
-                    walletValue.toString(),claimResponse, primaryBankItem
+               WithDrawSelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(
+                    walletValue.toString(), claimResponse, primaryBankItem
                 )
             )
         }
@@ -187,10 +188,10 @@ class WithDrawSelectAccountsFragment :
     }
 
     override fun addNewBankAccount() {
-//        CreateBankAccountActivity.startActivityForResult(
-//            this.requireActivity(),
-//            resultLauncher
-//        )
+        CreateBankAccountActivity.startActivityForResult(
+            this.requireActivity(),
+            resultLauncher
+        )
     }
 
     private val resultLauncher: ActivityResultLauncher<Intent> =

@@ -10,14 +10,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.launch
-import shgardi.finance.wallet.domain.models.BankAccountModel
 import shgardi.finance.wallet.domain.models.ActiveBankItem
 import shgardi.finance.wallet.domain.models.CurrenciesResponse
 import shgardi.finance.wallet.domain.models.responses.CreateBankAccountRequest
 import shgardi.finance.wallet.domain.models.SetBankAccAsPrimaryModel
 import shgardi.finance.wallet.domain.use_case.*
-import shgardi.finance.wallet.presentation.withdraw.MainBankAccountUiState
+import shgardi.finance.wallet.presentation.withdraw.bankaccount.MainBankAccountUiState
 import javax.inject.Inject
 
 @HiltViewModel

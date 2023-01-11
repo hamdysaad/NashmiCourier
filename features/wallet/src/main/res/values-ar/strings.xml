@@ -15,7 +15,7 @@
     <string name="charge_amount">"قيمة الشحن : "</string>
     <string name="cant_withdraw">نعتذر.ليس لديك رصيد كافي للسحب  </string>
     <string name="withdrawal_via">السحب من خلال </string>
-    <string name="bank_account">حساب البنك</string>
+    <string name="bank_account">الحسابات البنكية</string>
     <string name="no_transaction_fee">لا يوجد عمولة تحويل</string>
     <string name="transaction_fee">عمولة التحويل %s</string>
     <string name="STC_pay">STC Pay</string>

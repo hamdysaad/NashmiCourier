@@ -1,4 +1,4 @@
-package shgardi.finance.wallet.presentation.withdraw
+package shgardi.finance.wallet.presentation.withdraw.bankaccount
 
 import android.content.Context
 import androidx.databinding.ViewDataBinding

@@ -1,4 +1,4 @@
-package shgardi.finance.wallet.presentation.withdraw
+package shgardi.finance.wallet.presentation.withdraw.bankaccount
 
 import shgardi.finance.wallet.domain.models.BankAccountModel
 

@@ -1,4 +1,4 @@
-package shgardi.finance.wallet.presentation.withdraw
+package shgardi.finance.wallet.presentation.withdraw.bankaccount
 
 import android.annotation.SuppressLint
 import android.os.Bundle
@@ -88,7 +88,7 @@ class ConfirmTransactionFragment :
 
     private fun showClaimDialogStatus(type: Int, errorString: String) {
         navigateSafe(
-            ConfirmTransactionFragmentDirections.actionConfirmToClaimSuccessDialog(
+          ConfirmTransactionFragmentDirections.actionConfirmToClaimSuccessDialog(
                 type,
                 currentWalletValue.toString(),
                 request.amount?.toFloat() ?: 0f,

@@ -12,8 +12,8 @@ import shgardi.finance.BANK_ACCOUNTS
 import shgardi.finance.wallet.domain.models.EmptyBankAccounts
 import shgardi.finance.wallet.domain.repository.WalletRepository
 import shgardi.finance.wallet.presentation.uistate.BankAccountsUiState
-import shgardi.finance.wallet.presentation.withdraw.MainBankAccountUiState
-import shgardi.finance.wallet.presentation.withdraw.SelectBankAccountUiState
+import shgardi.finance.wallet.presentation.withdraw.bankaccount.MainBankAccountUiState
+import shgardi.finance.wallet.presentation.withdraw.bankaccount.SelectBankAccountUiState
 import javax.inject.Inject
 
 class BankAccountUseCase  @Inject constructor(val bankAccountRepository: WalletRepository) {

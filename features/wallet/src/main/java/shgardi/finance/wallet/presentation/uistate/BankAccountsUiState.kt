@@ -8,8 +8,8 @@ import shgardi.finance.wallet.R
 import shgardi.finance.wallet.databinding.ItemBankAccountsBinding
 import shgardi.finance.wallet.presentation.listeners.BankAccountsListeners
 import shgardi.finance.wallet.domain.models.BankAccountModel
-import shgardi.finance.wallet.presentation.withdraw.BankingAccountListeners
-import shgardi.finance.wallet.presentation.withdraw.MainBankAccountUiState
+import shgardi.finance.wallet.presentation.withdraw.bankaccount.BankingAccountListeners
+import shgardi.finance.wallet.presentation.withdraw.bankaccount.MainBankAccountUiState
 
 class BankAccountsUiState(val item: BankAccountModel) : MainBankAccountUiState {
     override fun getLayoutRes(): Int = R.layout.item_bank_accounts

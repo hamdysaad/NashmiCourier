@@ -4,7 +4,7 @@
         <activity android:name=".presentation.WalletCourierActivity"
            />
 
-        <activity android:name=".presentation.withdraw.WithDrawActivity"
+        <activity android:name=".presentation.withdraw.bankaccount.WithDrawActivity"
             android:windowSoftInputMode="adjustResize"/>
 
         <activity android:name=".presentation.bankaccounts.CreateBankAccountActivity"

@@ -3,8 +3,8 @@ package shgardi.finance.wallet.domain.models
 import android.content.Context
 import androidx.databinding.ViewDataBinding
 import shgardi.finance.wallet.R
-import shgardi.finance.wallet.presentation.withdraw.BankingAccountListeners
-import shgardi.finance.wallet.presentation.withdraw.MainBankAccountUiState
+import shgardi.finance.wallet.presentation.withdraw.bankaccount.BankingAccountListeners
+import shgardi.finance.wallet.presentation.withdraw.bankaccount.MainBankAccountUiState
 
 class EmptyBankAccounts : MainBankAccountUiState {
     override fun getLayoutRes(): Int = R.layout.empty_bank_accounts
