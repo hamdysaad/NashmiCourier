@@ -11,7 +11,6 @@ import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.os.Parcelable
-import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
@@ -173,6 +172,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
+            val currentActivity = NashmiApplication.getAppInstance()?.mCurrentActivity
             try {
                 NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
                 SoundUtils.playReceiveChatMessageSound()
@@ -184,7 +184,7 @@ class MyCustomNotificationHandler @Inject constructor(
                     context,
                     orderId
                 )
-                if (!getTopActivity(context).equals("base.shgardi.basestructure.presentation.chat.ChatActivity")) {
+                if (currentActivity !is CourierChatActivity || currentActivity.getOrderId() != remoteMessage.data["orderId"]) {
                     sendNotification(context, remoteMessage)
                     context.sendBroadcast(
                         Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
@@ -248,6 +248,8 @@ class MyCustomNotificationHandler @Inject constructor(
         //Courier SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
             try {
+
+                updateDriverLocationSingle.refreshGetCurrentLocation()
 
                 sendNotification(context, remoteMessage)
 
@@ -378,6 +380,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
     private fun handleUserActivation(context: Context, remoteMessage: ShgardiRemoteMessages) {
         try {
+            updateDriverLocationSingle.refreshGetCurrentLocation()
             val isActivated = remoteMessage.data["isActivated"]?.toBoolean()
             val title = remoteMessage.data["title"]
             val message = remoteMessage.data["message"]
@@ -724,4 +727,5 @@ data class Suspend(
     val isTempSuspenden: Boolean,
     val suspendedTill: Long,
     val reason: String
-) : Parcelable
+) : Parcelable {
+}

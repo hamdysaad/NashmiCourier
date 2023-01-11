@@ -20,6 +20,40 @@
         android:layout_height="match_parent"
         android:background="@color/whitesmoke">
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp">
+
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="@{()-> viewInterface.back()}"
+                android:src="@drawable/arrow_donate_back"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/change_account_number"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@id/ivBack"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/ivBack"
+                app:layout_constraintTop_toTopOf="@id/ivBack" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -197,8 +231,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="35dp"
                 android:layout_marginTop="40dp"
+                android:enabled="false"
                 android:layout_marginEnd="35dp"
-                android:background="@drawable/rounded_bg_outrageo_orange"
+                android:background="@drawable/rounded_bg_dimmed"
                 android:onClick="@{(v)-> viewInterface.onConfirmBtnClicked()}"
                 android:padding="10dp"
                 android:text="@string/confirm"
@@ -211,7 +246,7 @@
                 app:layout_constraintTop_toBottomOf="@id/ll_confirm_number" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-
+        </LinearLayout>
     </ScrollView>
 
 </layout>

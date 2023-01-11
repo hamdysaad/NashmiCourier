@@ -10,6 +10,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+import javax.inject.Singleton
 
 class GetDriverStatusUseCase  @Inject constructor(
     private val profileRelatedRepository: CourierProfileRelatedRepository,
