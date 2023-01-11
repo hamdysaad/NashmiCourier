@@ -218,7 +218,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun initOdrd() {
-        odrdManager.with(this).init()
+        odrdManager.with(this).initialize()
     }
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
