@@ -59,6 +59,7 @@ class VehicleReporter @Inject constructor(
         )
 
         vehicleReporter?.enableLocationTracking()
+        vehicleReporter?.setVehicleState(RidesharingVehicleReporter.VehicleState.ONLINE)
     }
 
     private fun setVehicleOffline() {
