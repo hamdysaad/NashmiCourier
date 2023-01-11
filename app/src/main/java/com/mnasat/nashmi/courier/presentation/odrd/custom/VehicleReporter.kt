@@ -18,7 +18,7 @@ class VehicleReporter @Inject constructor(
     private val odrdPref: OdrdPref
 ) {
     private lateinit var application: Application
-    private lateinit var vehicleReporter: RidesharingVehicleReporter
+    private var vehicleReporter: RidesharingVehicleReporter? = null
     private var mNavigator: Navigator? = null
 
     private val roadSnapped: RoadSnappedLocationProvider
@@ -52,19 +52,24 @@ class VehicleReporter @Inject constructor(
             ).ridesharingVehicleReporter
     }
 
-    fun setVehicleOnline() {
-        vehicleReporter.setLocationReportingInterval(
+    private fun setVehicleOnline() {
+        vehicleReporter?.setLocationReportingInterval(
             OdrdConfig.DEFAULT_LOCATION_UPDATE_INTERVAL_SECONDS,
             TimeUnit.SECONDS
         )
 
-        vehicleReporter.enableLocationTracking()
+        vehicleReporter?.enableLocationTracking()
     }
 
     private fun setVehicleOffline() {
-        vehicleReporter.disableLocationTracking()
-        vehicleReporter.setVehicleState(RidesharingVehicleReporter.VehicleState.OFFLINE)
+        vehicleReporter?.disableLocationTracking()
+        vehicleReporter?.setVehicleState(RidesharingVehicleReporter.VehicleState.OFFLINE)
     }
 
-
+    fun setVehicleStatus(isOnline: Boolean) {
+        if (isOnline)
+            setVehicleOnline()
+        else
+            setVehicleOffline()
+    }
 }

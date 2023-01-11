@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.SetDriverConnectionStatusUseCase
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -24,6 +25,7 @@ class OrderPanelViewModel @Inject constructor(
     val orderRepo: OrderRepo,
     val repo: MainFragmentRepo,
     val courierSignalRService: CourierSocket,
+    val odrdManager: OdrdManager,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     private val setDriverConnectionStatus: SetDriverConnectionStatusUseCase
 ) : ViewModel() {
@@ -98,6 +100,7 @@ class OrderPanelViewModel @Inject constructor(
             if (result.status == Status.SUCCESS && result.data != null) {
                 _driverStatus.value = DriverStatusUiState.driverStatus(result.data!!)
                 onSuccess.invoke(DriverStatusUiState.driverStatus(result.data!!))
+                odrdManager.isOnline.postValue(result.data?.canFetchOrdered())
             }
         }
     }
@@ -109,6 +112,7 @@ class OrderPanelViewModel @Inject constructor(
             if (result.status == Status.SUCCESS && result.data != null) {
                 _driverStatus.value = DriverStatusUiState.driverStatus(result.data!!)
                 onSuccess.invoke(DriverStatusUiState.driverStatus(result.data!!))
+                odrdManager.isOnline.postValue(result.data?.canFetchOrdered())
             } else {
                 onError.invoke(result.message)
             }

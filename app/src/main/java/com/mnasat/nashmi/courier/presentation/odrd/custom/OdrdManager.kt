@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import android.app.Application
+import androidx.lifecycle.MutableLiveData
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
@@ -17,6 +18,9 @@ class OdrdManager @Inject constructor(
     private val odrdPref: OdrdPref
 ) {
     private lateinit var activity: MainActivity
+    var isOnline = MutableLiveData<Boolean>()
+
+
     var mNavigator: Navigator? = null
 
     fun with(activity: MainActivity): OdrdManager {
@@ -31,8 +35,15 @@ class OdrdManager @Inject constructor(
         get() = odrdPref.getVehicleId()
 
 
+    private fun addObservers() {
+        isOnline.observeForever {
+            vehicleReporter.setVehicleStatus(it)
+        }
+    }
+
     fun initialize() {
         getVehicle()
+        addObservers()
     }
 
     private fun getVehicle() {
@@ -54,8 +65,7 @@ class OdrdManager @Inject constructor(
         NavigationApi.getNavigator(application, object : NavigationApi.NavigatorListener {
             override fun onNavigatorReady(navigator: Navigator) {
                 mNavigator = navigator
-                vehicleReporter.init(application,mNavigator)
-                vehicleReporter.setVehicleOnline()
+                vehicleReporter.init(application, mNavigator)
             }
 
             override fun onError(@NavigationApi.ErrorCode errorCode: Int) {
@@ -63,7 +73,6 @@ class OdrdManager @Inject constructor(
             }
         })
     }
-
 
 
 }
