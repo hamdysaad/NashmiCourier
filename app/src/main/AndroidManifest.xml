@@ -87,13 +87,7 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
-        <activity
-            android:name=".presentation.intro.IntroActivity"
-            android:exported="true">
-            <meta-data
-                android:name="android.app.lib_name"
-                android:value="" />
-        </activity>
+
         <activity
             android:name="base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity"
             android:exported="true"
