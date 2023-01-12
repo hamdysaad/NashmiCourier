@@ -115,7 +115,6 @@ class UpdateDriverLocationSingle @Inject constructor(
         }?.addOnError {
             lastLocationLD.postValue(NetworkResource.error(null))
             setCurrentLocationResource(lastLocationLD.value)
-            updateLocation()
         }?.addOnPermissionDeny {
             lastLocationLD.postValue(NetworkResource.error(null))
         }?.getCurrentLocation()
