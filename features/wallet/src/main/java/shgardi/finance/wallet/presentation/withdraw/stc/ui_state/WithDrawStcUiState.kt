@@ -1,4 +1,4 @@
-package shgardi.finance.withdraw.presentation.stc.ui_state
+package shgardi.finance.wallet.presentation.withdraw.stc.ui_state
 
 import android.content.Context
 import androidx.databinding.Bindable

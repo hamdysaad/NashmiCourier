@@ -16,7 +16,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.data.dto.ClaimResponse
 import shgardi.finance.wallet.presentation.WalletCourierActivity
-import shgardi.finance.wallet.presentation.withdraw.WithDrawActivity
+import shgardi.finance.wallet.presentation.withdraw.bankaccount.WithDrawActivity
 
 class WithDrawAvailableServicesDialog(val activity: Activity) {
 
@@ -78,11 +78,12 @@ class WithDrawAvailableServicesDialog(val activity: Activity) {
                 intent.putExtra("destination", "accounts")
             if (radioButtonStc?.isChecked == true) {
                 intent.putExtra("destination", "StcFragment")
-                intent.putExtra("finalCommission", stc?.getFinalCommission())
-                intent.putExtra("minTransaction", stc?.getMinTransaction())
-                intent.putExtra("maxTransaction", stc?.getMaxTransaction())
-                intent.putExtra("walletValue", walletValue)
             }
+            intent.putExtra("finalCommission", stc?.getFinalCommission())
+            intent.putExtra("minTransaction", stc?.getMinTransaction())
+            intent.putExtra("maxTransaction", stc?.getMaxTransaction())
+            intent.putExtra("walletValue", walletValue)
+
             (activity as? WalletCourierActivity)?.startActivity(intent)
             dialog?.dismiss()
 

@@ -6,7 +6,7 @@
     <data>
         <variable
             name="uiState"
-            type="shgardi.finance.wallet.presentation.withdraw.SelectBankAccountUiState" />
+            type="shgardi.finance.wallet.presentation.withdraw.bankaccount.SelectBankAccountUiState" />
     </data>
 
     <androidx.cardview.widget.CardView

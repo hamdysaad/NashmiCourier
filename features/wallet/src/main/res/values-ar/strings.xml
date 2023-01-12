@@ -15,7 +15,7 @@
     <string name="charge_amount">"قيمة الشحن : "</string>
     <string name="cant_withdraw">نعتذر.ليس لديك رصيد كافي للسحب  </string>
     <string name="withdrawal_via">السحب من خلال </string>
-    <string name="bank_account">حساب البنك</string>
+    <string name="bank_account">الحسابات البنكية</string>
     <string name="no_transaction_fee">لا يوجد عمولة تحويل</string>
     <string name="transaction_fee">عمولة التحويل %s</string>
     <string name="STC_pay">STC Pay</string>
@@ -46,7 +46,36 @@
     <string name="pending_request">طلب قيد المراجعه</string>
     <string name="money_valid_for_withdrawal">طلب تحويل السحب تحت المراجعه</string>
     <string name="tranfer_amount">مبلغ التحويل</string>
-    <string name="money_not_sent">ناسف تعذر تحويل المبلغ</string>
     <string name="check_account_number">حاول مرة اخري وتاكد من رقم الحساب</string>
+    <string name="bank_name">اسم البنك</string>
+    <string name="account_no">رقم الحساب</string>
+    <string name="iban">اى بان</string>
+    <string name="min_10">يجب أن يكون الحد الأدنى لعدد الأحرف هو 10</string>
+    <string name="max">الحد الأقصى لعدد الأحرف هو 100</string>
+    <string name="max_60">الحد الأقصى لعدد الأحرف هو 60</string>
+    <string name="bank_name_not_empty">من فضلك اختر البنك</string>
+    <string name="next">التالي</string>
+    <string name="no_account_found">لم يتم العثور على حساب</string>
+    <string name="add_your_account">اضافة حساب بنكي</string>
+    <string name="available_balance">الرصيد المتاح للسحب</string>
+    <string name="example_50_sar">مثال 50 ريال</string>
+    <string name="money_will_be_transferred_to_the_following_bank_account">سيتم التحويل الي الحساب الاتي</string>
+    <string name="money_not_sent">ناسف تعذر تحويل المبلغ</string>
+    <string name="balance_transfer">تحويل الرصيد </string>
+    <string name="primary_account">رئيسي</string>
+    <string name="select_bank">اختر اسم البنك</string>
+    <string name="select_bank_currency">"اختر العملة "</string>
+    <string name="add_account_no">رقم الحساب</string>
+    <string name="bank_currency">العمله</string>
+    <string name="save">Save</string>
+    <string name="add_bank_account">إضافه حساب بنكي</string>
+    <string name="full_name">الاسم بالكامل</string>
+    <string name="account_details_will_be_deleted">سيتم مسح جميع بيانات الحساب</string>
+
+    <string name="string_ok">تم</string>
+    <string name="i_ban_must_be_letters_or_numbers">الاي بان لابد ان يحتوي علي ارقام و حروف فقط.</string>
+    <string name="please_select_currency">برجاء اختيار العملة</string>
+    <string name="currency_is_not_supported">هذه العملة غير متاحة حاليا</string>
+
 
 </resources>

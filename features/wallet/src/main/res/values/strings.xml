@@ -61,5 +61,21 @@
     <string name="string_ok">Ok</string>
     <string name="balance_transfer">Balance transfer</string>
     <string name="primary_account">Primary</string>
+    <string name="select_bank">Select Bank name</string>
+    <string name="add_account_no">Account num</string>
+    <string name="iban">IBAN</string>
+    <string name="bank_currency">Currency</string>
+    <string name="select_bank_currency">Select Currency</string>
+    <string name="save">Save</string>
+    <string name="add_bank_account">Add bank account</string>
+    <string name="full_name">Full name</string>
+    <string name="currency_is_not_supported">Current Currency is not supported</string>
+    <string name="min_10">Minimum characters must be 10</string>
+    <string name="max">Maximum characters are 100</string>
+    <string name="bank_name_not_empty">Please select bank name</string>
+    <string name="i_ban_must_be_letters_or_numbers">IBAN must contains letters or numbers.</string>
+    <string name="max_60">Maximum characters are 60</string>
+    <string name="please_select_currency">Please select currency item</string>
+    <string name="account_details_will_be_deleted">Account Details will be deleted</string>
 
 </resources>

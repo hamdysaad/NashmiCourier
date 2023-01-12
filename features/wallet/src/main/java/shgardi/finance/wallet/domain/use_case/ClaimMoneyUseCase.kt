@@ -16,7 +16,7 @@ class ClaimMoneyUseCase @Inject constructor(
     fun invoke(
         request: UserClaimRequest,
         dispatcher: CoroutineDispatcher
-    ): Flow<NetworkResource<UserClaimModel>> {
+    ): Flow<NetworkResource<UserClaimModel?>> {
         return flow {
             emit(NetworkResource.loading())
             emit(repository.claimMoney(request))

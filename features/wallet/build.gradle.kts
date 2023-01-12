@@ -54,7 +54,8 @@ dependencies {
 
     //=================Android component=====================
     implementation(Libraries.CoreLibraries.appcompat)
-    implementation(Libraries.CoreLibraries.material)
+    //implementation(Libraries.CoreLibraries.material)
+    implementation("com.google.android.material:material:1.7.0")
     implementation(Libraries.CoreLibraries.constraintlayout)
     implementation(Libraries.android_core)
 

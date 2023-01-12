@@ -74,8 +74,6 @@ interface ApiServices {
     @POST("payments/api/1/BalanceClaim/UserClaimRequest")
     fun claimMoneyAsync(@Body request: UserClaimRequest): Deferred<Response<GetUserClaimResponse>>
 
-    @POST(ApiUrlsConstants.BANK_ACCOUNT)
-    fun createBankAccountAsync(@Body request: CreateBankAccountRequest): Deferred<Response<CreateBankAccountResponse>>
 
     @GET(ApiUrlsConstants.GET_BANK_ACCOUNT)
     fun getBankAccountAsync(

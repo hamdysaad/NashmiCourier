@@ -2,7 +2,6 @@ package shgardi.finance.wallet.domain.models
 
 import android.os.Parcelable
 import kotlinx.android.parcel.Parcelize
-import shgardi.finance.wallet.presentation.withdraw.Currency
 
 @Parcelize
 class BankItem(
