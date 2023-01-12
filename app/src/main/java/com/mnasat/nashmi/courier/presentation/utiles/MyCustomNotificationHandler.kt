@@ -359,10 +359,12 @@ class MyCustomNotificationHandler @Inject constructor(
                             )
                         }
                     } else {
-                        if ((mCurrentActivity is MainActivity).not() && NashmiApplication.isAppInForeground)
-                            MainActivity.start(context)
-                        else launchActivityByPackage(context)
-                        getDriverStatusUseCase.onUnTempSuspendNotificationListener()
+                        if ((mCurrentActivity is MainActivity).not()) {
+                            if (NashmiApplication.isAppInForeground)
+                                MainActivity.start(context)
+                            else launchActivityByPackage(context)
+                        }
+                        getDriverStatusUseCase.onUnTempSuspendNotificationListener(context)
                     }
                 }
             }

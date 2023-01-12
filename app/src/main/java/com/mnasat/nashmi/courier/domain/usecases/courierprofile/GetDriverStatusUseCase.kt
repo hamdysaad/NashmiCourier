@@ -16,6 +16,7 @@ import com.shgardi.network.Status
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
@@ -114,13 +115,24 @@ class GetDriverStatusUseCase @Inject constructor(
     fun onTempSuspendFromNotificationListener(context: Context) {
         val mCurrentActivity =
             (context.applicationContext as NashmiApplication).mCurrentActivity
-        if ((mCurrentActivity is MainActivity).not() && NashmiApplication.isAppInForeground)
-            MainActivity.start(context)
-        else launchActivityByPackage(context)
+        if ((mCurrentActivity is MainActivity).not()) {
+            if (NashmiApplication.isAppInForeground)
+                MainActivity.start(context)
+            else launchActivityByPackage(context)
+        }
         changeStatus(false)
     }
 
-    fun onUnTempSuspendNotificationListener() {
+    fun onUnTempSuspendNotificationListener(context: Context) {
+        val newDriverStatus = _driverStatusState.value.data?.copy(isTempSuspended = false)
+        _driverStatusState.value = NetworkResource.success(newDriverStatus)
+        val mCurrentActivity =
+            (context.applicationContext as NashmiApplication).mCurrentActivity
+        if ((mCurrentActivity is MainActivity).not()) {
+            if (NashmiApplication.isAppInForeground)
+                MainActivity.start(context)
+            else launchActivityByPackage(context)
+        }
         unTempSuspendDialogShowing.value = true
         changeStatus(true)
     }

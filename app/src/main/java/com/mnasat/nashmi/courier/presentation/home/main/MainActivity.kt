@@ -34,7 +34,6 @@ import base.shgardi.basestructure.wallet.WalletVM
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
-import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
@@ -573,8 +572,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             registerCurrentOrdersBroadcast(true)
             registerBroadcastUpdateWallet()
 
-            isAppInForeground = true
-
             LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS)
             )
@@ -613,7 +610,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     override fun onStop() {
         super.onStop()
-        isAppInForeground = false
     }
 
     private val mSocketLocationUpdated = object : BroadcastReceiver() {
