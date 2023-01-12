@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.intro
+package com.shgardi.intro.presentation
 
 import android.media.MediaPlayer
 import android.os.Bundle
@@ -6,10 +6,11 @@ import android.os.CountDownTimer
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.widget.ViewPager2
-import base.shgardi.basestructure.base.BaseActivity
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.ActivityIntroBinding
-import com.mnasat.nashmi.courier.presentation.utiles.enableFullScreen
+import com.shgardi.basecore.presentation.bases.BaseActivity
+import com.shgardi.intro.R
+import com.shgardi.intro.data.models.IntroResponse
+import com.shgardi.intro.databinding.ActivityIntroBinding
+import com.shgardi.intro.domain.utils.enableFullScreen
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -24,7 +25,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
 
     override fun initUI(savedInstanceState: Bundle?) {
         binding.listener = this
-        showSkipButton()
+        skipButtonCounter()
         initViewPager()
         enableFullScreen(this)
         if (supportActionBar != null) {
@@ -32,19 +33,19 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
         }
     }
 
-    private fun createFragments() : List<Fragment> {
+    private fun getIntroItemList() : List<IntroResponse> {
             return emptyList()
     }
 
     private fun initViewPager() {
         slideViewPager = binding.introViewPager
-        slideViewPager.adapter = IntroAdapter(this, this , createFragments())
+        slideViewPager.adapter = IntroAdapter(this, this , getIntroItemList())
         slideViewPager.scrollBarFadeDuration = 500
         val dotsIndicator = binding.pageIndicator
         dotsIndicator.attachTo(slideViewPager)
     }
 
-    private fun showSkipButton() {
+    private fun skipButtonCounter() {
         object : CountDownTimer(30000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
             }
@@ -68,7 +69,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
     }
 
     override fun onClickSkip() {
-        this.finish()
+        finish()
     }
 
     override fun onClickBack() {

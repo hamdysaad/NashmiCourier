@@ -7,7 +7,7 @@
 
         <variable
             name="listener"
-            type="com.mnasat.nashmi.courier.presentation.intro.IntroListener" />
+            type="com.shgardi.intro.presentation.IntroListener" />
 
     </data>
 
@@ -37,7 +37,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:layout_marginEnd="20dp"
-            android:fontFamily="@font/lato"
+            android:textStyle="bold"
             android:onClick="@{()->listener.onClickSkip()}"
             android:padding="5dp"
             android:src="@drawable/mute_icon"
@@ -69,7 +69,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="4dp"
-                android:fontFamily="@font/lato"
+                android:textStyle="bold"
                 android:text="@string/next"
                 android:textColor="@color/taupe_3"
                 android:textSize="16sp" />
@@ -128,7 +128,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
-                android:fontFamily="@font/lato"
+                android:textStyle="bold"
                 android:text="@string/back"
                 android:textColor="@color/taupe_3"
                 android:textSize="16sp" />

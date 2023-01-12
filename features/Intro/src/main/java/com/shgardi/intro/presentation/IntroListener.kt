@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.intro
+package com.shgardi.intro.presentation
 
 interface IntroListener {
     fun onClickNext()
