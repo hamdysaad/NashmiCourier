@@ -29,6 +29,7 @@ class GetUserReviewsResponse : AppBaseResponse() {
         // not displaying
         val userName: String?,
         val ratedUserName: String?,
+        val raterUserProfileImageURL: String?,
         val orderNumber: String?,
         val ratingType: Int?,
         val ratedUserType: Int?,

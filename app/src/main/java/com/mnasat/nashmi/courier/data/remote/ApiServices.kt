@@ -2,12 +2,8 @@ package com.mnasat.nashmi.courier.data.remote
 
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryDTO
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.OrderHistoryDetailsDTO
-import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
-import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
-import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
 import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeResponse
 import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
-import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.details.CompensationDetailsResponse
@@ -49,11 +45,6 @@ interface ApiServices {
     @GET(ApiUrlsConstants.ORDERS_IDS)
     fun getOrdersIdAsync(): Deferred<Response<GetOrdersIdResponse>>
 
-    @GET(ApiUrlsConstants.MY_ORDERS)
-    fun getMyOrdersAsync(
-        @Query("PageIndex") pageIndex: Int,
-        @Query("PageSize") pageSize: Int
-    ): Deferred<BaseResponse<MyOrdersResponse>>
 
     @GET(ApiUrlsConstants.MY_ORDERS)
     fun getMyOrdersPagined(
@@ -68,29 +59,6 @@ interface ApiServices {
         @Query("orderStatus") orderStatus: Int
     ): Deferred<Response<CancellationReasonResponse>>
 
-    @POST(ApiUrlsConstants.RATE)
-    fun rateUserAsync(@Body rateUserRequest: RateBody): Deferred<Response<RateUserResponse>>
-
-    @POST("payments/api/1/BalanceClaim/UserClaimRequest")
-    fun claimMoneyAsync(@Body request: UserClaimRequest): Deferred<Response<GetUserClaimResponse>>
-
-
-    @GET(ApiUrlsConstants.GET_BANK_ACCOUNT)
-    fun getBankAccountAsync(
-        @Query("PageIndex") PageIndex: Int = 1,
-        @Query("PageSize") PageSize: Int = 10
-    ): Deferred<BaseResponse<BankAccountsResponse>>
-
-
-    @POST(ApiUrlsConstants.SET_BANK_ACCOUNT_PRIMARY)
-    fun setPrimaryBankAccountAsync(@Body request: SetBankAccAsPrimaryModel): Deferred<BaseResponse<MakeBankAsPrimaryResponse>>
-
-    @HTTP(method = "DELETE", path = ApiUrlsConstants.DELETE_BANK_ACCOUNT, hasBody = true)
-    fun deleteBankAccountAsync(@Body request: SetBankAccAsPrimaryModel): Deferred<BaseResponse<List<BanksList>?>>
-
-
-    @GET(ApiUrlsConstants.GET_BANKS_LIST)
-    fun getBanksListAsync(@QueryMap map: HashMap<String, Any>): Deferred<BaseResponse<List<BanksList>?>>
 
 
     @GET(ApiUrlsConstants.GET_COMPLAIN_REASONS)
@@ -191,8 +159,7 @@ interface ApiServices {
     fun getUserReviewsAsync(
         @Query("PageIndex") pageIndex: Int,
         @Query("PageSize") pageSize: Int,
-        @Query("RatedUserId") RatedUserId: String,
-        @Query("HasCommentsOnly") HasCommentsOnly: Boolean = true
+        @Query("RatedUserId") RatedUserId: String
     ): Deferred<Response<GetUserReviewsResponse?>>
 
 
@@ -201,11 +168,6 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.LOYALITY_URL.plus(ApiUrlsConstants.GET_REWARD_PROGRESS))
     fun getCourierRewardProgressAsync(): Deferred<Response<GetRewardProgressResponse?>>
-
-    /// get available wallet range
-    @GET(ApiUrlsConstants.NPAY_SERVICE.plus(ApiUrlsConstants.WALLET_CONFIGURATIONS))
-    fun getWalletChargingConfigurationsAsync(): Deferred<Response<GetWalletConfigurationResponse>>
-
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGovernments))
     fun getGovernmentsAsync(@Query("countryId") countryId: Int = 1): Deferred<Response<GetGovernmentResponse>>

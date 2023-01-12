@@ -38,13 +38,13 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils.playOrderIsCancelledSound
-import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.intercom.handlePush
 import com.shgardi.notifications.push_notification.ShgardiRemoteMessages
 import kotlinx.android.parcel.Parcelize
+import shgardi.finance.wallet.presentation.WalletCourierActivity
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -496,7 +496,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
         val pendingIntent: PendingIntent
         if (remoteMessage.data["notificationType"] == NotificationType.PAYMENT) {
-            val walletIntent = Intent(context, WalletActivity::class.java)
+            val walletIntent = Intent(context, WalletCourierActivity::class.java)
             pendingIntent = PendingIntent.getActivity(
                 context, 0, walletIntent, getPendingIntentFlag()
             )

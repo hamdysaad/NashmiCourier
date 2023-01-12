@@ -76,6 +76,6 @@
     <string name="i_ban_must_be_letters_or_numbers">الاي بان لابد ان يحتوي علي ارقام و حروف فقط.</string>
     <string name="please_select_currency">برجاء اختيار العملة</string>
     <string name="currency_is_not_supported">هذه العملة غير متاحة حاليا</string>
-
+    <string name="i_ban_must_be_in_range">الاي بان لابد ان يكون من 10 ال 36 حرف  </string>
 
 </resources>

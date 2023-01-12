@@ -30,7 +30,6 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import com.shgardi.basecore.data.UserType
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
-import base.shgardi.basestructure.wallet.WalletVM
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
@@ -55,7 +54,6 @@ import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
@@ -80,6 +78,7 @@ import io.intercom.android.sdk.UserAttributes
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collectLatest
 import org.json.JSONObject
+import shgardi.lib.wallet.WalletLibraryViewModel
 import shgardi.order.chat.group.presentation.ChatOtherSideInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
@@ -95,7 +94,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     var orderPanelFragment: OrderPanelFragment? = null
     val sharedViewModel by viewModels<SharedViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModels()
-    val walletVM by viewModels<WalletVM>()
+    val walletViewModel by viewModels<WalletLibraryViewModel>()
     val homeViewModel by viewModels<HomeViewModel>()
     private val runningOrderVM by viewModels<RunningOrderViewModel>()
     lateinit var navController: NavController
@@ -539,10 +538,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun observeWalletValue() {
-        walletVM.onWalletValueRes.observe(this, Observer {
-            Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
-            walletValue = it.data?.response?.balance?.toDouble()?.toFloat2DigitString() ?: "0.0"
-        })
+        lifecycleScope.launchWhenResumed {
+            walletViewModel.amountFlowState.collectLatest {
+                walletValue = it.data?.toDouble()?.toFloat2DigitString() ?: "0.0"
+            }
+        }
     }
 
 
@@ -550,10 +550,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         super.onResume()
 
         try {
-            registerShowDialogRating(true)
             registerCurrentOrdersBroadcast(true)
             registerBroadcastUpdateWallet()
-
             isAppInForeground = true
 
             LocalBroadcastManager.getInstance(this).registerReceiver(
@@ -564,7 +562,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                 mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
             )
 
-
             registerReceiver(
                 runningOrderVM.refreshUnreadMessagesCountReceiver,
                 IntentFilter(REFRESH_UNREAD_MESSAGES_COUNT_ACTION)
@@ -573,23 +570,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
-    }
-
-
-    private fun registerShowDialogRating(b: Boolean) {
-
-        try {
-
-            if (b) registerReceiver(
-                showDialogRatingBroadcast,
-                IntentFilter(showDialogRatingAction)
-            )
-            else unregisterReceiver(showDialogRatingBroadcast)
-
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
-
     }
 
     override fun onStop() {
@@ -620,11 +600,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun updateWalletValue() {
-        walletVM.updateWalletValue()
+        walletViewModel.fetchWalletValue()
     }
-
-
-
 
     private val mSocketOrderReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -791,19 +768,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         CourierChatActivity.start(this, order.id ?: "", chatOtherSideInfo)
     }
 
-/*    fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
-        OrderDetailsRunningActivity.start(this, id, isRunning)
-    }*/
-
-    fun navigateToPutPriceFragment(
-        id: String?,
-        startForResult: ActivityResultLauncher<Intent>?
-    ) {
-
-        //IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, id)
-    }
-
-
     private val showDialogRatingBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
@@ -866,10 +830,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         const val SHOW_TEMP_SUSPENDED_DIALOG = "show_temp_suspended_dialog"
         const val TEMP_SUSPENSION_OBJECT = "temp_suspension_object"
 
-
-        fun sendRefreshCurrentOrdersBoradCast(context: Context?) {
-            context?.sendBroadcast(Intent(refreshCurrentOrdersAction).apply {})
-        }
 
         fun start(
             context: Context?,

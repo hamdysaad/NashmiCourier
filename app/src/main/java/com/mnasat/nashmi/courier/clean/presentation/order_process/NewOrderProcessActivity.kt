@@ -36,6 +36,8 @@ import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.network.Status
+import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
+import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
 import com.shgardi.shgardimap.ShgardiMapFragment
 import com.shgardi.shgardimap.ShgardiOnMapReadyCallback
@@ -238,9 +240,22 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         orderModel?.run {
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
             OrderMapper.mapOrderModelToUnratedOrderModel(orderModel!!)?.let {
-                RateUserActivity.start(
-                    this@NewOrderProcessActivity, it
-                )
+                RateOrderBottomSheetFragment.show(
+                    supportFragmentManager,
+                    true,
+                    it,
+                    object : RateOrderListener {
+                        override fun onFragmentDismissed() {
+                            super.onFragmentDismissed()
+                            MainActivity.start(this@NewOrderProcessActivity)
+                        }
+
+                        override fun onOrderRated() {
+                            super.onOrderRated()
+                            MainActivity.start(this@NewOrderProcessActivity)
+                        }
+                    })
+
             }
         }
     }

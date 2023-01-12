@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
-import base.shgardi.basestructure.domain.finance.payment.GetAvailableWalletAmount
 import base.shgardi.basestructure.domain.usecaes.general_config.GetGeneralConfigUseCase
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
@@ -9,7 +8,11 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.shgardi.socket.SocketStatus
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.withContext
+import shgardi.lib.wallet.domain.use_case.WalletAmountUseCase
 import javax.inject.Inject
 import kotlin.coroutines.CoroutineContext
 
@@ -17,7 +20,7 @@ class DriverAcceptOrderUseCase @Inject constructor(
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val checkLocationInRangeUseCase: CheckLocationInRangeUseCase,
     private val getGeneralConfigUseCase: GetGeneralConfigUseCase,
-    private val getAvailableWalletAmount: GetAvailableWalletAmount,
+    private val getAvailableWalletAmount: WalletAmountUseCase,
     private val ordersRepository: OrdersRepository
 ) {
 
@@ -61,12 +64,8 @@ class DriverAcceptOrderUseCase @Inject constructor(
             val isOnline = orderModel.isPaymentOnline()
 
             if (!canAcceptOnlineWithNegativeBalance && !isOnline) {
-                val walletBalance =
-                    getAvailableWalletAmount.getWalletBalance(coroutineContext).data?.response?.balance?.toFloat()
+                    getAvailableWalletAmount.invoke(Dispatchers.IO).last().data?.toFloat()
                         ?: return@withContext AcceptOrderState.CantGetWallet
-
-                if (walletBalance < courierBalanceLimitToAcceptOrder)
-                    return@withContext AcceptOrderState.CourierBalanceLimitToAcceptOrder
             }
 
             /*Accept with socket*/
