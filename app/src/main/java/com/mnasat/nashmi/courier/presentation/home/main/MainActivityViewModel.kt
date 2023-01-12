@@ -33,15 +33,14 @@ class MainActivityViewModel @Inject constructor(
     val error: MutableLiveData<String> = MutableLiveData()
     val driverStatusState = getDriverStatusUseCase.driverStatusState
 
+    var unTempSuspendDialogShowing = getDriverStatusUseCase.unTempSuspendDialogShowing
+
     private var myJob: Job? = null
 
     init {
         reconnectSocket()
         initDriverStatus()
     }
-
-
-    fun getDriverStatusUseCase() = getDriverStatusUseCase
 
     private fun reconnectSocket() {
         viewModelScope.launch {
@@ -71,10 +70,4 @@ class MainActivityViewModel @Inject constructor(
             getDriverStatusUseCase.invoke()
         }
     }
-
-    fun onDriverStatusChagedListener(listener: OnDriverStatusListener) {
-        getDriverStatusUseCase.onDriverStatusListener = listener
-
-    }
-
 }

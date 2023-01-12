@@ -8,16 +8,14 @@ import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.home.main.OnDriverStatusListener
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.utiles.launchActivityByPackage
 import com.shgardi.auth.data.repositories.AuthenticationRepository
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
@@ -30,19 +28,19 @@ class GetDriverStatusUseCase @Inject constructor(
     private val authenticationRepository: AuthenticationRepository,
     private val runningOrders: RunningOrders,
     private val setDriverConnectionStatus: SetDriverConnectionStatusUseCase,
-    ) {
+) {
 
-    var onDriverStatusListener: OnDriverStatusListener? = null
 
     private val mutex = Mutex()
     private val _driverStatusState =
         MutableStateFlow<NetworkResource<DriverStatusUiState.DriverStatus>>(NetworkResource.loading())
     val driverStatusState = _driverStatusState.asStateFlow()
 
+    val unTempSuspendDialogShowing = MutableStateFlow<Boolean?>(null)
+
     init {
         initRunningOrders()
     }
-
 
 
     private fun initRunningOrders() {
@@ -116,16 +114,14 @@ class GetDriverStatusUseCase @Inject constructor(
     fun onTempSuspendFromNotificationListener(context: Context) {
         val mCurrentActivity =
             (context.applicationContext as NashmiApplication).mCurrentActivity
-        if ((mCurrentActivity is MainActivity).not())
+        if ((mCurrentActivity is MainActivity).not() && NashmiApplication.isAppInForeground)
             MainActivity.start(context)
+        else launchActivityByPackage(context)
         changeStatus(false)
     }
 
     fun onUnTempSuspendNotificationListener() {
-        val newDriverStatus = _driverStatusState.value.data?.copy(
-            isTempSuspended = false,
-        )
-        onDriverStatusListener?.onDriverStatusChang(newDriverStatus)
+        unTempSuspendDialogShowing.value = true
         changeStatus(true)
     }
 

@@ -359,8 +359,9 @@ class MyCustomNotificationHandler @Inject constructor(
                             )
                         }
                     } else {
-                        if ((mCurrentActivity is MainActivity).not())
+                        if ((mCurrentActivity is MainActivity).not() && NashmiApplication.isAppInForeground)
                             MainActivity.start(context)
+                        else launchActivityByPackage(context)
                         getDriverStatusUseCase.onUnTempSuspendNotificationListener()
                     }
                 }

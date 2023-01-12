@@ -55,7 +55,6 @@ import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
@@ -89,7 +88,7 @@ import kotlin.coroutines.CoroutineContext
 
 @AndroidEntryPoint
 open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>(),
-    CoroutineScope, OnDriverStatusListener {
+    CoroutineScope {
 
     private var callUsHandler: CallHandler? = null
     var orderPanelFragment: OrderPanelFragment? = null
@@ -135,7 +134,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
 //        checkIfShouldShowAnyDialogs()
-        mainActivityViewModel.onDriverStatusChagedListener(this)
 
         user = profilePref.getUserInfo()
         initIntercom(user)
@@ -146,6 +144,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         changeLangIntercom()
         initUpdateLocation()
         initDriverStatus()
+        handleUnTempSuspendDialogShowIng()
         instance = this
         job = Job()
         connectivityReceiver = ConnectivityReceiver()
@@ -178,6 +177,16 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         observeSettingsViewModelState()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
             checkNotificationPermission()
+    }
+
+    private fun handleUnTempSuspendDialogShowIng() {
+        lifecycleScope.launchWhenResumed {
+            mainActivityViewModel.unTempSuspendDialogShowing.collect {
+                it ?: return@collect
+                showUnSuspendDialog()
+                mainActivityViewModel.unTempSuspendDialogShowing.value = null
+            }
+        }
     }
 
     private fun waitingForReviewDialog(): CourierWaitingForReviewDialog {
@@ -898,12 +907,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     }
 
-    override fun onDriverStatusChang(driverStatus: DriverStatusUiState.DriverStatus?) {
-        if (driverStatus?.isTempSuspended == true)
-            showTempSuspendDialog(driverStatus)
-        else
-            showUnSuspendDialog()
-    }
 }
 
 
