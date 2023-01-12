@@ -33,6 +33,8 @@ class MainActivityViewModel @Inject constructor(
     val error: MutableLiveData<String> = MutableLiveData()
     val driverStatusState = getDriverStatusUseCase.driverStatusState
 
+    var unTempSuspendDialogShowing = getDriverStatusUseCase.unTempSuspendDialogShowing
+
     private var myJob: Job? = null
 
     init {
@@ -68,5 +70,4 @@ class MainActivityViewModel @Inject constructor(
             getDriverStatusUseCase.invoke()
         }
     }
-
 }

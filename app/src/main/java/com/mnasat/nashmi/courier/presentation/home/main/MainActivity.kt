@@ -34,7 +34,6 @@ import base.shgardi.basestructure.wallet.WalletVM
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
-import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
@@ -55,7 +54,6 @@ import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
@@ -135,6 +133,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
 //        checkIfShouldShowAnyDialogs()
+
         user = profilePref.getUserInfo()
         initIntercom(user)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
@@ -144,6 +143,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         changeLangIntercom()
         initUpdateLocation()
         initDriverStatus()
+        handleUnTempSuspendDialogShowIng()
         instance = this
         job = Job()
         connectivityReceiver = ConnectivityReceiver()
@@ -176,6 +176,16 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         observeSettingsViewModelState()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
             checkNotificationPermission()
+    }
+
+    private fun handleUnTempSuspendDialogShowIng() {
+        lifecycleScope.launchWhenResumed {
+            mainActivityViewModel.unTempSuspendDialogShowing.collect {
+                it ?: return@collect
+                showUnSuspendDialog()
+                mainActivityViewModel.unTempSuspendDialogShowing.value = null
+            }
+        }
     }
 
     private fun waitingForReviewDialog(): CourierWaitingForReviewDialog {
@@ -218,29 +228,35 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         updateDriverLocationSingle.enableUpdateLocation(isOn)
 
         /*if courier not active*/
-        if(driverStatus.isActive.not()){
+        if (driverStatus.isActive.not()) {
             showWaitingForReviewDialog()
             return
         }
 
         /*If courier suspended*/
-        if(driverStatus.isTempSuspended){
-            TempSuspensionDialogWrapper.getInstance()
-                .showDialog(context = this@MainActivity,
-                    reason = driverStatus.reason ?: "",
-                    suspensionTime = driverStatus.suspensionTime ?: 0L,
-                    onContactUsClicked = {
-                        NavigationHandler.navigateToCustomerSupport(this@MainActivity)
-                    },
-                    onTimerFinished = {
-                        onSuspensionTimeFinished()
-                    })
+        if (driverStatus.isTempSuspended) {
+            showTempSuspendDialog(driverStatus)
 
             return
         }
 
         /*if unsuspended*/
 //        showUnSuspendDialog()
+    }
+
+    private fun showTempSuspendDialog(driverStatus: DriverStatusUiState.DriverStatus?) {
+        lifecycleScope.launchWhenResumed {
+            TempSuspensionDialogWrapper.getInstance()
+                .showDialog(context = this@MainActivity,
+                    reason = driverStatus?.reason ?: "",
+                    suspensionTime = driverStatus?.suspensionTime ?: 0L,
+                    onContactUsClicked = {
+                        NavigationHandler.navigateToCustomerSupport(this@MainActivity)
+                    },
+                    onTimerFinished = {
+                        onSuspensionTimeFinished()
+                    })
+        }
     }
 
     private fun onSuspensionTimeFinished() {
@@ -262,9 +278,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun showUnSuspendDialog() {
-        unSuspendDialog = UnSuspendDialog(this)
-        unSuspendDialog?.showDialog {
-            unSuspendDialog = null
+        lifecycleScope.launchWhenResumed {
+            unSuspendDialog = UnSuspendDialog(this@MainActivity)
+            unSuspendDialog?.showDialog {
+                unSuspendDialog = null
+            }
         }
     }
 
@@ -554,8 +572,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             registerCurrentOrdersBroadcast(true)
             registerBroadcastUpdateWallet()
 
-            isAppInForeground = true
-
             LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS)
             )
@@ -594,7 +610,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     override fun onStop() {
         super.onStop()
-        isAppInForeground = false
     }
 
     private val mSocketLocationUpdated = object : BroadcastReceiver() {
@@ -622,8 +637,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private fun updateWalletValue() {
         walletVM.updateWalletValue()
     }
-
-
 
 
     private val mSocketOrderReceived = object : BroadcastReceiver() {
@@ -889,6 +902,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
 
     }
+
 }
 
 
