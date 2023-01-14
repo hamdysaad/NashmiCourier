@@ -307,6 +307,9 @@
             android:name=".clean.presentation.complaint.ComplaintActivity"
             android:exported="true" />
         <activity
+            android:name="com.shgardi.intro.presentation.IntroActivity"
+            android:exported="true" />
+        <activity
             android:name=".presentation.notifications.NotificationsActivity"
             android:exported="true" />
         <activity

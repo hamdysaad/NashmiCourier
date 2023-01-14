@@ -169,7 +169,6 @@ object Libraries {
     const val exifinterface = "androidx.exifinterface:exifinterface:${Versions.exifinterface}"
     const val pie_chart = "ir.mahozad.android:pie-chart:${Versions.pie_chart}"
 
-    object CoreLibraries {
         const val gson = "com.google.code.gson:gson:${Versions.gson}"
         const val appcompat = "androidx.appcompat:appcompat:${Versions.appcompat}"
         const val material = "com.google.android.material:material:${Versions.material}"
@@ -221,8 +220,8 @@ object Libraries {
 
 
         const val rxbinding = "com.jakewharton.rxbinding:rxbinding:${Versions.rxbinding}"
-        const val google_map_services =
-            "com.google.maps:google-maps-services:${Versions.map_services}"
+//        const val google_map_services =
+//            "com.google.maps:google-maps-services:${Versions.map_services}"
         const val googleDirections = "com.akexorcist:googledirectionlibrary:${Versions.akexorcist}"
         const val animatedPolygons =
             "com.github.amalChandran:trail-android:${Versions.trail_android}"
@@ -239,7 +238,6 @@ object Libraries {
         const val swipeRefreshLayout = "androidx.swiperefreshlayout:swiperefreshlayout:${Versions.swipeRefreshLayout}"
 
 
-    }
 
     object HyperPay {
         const val shgardiHyperpaySDK =
