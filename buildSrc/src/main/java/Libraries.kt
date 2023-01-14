@@ -2,18 +2,11 @@ object Libraries {
 
     const val fragment_ktx = "androidx.fragment:fragment-ktx:${Versions.fragment_ktx}"
     const val activity_ktx = "androidx.activity:activity-ktx:${Versions.activity_ktx}"
-    const val services_location =
-        "com.google.android.gms:play-services-location:${Versions.services_location}"
-    const val services_places =
-        "com.google.android.gms:play-services-places:${Versions.services_places}"
-    const val map_utils =
-        "com.google.maps.android:android-maps-utils:${Versions.map_utils}"
-    const val android_map_services =
-        "com.google.android.gms:play-services-maps:${Versions.android_map_services}"
-    const val google_map_services = "com.google.maps:google-maps-services:${Versions.map_services}"
-    const val lifecycle_viewmodel_ktx =
-        "androidx.lifecycle:lifecycle-viewmodel-ktx:${Versions.lifecycle_viewmodel}"
-
+    const val services_location = "com.google.android.gms:play-services-location:${Versions.services_location}"
+    const val services_places = "com.google.android.gms:play-services-places:${Versions.services_places}"
+    const val map_utils = "com.google.maps.android:android-maps-utils:${Versions.map_utils}"
+    const val android_map_services = "com.google.android.gms:play-services-maps:${Versions.android_map_services}"
+    const val lifecycle_viewmodel_ktx = "androidx.lifecycle:lifecycle-viewmodel-ktx:${Versions.lifecycle_viewmodel}"
     const val glide = "com.github.bumptech.glide:glide:${Versions.glide}"
     const val picasso = "com.squareup.picasso:picasso:${Versions.picasso}"
     const val gif_drawable = "pl.droidsonroids.gif:android-gif-drawable:${Versions.gif_drawable}"
@@ -169,7 +162,8 @@ object Libraries {
     const val exifinterface = "androidx.exifinterface:exifinterface:${Versions.exifinterface}"
     const val pie_chart = "ir.mahozad.android:pie-chart:${Versions.pie_chart}"
 
-        const val gson = "com.google.code.gson:gson:${Versions.gson}"
+
+    const val gson = "com.google.code.gson:gson:${Versions.gson}"
         const val appcompat = "androidx.appcompat:appcompat:${Versions.appcompat}"
         const val material = "com.google.android.material:material:${Versions.material}"
         const val constraintlayout =

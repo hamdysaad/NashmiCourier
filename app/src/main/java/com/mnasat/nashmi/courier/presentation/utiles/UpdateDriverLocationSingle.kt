@@ -4,6 +4,7 @@ import android.content.Context
 import android.location.Location
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
+import androidx.lifecycle.asLiveData
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
@@ -59,6 +60,7 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     init {
 
+        initUpdateLocation()
         lastLocationPref.getLastLocation()?.let {
             lastLocationLD.postValue(NetworkResource.success(Location("").apply {
                 latitude = it.latitude
@@ -72,6 +74,17 @@ class UpdateDriverLocationSingle @Inject constructor(
                 if (it.accessToken.isNullOrEmpty().not()) updateLocation()
                 else stopUpdateLocation()
             }
+        }
+    }
+
+    private fun initUpdateLocation() {
+        getDriverStatusUseCase.driverStatusState.asLiveData().observeForever {
+            val status = it.data ?: return@observeForever
+            val isActive = status.isActive
+            val isSuspended = status.isSuspended
+            val isOn = status.isOn
+            val enableUpdateLocation = isActive && !isSuspended && isOn
+            enableUpdateLocation(enableUpdateLocation)
         }
     }
 

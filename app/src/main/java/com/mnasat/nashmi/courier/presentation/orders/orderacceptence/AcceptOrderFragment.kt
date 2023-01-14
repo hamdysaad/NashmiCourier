@@ -195,7 +195,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
 
     private fun orderNotInPickupRang(it: AcceptOrderState.OrderNotInPickupRang) {
         hideDialogLoading()
-        TODO("Not yet implemented")
+        showErrorMsgDialog(R.string.u_are_out_of_order_pickup_range)
     }
 
     private fun showAnErrorOccured(it: AcceptOrderState.Error) {

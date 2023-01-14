@@ -216,6 +216,11 @@ class CreateBankAccountActivity : BaseActivity<ActivityCreateBankAccountBinding>
             return false
         }
 
+        if (binding.etIBAN.text?.length !in 10 ..36) {
+            binding.etIBAN.error = getString(R.string.i_ban_must_be_in_range)
+            return false
+        }
+
         if (binding.etAccountNumber.text.toString().trim().length < 10) {
             binding.etAccountNumber.error = getString(R.string.min_10)
             return false
