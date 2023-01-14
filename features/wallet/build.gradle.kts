@@ -53,10 +53,10 @@ dependencies {
     implementation(Libraries.shimmer)
 
     //=================Android component=====================
-    implementation(Libraries.CoreLibraries.appcompat)
-    //implementation(Libraries.CoreLibraries.material)
+    implementation(Libraries.appcompat)
+    //implementation(Libraries.material)
     implementation("com.google.android.material:material:1.7.0")
-    implementation(Libraries.CoreLibraries.constraintlayout)
+    implementation(Libraries.constraintlayout)
     implementation(Libraries.android_core)
 
     //=================hilt=================
