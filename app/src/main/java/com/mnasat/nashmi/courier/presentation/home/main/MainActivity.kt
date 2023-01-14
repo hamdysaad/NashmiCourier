@@ -1,25 +1,17 @@
 package com.mnasat.nashmi.courier.presentation.home.main
 
 
-import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.pm.PackageManager
-import android.net.Uri
-import android.os.Build
+import android.location.Location
 import android.os.Bundle
-import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.IdRes
-import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AlertDialog
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -28,7 +20,6 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import com.shgardi.basecore.data.UserType
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
@@ -66,9 +57,12 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
+import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
+import com.shgardi.basecore.utils.AskNotificationPermission
+import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import dagger.hilt.android.AndroidEntryPoint
@@ -86,8 +80,7 @@ import kotlin.coroutines.CoroutineContext
 
 
 @AndroidEntryPoint
-open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>(),
-    CoroutineScope {
+open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>(), CoroutineScope {
 
     private var callUsHandler: CallHandler? = null
     var orderPanelFragment: OrderPanelFragment? = null
@@ -122,10 +115,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private var activeDialog: CourierActivatedDialog? = null
     private val settingViewModel: SettingViewModel by viewModels()
 
-    private val requestPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { isGranted: Boolean -> }
-
     override val layoutRes: Int
         get() = R.layout.courier_activity_main
 
@@ -133,7 +122,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
 //        checkIfShouldShowAnyDialogs()
-
         user = profilePref.getUserInfo()
         initIntercom(user)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
@@ -170,12 +158,25 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 //refreshCurrentOrders()
             }
-
         initCallUs()
         callActivePremiumShifts()
         observeSettingsViewModelState()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-            checkNotificationPermission()
+        initAskNotificationPermission()
+    }
+
+
+    /*Check Notification permission For Android 13*/
+    private fun initAskNotificationPermission() {
+        val askNotificationPermission = AskNotificationPermission(this)
+        val observLocation =  object : Observer<NetworkResource<Location?>> {
+            override fun onChanged(it: NetworkResource<Location?>?) {
+                if(it?.data != null) {
+                    askNotificationPermission.checkAskNotificationPermission()
+                    updateDriverLocationSingle.lastLocationLD.removeObserver(this)
+                }
+            }
+        }
+        updateDriverLocationSingle.lastLocationLD.observeForever(observLocation)
     }
 
     private fun handleUnTempSuspendDialogShowIng() {
@@ -239,9 +240,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
             return
         }
-
-        /*if unsuspended*/
-//        showUnSuspendDialog()
     }
 
     private fun showTempSuspendDialog(driverStatus: DriverStatusUiState.DriverStatus?) {
@@ -292,37 +290,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun initUpdateLocation() {
         updateDriverLocationSingle.requestLocationUpdate(this)
-    }
-
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private fun checkNotificationPermission() {
-        when {
-            ContextCompat.checkSelfPermission(
-                this, Manifest.permission.POST_NOTIFICATIONS
-            ) == PackageManager.PERMISSION_GRANTED -> {
-            }
-            ActivityCompat.shouldShowRequestPermissionRationale(
-                this, Manifest.permission.POST_NOTIFICATIONS
-            ) -> {
-                AlertDialog.Builder(this)
-                    .setTitle(getString(R.string.title_enable_notifications))
-                    .setMessage(getString(R.string.message_enable_notifications))
-                    .setPositiveButton(getString(R.string.btn_settings)) { _, _ ->
-                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        val uri: Uri = Uri.fromParts("package", packageName, null)
-                        intent.data = uri
-                        startActivity(intent)
-                    }.setNegativeButton(getString(R.string.btn_not_now)) { _, _ ->
-
-                    }.show()
-            }
-            else -> {
-                requestPermissionLauncher.launch(
-                    Manifest.permission.POST_NOTIFICATIONS
-                )
-            }
-        }
     }
 
     private fun observeSettingsViewModelState() {
@@ -865,10 +832,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             intent.putExtra(TEMP_SUSPENSION_OBJECT, tempSuspensionObject)
             context?.startActivity(intent)
         }
-
-
     }
-
 }
 
 
