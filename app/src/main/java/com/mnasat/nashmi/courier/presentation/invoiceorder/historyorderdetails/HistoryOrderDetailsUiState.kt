@@ -117,7 +117,8 @@ data class ProductUiState(
     val name: String = "",
     val description: String = "",
     val totalPrice: Int = 0,
-    val skuSize: String = ""
+    val skuSize: String = "",
+    val priceVisibility: Int = View.VISIBLE
 ) {
 
     val quantityStr
