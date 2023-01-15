@@ -195,7 +195,7 @@ dependencies {
     implementation(Libraries.services_places)
     implementation(Libraries.map_utils)
     implementation(Libraries.android_map_services)
-    implementation(Libraries.google_map_services)
+//    implementation(Libraries.google_map_services)
 
     //=================Glide=====================
     implementation(Libraries.glide)

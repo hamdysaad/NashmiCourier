@@ -1,14 +1,12 @@
 package com.shgardi.intro.presentation
 
 import android.media.MediaPlayer
-import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import android.view.View
-import android.widget.MediaController
+import androidx.annotation.RequiresApi
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.intro.R
-import com.shgardi.intro.data.models.IntroResponse
 import com.shgardi.intro.databinding.FragmentIntroBinding
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -20,11 +18,11 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
 
     private var mediaPlayer: MediaPlayer? = null
 
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun initUI(savedInstanceState: Bundle?) {
-        Log.i("INTRO_PARAM3",
-            arguments?.getParcelable<IntroResponse>(INTRO_PARAM_RESPONSE ).toString()
-        )
 
+        val item = arguments?.getSerializable(INTRO_PARAM_RESPONSE) as IntroUiState.IntroItemsUiState?
+        binding.tvText.text = item?.audioSrc.toString()
         if (arguments != null) {
             checkAudio()
             checkVideo()
@@ -86,14 +84,16 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
         private const val INTRO_PARAM_RESPONSE = "intro1"
 
         fun newInstance(
-            response: IntroResponse?
+            response: IntroUiState.IntroItemsUiState
         ) =
             IntroFragment().apply {
                 val fragment = IntroFragment()
                 val args = Bundle()
-                args.putParcelable(INTRO_PARAM_RESPONSE , response)
+//                args.putParcelable(INTRO_PARAM_RESPONSE , response)
+                args.putSerializable(INTRO_PARAM_RESPONSE , response as java.io.Serializable)
                 fragment.arguments = args
                 return fragment
+
             }
     }
 }

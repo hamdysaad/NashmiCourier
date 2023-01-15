@@ -1,20 +1,17 @@
 package com.shgardi.intro.data.models
 
-import android.os.Parcelable
-import kotlinx.parcelize.Parcelize
+import com.shgardi.network.AppBaseResponse
 
-data class Response(
-    val message: String,
-    val response: List<IntroResponse>,
-    val status: String
-)
+class IntroResponse : AppBaseResponse() {
+    val response: List<IntroListResponse> = emptyList()
 
-@Parcelize
-data class IntroResponse(
-    val audioSrc: String,
-    val description: String,
-    val imageSrc: String,
-    val isImage: Boolean,
-    val isVideo: Boolean,
-    val videoSrc: String
-):Parcelable
+    data class IntroListResponse(
+        val audioSrc: String,
+        val description: String,
+        val imageSrc: String,
+        val isImage: Boolean,
+        val isVideo: Boolean,
+        val videoSrc: String
+    )
+}
+

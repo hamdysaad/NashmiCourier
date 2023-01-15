@@ -27,6 +27,7 @@ import com.shgardi.authentication.presentation.AuthScreenName
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.presentation.utils.openExternalBrowser
+import com.shgardi.intro.presentation.IntroActivity
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
@@ -87,7 +88,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                 when (event) {
                     is SplashEvents.ShowNewUpdateDialog -> showVersionUpdateDialog(event.isForceUpdate)
                     is SplashEvents.GoToLoginAndSignUpScreen -> logout()
-                    is SplashEvents.GoToMainScreen -> openHomeActivity()
+                    is SplashEvents.GoToMainScreen -> openIntro()
                     is SplashEvents.OpenTutorialScreen -> openTutorialScreen()
                     is SplashEvents.GoToCompleteProfileScreen -> openCompleteProfileActivity()
                     is SplashEvents.GoToCreatePasswordScreen -> openCreatePasswordActivity()
@@ -101,6 +102,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private fun openTutorialScreen() {
         startActivity(Intent(this, TutorialActivity::class.java))
+        finish()
+    }
+
+    private fun openIntro(){
+        startActivity(Intent(this ,IntroActivity::class.java))
         finish()
     }
 
