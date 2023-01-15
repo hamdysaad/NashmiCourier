@@ -2,12 +2,10 @@ package com.mnasat.nashmi.courier.presentation.base
 
 import android.os.Bundle
 import android.view.View
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.databinding.ViewDataBinding
 import androidx.navigation.NavOptions
-import base.shgardi.basestructure.app_base.toolbar.TitleToolbarFragment
-import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.R
+import com.shgardi.basecore.presentation.bases.toolbar.TitleToolbarFragment
 
 abstract class CourierBaseTitleToolbarFragment<T : ViewDataBinding> : TitleToolbarFragment<T>() {
 

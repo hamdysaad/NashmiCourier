@@ -1,19 +1,19 @@
 package com.mnasat.nashmi.courier.clean.domain.useCases
 
-import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
+import com.shgardi.network.NetworkResource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import javax.inject.Inject
 
-class GetCourierWaitingTimeUseCase @Inject constructor(private val orderProcessRepo: OrderProcessRepo) {
+class GetCourierWaitingTimeUseCase @Inject constructor(private val ordersRepository: OrdersRepository) {
 
     operator fun invoke(
         dispatcher: CoroutineDispatcher = Dispatchers.Default
     ) = flow {
-        emit(Resource.loading())
-        emit(orderProcessRepo.getCourierWaitingTime())
+        emit(NetworkResource.loading())
+        emit(ordersRepository.getCourierWaitingTime())
     }.flowOn(dispatcher)
 }

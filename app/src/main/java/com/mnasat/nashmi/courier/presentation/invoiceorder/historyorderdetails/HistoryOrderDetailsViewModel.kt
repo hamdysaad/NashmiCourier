@@ -2,11 +2,11 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
-import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder.GetHistoryOrderDetailsUseCase
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
+import com.shgardi.rating.presentation.rate.UnratedOrderModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -34,7 +34,7 @@ class HistoryOrderDetailsViewModel @Inject constructor(
                     Status.ERROR -> {
                         _state.value = HistoryOrderDetailsUiState(
                             isError = true,
-                            errorMessage = it.getErrorMessage(wrapper)
+                            errorMessage = it.message
                         )
                     }
                     else -> {}

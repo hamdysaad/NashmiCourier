@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.domain.usecases.orderprocess
 
 import androidx.lifecycle.LiveData
-import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.presentation.listeners.OrderStepViewHandler
 import com.mnasat.nashmi.courier.presentation.listeners.OrderTypeView
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -12,11 +12,11 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import timber.log.Timber
 
 
-abstract class AbstractOrderStep(var orderModel: OrderModel?, val orderRepo: OrderRepo) {
+abstract class AbstractOrderStep(var orderModel: OrderModel?, val orderRepo: OrdersRepository) {
 
     var orderType: OrderType = orderModel?.getOrderTypeEnum() ?: OrderType.NORMAL
 
-    fun updateState(): LiveData<Resource<OrderModel?>> {
+    fun updateState(): LiveData<NetworkResource<OrderModel?>> {
 
         Timber.e("updateState getOrder()?.id ${getOrder()?.id}")
 

@@ -2,16 +2,14 @@ package com.mnasat.nashmi.courier.presentation.base
 
 
 import android.content.Context
-import base.shgardi.basestructure.App
-import base.shgardi.basestructure.app_base.data.LogoutCallback
-import base.shgardi.basestructure.base.FlavorType
-import base.shgardi.basestructure.localization.LocaleHelper
-import base.shgardi.basestructure.socket.BaseSocket
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.basecore.App
+import com.shgardi.basecore.data.utils.FlavorType
+import com.shgardi.basecore.data.utils.localization.LocaleHelper
+import com.shgardi.basecore.presentation.interfaces.LogoutCallback
 import timber.log.Timber
 import javax.inject.Inject
 

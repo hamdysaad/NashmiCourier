@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
+import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
+
 class GetRunningOrdersResponse(
-    var message: String? = "",
-    var response: List<RunningOrdersResponse>? = listOf(),
-    var status: String? = ""
-)
+    var response: List<RunningOrdersResponse?>? = listOf(),
+) : AppBaseResponse()

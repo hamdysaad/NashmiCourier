@@ -1,177 +1,175 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true"
-    android:layout_marginTop="60dp">
+    xmlns:tools="http://schemas.android.com/tools">
 
-
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
+        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/complain_img_dimmed"
-            android:layout_gravity="center_horizontal"/>
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:fitsSystemWindows="true"
+        android:layout_marginTop="60dp">
 
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:background="@color/platinum"
-            android:layout_margin="20dp"
-            />
-
-        <TextView
-            android:id="@+id/tvComplain"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="15sp"
-            android:textColor="@color/outer_space"
-            android:textStyle="bold"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:text="@string/what_is_your_complaint" />
+            android:orientation="vertical">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvComplainReasons"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/platinum_cornered_bg"
-            android:layout_marginStart="60dp"
-            android:layout_marginEnd="60dp"
-            android:layout_marginTop="10dp"
-            android:padding="20dp"
-            android:visibility="visible"
-            android:elevation="5dp">
-
-        </androidx.recyclerview.widget.RecyclerView>
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/complain_img_dimmed"
+                android:layout_gravity="center_horizontal" />
 
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@color/platinum"
+                android:layout_margin="20dp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textSize="15sp"
-            android:textColor="@color/outer_space"
-            android:textStyle="bold"
-            android:layout_marginTop="20dp"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:text="@string/what_is_the_details_of_your_complain" />
+            <TextView
+                android:id="@+id/tvComplain"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="15sp"
+                android:textColor="@color/outer_space"
+                android:textStyle="bold"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:text="@string/what_is_your_complaint" />
 
-        <EditText
-            android:id="@+id/etComment"
-            android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:layout_marginStart="60dp"
-            android:layout_marginEnd="60dp"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/platinum_cornered_bg"
-            android:gravity="start|top"
-            android:hint="@string/write_your_comment_here"
-            android:inputType="textMultiLine"
-            android:maxLines="10"
-            android:padding="10dp"
-            android:textColor="@color/outer_space"
-            android:textSize="14sp"
-           />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvComplainReasons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/platinum_cornered_bg"
+                android:layout_marginStart="60dp"
+                android:layout_marginEnd="60dp"
+                android:layout_marginTop="10dp"
+                android:padding="20dp"
+                android:visibility="visible"
+                android:elevation="5dp">
 
-
-
-        <Button
-            android:id="@+id/btnSend"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="60dp"
-            android:layout_marginEnd="60dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="20dp"
-            android:background="@drawable/unactive_btn_rounded_bg"
-            android:text="@string/btnSend"
-            android:enabled="false"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            />
+            </androidx.recyclerview.widget.RecyclerView>
 
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:elevation="5dp"
-            android:paddingTop="20dp"
-            android:paddingBottom="30dp"
-            android:layout_gravity="bottom"
-            android:background="@drawable/platinum_top_cornered_bg">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="15sp"
+                android:textColor="@color/outer_space"
+                android:textStyle="bold"
+                android:layout_marginTop="20dp"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:text="@string/what_is_the_details_of_your_complain" />
+
+            <EditText
+                android:id="@+id/etComment"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginStart="60dp"
+                android:layout_marginEnd="60dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/platinum_cornered_bg"
+                android:gravity="start|top"
+                android:hint="@string/write_your_comment_here"
+                android:inputType="textMultiLine"
+                android:maxLines="10"
+                android:padding="10dp"
+                android:textColor="@color/outer_space"
+                android:textSize="14sp" />
+
+
+            <Button
+                android:id="@+id/btnSend"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="60dp"
+                android:layout_marginEnd="60dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/unactive_btn_rounded_bg"
+                android:text="@string/btnSend"
+                android:enabled="false"
+                android:textAllCaps="false"
+                android:textColor="@color/white" />
+
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="25dp"
-                android:layout_marginEnd="25dp"
-                android:background="@drawable/white_cornered_bg"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                android:elevation="5dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="30dp"
+                android:layout_gravity="bottom"
+                android:background="@drawable/platinum_top_cornered_bg">
 
-
-                <TextView
-                    android:id="@+id/textView15"
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="30dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_marginBottom="2dp"
-                    android:text="@string/talk_to_a_customer_service"
-                    android:textColor="@color/dimgray"
-                    android:textSize="16sp"
+                    android:layout_marginStart="25dp"
+                    android:layout_marginEnd="25dp"
+                    android:background="@drawable/white_cornered_bg"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/ibCall"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-
-                <ImageButton
-                    android:id="@+id/ibCall"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="15dp"
-                    android:background="@android:color/transparent"
-                    android:paddingBottom="7dp"
-                    android:src="@drawable/ic_phone_call"
-                    app:layout_constraintBottom_toBottomOf="@+id/textView15"
-                    app:layout_constraintEnd_toStartOf="@+id/ibChat"
-                    app:layout_constraintTop_toTopOf="@+id/textView15" />
-
-
-                <ImageButton
-                    android:id="@+id/ibChat"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_marginEnd="20dp"
-                    android:layout_marginBottom="2dp"
-                    android:background="@android:color/transparent"
-                    android:paddingBottom="5dp"
-                    android:src="@drawable/ic_chat_msg"
-                    app:layout_constraintBottom_toBottomOf="@+id/ibCall"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/ibCall" />
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+
+                    <TextView
+                        android:id="@+id/textView15"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="30dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_marginBottom="2dp"
+                        android:text="@string/talk_to_a_customer_service"
+                        android:textColor="@color/dimgray"
+                        android:textSize="16sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/ibCall"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                    <ImageButton
+                        android:id="@+id/ibCall"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="15dp"
+                        android:background="@android:color/transparent"
+                        android:paddingBottom="7dp"
+                        android:src="@drawable/ic_phone_call"
+                        app:layout_constraintBottom_toBottomOf="@+id/textView15"
+                        app:layout_constraintEnd_toStartOf="@+id/ibChat"
+                        app:layout_constraintTop_toTopOf="@+id/textView15" />
+
+
+                    <ImageButton
+                        android:id="@+id/ibChat"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:layout_marginEnd="20dp"
+                        android:layout_marginBottom="2dp"
+                        android:background="@android:color/transparent"
+                        android:paddingBottom="5dp"
+                        android:src="@drawable/ic_chat_msg"
+                        app:layout_constraintBottom_toBottomOf="@+id/ibCall"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/ibCall" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
 
-    </LinearLayout>
-
-</androidx.core.widget.NestedScrollView>
+    </androidx.core.widget.NestedScrollView>
+</layout>

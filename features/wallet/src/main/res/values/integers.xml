@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="text_size_midium">18</integer>
+    <!--    <integer name="padding_bottom">100</integer>-->
+
+
+    <integer name="margin_top_1">50</integer>
+    <integer name="margin_top_2">-50</integer>
+    <integer name="rotate_angle">0</integer>
+</resources>

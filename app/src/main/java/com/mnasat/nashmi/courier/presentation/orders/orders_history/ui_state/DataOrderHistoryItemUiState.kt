@@ -27,10 +27,7 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
         val binding = DataBindingUtil.bind<MyOrdersListItemDetailsBinding>(item)
         binding?.dataUiState = this
         binding?.tvRecived?.setCompoundDrawablesRelativeWithIntrinsicBounds(
-            orderStatusDrawable(),
-            0,
-            0,
-            0
+            orderStatusDrawable(), 0, 0, 0
         )
         //binding?.ivStatusIcon?.setImageResource(orderStatusDrawable())
         orderTheme(binding, context)
@@ -50,56 +47,29 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
         return item?.orderNumber ?: ""
     }
 
-    fun getOrderTime() =
-        item?.createdAt?.let {
-            DateUtils.convertServerDateWithFormat(
-                it,
-                simpleDateFormat(DATE_WITH_DASHES_AND_TIME_12_FORMAT)
-            )
-        } ?: ""
+    fun getOrderTime() = item?.createdAt?.let {
+        DateUtils.convertServerDateWithFormat(
+            it, simpleDateFormat(DATE_WITH_DASHES_AND_TIME_12_FORMAT)
+        )
+    } ?: ""
 
     fun getPickUpDetails(): String = item?.pickupDetails ?: ""
     fun getDropOffDetails(): String = item?.dropOffAddress ?: ""
-    fun getFinalTotal(): String = item?.finalTotal?.to2DigitString()  ?: "0"
+    fun getFinalTotal(): String = item?.finalTotal?.to2DigitString() ?: "0"
     fun getCourierRate(): String = item?.buyerRateCourierValue?.toString() ?: ""
     fun isCourierRated(): Boolean = item?.buyerRateCourierValue != null
 
-    private fun orderStatusDrawable(): Int =
-        if (item?.orderStatus in arrayOf(
-                ORDER_STATUS_CANCELLED,
-                ORDER_CANCELLED_BY_SYSTEM,
-                ORDER_CANCELLED_BY_SUPPORT,
-                ORDER_CANCELLED_BY_PARTNER
-            )
+    private fun orderStatusDrawable(): Int = if (item?.orderStatus in arrayOf(
+            ORDER_STATUS_CANCELLED,
+            ORDER_CANCELLED_BY_SYSTEM,
+            ORDER_CANCELLED_BY_SUPPORT,
+            ORDER_CANCELLED_BY_PARTNER
         )
-            R.drawable.ic_cancel
-        else
-            R.drawable.ic_recived
+    ) R.drawable.ic_cancel
+    else R.drawable.ic_recived
 
-    fun orderStatusText(context: Context): String = when (item?.orderStatus) {
-        ORDER_SUBMITTED ->
-            context.getString(R.string.order_submit)
-        ORDER_ASSIGNING ->
-            context.getString(R.string.order_assiging)
-        ORDER_PICKING_UP ->
-            context.getString(R.string.order_picking_up)
-        ORDER_ACCEPTED ->
-            context.getString(R.string.order_is_accepted)
-        ORDER_DELIVERING ->
-            context.getString(R.string.order_delivering)
-        ORDER_DELIVERED ->
-            context.getString(R.string.order_delivered)
-        ORDER_CANCELLED ->
-            context.getString(R.string.order_cancelled)
-        ORDER_CANCELLED_BY_SYSTEM ->
-            context.getString(R.string.order_cancelled_by_system)
-        ORDER_CANCELLED_BY_SUPPORT ->
-            context.getString(R.string.order_cancelled_by_support)
-        ORDER_CANCELLED_BY_PARTNER -> context.getString(R.string.order_cancelled_by_partner)
-        CancelledByShgardi ->
-             context.resources.getString(R.string.cancelled_by_shgardi)
-        else ->
-            context.getString(R.string.order_cancelled)
+    fun orderStatusText(context: Context): String {
+        return OrderStateEnum.getHistoryOrderStatus(context, item?.orderStatus)
     }
 
     fun orderTheme(binding: MyOrdersListItemDetailsBinding?, context: Context) {
@@ -109,8 +79,7 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
             AppCompatResources.getDrawable(context, orderTypeTheme.backGround)
         binding?.tvOrderType?.setCompoundDrawablesRelativeWithIntrinsicBounds(
             AppCompatResources.getDrawable(
-                context,
-                orderTypeTheme.drawableStart
+                context, orderTypeTheme.drawableStart
             ), null, null, null
         )
 

@@ -1,54 +1,59 @@
 package com.mnasat.nashmi.courier.presentation.compensation
 
 import android.app.Dialog
-import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.Window
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.DialogCompensationPolicyBinding
 import com.mnasat.nashmi.courier.presentation.compensation.addCompensation.AddCompensationViewModel
 import com.mnasat.nashmi.courier.presentation.models.Policy
-import kotlinx.android.synthetic.main.dialog_compensation_policy.*
 
 class CompensationPolicyDialog {
 
-
-    var mContext: Context? = null
     var dialog: Dialog? = null
     var ownerFragment: Fragment? = null
-    private var layoutManager: LinearLayoutManager? = null
     private var adapter: CompensationPolicyAdapter? = null
     private var policies = ArrayList<Policy>()
 
+    private lateinit var binding: DialogCompensationPolicyBinding
+
     fun showDialog(fragment: Fragment, model: AddCompensationViewModel) {
         dialog = Dialog(fragment.requireContext())
+        binding = DialogCompensationPolicyBinding.inflate(
+            LayoutInflater.from(fragment.requireContext()), null, false
+        )
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(true)
-        dialog?.setContentView(R.layout.dialog_compensation_policy)
-        mContext = fragment.requireContext()
+        dialog?.setContentView(binding.root)
         ownerFragment = fragment
 
 
         val window = dialog?.window
         window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
         )
         window?.setGravity(Gravity.CENTER)
         window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window?.setWindowAnimations(R.style.DialogAnimationPopUp)
         dialog?.show()
 
-        dialog!!.btnOkCompensationPolicy.setOnClickListener {
+        binding.btnOkCompensationPolicy.setOnClickListener {
             dialog!!.dismiss()
         }
 
-        initAdapter()
+        policies.clear()
+        val layoutManager = LinearLayoutManager(fragment.requireContext())
+        adapter = CompensationPolicyAdapter(policies)
+        binding.rvCompensationPolicies.layoutManager = layoutManager
+        binding.rvCompensationPolicies.setHasFixedSize(true)
+        binding.rvCompensationPolicies.adapter = adapter
 
         getPolicies(model)
 
@@ -61,16 +66,6 @@ class CompensationPolicyDialog {
             adapter!!.notifyDataSetChanged()
         })
 
-    }
-
-
-    private fun initAdapter() {
-        policies.clear()
-        layoutManager = LinearLayoutManager(mContext!!)
-        adapter = CompensationPolicyAdapter(policies)
-        dialog!!.rvCompensationPolicies.layoutManager = layoutManager
-        dialog!!.rvCompensationPolicies.setHasFixedSize(true)
-        dialog!!.rvCompensationPolicies.adapter = adapter
     }
 
 }

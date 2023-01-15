@@ -2,41 +2,40 @@ package com.mnasat.nashmi.courier.presentation.compensation.compensationlist
 
 import android.content.Context
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.ItemCompensationRequestBinding
 import com.mnasat.nashmi.courier.presentation.models.CompensationItem
 import com.mnasat.nashmi.courier.presentation.models.CompensationStatus
 import com.mnasat.nashmi.courier.presentation.models.toText
-import kotlinx.android.synthetic.main.item_compensation_request.view.*
 import java.util.*
 
-class CompensationListAdapter(private var list: ArrayList<CompensationItem>,
-                              private var mContext: Context,
-                              private var mListener: OnItemClickListener
-)
-    : androidx.recyclerview.widget.RecyclerView.Adapter<CompensationListAdapter.ViewHolder>() {
+class CompensationListAdapter(
+    private var list: ArrayList<CompensationItem>,
+    private var mContext: Context,
+    private var mListener: OnItemClickListener
+) : androidx.recyclerview.widget.RecyclerView.Adapter<CompensationListAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_compensation_request, parent, false)
-        return ViewHolder(v)
+        return ViewHolder(
+            ItemCompensationRequestBinding.inflate(
+                LayoutInflater.from(parent.context), parent, false
+            )
+        )
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
         val compensationItem = list[position]
-        holder.tvOrderNumber.text = mContext.getString(R.string.compensation_no)
-                .plus(" ")
-                .plus(compensationItem.compensationNumber)
+        holder.tvOrderNumber.text = mContext.getString(R.string.compensation_no).plus(" ")
+            .plus(compensationItem.compensationNumber)
 
         holder.tvDate.text = compensationItem.date
         holder.tvStatus.text = compensationItem.status.toText(mContext)
 
-        if (Locale.getDefault().language == "ar")
-            holder.ivArrow.rotationY = 180f
+        if (Locale.getDefault().language == "ar") holder.ivArrow.rotationY = 180f
 
         when (compensationItem.status) {
             CompensationStatus.ACCEPTED -> holder.tvStatus.setBackgroundResource(R.drawable.curved_green_bg)
@@ -55,7 +54,8 @@ class CompensationListAdapter(private var list: ArrayList<CompensationItem>,
         return list.size
     }
 
-    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(itemView: ItemCompensationRequestBinding) :
+        androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView.root) {
         var tvStatus: TextView = itemView.tvCompensationItemStatus
         var tvOrderNumber: TextView = itemView.tvCompensationItemNumber
         var tvDate: TextView = itemView.tvCompensationItemDate

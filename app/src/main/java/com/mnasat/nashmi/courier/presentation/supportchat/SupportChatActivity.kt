@@ -11,10 +11,11 @@ import androidx.lifecycle.Observer
 import androidx.navigation.NavController
 import androidx.navigation.Navigation
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
+import com.mnasat.nashmi.courier.databinding.ActivitySupportChatBinding
 import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_LAUNCH_SUPPORT
@@ -24,7 +25,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.SnackbarUtils
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class SupportChatActivity : BaseActivity() {
+class SupportChatActivity : CourierAppBaseActivity<ActivitySupportChatBinding>() {
 
 
     var navController: NavController? = null
@@ -32,13 +33,12 @@ class SupportChatActivity : BaseActivity() {
     private var connectivityReceiver: ConnectivityReceiver? = null
     private var isNeedRefresh: Boolean = false
 
+    override val layoutRes: Int
+        get() = R.layout.activity_support_chat
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_support_chat)
 
+    override fun initUI(savedInstanceState: Bundle?) {
         openSocket()
-
         Handler(Looper.getMainLooper()).postDelayed({
             setupNavigation()
             determineLauncherType()

@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.finance.loyalty.use_case
 
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPointRequest
 import com.mnasat.nashmi.courier.domain.finance.loyalty.repository.LoyaltyRepository
 import kotlinx.coroutines.CoroutineDispatcher
@@ -16,7 +16,7 @@ class RedeemPointsUseCase @Inject constructor(private val loyaltyRepository: Loy
         userPhone: String? = null,
         dispatcher: CoroutineDispatcher = Dispatchers.IO
     ) = flow {
-        emit(Resource.loading())
+        emit(NetworkResource.loading())
         emit(loyaltyRepository.redeemPoint(RedeemPointRequest(segmentId, userPhone)))
     }.flowOn(dispatcher)
 

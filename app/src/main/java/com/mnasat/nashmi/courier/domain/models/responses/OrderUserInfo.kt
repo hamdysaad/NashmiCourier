@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-import base.shgardi.basestructure.image_url.imageIdentityURL
+import com.shgardi.basecore.data.utils.imageIdentityURL
 
 class OrderUserInfo(
     var orderId : String? ,

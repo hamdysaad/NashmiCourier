@@ -3,20 +3,17 @@ package com.mnasat.nashmi.courier.presentation.rate.rateuser
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
-import base.shgardi.basestructure.app_base.AppBaseActivity
-import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
-import base.shgardi.basestructure.presentation.rate.RateOrderListener
-import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityRateUserBinding
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
+import com.shgardi.rating.presentation.rate.RateOrderListener
+import com.shgardi.rating.presentation.rate.UnratedOrderModel
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.delay
 import timber.log.Timber
 
 @AndroidEntryPoint
-class RateUserActivity : AppBaseActivity<ActivityRateUserBinding>() {
+class RateUserActivity : CourierAppBaseActivity<ActivityRateUserBinding>() {
     override val layoutRes: Int
         get() = R.layout.activity_rate_user
 
@@ -32,7 +29,8 @@ class RateUserActivity : AppBaseActivity<ActivityRateUserBinding>() {
             finish()
             return
         }
-        RateOrderBottomSheetFragment.show(supportFragmentManager, true, order!!, object :RateOrderListener{
+        RateOrderBottomSheetFragment.show(supportFragmentManager, true, order!!, object :
+            RateOrderListener {
             override fun onFragmentDismissed() {
                 super.onFragmentDismissed()
                 finish()

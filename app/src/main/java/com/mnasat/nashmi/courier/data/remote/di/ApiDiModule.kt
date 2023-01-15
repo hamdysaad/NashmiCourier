@@ -1,14 +1,14 @@
 package com.mnasat.nashmi.courier.data.remote.di
 
-import base.shgardi.basestructure.App
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
-import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
-import base.shgardi.basestructure.data_layer.ApiServiceFactory
 import com.mnasat.nashmi.courier.data.finance.apiservices.FinanceApiServices
 import com.mnasat.nashmi.courier.data.remote.*
 import com.mnasat.nashmi.courier.data.remote.configrations.CourierAppAPIConfig
 import com.mnasat.nashmi.courier.data.remote.configrations.FinanceAPIConfig
 import com.mnasat.nashmi.courier.data.remote.configrations.PermitConfig
+import com.shgardi.basecore.App
+import com.shgardi.basecore.data.utils.DebugEnvPrefs
+import com.shgardi.basecore.pref.ShgardiAuthenticate
+import com.shgardi.network.ApiServiceFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -35,26 +35,23 @@ object ApiDiModule {
     fun baseAsyncApiService(
         app: App, authenticate: ShgardiAuthenticate
     ): ApiServices {
-        return ApiServiceFactory.getService(CourierAppAPIConfig(app, authenticate))
+        return ApiServiceFactory.getService(CourierAppAPIConfig(app))
     }
 
     @Provides
     @Singleton
     fun basePermitService(
-        app: App,
-        authenticate: ShgardiAuthenticate,
-        debugEnvPrefs: DebugEnvPrefs
+        app: App, authenticate: ShgardiAuthenticate, debugEnvPrefs: DebugEnvPrefs
     ): PermitService {
-        return ApiServiceFactory.getService(PermitConfig(app, authenticate,debugEnvPrefs))
+        return ApiServiceFactory.getService(PermitConfig(app, debugEnvPrefs))
     }
 
     @Provides
     @Singleton
     fun provideFinanceApiService(
-        app: App,
-        shgardiAuthenticate: ShgardiAuthenticate
+        app: App, shgardiAuthenticate: ShgardiAuthenticate
     ): FinanceApiServices {
-        return ApiServiceFactory.getService(FinanceAPIConfig(app, shgardiAuthenticate))
+        return ApiServiceFactory.getService(FinanceAPIConfig(app))
     }
 
 }

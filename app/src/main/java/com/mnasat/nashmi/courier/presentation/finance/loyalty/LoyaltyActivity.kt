@@ -8,7 +8,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupWithNavController
-import base.shgardi.basestructure.base.BaseActivity
+import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityLoyaltyBinding
 import dagger.hilt.android.AndroidEntryPoint

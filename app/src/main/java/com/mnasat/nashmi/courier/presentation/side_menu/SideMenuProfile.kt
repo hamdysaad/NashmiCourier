@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.side_menu
 
-import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.image_url.imageIdentityURL
+import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.pref.User
 
 class SideMenuProfile(private  val user : User?) {
 

@@ -4,33 +4,42 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import androidx.activity.viewModels
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import base.shgardi.basestructure.base.BaseActivity
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.bumptech.glide.Glide
+import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityOrderDetailsRunningBinding
-import com.mnasat.nashmi.courier.presentation.invoiceorder.InvoiceOrderProductsAdapter
-import com.mnasat.nashmi.courier.presentation.invoiceorder.InvoiceOrderViewModel
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.IS_RUNNING
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
+import com.mnasat.nashmi.courier.presentation.utiles.Parser
+import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
+import com.shgardi.basecore.data.utils.imageOrderingURL
+import com.shgardi.basecore.presentation.bases.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.activity_order_details_running.*
-import kotlinx.android.synthetic.main.close_order_toolbar.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.*
 
 @AndroidEntryPoint
 class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBinding>() {
-    val orderViewModel: InvoiceOrderViewModel by viewModels()
-    var order: Order? = Order()
+
+    private lateinit var rvExtraStoreItems: RecyclerView
+    private lateinit var rvMainItems: RecyclerView
+    private lateinit var image_view_billing: RoundedImageView
+    private lateinit var ivBack: ImageView
+    private lateinit var layout_products: ConstraintLayout
+    private lateinit var layout_invoice_image_container: ConstraintLayout
+    val viewModel: RunningOrderDetailsViewModel by viewModels()
+    var order: OrderModel? = null
     private var invoiceOrderProductsAdapter: InvoiceOrderProductsAdapter? = null
     private var extraStoreInvoiceOrderProductsAdapter: InvoiceOrderProductsAdapter? = null
     override val layoutRes: Int
@@ -40,32 +49,44 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
         val orderId = intent?.getStringExtra(ORDER_ID)
         val isRunning = intent?.getBooleanExtra(IS_RUNNING, false)
 
-        orderViewModel.getOrderDetails.value = Pair(orderId ?: "", isRunning ?: false)
+        layout_invoice_image_container = binding.layoutInvoiceImageContainer
+        layout_products = binding.layoutProducts
+        ivBack = binding.includeViewToolBar.ivBack
+        image_view_billing = binding.imageViewBilling
+        rvMainItems = binding.rvMainItems
+        rvExtraStoreItems = binding.rvExtraStoreItems
 
-        orderViewModel.orderDetails.observe(this@OrderDetailsRunningActivity) {
-            when (it.status) {
-                Status.LOADING -> {
-                }
-                Status.SUCCESS -> {
-                    if (it.data?.response != null)
-                        order = it?.data?.response?.order ?: Order()
-                    val result = NewRunningOrderDetailsInvoiceUiState(order)
-                    binding.orderDetails = result
-                    binding.activity = this@OrderDetailsRunningActivity
-                    binding.order = order
-                    setUi()
+        viewModel.loadOrderDetails(orderId)
+        observeUiState()
+        ivBack.setOnClickListener { onBackPressed() }
 
-                }
-                else -> {
-                    doToast(
-                        this,
-                        String.format(Locale.ENGLISH, getString(R.string.api_limit_msg), 10)
-                    )
-                    finish()
-                }
+    }
+
+    private fun observeUiState() {
+        lifecycleScope.launch {
+            viewModel.loadingState().collectLatest {
+                if (it) showDialogLoading()
+                else hideDialogLoading()
             }
         }
-        ivBack?.setOnClickListener { onBackPressed() }
+
+        lifecycleScope.launch {
+            viewModel.errorState().collectLatest {
+                showErrorMsgDialog(
+                    it.first ?: getString(it.second)
+                )
+                finish()
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.state().collectLatest {
+                order = it.order
+                binding.orderDetails = it
+                binding.activity = this@OrderDetailsRunningActivity
+                setUi()
+            }
+        }
     }
 
 
@@ -75,21 +96,17 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
     }
 
     private fun inflateOrderItems() {
-        val items = arrayListOf<Item>()
-        val extraItems = arrayListOf<Item>()
+        val items = arrayListOf<OrderItemModel>()
+        val extraItems = arrayListOf<OrderItemModel>()
 
-        if (!order?.items.isNullOrEmpty())
-            order?.items?.forEach {
-                it.itemDetailsModel = Parser.parseItemDetails(
-                    it.itemDetail
-                        ?: ""
-                )
+        if (!order?.items.isNullOrEmpty()) order?.items?.forEach {
+            it.itemDetailsModel = Parser.parseItemDetails(
+                it.itemDetail ?: ""
+            )
 
-                if (it.isExtra == true)
-                    extraItems.add(it) else items.add(it)
-            }
-        else
-            layout_products.visibility = View.GONE
+            if (it.isExtra == true) extraItems.add(it) else items.add(it)
+        }
+        else layout_products.visibility = View.GONE
 
         initListItems(items, extraItems)
     }
@@ -98,8 +115,7 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
         if (!order?.invoiceImageUrl.isNullOrEmpty()) {
             layout_invoice_image_container.visibility = View.VISIBLE
             Glide.with(this@OrderDetailsRunningActivity)
-                .load(imageOrderingURL.plus(order?.invoiceImageUrl))
-                .into(image_view_billing)
+                .load(imageOrderingURL.plus(order?.invoiceImageUrl)).into(image_view_billing)
         }
     }
 
@@ -107,7 +123,9 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
         return if (order?.notes.isNullOrBlank()) getString(R.string.no_notes) else order?.notes
     }
 
-    private fun initListItems(items: ArrayList<Item>, extraItems: ArrayList<Item>) {
+    private fun initListItems(
+        items: ArrayList<OrderItemModel>, extraItems: ArrayList<OrderItemModel>
+    ) {
         if (!items.isNullOrEmpty()) {
             if (order?.isFood() == true) {
                 CoroutineScope(Dispatchers.IO).launch {
@@ -136,32 +154,28 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
                         mainList
                     }
                     withContext(Dispatchers.Main) {
-                        rvMainItems?.layoutManager = LinearLayoutManager(
-                            this@OrderDetailsRunningActivity,
-                            RecyclerView.VERTICAL,
-                            false
+                        rvMainItems.layoutManager = LinearLayoutManager(
+                            this@OrderDetailsRunningActivity, RecyclerView.VERTICAL, false
                         )
-                        rvMainItems?.adapter =
+                        rvMainItems.adapter =
                             FinalOrderDetailsAdapter(finalList, this@OrderDetailsRunningActivity)
                     }
                 }
-            }
-            else {
-                rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
+            } else {
+                rvMainItems.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
                 invoiceOrderProductsAdapter =
                     InvoiceOrderProductsAdapter(items, this, order?.orderType ?: 0)
-                rvMainItems?.adapter = invoiceOrderProductsAdapter
+                rvMainItems.adapter = invoiceOrderProductsAdapter
             }
         }
         if (!extraItems.isNullOrEmpty()) {
             if (order?.isFood() == false) {
                 rvExtraStoreItems.visibility = View.VISIBLE
-                rvExtraStoreItems?.layoutManager = LinearLayoutManager(this)
+                rvExtraStoreItems.layoutManager = LinearLayoutManager(this)
                 extraStoreInvoiceOrderProductsAdapter = InvoiceOrderProductsAdapter(
-                    extraItems, this, order?.orderType
-                        ?: 0
+                    extraItems, this, order?.orderType ?: 0
                 )
-                rvExtraStoreItems?.adapter = extraStoreInvoiceOrderProductsAdapter
+                rvExtraStoreItems.adapter = extraStoreInvoiceOrderProductsAdapter
             }
         }
     }

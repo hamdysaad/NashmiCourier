@@ -2,20 +2,16 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.fragment
 
 
 import android.graphics.Point
-import android.location.Location
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.app_base.AppBaseActivity
-import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPremiumProgressBinding
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgressUiState
@@ -23,13 +19,17 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
+import com.shgardi.shgardimap.ShgardiMapLatLng
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressBinding>() {
+class PremiumProgressFragment : CourierLocationBaseFragment<FragmentPremiumProgressBinding>() {
     private val homeViewModel by activityViewModels<HomeViewModel>()
     private val vm: PremiumProgramVM by activityViewModels()
     private var uiState: PremiumProgressUiState = PremiumProgressUiState()
@@ -39,6 +39,9 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
 
+    @Inject
+    lateinit var checkIsInPolygonAreaUseCase: CheckIsInPolygonAreaUseCase
+
     override fun initUI(savedInstanceState: Bundle?) {
         bindingUI()
         addObserver()
@@ -47,10 +50,9 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
 
     private fun checkCurrentLocation() {
         runningShiftSingle.polygonLD.observe(this) { polygon ->
-            val activity = activity as? CourierAppBaseActivity<*>
             lifecycleScope.launch {
                 while (true) {
-                    activity?.getCurrentLocation {
+                    getCurrentLocation {
                         it.data?.let {
                             updateInZoneState(it, polygon)
                         }
@@ -61,18 +63,15 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
         }
     }
 
-    private fun updateInZoneState(it: ShgardiLatLng?, polygon: Polygon?) {
-        polygon?: return
-        it?.let {
-            val currentLocation = it
-            uiState.inZone =
-                PolygonFactory.getPolygonInstance(context)
-                    .containsLocation(
-                        currentLocation,
-                        polygon.getPoints(),
-                        false
-                    )
-            binding.premiumProgress = uiState
+    private fun updateInZoneState(currentLocation: ShgardiLatLng?, polygon: Polygon?) {
+        polygon ?: return
+        currentLocation?.let {
+            viewLifecycleOwner.lifecycleScope.launch {
+                uiState.inZone = checkIsInPolygonAreaUseCase.invoke(
+                    currentLocation.latitude, currentLocation.longitude
+                )
+                binding.premiumProgress = uiState
+            }
         }
     }
 
@@ -110,14 +109,12 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
         requireActivity().windowManager.defaultDisplay.getSize(maxSizePoint)
         val maxX = maxSizePoint.x
         Handler(Looper.getMainLooper()).post {
-            val position: Int =
-                (progress?.times((binding.premiumProgressbar.width - 2))
-                    ?: 0) / binding.premiumProgressbar.max
+            val position: Int = (progress?.times((binding.premiumProgressbar.width - 2))
+                ?: 0) / binding.premiumProgressbar.max
             val textViewX: Int = position - binding.tvPercentage.width / 2
             var finalX =
                 if (binding.tvPercentage.width + textViewX > maxX) maxX - binding.tvPercentage.width else textViewX - binding.tvPercentage.width
-            if (getAppLanguage() == "ar" || getAppLanguage() == "ar-SA")
-                finalX = -finalX
+            if (getAppLanguage() == "ar" || getAppLanguage() == "ar-SA") finalX = -finalX
 
             binding.tvPercentage.translationX = finalX.toFloat()
 

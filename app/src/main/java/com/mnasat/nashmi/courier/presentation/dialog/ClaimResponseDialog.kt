@@ -7,6 +7,7 @@ import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
@@ -14,7 +15,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
-import kotlinx.android.synthetic.main.claim_reponse_dialog.*
+import com.mnasat.nashmi.courier.databinding.ClaimReponseDialogBinding
 
 /**
  * Created by Shehab on 12/04/2019.
@@ -46,11 +47,15 @@ class ClaimResponseDialog {
 
         activity ?: return
 
+        val binding = ClaimReponseDialogBinding.inflate(
+            LayoutInflater.from(activity), null, false
+        )
+
         dialog = Dialog(activity)
         context = activity
         dialog?.window?.setGravity(Gravity.CENTER)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog?.setContentView(R.layout.claim_reponse_dialog)
+        dialog?.setContentView(binding.root)
 
         dialog?.setCancelable(true)
 
@@ -68,34 +73,32 @@ class ClaimResponseDialog {
 
         dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog?.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
         )
 
 
         when (type) {
             CLAIM_SUCCESS -> {
-                dialog?.tvStatus?.setTextColor(ContextCompat.getColor(activity, R.color.black))
+                binding.tvStatus.setTextColor(ContextCompat.getColor(activity, R.color.black))
                 if (amount != null && remaining != null) {
-                    dialog?.tvStatus?.text = "${activity.getString(R.string.pending_request)} "
-                    dialog?.tvDesc!!.text =
+                    binding.tvStatus.text = "${activity.getString(R.string.pending_request)} "
+                    binding.tvDesc.text =
                         "${activity.getString(R.string.money_valid_for_withdrawal)} \n  ${
                             activity.getString(R.string.tranfer_amount)
                         } $amount"
                 }
-                dialog?.ivSatus!!.setImageResource(R.drawable.transaction_pending)
+                binding.ivSatus.setImageResource(R.drawable.transaction_pending)
             }
             CLAIM_FAILED -> {
-                dialog?.tvStatus?.setTextColor(ContextCompat.getColor(activity, R.color.coral_red))
-                dialog?.tvStatus?.text = activity.getString(R.string.money_not_sent)
-                dialog?.tvDesc?.text =
+                binding.tvStatus.setTextColor(ContextCompat.getColor(activity, R.color.coral_red))
+                binding.tvStatus.text = activity.getString(R.string.money_not_sent)
+                binding.tvDesc.text =
                     errorString ?: activity.getString(R.string.check_account_number)
-                dialog?.ivSatus?.setImageResource(R.drawable.ic_claim_error)
+                binding.ivSatus.setImageResource(R.drawable.ic_claim_error)
             }
         }
 
-        if (!dialog?.isShowing!!)
-            dialog?.show()
+        if (!dialog?.isShowing!!) dialog?.show()
 
     }
 

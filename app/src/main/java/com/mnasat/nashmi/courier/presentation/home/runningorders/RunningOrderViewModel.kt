@@ -6,30 +6,35 @@ import android.content.Intent
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.APICallResult
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.domain.usecaes.chat.GetUnreadMessagesUseCase
 import com.google.gson.JsonObject
-import base.shgardi.basestructure.data_layer.toErrorMessage
-import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.HitMapRepository
 import com.mnasat.nashmi.courier.domain.models.responses.*
+import com.mnasat.nashmi.courier.domain.usecases.orders.GetRunningOrdersUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.network.APICallResult
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
+import com.shgardi.network.toErrorMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import shgardi.order.chat.group.domain.GetUnreadMessagesUseCase
 import javax.inject.Inject
 import kotlin.collections.set
 
 @HiltViewModel
 class RunningOrderViewModel @Inject constructor(
     val courierSignalRService: CourierSocket,
-    val repo: MainFragmentRepo,
+    val repo: HitMapRepository,
     private val unreadMessageUsecase: GetUnreadMessagesUseCase,
-    private val updateDriverLocationSingle: UpdateDriverLocationSingle
+    private val updateDriverLocationSingle: UpdateDriverLocationSingle,
+    private val runningOrders: RunningOrders
 ) : ViewModel() {
 
     val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
@@ -39,7 +44,7 @@ class RunningOrderViewModel @Inject constructor(
 
     val errorMessage = MutableLiveData<String>()
 
-    val runningOrdersLiveData = MutableLiveData<Resource<List<RunningOrdersResponse>?>>()
+    val runningOrdersLiveData = MutableLiveData<NetworkResource<List<RunningOrdersResponse>?>>()
     val countRunningOrdersLiveData = MutableLiveData<Int>()
     val startTabPos = MutableLiveData<Int>()
 
@@ -48,7 +53,6 @@ class RunningOrderViewModel @Inject constructor(
         viewModelScope.launch {
             startTabPos.value = pos
         }
-
     }
 
     val refreshUnreadMessagesCountReceiver = object : BroadcastReceiver() {
@@ -59,40 +63,39 @@ class RunningOrderViewModel @Inject constructor(
         }
     }
 
-    fun getRunningOrders(refreshUnreadCount: Boolean = false) {
-        clearMessageChat()
-        viewModelScope.launch(Dispatchers.IO) {
-            when (val response = repo.getNewRunningOrders()) {
-                is APICallResult.Success<*> -> {
-                    viewModelScope.launch {val data = response.data
-                    if (data is GetRunningOrdersResponse) {
-                        val currentRunningOrders = checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
-                        updateDriverLocationSingle.setOrderId(currentRunningOrders.firstOrNull()?.id)
-                        runningOrdersLiveData.setValue(Resource.success(currentRunningOrders))
-                        if (refreshUnreadCount && currentRunningOrders.isNotEmpty())
-                            getUnreadMessages(currentRunningOrders)
-                    } else
-                        runningOrdersLiveData.setValue(Resource.success(null))
+    init {
+        initRunningOrders()
+    }
 
-
-                        //Handle Selected tab
-                        val it = runningOrdersLiveData.value?.data ?: emptyList()
-                        if (it.isNullOrEmpty()) {
-                            setSelectedPosition(0)
-                        } else
-                            setSelectedPosition(1)
-                    }
-                }
-                is APICallResult.Error<*> -> {
+    private fun initRunningOrders() {
+        viewModelScope.launch {
+            runningOrders.getRunningOrders()
+            viewModelScope.launch{
+                runningOrders.currentOrdersState.collectLatest {
                     runningOrdersLiveData.postValue(
-                            Resource.error(
-                                    response.toErrorMessage().toString()
-                            )
+                        it.map {
+                            val currentRunningOrders = checkOrdersData(it)
+                            updateDriverLocationSingle.setOrderId(currentRunningOrders.firstOrNull()?.id)
+                            runningOrdersLiveData.setValue(NetworkResource.success(currentRunningOrders))
+                            currentRunningOrders
+                        }
                     )
-
-                    setSelectedPosition(0)
                 }
             }
+        }
+    }
+
+    fun getRunningOrders(refreshUnreadCount: Boolean = false) {
+        clearMessageChat()
+        viewModelScope.launch{
+            val runningOrdersResource  = runningOrders.refreshAwait()
+            val runninglist =  runningOrdersResource.data?: emptyList()
+            if (refreshUnreadCount && runninglist.isNotEmpty())
+                getUnreadMessages(runninglist)
+//            if (runninglist.isEmpty()) {
+//                setSelectedPosition(0)
+//            } else
+//                setSelectedPosition(1)
         }
     }
 
@@ -109,7 +112,7 @@ class RunningOrderViewModel @Inject constructor(
                                 ?.unReadedMessageCount ?: 0
                         )
                     }
-                    runningOrdersLiveData.postValue(Resource.success(updatedList))
+                    runningOrdersLiveData.postValue(NetworkResource.success(updatedList))
                 }
             }
         }
@@ -152,7 +155,7 @@ class RunningOrderViewModel @Inject constructor(
         }
     }
 
-    private fun checkOrdersData(data: List<RunningOrdersResponse>?): List<RunningOrdersResponse>? {
+    private fun checkOrdersData(data: List<RunningOrdersResponse>?): List<RunningOrdersResponse> {
         data?.map {
             it.orderPaymentInfo =
                 OrderPaymentInfo(
@@ -169,7 +172,7 @@ class RunningOrderViewModel @Inject constructor(
 
             it.orderUserInfo = OrderUserInfo(it.id, it.name, it.phoneNumber, it.profileImageURL)
         }
-        return data
+        return data ?: emptyList()
     }
 
 }

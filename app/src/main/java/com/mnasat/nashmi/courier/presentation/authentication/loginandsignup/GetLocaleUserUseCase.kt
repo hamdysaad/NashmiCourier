@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.authentication.loginandsignup
 
-import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.base_di.IoDispatcher
-import base.shgardi.basestructure.data.identity.repositories.AuthenticationRepository
+import com.shgardi.auth.data.repositories.AuthenticationRepository
+import com.shgardi.basecore.data.IoDispatcher
+import com.shgardi.basecore.pref.User
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

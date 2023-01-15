@@ -200,3 +200,9 @@ fun hideBankAccountNumber(number: String): String {
 }
 
 fun getScreenHeight() = Resources.getSystem().displayMetrics.heightPixels
+
+fun launchActivityByPackage(context: Context){
+    val pm = context.packageManager
+    val launchIntent = pm.getLaunchIntentForPackage("com.mnasat.nashmi.courier")
+    context.startActivity(launchIntent)
+}

@@ -1,10 +1,9 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-import base.shgardi.basestructure.app_base.data.AppBaseResponse
-import base.shgardi.basestructure.image_url.imageIdentityURL
-import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.network.AppBaseResponse
 
 class GetUserReviewsResponse : AppBaseResponse() {
 
@@ -30,6 +29,7 @@ class GetUserReviewsResponse : AppBaseResponse() {
         // not displaying
         val userName: String?,
         val ratedUserName: String?,
+        val raterUserProfileImageURL: String?,
         val orderNumber: String?,
         val ratingType: Int?,
         val ratedUserType: Int?,
