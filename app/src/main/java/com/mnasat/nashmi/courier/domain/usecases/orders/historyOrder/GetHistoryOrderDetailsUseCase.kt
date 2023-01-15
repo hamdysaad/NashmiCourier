@@ -64,10 +64,10 @@ class GetHistoryOrderDetailsUseCase @Inject constructor(
                                     url
                                 )
                             },
-                            cashFromCustomerUi = cashFromCustomer.roundDecimal().toFloat(),
+                            cashFromCustomerUi = cashFromCustomer.toFloat(),
                             cashToStoreUi = (if (cashToStore < 0.0) 0.0 else cashToStore).roundDecimal()
                                 .toFloat(),
-                            deliveryFees = deliveryFee.roundDecimal().toFloat(),
+                            deliveryFees = deliveryFee.toFloat(),
                             tips = extraFee.roundDecimal().toFloat(),
                             estimatingOrderPrice = estimatingOrderPrice,
                             profit = driverProfit,
@@ -131,7 +131,7 @@ class GetHistoryOrderDetailsUseCase @Inject constructor(
     private fun mapAddress(order: HistoryOrderDetails): AddressUiState {
         val orderType = OrderType.Type.fromType(order.order.orderType) ?: OrderType.Type.FOOD
         return AddressUiState(
-            from = if (orderType in arrayOf(OrderType.Type.FOOD, OrderType.Type.PACKAGE)) {
+            from = if (orderType in arrayOf(OrderType.Type.FOOD, OrderType.Type.PACKAGE,OrderType.Type.NORMAL)) {
                 order.order.pickupGeoLocation
             } else {
                 wrapper.getString(orderType.nameResId)

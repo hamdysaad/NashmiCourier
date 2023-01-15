@@ -119,7 +119,7 @@ object Versions {
     const val appcompat = "1.5.1"
     const val material = "1.6.1"
     const val constraintlayout = "2.1.4"
-    const val okhttpBom = "4.9.3"
+    const val okhttpBom = "4.10.0"
 
     const val google_gson = "2.10"
     const val retrofit = "2.9.0"
