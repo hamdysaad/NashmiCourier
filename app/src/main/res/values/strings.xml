@@ -621,5 +621,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="was_ready_description">How long have you been waiting to order at the restaurant?</string>
     <string name="cancelled_by_shgardi">Cancelled by Shgardi</string>
 
+    <string name="history_order_status_suscessfull">Successful</string>
+    <string name="history_order_status_failed">Failed</string>
+    <string name="history_order_status_incomplete">Incomplete</string>
 </resources>
 
