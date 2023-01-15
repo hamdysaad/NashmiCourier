@@ -74,6 +74,7 @@
     <string name="max">Maximum characters are 100</string>
     <string name="bank_name_not_empty">Please select bank name</string>
     <string name="i_ban_must_be_letters_or_numbers">IBAN must contains letters or numbers.</string>
+    <string name="i_ban_must_be_in_range">IBAN must be 10 to 36 character .</string>
     <string name="max_60">Maximum characters are 60</string>
     <string name="please_select_currency">Please select currency item</string>
     <string name="account_details_will_be_deleted">Account Details will be deleted</string>

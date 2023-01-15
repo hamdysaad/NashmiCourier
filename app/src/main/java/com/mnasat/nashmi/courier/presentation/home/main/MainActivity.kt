@@ -1,25 +1,17 @@
 package com.mnasat.nashmi.courier.presentation.home.main
 
 
-import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.pm.PackageManager
-import android.net.Uri
-import android.os.Build
+import android.location.Location
 import android.os.Bundle
-import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.IdRes
-import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AlertDialog
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -28,13 +20,10 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import com.shgardi.basecore.data.UserType
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
-import base.shgardi.basestructure.wallet.WalletVM
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
-import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
@@ -55,7 +44,6 @@ import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
@@ -69,9 +57,12 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
+import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
+import com.shgardi.basecore.utils.AskNotificationPermission
+import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import dagger.hilt.android.AndroidEntryPoint
@@ -80,6 +71,7 @@ import io.intercom.android.sdk.UserAttributes
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collectLatest
 import org.json.JSONObject
+import shgardi.lib.wallet.WalletLibraryViewModel
 import shgardi.order.chat.group.presentation.ChatOtherSideInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
@@ -88,14 +80,13 @@ import kotlin.coroutines.CoroutineContext
 
 
 @AndroidEntryPoint
-open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>(),
-    CoroutineScope {
+open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>(), CoroutineScope {
 
     private var callUsHandler: CallHandler? = null
     var orderPanelFragment: OrderPanelFragment? = null
     val sharedViewModel by viewModels<SharedViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModels()
-    val walletVM by viewModels<WalletVM>()
+    val walletViewModel by viewModels<WalletLibraryViewModel>()
     val homeViewModel by viewModels<HomeViewModel>()
     private val runningOrderVM by viewModels<RunningOrderViewModel>()
     lateinit var navController: NavController
@@ -124,10 +115,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private var activeDialog: CourierActivatedDialog? = null
     private val settingViewModel: SettingViewModel by viewModels()
 
-    private val requestPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { isGranted: Boolean -> }
-
     override val layoutRes: Int
         get() = R.layout.courier_activity_main
 
@@ -144,6 +131,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         changeLangIntercom()
         initUpdateLocation()
         initDriverStatus()
+        handleUnTempSuspendDialogShowIng()
         instance = this
         job = Job()
         connectivityReceiver = ConnectivityReceiver()
@@ -170,12 +158,35 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 //refreshCurrentOrders()
             }
-
         initCallUs()
         callActivePremiumShifts()
         observeSettingsViewModelState()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-            checkNotificationPermission()
+        initAskNotificationPermission()
+    }
+
+
+    /*Check Notification permission For Android 13*/
+    private fun initAskNotificationPermission() {
+        val askNotificationPermission = AskNotificationPermission(this)
+        val observLocation =  object : Observer<NetworkResource<Location?>> {
+            override fun onChanged(it: NetworkResource<Location?>?) {
+                if(it?.data != null) {
+                    askNotificationPermission.checkAskNotificationPermission()
+                    updateDriverLocationSingle.lastLocationLD.removeObserver(this)
+                }
+            }
+        }
+        updateDriverLocationSingle.lastLocationLD.observeForever(observLocation)
+    }
+
+    private fun handleUnTempSuspendDialogShowIng() {
+        lifecycleScope.launchWhenResumed {
+            mainActivityViewModel.unTempSuspendDialogShowing.collect {
+                it ?: return@collect
+                showUnSuspendDialog()
+                mainActivityViewModel.unTempSuspendDialogShowing.value = null
+            }
+        }
     }
 
     private fun waitingForReviewDialog(): CourierWaitingForReviewDialog {
@@ -218,29 +229,32 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         updateDriverLocationSingle.enableUpdateLocation(isOn)
 
         /*if courier not active*/
-        if(driverStatus.isActive.not()){
+        if (driverStatus.isActive.not()) {
             showWaitingForReviewDialog()
             return
         }
 
         /*If courier suspended*/
-        if(driverStatus.isTempSuspended){
+        if (driverStatus.isTempSuspended) {
+            showTempSuspendDialog(driverStatus)
+
+            return
+        }
+    }
+
+    private fun showTempSuspendDialog(driverStatus: DriverStatusUiState.DriverStatus?) {
+        lifecycleScope.launchWhenResumed {
             TempSuspensionDialogWrapper.getInstance()
                 .showDialog(context = this@MainActivity,
-                    reason = driverStatus.reason ?: "",
-                    suspensionTime = driverStatus.suspensionTime ?: 0L,
+                    reason = driverStatus?.reason ?: "",
+                    suspensionTime = driverStatus?.suspensionTime ?: 0L,
                     onContactUsClicked = {
                         NavigationHandler.navigateToCustomerSupport(this@MainActivity)
                     },
                     onTimerFinished = {
                         onSuspensionTimeFinished()
                     })
-
-            return
         }
-
-        /*if unsuspended*/
-//        showUnSuspendDialog()
     }
 
     private fun onSuspensionTimeFinished() {
@@ -262,9 +276,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun showUnSuspendDialog() {
-        unSuspendDialog = UnSuspendDialog(this)
-        unSuspendDialog?.showDialog {
-            unSuspendDialog = null
+        lifecycleScope.launchWhenResumed {
+            unSuspendDialog = UnSuspendDialog(this@MainActivity)
+            unSuspendDialog?.showDialog {
+                unSuspendDialog = null
+            }
         }
     }
 
@@ -274,37 +290,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun initUpdateLocation() {
         updateDriverLocationSingle.requestLocationUpdate(this)
-    }
-
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private fun checkNotificationPermission() {
-        when {
-            ContextCompat.checkSelfPermission(
-                this, Manifest.permission.POST_NOTIFICATIONS
-            ) == PackageManager.PERMISSION_GRANTED -> {
-            }
-            ActivityCompat.shouldShowRequestPermissionRationale(
-                this, Manifest.permission.POST_NOTIFICATIONS
-            ) -> {
-                AlertDialog.Builder(this)
-                    .setTitle(getString(R.string.title_enable_notifications))
-                    .setMessage(getString(R.string.message_enable_notifications))
-                    .setPositiveButton(getString(R.string.btn_settings)) { _, _ ->
-                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        val uri: Uri = Uri.fromParts("package", packageName, null)
-                        intent.data = uri
-                        startActivity(intent)
-                    }.setNegativeButton(getString(R.string.btn_not_now)) { _, _ ->
-
-                    }.show()
-            }
-            else -> {
-                requestPermissionLauncher.launch(
-                    Manifest.permission.POST_NOTIFICATIONS
-                )
-            }
-        }
     }
 
     private fun observeSettingsViewModelState() {
@@ -539,10 +524,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun observeWalletValue() {
-        walletVM.onWalletValueRes.observe(this, Observer {
-            Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
-            walletValue = it.data?.response?.balance?.toDouble()?.toFloat2DigitString() ?: "0.0"
-        })
+        lifecycleScope.launchWhenResumed {
+            walletViewModel.amountFlowState.collectLatest {
+                walletValue = it.data?.toDouble()?.toFloat2DigitString() ?: "0.0"
+            }
+        }
     }
 
 
@@ -550,11 +536,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         super.onResume()
 
         try {
-            registerShowDialogRating(true)
             registerCurrentOrdersBroadcast(true)
             registerBroadcastUpdateWallet()
-
-            isAppInForeground = true
 
             LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS)
@@ -563,7 +546,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
             )
-
 
             registerReceiver(
                 runningOrderVM.refreshUnreadMessagesCountReceiver,
@@ -575,26 +557,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         }
     }
 
-
-    private fun registerShowDialogRating(b: Boolean) {
-
-        try {
-
-            if (b) registerReceiver(
-                showDialogRatingBroadcast,
-                IntentFilter(showDialogRatingAction)
-            )
-            else unregisterReceiver(showDialogRatingBroadcast)
-
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
-
-    }
-
     override fun onStop() {
         super.onStop()
-        isAppInForeground = false
     }
 
     private val mSocketLocationUpdated = object : BroadcastReceiver() {
@@ -620,9 +584,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun updateWalletValue() {
-        walletVM.updateWalletValue()
+        walletViewModel.fetchWalletValue()
     }
-
 
 
 
@@ -791,19 +754,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         CourierChatActivity.start(this, order.id ?: "", chatOtherSideInfo)
     }
 
-/*    fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
-        OrderDetailsRunningActivity.start(this, id, isRunning)
-    }*/
-
-    fun navigateToPutPriceFragment(
-        id: String?,
-        startForResult: ActivityResultLauncher<Intent>?
-    ) {
-
-        //IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, id)
-    }
-
-
     private val showDialogRatingBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
@@ -867,10 +817,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         const val TEMP_SUSPENSION_OBJECT = "temp_suspension_object"
 
 
-        fun sendRefreshCurrentOrdersBoradCast(context: Context?) {
-            context?.sendBroadcast(Intent(refreshCurrentOrdersAction).apply {})
-        }
-
         fun start(
             context: Context?,
             showTempSuspendDialog: Boolean = false,
@@ -886,8 +832,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             intent.putExtra(TEMP_SUSPENSION_OBJECT, tempSuspensionObject)
             context?.startActivity(intent)
         }
-
-
     }
 }
 

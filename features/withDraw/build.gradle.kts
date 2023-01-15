@@ -48,9 +48,9 @@ dependencies {
     implementation(project("path" to Config.LocalModules.baseAuth))
 
     //=================Android component=====================
-    implementation(Libraries.CoreLibraries.appcompat)
-    implementation(Libraries.CoreLibraries.material)
-    implementation(Libraries.CoreLibraries.constraintlayout)
+    implementation(Libraries.appcompat)
+    implementation(Libraries.material)
+    implementation(Libraries.constraintlayout)
     implementation(Libraries.android_core)
 
     //=================hilt=================

@@ -29,7 +29,6 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
 import com.mnasat.nashmi.courier.presentation.side_menu.listeners.SideMenuListeners
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref

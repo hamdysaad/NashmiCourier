@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.MutableLiveData
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
@@ -24,12 +25,14 @@ abstract class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks 
         Timber.e("onEnterForeground")
         eventLiveDataSingle.registerObservers()
         inForegroundLD.postValue(true)
+        NashmiApplication.isAppInForeground = true
     }
 
     private fun onEnterBackground() {
         Timber.e("onEnterBackground")
         inForegroundLD.postValue(false)
         eventLiveDataSingle.unRegisterObservers()
+        NashmiApplication.isAppInForeground = false
     }
 
 
