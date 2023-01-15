@@ -45,9 +45,9 @@ class GetHistoryOrderDetailsUseCase @Inject constructor(
                         orderType = OrderType.Type.fromType(
                             orderType
                         ) ?: OrderType.Type.FOOD,
-                        status = (OrderStateEnum.fromStatus(
+                        status = OrderStateEnum.getHistoryOrderStatus(
                             orderStatus
-                        ) ?: OrderStateEnum.SUBMITTED).resId,
+                        ),
                         payment = mapPaymentType(paymentType),
                         date = DateUtils.convertServerDateWithFormat(
                             date, DateUtils.simpleDateFormat(DATE_WITH_DASHES_FORMAT)

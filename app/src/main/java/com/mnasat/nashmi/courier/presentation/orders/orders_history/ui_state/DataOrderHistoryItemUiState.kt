@@ -68,10 +68,8 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
     ) R.drawable.ic_cancel
     else R.drawable.ic_recived
 
-    fun orderStatusText(context: Context): String = when (item?.orderStatus) {
-        ORDER_DELIVERED -> context.getString(R.string.history_order_status_suscessfull)
-        ORDER_CANCELLED_BY_SYSTEM -> context.getString(R.string.history_order_status_failed)
-        else -> context.getString(R.string.history_order_status_incomplete)
+    fun orderStatusText(context: Context): String {
+        return OrderStateEnum.getHistoryOrderStatus(context, item?.orderStatus)
     }
 
     fun orderTheme(binding: MyOrdersListItemDetailsBinding?, context: Context) {
