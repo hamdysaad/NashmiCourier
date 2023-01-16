@@ -4,14 +4,12 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
@@ -63,7 +61,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     override fun initUI(savedInstanceState: Bundle?) {
         initLocation()
-        initLayout()
         initMap()
         setUi()
         initVars()
@@ -105,14 +102,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             unregisterReceiver(orderProcessViewModel.refreshUnreadMessagesCountReceiver)
         } catch (ex: Exception) {
             ex.printStackTrace()
-        }
-    }
-
-    private fun initLayout() {
-        val window = this.window
-        window.statusBarColor = ContextCompat.getColor(baseContext, R.color.white)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
         }
     }
 
