@@ -1,14 +1,14 @@
 package com.mnasat.nashmi.courier.clean.domain.useCases
 
-import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.presentation.models.ShowUserConfirmedModel
+import com.shgardi.network.NetworkResource
 import javax.inject.Inject
 
-class ShowUserConfirmedModeUseCase  @Inject constructor(private val orderProcessRepo: OrderProcessRepo) {
+class ShowUserConfirmedModeUseCase  @Inject constructor(private val orderProcessRepo: OrdersRepository) {
 
     operator fun invoke(
         it: ShowUserConfirmedModel,
-        callback: ((Resource<Boolean?>) -> Unit)? = null
+        callback: ((NetworkResource<Boolean?>) -> Unit)? = null
     ) = orderProcessRepo.showUserConfirmedMode(it, callback)
 }

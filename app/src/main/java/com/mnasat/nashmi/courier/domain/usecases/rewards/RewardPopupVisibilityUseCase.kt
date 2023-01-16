@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.domain.usecases.rewards
 
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItemDto
 import com.mnasat.nashmi.courier.domain.repositries.FinanceRepository
+import com.shgardi.basecore.pref.ProfilePref
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import timber.log.Timber

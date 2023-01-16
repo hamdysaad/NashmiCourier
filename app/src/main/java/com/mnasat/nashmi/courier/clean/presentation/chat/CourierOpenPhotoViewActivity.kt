@@ -1,14 +1,14 @@
 package com.mnasat.nashmi.courier.clean.presentation.chat
 
 import android.os.Bundle
-import base.shgardi.basestructure.app_base.AppBaseActivity
-import base.shgardi.basestructure.app_base.PHOTO_URL
-import base.shgardi.basestructure.utils.setImage
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentCourierPhotoViewBinding
+import com.shgardi.basecore.data.utils.images.setImage
+import com.shgardi.basecore.presentation.bases.BaseActivity
+import shgardi.order.chat.group.presentation.OpenPhotoViewActivity.Companion.PHOTO_URL
 
-class CourierOpenPhotoViewActivity : AppBaseActivity<FragmentCourierPhotoViewBinding>() {
+class CourierOpenPhotoViewActivity : BaseActivity<FragmentCourierPhotoViewBinding>() {
 
 
     override fun initUI(savedInstanceState: Bundle?) {

@@ -1,12 +1,9 @@
 package com.mnasat.nashmi.courier
 
 import android.content.Context
-import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
-import base.shgardi.basestructure.domain.usecaes.socket.SocketConnectionUseCase
-import base.shgardi.basestructure.domain.usecaes.socket.SocketErrorListenerUseCase
-import base.shgardi.basestructure.socket.BaseSocket
-import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.socket.BaseSocket
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -31,5 +28,5 @@ object AppDiModule {
 
     @Provides
     @Singleton
-    fun socketCourierSocket(): CourierSocket = CourierSocket.getInstance ()
+    fun socketCourierSocket(): CourierSocket = CourierSocket.getInstance()
 }

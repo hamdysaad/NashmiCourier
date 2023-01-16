@@ -4,7 +4,7 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import base.shgardi.basestructure.data_layer.datasource.AbstractPagingSource
+import com.shgardi.basecore.data.AbstractPagingSource
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.HistoryPointsTypes
 import com.mnasat.nashmi.courier.domain.finance.loyalty.repository.LoyaltyRepository
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.PointsEmptyUiState

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_withdraw"
+    app:startDestination="@id/stcWithDrawFragment">
+
+    <fragment
+        android:id="@+id/stcWithDrawFragment"
+        android:name="shgardi.finance.wallet.presentation.withdraw.stc.StcWithDrawFragment"
+        android:label="@string/STC_pay"
+        tools:layout="@layout/fragment_stc_withdraw">
+        <action
+            android:id="@+id/action_stcWithDrawFragment_to_stcConfirmationDialog"
+            app:destination="@id/stcConfirmationDialog" />
+        <action
+            android:id="@+id/action_stcWithDrawFragment_to_claimSuccessDialog"
+            app:destination="@id/claimSuccessDialog" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/stcConfirmationDialog"
+        android:name="shgardi.finance.wallet.presentation.withdraw.stc.StcConfirmationDialog"
+        tools:layout="@layout/stc_confirmation_dialog">
+        <argument
+            android:name="walletValue"
+            app:argType="float" />
+        <argument
+            android:name="phone_number"
+            app:argType="string" />
+        <argument
+            android:name="transaction_amount"
+            app:argType="float" />
+
+        <argument
+            android:name="transaction_fees_amount"
+            app:argType="float" />
+
+        <argument
+            android:name="transaction_fees"
+            app:argType="float" />
+
+    </dialog>
+    <dialog
+        android:id="@+id/claimSuccessDialog"
+        android:name="shgardi.finance.wallet.presentation.withdraw.stc.ClaimSuccessDialog"
+        tools:layout="@layout/claim_success_dialog" >
+        <argument
+            android:name="type"
+            app:argType="integer" />
+        <argument
+            android:name="remaining"
+            app:argType="string" />
+        <argument
+            android:name="amount"
+            app:argType="float" />
+
+        <argument
+            android:name="errorString"
+            app:argType="string" />
+    </dialog>
+
+
+    <fragment
+        android:id="@+id/selectedAccountFragment"
+        android:name="shgardi.finance.wallet.presentation.withdraw.bankaccount.WithDrawSelectAccountsFragment"
+        android:label="@string/bank_account"
+        tools:layout="@layout/withdraw_fragment_select_account">
+
+
+        <action
+            android:id="@+id/action_selectedAccountFragment_to_confirmTransactionFragment"
+            app:destination="@id/confirmTransactionFragment"
+            app:enterAnim="@anim/anim_slide_in_right_new"
+            app:exitAnim="@anim/anim_slide_out_left_new"
+            app:popEnterAnim="@anim/anim_slide_in_left_new"
+            app:popExitAnim="@anim/anim_slide_out_right_new" >
+
+            <argument
+                android:name="walletValue"
+                app:argType="string"
+                />
+
+            <argument
+                android:name="claimData"
+                app:argType="shgardi.finance.wallet.data.dto.ClaimResponse"
+                />
+
+            <argument
+                android:name="chosenBank"
+                app:argType="shgardi.finance.wallet.domain.models.BankAccountModel" />
+
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/confirmTransactionFragment"
+        android:name="shgardi.finance.wallet.presentation.withdraw.bankaccount.ConfirmTransactionFragment"
+        android:label="@string/confirm_withdrawal"
+        tools:layout="@layout/fragment_withdraw_confirm_transaction">
+
+        <argument
+            android:name="walletValue"
+            app:argType="string"
+            />
+
+
+        <argument
+            android:name="claimData"
+            app:argType="shgardi.finance.wallet.data.dto.ClaimResponse"
+            />
+
+
+        <argument
+            android:name="chosenBank"
+            app:argType="shgardi.finance.wallet.domain.models.BankAccountModel" />
+
+        <action
+            android:id="@+id/action_confirm_to_claimSuccessDialog"
+            app:destination="@id/claimSuccessDialog" />
+
+    </fragment>
+
+
+</navigation>

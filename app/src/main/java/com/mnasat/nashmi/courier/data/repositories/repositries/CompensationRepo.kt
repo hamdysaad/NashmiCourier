@@ -1,11 +1,10 @@
 package com.mnasat.nashmi.courier.data.repositories.repositries
 
-import base.shgardi.basestructure.App
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
+import com.shgardi.basecore.App
 import base.shgardi.basestructure.data_layer.BaseRepository
-import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
+import com.shgardi.basecore.pref.ShgardiAuthenticate
 import javax.inject.Inject
 
 class CompensationRepo @Inject constructor(

@@ -408,7 +408,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="nearest_supermarket"> Nearest Supermarket </string>
     <string name="serve_you"> Serve you</string>
     <string name="send_package">Send package</string>
-    <string name="anything">Anything</string>
     <string name="cant_accept_for_wallet"> you can not accept orders, your wallet less than -100 SAR </string>
     <string name="cancelation_order">Cancelation Order</string>
     <string name="about_your_complaint">Tell us more about your complaint</string>
@@ -608,20 +607,22 @@ Ask the customer to confirm receiving the order</string>
     <string name="get_cashback">Get a cashback voucher from Shgardi </string>
     <string name="enter_benfit">Enter beneficiary phone number</string>
     <string name="redeem_point">Redeem Points</string>
-    <string name="cash" translatable="false">Cash</string>
-    <string name="redeem_with_cash" translatable="false">You can redeem available points with cash into your wallet .</string>
-    <string name="redeem_with_cash_back" translatable="false">You can redeem available points with a cashback voucher.</string>
+    <string name="cash">Cash</string>
+    <string name="redeem_with_cash">You can redeem available points with cash into your wallet .</string>
     <string name="points">Points</string>
     <string name="emptyAvailablePointsTitle">You don\'t have Earned points</string>
     <string name="emptyUsedPointsTitle">You dont have any points Used yet.</string>
     <string name="emptyExpiredPointsTitle">You dont have any points expired yet.</string>
     <string name="redeemed_point_success_cashback">The voucher is transferred successfully to the user account</string>
-    <string name="redeemed_point_failure_cashback">Failed to transfer the voucher to the user account , Please Try again</string>
     <string name="error">Error</string>
     <string name="successfully">Successfully</string>
+    <string name="order_pickup_location_not_found">The order pickup location not valid</string>
     <string name="was_ready_description">How long have you been waiting to order at the restaurant?</string>
     <string name="cancelled_by_shgardi">Cancelled by Shgardi</string>
 
+    <string name="history_order_status_suscessfull">Successful</string>
+    <string name="history_order_status_failed">Failed</string>
+    <string name="history_order_status_incomplete">Incomplete</string>
 
 
 

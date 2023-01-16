@@ -5,11 +5,12 @@ import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.Window
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.DialogRewardCompleteBinding
 import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
-import kotlinx.android.synthetic.main.dialog_reward_complete.*
 import timber.log.Timber
 
 object RewardCompleteDialog {
@@ -24,18 +25,20 @@ object RewardCompleteDialog {
             if (dialog == null) {
                 dialog = Dialog(context)
                 dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
-                dialog?.setContentView(R.layout.dialog_reward_complete)
+                val binding = DialogRewardCompleteBinding.inflate(
+                    LayoutInflater.from(context), null, false
+                )
+                dialog?.setContentView(binding.root)
                 dialog?.setCancelable(false)
 
-                dialog?.btnConfirm?.setOnClickListener {
+                binding.btnConfirm?.setOnClickListener {
                     courierRewardItemUiState.showAchievedRewardPopup = false
                     dialog?.dismiss()
                 }
 
                 val window = dialog?.window
                 window?.setLayout(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
                 )
                 window?.setGravity(Gravity.CENTER)
                 window?.setWindowAnimations(R.style.DialogAnimationSlideUp)
@@ -43,8 +46,7 @@ object RewardCompleteDialog {
 
             }
 
-            if (dialog?.isShowing == false)
-                dialog?.show()
+            if (dialog?.isShowing == false) dialog?.show()
 
         } catch (ex: Exception) {
             ex.printStackTrace()

@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.mnasat.nashmi.courier">
 
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="com.huawei.permission.SECURITY_DIAGNOSE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -71,7 +72,7 @@
         android:required="true" />
 
     <application
-        android:name=".base.NashmiApplication"
+        android:name=".clean.domain.useCases.base.NashmiApplication"
         android:allowBackup="false"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
@@ -202,7 +203,6 @@
         <activity android:name=".presentation.addbankaccount.CreateBankAccountActivity" />
         <activity android:name=".presentation.photoviewer.PhotoViewActivity" />
         <activity android:name=".presentation.suggestcomplain.SuggestAndComplainActivity" />
-        <activity android:name=".presentation.locationpermission.LocationPermissionActivity" />
         <activity android:name=".presentation.notifications.TestNotificationActivity" />
 
         <uses-library
@@ -265,6 +265,7 @@
             android:name=".presentation.home.main.MainActivity"
             android:hardwareAccelerated="true"
             android:label=""
+            android:launchMode="singleInstance"
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustPan" />
         <activity android:name=".presentation.nointernetconnection.NoInternetConnection" />
@@ -283,8 +284,6 @@
         <meta-data
             android:name="com.example.driver.sampleapp.provider_url"
             android:value="${PROVIDER_URL}" />
-
-        <activity android:name=".presentation.base.BaseActivity" />
 
         <meta-data
             android:name="io.fabric.ApiKey"
@@ -353,7 +352,7 @@
         <activity android:name=".presentation.authentication.changepassword.CourierChangePasswordActivity" />
 
         <receiver
-            android:name=".base.socket.recievers.BatteryReceiver"
+            android:name=".clean.domain.useCases.base.socket.recievers.BatteryReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BATTERY_LOW" />
@@ -373,6 +372,22 @@
             android:exported="false"
             android:launchMode="singleTask"
             android:screenOrientation="portrait" />
+        <activity
+            android:name="com.shgardi.payment.presentation.PaymentActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Transparent"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <data android:scheme="@string/shgardi_courier_payment_schema" />
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+            </intent-filter>
+
+        </activity>
 
     </application>
 

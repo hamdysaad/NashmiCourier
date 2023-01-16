@@ -1,14 +1,18 @@
 package com.mnasat.nashmi.courier.clean.domain.useCases
 
-import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
+import com.shgardi.network.NetworkResource
+import kotlinx.coroutines.Dispatchers
 import javax.inject.Inject
+import kotlin.coroutines.CoroutineContext
 
-class CancelOrderUseCase  @Inject constructor(private val orderProcessRepo: OrderProcessRepo) {
+class CancelOrderUseCase  @Inject constructor(
+    private val orderProcessRepo: OrdersRepository
+    ) {
 
-    operator fun invoke(it: CancelOrderModel, callback: ((Resource<Boolean?>) -> Unit)? = null) =
-        orderProcessRepo.cancelOrderBySocket(it, callback)
+    suspend operator fun invoke(it: CancelOrderModel, coroutineContext: CoroutineContext = Dispatchers.Default) =
+        orderProcessRepo.cancelOrderBySocket(it, coroutineContext)
 
 
     fun getCancelReasons(orderType: Int, orderStatues: Int) {

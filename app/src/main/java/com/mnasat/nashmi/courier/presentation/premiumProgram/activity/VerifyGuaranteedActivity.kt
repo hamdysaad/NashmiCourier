@@ -5,7 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.recyclerview.widget.LinearLayoutManager
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityVerifyGuaranteedBinding
@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeC
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.GuaranteeConfigurationType
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationItem
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumTerms
+import com.shgardi.network.NetworkResource
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

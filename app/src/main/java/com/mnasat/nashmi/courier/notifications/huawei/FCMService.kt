@@ -1,11 +1,11 @@
 package com.mnasat.nashmi.courier.notifications.huawei
 
 import android.annotation.SuppressLint
-import base.shgardi.basestructure.huawei.push_notification.toShgardiRemoteMessage
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
+import com.mnasat.nashmi.courier.toShgardiRemoteMessage
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 import javax.inject.Inject

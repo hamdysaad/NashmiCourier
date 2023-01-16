@@ -15,8 +15,8 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.TextView
-import base.shgardi.basestructure.data.identity.UserType
-import base.shgardi.basestructure.image_url.imageIdentityURL
+import com.shgardi.basecore.data.UserType
+import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.ChatTypes

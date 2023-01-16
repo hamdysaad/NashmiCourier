@@ -1,26 +1,25 @@
 package com.mnasat.nashmi.courier.presentation.compensation.addCompensation
 
-import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.RadioButton
 import android.widget.TextView
-import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.ItemCompensationQuestionBinding
 import com.mnasat.nashmi.courier.presentation.models.Question
-import kotlinx.android.synthetic.main.item_compensation_question.view.*
-import java.util.ArrayList
 
-class CompensationQuestionAdapter(private var questions: ArrayList<Question>,
-                                  private var mContext: Context,
-                                  private var mListener: OnAnswerChangedListener,
-                                  private var canEdit: Boolean = true)
-    : androidx.recyclerview.widget.RecyclerView.Adapter<CompensationQuestionAdapter.ViewHolder>() {
+class CompensationQuestionAdapter(
+    private var questions: ArrayList<Question>,
+    private var mListener: OnAnswerChangedListener,
+    private var canEdit: Boolean = true
+) : androidx.recyclerview.widget.RecyclerView.Adapter<CompensationQuestionAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_compensation_question, parent, false)
-        return ViewHolder(v)
+        return ViewHolder(
+            ItemCompensationQuestionBinding.inflate(
+                LayoutInflater.from(parent.context), parent, false
+            )
+        )
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
@@ -55,7 +54,8 @@ class CompensationQuestionAdapter(private var questions: ArrayList<Question>,
         return questions.size
     }
 
-    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(itemView: ItemCompensationQuestionBinding) :
+        androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView.root) {
         var tvQuestion: TextView = itemView.tvCompensationQuestion
         var rbYes: RadioButton = itemView.rbAnswerYes
         var rbNo: RadioButton = itemView.rbAnswerNo

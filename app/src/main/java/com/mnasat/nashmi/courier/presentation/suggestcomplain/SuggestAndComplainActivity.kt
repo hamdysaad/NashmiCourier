@@ -11,18 +11,16 @@ import androidx.core.content.ContextCompat
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.FragmentHelpBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
-import com.mnasat.nashmi.courier.domain.models.responses.OrdersIdResponse
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.FROM_CHAT_ACTIONS
 import com.mnasat.nashmi.courier.presentation.utiles.MAKE_COMPLAINT_BUNDLE
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.shgardi.basecore.presentation.bases.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_help.*
-import kotlinx.android.synthetic.main.suggest_complain_toolbar.*
 
 @AndroidEntryPoint
-class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
+class SuggestAndComplainActivity : BaseActivity<FragmentHelpBinding>(), View.OnClickListener {
 
 
     private val viewModel: SuggestAndComplainViewModel by viewModels()
@@ -30,30 +28,33 @@ class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
     private var isValied = false
     private var chatActionsIntent: Intent? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override val layoutRes: Int
+        get() = R.layout.fragment_help
+
+    override fun initUI(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.fragment_help)
 
-        ibNotification.visibility = View.GONE
-        ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_back))
-        tvCustomToolbarText.text = getString(R.string.suggestions)
+        binding.toolbarLayout.ibNotification.visibility = View.GONE
+        binding.toolbarLayout.ibMenuMainFragment.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_back))
+        binding.toolbarLayout.tvCustomToolbarText.text = getString(R.string.suggestions)
 
         chatActionsIntent = intent
         if (chatActionsIntent?.getStringExtra(MAKE_COMPLAINT_BUNDLE) == FROM_CHAT_ACTIONS) {
-            complainAndSuggestContainer.visibility = View.GONE
-            rvOrders.visibility = View.GONE
-            orderNumbersContainer.visibility = View.GONE
-            orderNumber.visibility = View.VISIBLE
-            orderNumber.text = ""
+            binding.complainAndSuggestContainer.visibility = View.GONE
+            binding.rvOrders.visibility = View.GONE
+            binding.orderNumbersContainer.visibility = View.GONE
+            binding.tvOrderNumber.visibility = View.VISIBLE
+            binding.tvOrderNumber.text = ""
         }
-        checkTextChanges(etComplainAddress)
-        checkTextChanges(etComment)
+        checkTextChanges(binding.etComplainAddress)
+        checkTextChanges(binding.etComment)
 
         //observer for both suggest and complain
         viewModel.suggestResponse.observe(this, Observer {
             if (it != null) {
-                progressBar.visibility = View.GONE
-                btnSend.isEnabled = false
+                binding.progressBar.visibility = View.GONE
+                binding.btnSend.isEnabled = false
                 Toast.makeText(this, it.message, Toast.LENGTH_SHORT).show()
                 finish()
             }
@@ -71,47 +72,48 @@ class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
         })
 
         checkKeypadVisibility()
-        tvSuggest.setOnClickListener(this)
-        btnSend.setOnClickListener(this)
-        ib_menu_main_fragment.setOnClickListener(this)
+        binding.tvSuggest.setOnClickListener(this)
+        binding.btnSend.setOnClickListener(this)
+        binding.toolbarLayout.ibMenuMainFragment.setOnClickListener(this)
     }
 
     private fun checkKeypadVisibility() {
         //check keypad visibility
+        val rootView = binding.root
         rootView.viewTreeObserver.addOnGlobalLayoutListener {
             val r = Rect()
             rootView.getWindowVisibleDisplayFrame(r)
             val screenHeight = rootView.rootView.height
             val keypadHeight = screenHeight - r.bottom
             if (keypadHeight > screenHeight * 0.15) {
-                if (rvOrders.visibility == View.VISIBLE) {
-                    dummyView.visibility = View.GONE
+                if (binding.rvOrders.visibility == View.VISIBLE) {
+                    binding.dummyView.visibility = View.GONE
                 } else {
-                    dummyView.visibility = View.INVISIBLE
-                    btnSend.visibility = View.INVISIBLE
+                    binding.dummyView.visibility = View.INVISIBLE
+                    binding.btnSend.visibility = View.INVISIBLE
                 }
             } else {
-                dummyView.visibility = View.GONE
-                btnSend.visibility = View.VISIBLE
+                binding.dummyView.visibility = View.GONE
+                binding.btnSend.visibility = View.VISIBLE
             }
         }
     }
 
 
     private fun suggest() {
-        progressBar.visibility = View.VISIBLE
+        binding.progressBar.visibility = View.VISIBLE
         requestRequest = ComplainsRequest()
-        requestRequest?.title = etComplainAddress.text.toString()
-        requestRequest?.description = etComment.text.toString()
+        requestRequest?.title = binding.etComplainAddress.text.toString()
+        requestRequest?.description = binding.etComment.text.toString()
         viewModel.sendSuggest(requestRequest!!)
     }
 
 
     override fun onClick(v: View?) {
         when (v) {
-            ib_menu_main_fragment ->
+            binding.toolbarLayout.ibMenuMainFragment ->
                 finish()
-            btnSend -> {
+            binding.btnSend -> {
                 if (checkTextEntriesLength()) {
                     //complain
                     if (NetworkingUtils.isNetworkConnected)
@@ -132,24 +134,24 @@ class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
         view.addTextChangedListener(afterTextChanged = {
             if (view.text.toString().isNotEmpty()) checkValidation()
 
-            if (view == etComplainAddress)
-                if (tvTitleError.visibility == View.VISIBLE) tvTitleError.visibility = View.GONE
+            if (view == binding.etComplainAddress)
+                if (binding.tvTitleError.visibility == View.VISIBLE) binding.tvTitleError.visibility = View.GONE
 
-            if (view == etComment) {
-                if (tvCommentError.visibility == View.VISIBLE) tvCommentError.visibility = View.GONE
-                tvNumber.text = "" + view.text.trim().length + "/300"
+            if (view == binding.etComment) {
+                if (binding.tvCommentError.visibility == View.VISIBLE) binding.tvCommentError.visibility = View.GONE
+                binding.tvNumber.text = "" + view.text.trim().length + "/300"
             }
         })
     }
 
     private fun checkValidation() {
-        if (etComplainAddress.text.toString().trim().length >= 3 && etComment.text.toString()
+        if (binding.etComplainAddress.text.toString().trim().length >= 3 && binding.etComment.text.toString()
                 .trim().length >= 15
         ) {
-            btnSend.background = ContextCompat.getDrawable(this, R.drawable.accept_button_bg)
+            binding.btnSend.background = ContextCompat.getDrawable(this, R.drawable.accept_button_bg)
             isValied = true
         } else {
-            btnSend.background = ContextCompat.getDrawable(this, R.drawable.unactive_btn_rounded_bg)
+            binding.btnSend.background = ContextCompat.getDrawable(this, R.drawable.unactive_btn_rounded_bg)
             isValied = false
         }
     }
@@ -157,12 +159,12 @@ class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
     private fun checkTextEntriesLength(): Boolean {
         var isTitleValid = true
         var isCommentValid = true
-        if (etComplainAddress.text.toString().trim().length < 3) {
-            tvTitleError.visibility = View.VISIBLE
+        if (binding.etComplainAddress.text.toString().trim().length < 3) {
+            binding.tvTitleError.visibility = View.VISIBLE
             isTitleValid = false
         }
-        if (etComment.text.toString().trim().length < 15) {
-            tvCommentError.visibility = View.VISIBLE
+        if (binding.etComment.text.toString().trim().length < 15) {
+            binding.tvCommentError.visibility = View.VISIBLE
             isCommentValid = false
         }
         return isTitleValid && isCommentValid

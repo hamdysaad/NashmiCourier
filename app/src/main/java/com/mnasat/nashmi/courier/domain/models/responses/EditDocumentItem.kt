@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-import base.shgardi.basestructure.utils.ImageHandlerSelection
+import com.shgardi.imageselector.ImageHandlerSelection
 import java.io.File
 
 class EditDocumentItem(

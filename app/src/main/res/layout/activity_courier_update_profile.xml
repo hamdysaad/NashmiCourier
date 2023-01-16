@@ -98,7 +98,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/constraintLayout"
-            app:navGraph="@navigation/courier_complete_profile_nav_graph" />
+            />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

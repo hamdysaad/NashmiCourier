@@ -4,12 +4,12 @@ import android.app.Activity
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.view.LayoutInflater
 import android.view.Window
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.NewStcConfirmationDialogBinding
 import com.mnasat.nashmi.courier.presentation.models.CommisionModel
-import com.mnasat.nashmi.courier.presentation.models.CommissionModel
-import kotlinx.android.synthetic.main.new_stc_confirmation_dialog.*
 
 class NewStcConfirmationDialog(val activity: Activity) {
 
@@ -20,24 +20,30 @@ class NewStcConfirmationDialog(val activity: Activity) {
 
     var context: Context? = null
 
+    lateinit var binding: NewStcConfirmationDialogBinding
+
     init {
+
         init()
     }
 
     fun init() {
+        binding = NewStcConfirmationDialogBinding.inflate(
+            LayoutInflater.from(activity), null, false
+        )
         dialog = BottomSheetDialog(activity)
         context = activity
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog?.setContentView(R.layout.new_stc_confirmation_dialog)
+        dialog?.setContentView(binding.root)
         dialog?.setCancelable(true)
 
         dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        dialog?.btnYes?.setOnClickListener {
+        binding.btnYes.setOnClickListener {
             yesCallback?.invoke()
             dialog?.setOnDismissListener(null)
             dialog?.dismiss()
         }
-        dialog?.btnNo?.setOnClickListener {
+        binding.btnNo.setOnClickListener {
             noCallback?.invoke()
             dialog?.dismiss()
         }
@@ -50,18 +56,29 @@ class NewStcConfirmationDialog(val activity: Activity) {
 
     }
 
-    fun showDialog(phoneNumber:String?, commissionModel: CommisionModel?, yesCallback: (() -> Unit)?, noCallback: (() -> Unit)?) {
+    fun showDialog(
+        phoneNumber: String?,
+        commissionModel: CommisionModel?,
+        yesCallback: (() -> Unit)?,
+        noCallback: (() -> Unit)?
+    ) {
         this.yesCallback = yesCallback
         this.noCallback = noCallback
 
-        dialog?.descTV?.text = phoneNumber
-        dialog?.tvTransferAmount?.text = "${commissionModel?.transactionValue} ${context?.getString(R.string.sar)}"
-        dialog?.tvTransactionFees?.text = "${commissionModel?.transactionAmountFees} ${context?.getString(R.string.sar)}"
-        dialog?.tvFinalWithdrawalAmount?.text = "${commissionModel?.transactionValue?.plus(commissionModel?.transactionAmountFees ?: 0.0)} ${context?.getString(R.string.sar)}"
-        dialog?.tvTransactionVat?.text  = String.format(context?.getString(R.string.transaction_fee).orEmpty(),commissionModel?.commision?.toString()?.plus("%") )
+        binding.descTV.text = phoneNumber
+        binding.tvTransferAmount.text =
+            "${commissionModel?.transactionValue} ${context?.getString(R.string.sar)}"
+        binding.tvTransactionFees.text =
+            "${commissionModel?.transactionAmountFees} ${context?.getString(R.string.sar)}"
+        binding.tvFinalWithdrawalAmount.text =
+            "${commissionModel?.transactionValue?.plus(commissionModel.transactionAmountFees)} ${
+                context?.getString(R.string.sar)
+            }"
+        binding.tvTransactionVat.text = String.format(
+            context?.getString(R.string.transaction_fee).orEmpty(),
+            commissionModel?.commision?.toString()?.plus("%")
+        )
 
-        if (!activity.isFinishing)
-            if (dialog?.isShowing == false)
-                dialog?.show()
+        if (!activity.isFinishing) if (dialog?.isShowing == false) dialog?.show()
     }
 }

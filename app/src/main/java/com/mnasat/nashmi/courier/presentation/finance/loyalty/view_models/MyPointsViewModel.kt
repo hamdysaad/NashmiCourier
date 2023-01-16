@@ -1,18 +1,13 @@
 package com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models
 
-import androidx.lifecycle.LifecycleCoroutineScope
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
-import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.badges.BadgeItemModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.my_points.LoyaltyPointsModel
-import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.BadgesUseCase
-import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetAvailablePointsUseCase
-import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetExpiredPointsUseCase
-import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetMyPointsUseCase
+import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.*
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.PointsHistoryListMainUiState
-import com.mnasat.nashmi.courier.domain.finance.loyalty.use_case.GetUsedPointsUseCase
+import com.shgardi.network.NetworkResource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -35,11 +30,11 @@ class MyPointsViewModel @Inject constructor(
 ) : ViewModel() {
     var loyaltyPointsModel = LoyaltyPointsModel()
     private val _myPointsFlowState =
-        MutableStateFlow<Resource<LoyaltyPointsModel>>(Resource.empty())
+        MutableStateFlow<NetworkResource<LoyaltyPointsModel>>(NetworkResource.empty())
     val myPointsFlowState = _myPointsFlowState
 
     private val _badgesFlowState =
-        MutableStateFlow<Resource<List<BadgeItemModel>>>(Resource.empty())
+        MutableStateFlow<NetworkResource<List<BadgeItemModel>>>(NetworkResource.empty())
     val badgesFlowState = _badgesFlowState
 
     // Points history

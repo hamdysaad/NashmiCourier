@@ -1,11 +1,12 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
+import androidx.annotation.Keep
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.google.gson.reflect.TypeToken
 import com.mnasat.nashmi.courier.presentation.models.SquareSecret
-import kotlin.math.absoluteValue
 
+@Keep
 class GeneralConfig {
 
     var complaintSuggestionEmail: String = ""
@@ -102,7 +103,10 @@ class GeneralConfig {
     @SerializedName(alternate = ["orderCancellation"], value = "OrderCancellation")
     var orderCancellation: Boolean? = false
 
-    @SerializedName(alternate = ["CanAcceptOnlineWithNegativeBalance"], value = "canAcceptOnlineWithNegativeBalance")
+    @SerializedName(
+        alternate = ["CanAcceptOnlineWithNegativeBalance"],
+        value = "canAcceptOnlineWithNegativeBalance"
+    )
     var canAcceptOnlineWithNegativeBalance: Boolean? = true
 
     val slogan: String?
@@ -118,14 +122,16 @@ class GeneralConfig {
     fun getCourierBalanceLimitToAcceptOrder(): Float {
         return courierBalanceLimitToAcceptOrder?.toFloat() ?: 0f
     }
+
     fun getCanAcceptOnlineWithNegativeBalance(): Boolean {
-        return canAcceptOnlineWithNegativeBalance ?:  true
+        return canAcceptOnlineWithNegativeBalance ?: true
     }
 
     companion object {
         var instance: GeneralConfig? = GeneralConfig()
     }
 
+    @Keep
     data class LocalizedName(
         val ar: String? = "",
         val en: String? = ""

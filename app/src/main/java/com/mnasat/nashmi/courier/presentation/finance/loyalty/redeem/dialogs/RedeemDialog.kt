@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs
 import android.view.*
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.RedeemDialogBinding
 import com.mnasat.nashmi.courier.presentation.dialog.BaseDialog

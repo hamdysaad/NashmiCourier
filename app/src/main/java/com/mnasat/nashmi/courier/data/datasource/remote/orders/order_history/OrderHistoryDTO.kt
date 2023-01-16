@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history
 
-import base.shgardi.basestructure.app_base.data.AppBaseResponse
+import com.shgardi.network.AppBaseResponse
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 

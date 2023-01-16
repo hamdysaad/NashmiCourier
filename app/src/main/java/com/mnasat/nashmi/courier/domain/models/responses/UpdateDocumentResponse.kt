@@ -1,16 +1,13 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
-import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
-import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
+import com.shgardi.network.AppBaseResponse
 
 data class UpdateDocumentResponse(
     val response: RequestUpdateDocumentResponse
 ) : AppBaseResponse()
 
 class RequestUpdateDocumentResponse(
-    val isComplete: Boolean,
-    val images: List<Image>
+    val isComplete: Boolean, val images: List<Image>
 )
 
 data class Image(
@@ -23,6 +20,5 @@ data class Image(
 )
 
 data class RejectReason(
-    val ar: String,
-    val en: String
+    val ar: String, val en: String
 )
