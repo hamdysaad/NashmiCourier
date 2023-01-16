@@ -3,7 +3,7 @@ package com.shgardi.intro.presentation
 import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
+import android.webkit.WebViewClient
 import androidx.annotation.RequiresApi
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.intro.R
@@ -16,67 +16,55 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
     override val layoutRes: Int
         get() = R.layout.fragment_intro
 
-    private var mediaPlayer: MediaPlayer? = null
+    private lateinit var mediaPlayer: MediaPlayer
+    lateinit var itemsUiState: IntroUiState.IntroItemsUiState
 
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+
     override fun initUI(savedInstanceState: Bundle?) {
-
-        val item = arguments?.getSerializable(INTRO_PARAM_RESPONSE) as IntroUiState.IntroItemsUiState?
-        binding.tvText.text = item?.audioSrc.toString()
-        if (arguments != null) {
-            checkAudio()
-            checkVideo()
-            checkImage()
-            muteClick()
+        val item =
+            arguments?.getSerializable(INTRO_PARAM_RESPONSE) as IntroUiState.IntroItemsUiState?
+        if (item != null) {
+            itemsUiState = item
         }
+        binding.introUiState = item
+        checkValues()
+        muteClick()
+
     }
 
-    private fun checkAudio() {
-//        if (requireArguments().get(INTRO_PARAM2) == 0) {
-//            binding.btnMute.visibility = View.GONE
-//        } else {
-//            binding.btnMute.visibility = View.VISIBLE
-//            val audioResource = arguments?.getInt(INTRO_PARAM2)
-//            mediaPlayer = MediaPlayer.create(this.requireContext(), audioResource!!)
-//            mediaPlayer?.isLooping = true
-//            mediaPlayer?.start()
-//        }
+    private fun checkValues() {
+        if (itemsUiState.isVideo) handleVideo()
+        else handleAudio()
+    }
+
+    private fun handleAudio() {
+        mediaPlayer = MediaPlayer()
+        mediaPlayer.setDataSource(itemsUiState.audioSrc)
+        mediaPlayer.isLooping = true
+        mediaPlayer.prepare()
+        mediaPlayer.start()
     }
 
     private fun muteClick() {
         binding.btnMute.setOnClickListener {
-            if (mediaPlayer!!.isPlaying) {
-                mediaPlayer!!.setVolume(0F, 0F)
-            } else {
-                mediaPlayer!!.setVolume(1F, 1F)
-            }
+            setMute()
         }
     }
 
-    private fun checkVideo() {
-//        if (arguments?.getString(INTRO_PARAM3) != null) {
-//            val videoUrl = arguments?.getString(INTRO_PARAM3)
-//            val uri: Uri = Uri.parse(videoUrl)
-//            binding.videoView.visibility = View.VISIBLE
-//            binding.videoView.setVideoURI(uri)
-//            val mediaController = MediaController(this.requireContext())
-//            mediaController.setAnchorView(binding.videoView)
-//            mediaController.setMediaPlayer(binding.videoView)
-//            binding.videoView.setMediaController(mediaController)
-//            binding.videoView.start()
-//
-//            binding.videoView.setOnCompletionListener {
-//                binding.videoView.start()
-//            }
-//        } else {
-//            binding.videoView.visibility = View.GONE
-//        }
+    private fun setMute() {
+        if (mediaPlayer.isPlaying) {
+            mediaPlayer.setVolume(0F, 0F)
+        }
     }
 
-    private fun checkImage() {
-//        if (arguments?.getString(INTRO_PARAM1) != null) {
-//            val imageResource = arguments?.getInt(INTRO_PARAM1)
-//        }
+    private fun deleteMediaPlayer(mediaPlayer: MediaPlayer) {
+        mediaPlayer.stop()
+        mediaPlayer.release()
+    }
+
+    private fun handleVideo() {
+        binding.videoView.loadUrl("https://www.geeksforgeeks.org/play-audio-from-url-in-android-using-kotlin/")
+        binding.videoView.webViewClient = WebViewClient()
     }
 
     companion object {
@@ -89,8 +77,7 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
             IntroFragment().apply {
                 val fragment = IntroFragment()
                 val args = Bundle()
-//                args.putParcelable(INTRO_PARAM_RESPONSE , response)
-                args.putSerializable(INTRO_PARAM_RESPONSE , response as java.io.Serializable)
+                args.putSerializable(INTRO_PARAM_RESPONSE, response as java.io.Serializable)
                 fragment.arguments = args
                 return fragment
 

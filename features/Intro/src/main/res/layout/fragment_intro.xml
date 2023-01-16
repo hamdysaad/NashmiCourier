@@ -5,13 +5,17 @@
 
     <data>
 
+        <variable
+            name="introUiState"
+            type="com.shgardi.intro.presentation.IntroUiState.IntroItemsUiState" />
+
+        <import type="android.view.View" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/light_yellow_only"
-        tools:context=".presentation.intro.IntroFragment">
+        android:background="@color/light_yellow_only">
 
         <ImageView
             android:id="@+id/btn_mute"
@@ -19,8 +23,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
             android:padding="5dp"
+            android:visibility="@{introUiState.showVideo()? View.GONE : View.VISIBLE}"
             android:src="@drawable/mute_icon"
-            android:visibility="gone"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:visibility="visible" />
@@ -29,19 +33,32 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:orientation="vertical"
+            android:layout_marginTop="30dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btn_mute"
+            app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.5">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                app:imageCompleteUrl="@{introUiState.imageSrc}"
+                app:layout_constraintBottom_toTopOf="@+id/tv_intro"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <WebView
                 android:id="@+id/video_view"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
                 android:layout_gravity="center"
-                android:visibility="gone"
+                android:layout_marginHorizontal="30dp"
+                android:background="@drawable/white_cornered_bg_10dp"
+                android:visibility="@{introUiState.showVideo()? View.VISIBLE : View.GONE}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -49,13 +66,34 @@
                 tools:visibility="visible" />
 
             <TextView
-                android:id="@+id/tv_text"
+                android:id="@+id/tv_full_screen"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_marginTop="10dp"
+                android:layout_height="wrap_content"
+                android:text="@{introUiState.getTextHtml(introUiState.description)}"
                 android:textAlignment="center"
                 android:textColor="@color/black"
-                android:textSize="30sp"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:visibility="@{introUiState.showFullText() ? View.VISIBLE : View.GONE}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="text view under video" />
+
+            <TextView
+                android:id="@+id/tv_intro"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="20dp"
+                android:text="@{introUiState.getTextHtml(introUiState.description)}"
+                android:textAlignment="center"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:visibility="@{introUiState.showFullText() ? View.GONE : View.VISIBLE}"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toStartOf="parent"
@@ -63,6 +101,5 @@
                 tools:text="text view under video" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

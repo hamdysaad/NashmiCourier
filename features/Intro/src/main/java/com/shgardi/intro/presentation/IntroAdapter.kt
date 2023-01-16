@@ -1,13 +1,11 @@
 package com.shgardi.intro.presentation
 
-import android.content.Context
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 
 class IntroAdapter(
     fragmentActivity: FragmentActivity,
-    private val context: Context,
     private val itemList: List<IntroUiState.IntroItemsUiState>
 ) : FragmentStateAdapter(fragmentActivity) {
 
@@ -16,20 +14,14 @@ class IntroAdapter(
     }
 
     override fun createFragment(position: Int): Fragment {
-        return when(position){
+        return when (position) {
             0 -> IntroFragment.newInstance(itemList[0])
             1 -> IntroFragment.newInstance(itemList[1])
-            else -> IntroFragment.newInstance(itemList[2])
+            2 -> IntroFragment.newInstance(itemList[2])
+            3 -> IntroFragment.newInstance(itemList[3])
+            4 -> IntroFragment.newInstance(itemList[4])
+            5 -> IntroFragment.newInstance(itemList[5])
+            else -> IntroFragment.newInstance(itemList[5])
         }
-//        for (i in 0..itemList.size)
-//                when (position){
-//                    i -> IntroFragment.newInstance(itemList[i])
-//                    else -> {IntroFragment.newInstance(itemList[1])}
-//                }
-//                } IntroFragment.newInstance(itemList[i]) else IntroFragment.newInstance(
-//                    IntroUiState.IntroItemsUiState(
-//                        null, null, null, isImage = false, isVideo = false, videoSrc = null
-//                    )
-//                )
     }
 }

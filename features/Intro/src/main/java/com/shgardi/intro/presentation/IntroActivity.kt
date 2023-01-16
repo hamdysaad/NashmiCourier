@@ -9,7 +9,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.intro.R
-import com.shgardi.intro.data.models.IntroResponse
 import com.shgardi.intro.databinding.ActivityIntroBinding
 import com.shgardi.intro.domain.utils.enableFullScreen
 import dagger.hilt.android.AndroidEntryPoint
@@ -59,10 +58,11 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
         }
     }
 
-    private fun initViewPager(list:  List<IntroUiState.IntroItemsUiState> ) {
+    private fun initViewPager(list: List<IntroUiState.IntroItemsUiState>) {
         slideViewPager = binding.introViewPager
-        slideViewPager.adapter = IntroAdapter(this, this , list)
+        slideViewPager.adapter = IntroAdapter(this, list)
         slideViewPager.scrollBarFadeDuration = 500
+        slideViewPager.isUserInputEnabled = false
         val dotsIndicator = binding.pageIndicator
         dotsIndicator.attachTo(slideViewPager)
     }
@@ -96,5 +96,10 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
 
     override fun onClickBack() {
         slideViewPager.setCurrentItem(getItem() - 1, true)
+    }
+
+    interface IntroListener{
+        fun onClickNext()
+        fun onClickBack()
     }
 }
