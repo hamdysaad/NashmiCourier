@@ -147,7 +147,9 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
                             finishOrder()
                         }
 
-                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> onOrderCancelled(event)
+                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> onOrderCancelled(
+                            event
+                        )
 
 
                         is NewOrderProcessViewModel.OrderProcessEvent.OrderReAssignedBySupport -> {
@@ -363,14 +365,11 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     }
 
     private fun navigateToChat() {
-        checkInternetConnection {
-            val chatOtherSideInfo =
-                orderProcessViewModel.getChatOtherSideInfo(orderModel?.getOrderTitle(this))
-            NavigationHandler.navigateToChat(
-                this, chatActivityResult, orderModel?.id ?: "", chatOtherSideInfo
-            )
-        })
-
+        val chatOtherSideInfo =
+            orderProcessViewModel.getChatOtherSideInfo(orderModel?.getOrderTitle(this))
+        NavigationHandler.navigateToChat(
+            this, chatActivityResult, orderModel?.id ?: "", chatOtherSideInfo
+        )
     }
 
     fun navigateToIssueInvoice() {

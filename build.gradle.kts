@@ -17,6 +17,7 @@ buildscript {
         classpath(Config.Dependencies.crashlytics)
         classpath(Config.Dependencies.hilt)
         classpath(Config.Dependencies.navigationSafeArgs)
+        classpath(Config.Dependencies.google_secrets)
     }
 }
 
@@ -40,6 +41,8 @@ allprojects {
 
         // Configure the Maven repository address for the HMS Core SDK.
         maven(url = Config.Dependencies.huwawiPackUrl)
+
+
     }
 }
 

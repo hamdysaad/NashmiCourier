@@ -221,6 +221,16 @@ object Libraries {
     const val work = "androidx.work:work-runtime-ktx:${Versions.work}"
     const val swipeRefreshLayout = "androidx.swiperefreshlayout:swiperefreshlayout:${Versions.swipeRefreshLayout}"
 
+    const val checker = "org.checkerframework:checker-qual:${Versions.checker}"
+    const val transportation_drive = "com.google.android.libraries.mapsplatform.transportation:transportation-driver:${Versions.transportation_drive}"
+    const val navsdk = "com.google.android.maps:navsdk:${Versions.navsdk}"
+    const val joda = "joda-time:joda-time:${Versions.joda}"
+    const val guava = "com.squareup.retrofit2:adapter-guava:${Versions.guava}"
+    const val datatransport_api = "com.google.android.datatransport:transport-api:${Versions.datatransport}"
+    const val datatransport_back_cct = "com.google.android.datatransport:transport-backend-cct:${Versions.datatransport}"
+    const val datatransport_run_time = "com.google.android.datatransport:transport-runtime:${Versions.datatransport}"
+
+
 
     object HyperPay {
         const val shgardiHyperpaySDK =

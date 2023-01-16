@@ -89,20 +89,6 @@
         tools:targetApi="n">
 
         <activity
-            android:name="base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity"
-            android:exported="true"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <data android:scheme="@string/courier_charge_WalletSchema_Callback" />
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-            </intent-filter>
-        </activity>
-        <activity
             android:name=".presentation.authentication.suspension.CourierSuspensionActivity"
             android:exported="false" />
         <activity
@@ -177,20 +163,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
-            android:exported="true"
-            android:launchMode="singleTask"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <data android:scheme="@string/courierSchemaCallback" />
 
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-            </intent-filter>
-        </activity>
         <activity android:name=".presentation.compensation.CompensationActivity" />
 
         <meta-data
@@ -200,7 +173,6 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
 
-        <activity android:name=".presentation.addbankaccount.CreateBankAccountActivity" />
         <activity android:name=".presentation.photoviewer.PhotoViewActivity" />
         <activity android:name=".presentation.suggestcomplain.SuggestAndComplainActivity" />
         <activity android:name=".presentation.notifications.TestNotificationActivity" />
@@ -308,19 +280,10 @@
         </service>
 
         <activity
-            android:name=".presentation.wallet.WalletActivity"
-            android:configChanges="orientation|screenSize"
-            android:screenOrientation="portrait"
-            android:theme="@style/FinanceTheme"
-            android:windowSoftInputMode="adjustResize|stateHidden" />
-
-        <activity
             android:name=".presentation.tutorial.TutorialActivity"
             android:screenOrientation="portrait"
             android:theme="@style/activityTheme" />
-        <activity
-            android:name=".presentation.wallettransactions.TransactionDetailsActivity"
-            android:exported="true" />
+
         <activity
             android:name=".presentation.supportchat.SupportChatActivity"
             android:exported="true" />
