@@ -45,10 +45,11 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_margin="3dp"
-            app:icon="@{@drawable/call}"
+            app:icon="@{@drawable/emoji_sad}"
             app:layout_constraintEnd_toStartOf="@+id/two"
             app:layout_constraintStart_toStartOf="parent"
-            app:title="@{@string/the_way_to_the_store}" />
+             app:title="@{@string/make_a_complaint}"
+                 />
 
         <include
             android:id="@+id/two"
@@ -56,10 +57,11 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_margin="3dp"
-            app:icon="@{@drawable/call}"
+            app:icon="@{@drawable/headphone}"
             app:layout_constraintEnd_toStartOf="@+id/three"
             app:layout_constraintStart_toEndOf="@id/one"
-            app:title="@{@string/the_way_to_the_store}" />
+             app:title="@{@string/customer_service}"
+                 />
 
         <include
             android:id="@+id/three"
@@ -67,10 +69,11 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_margin="3dp"
-            app:icon="@{@drawable/call}"
+            app:icon="@{@drawable/refresh_2}"
             app:layout_constraintEnd_toStartOf="@+id/four"
             app:layout_constraintStart_toEndOf="@id/two"
-            app:title="@{@string/the_way_to_the_store}" />
+             app:title="@{@string/the_way_to_the_store}"
+                 />
 
         <include
             android:id="@+id/four"
@@ -78,10 +81,11 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_margin="3dp"
-            app:icon="@{@drawable/call}"
+            app:icon="@{@drawable/video_circle}"
             app:layout_constraintEnd_toStartOf="@+id/five"
             app:layout_constraintStart_toEndOf="@id/three"
-            app:title="@{@string/the_way_to_the_store}" />
+             app:title="@{@string/video_tutorial}"
+                 />
 
         <include
             android:id="@+id/five"
@@ -89,10 +93,11 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_margin="3dp"
-            app:icon="@{@drawable/call}"
+            app:icon="@{@drawable/ic_close_red_circle}"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/four"
-            app:title="@{@string/the_way_to_the_store}" />
+             app:title="@{@string/cancel_order}"
+                 />
     </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>
 
