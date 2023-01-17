@@ -9,13 +9,12 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class CourierLogoutManger @Inject constructor(
-    logoutUseCase: LogoutUseCase, deleteFcmTokenUseCase: DeleteFcmTokenUseCase
-) : BaseLogoutManger(logoutUseCase, deleteFcmTokenUseCase) {
+class CourierLogoutManger @Inject constructor(logoutUseCase: LogoutUseCase, deleteFcmTokenUseCase: DeleteFcmTokenUseCase) :
+    BaseLogoutManger(logoutUseCase,deleteFcmTokenUseCase) {
 
     @Synchronized
     override fun logout(context: Context, triggerLogoutAPI: Boolean) {
-        super.logout(context, triggerLogoutAPI)
+        super.logout(context,triggerLogoutAPI)
         CourierLoginAndSignupActivity.start(context)
     }
 
