@@ -22,7 +22,7 @@
         android:background="@drawable/curved_white_smoke_5"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="5dp">
+        android:padding="7dp">
 
         <ImageView
             android:layout_width="25dp"
@@ -38,7 +38,7 @@
             android:textStyle="bold"
             android:gravity="center"
             android:textColor="@color/taupe"
-            android:textSize="10sp"
+            android:textSize="11sp"
             tools:ignore="SmallSp"
             tools:text="@string/order_details" />
     </LinearLayout>

@@ -167,7 +167,7 @@ class RunningOrdersAdapter(
 
         internal var tvStoreName: TextView = itemView.findViewById(R.id.tvStoreNameRunningOrder)
         internal var tvOrderState: TextView = itemView.findViewById(R.id.tvOrderStateRunningOrder)
-        internal var ibChatRunningOrder: ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
+        internal var ibChatRunningOrder: ImageView = itemView.findViewById(R.id.chat)
         internal var tvClientImage: ImageView =
             itemView.findViewById(R.id.ivClientImageRunningOrder)
         internal var stepView: StepView = itemView.findViewById(R.id.stepViewRunningOrder)
