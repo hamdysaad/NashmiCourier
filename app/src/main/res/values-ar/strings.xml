@@ -51,6 +51,7 @@
     <string name="share_app">شارك التطبيق</string>
     <string name="about_us">عن التطبيق</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="rassign_order">أعادة تعيين</string>
     <string name="accepted_transfer">تم التحويل</string>
     <string name="pending_transfer">التحويل قيد الانتظار</string>
     <string name="questions_and_answers">أسئلة واجوبة</string>
@@ -733,6 +734,7 @@
 
     <!-- Key for vehicle id on shared preferences. [CHAR_LIMIT=NONE] -->
     <string name="vehicle_id_preference_key">vehicle_id</string>
+    <string name="get_help"> طلب مساعدة</string>
 
     <string-array name="vehicle_types_array">
         <item>Auto</item>

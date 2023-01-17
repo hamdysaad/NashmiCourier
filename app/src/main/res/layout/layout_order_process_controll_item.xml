@@ -28,13 +28,17 @@
             android:layout_width="25dp"
             android:layout_height="25dp"
             android:src="@{icon}"
+            android:layout_marginTop="1.5dp"
             tools:src="@drawable/ic_navigate_to_store" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="3dp"
+            android:maxLines="2"
+            android:minLines="2"
             android:text="@{title}"
+            android:lineSpacingExtra="-2dp"
             android:textStyle="bold"
             android:gravity="center"
             android:textColor="@color/taupe"
