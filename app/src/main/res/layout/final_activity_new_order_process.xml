@@ -82,6 +82,21 @@
                 android:layout_marginTop="5dp"
                 android:background="@color/whitesmoke" />
 
+
+            <include
+                layout="@layout/layout_order_process_controllers_"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:activity="@{activity}"
+                app:viewModel="@{viewModel}" />
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2.2dp"
+                android:layout_marginTop="5dp"
+                android:background="@color/whitesmoke" />
+
+
+
             <include
                 android:id="@+id/include_order_user_info"
                 layout="@layout/order_user_info"
@@ -97,20 +112,7 @@
                 android:background="@color/whitesmoke" />
 
             <include
-                layout="@layout/layout_order_controllers"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:activity="@{activity}"
-                app:viewModel="@{viewModel}" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="2.2dp"
-                android:layout_marginTop="5dp"
-                android:background="@color/whitesmoke" />
-
-            <include
-                layout="@layout/layout_order_help"
+                layout="@layout/layout_order_process_help"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:activity="@{activity}"

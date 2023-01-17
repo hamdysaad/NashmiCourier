@@ -50,6 +50,7 @@
                 android:layout_height="match_parent"
                 android:contentDescription="@null"
                 android:scaleType="fitXY"
+                android:background="@color/transparent"
                 android:src="@drawable/ic_avatar_person"
                 app:error="@{@drawable/ic_avatar_person}"
                 app:imageUrl="@{model.loadProfilePictureUrlPath()}"
