@@ -3,9 +3,7 @@ import java.net.URI
 
 
 repositories {
-    maven {
-        url = URI("artifactregistry://us-west2-maven.pkg.dev/gmp-artifacts/transportation")
-    }
+    maven (url = "artifactregistry://us-west2-maven.pkg.dev/gmp-artifacts/transportation")
 }
 
 plugins {
