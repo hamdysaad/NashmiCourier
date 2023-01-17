@@ -38,8 +38,8 @@
             android:layout_marginStart="15dp"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp"
-            android:elevation="12dp"
-            app:cardCornerRadius="25dp"
+            android:elevation="0dp"
+            app:cardCornerRadius="5dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -66,7 +66,9 @@
             android:text="@{TextUtils.isEmpty(model.userName) ? @string/full_name : model.userName, default=`@string/full_name`}"
             android:textColor="@color/outer_space"
             android:textDirection="locale"
-            android:textSize="13sp"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
             app:layout_constraintStart_toEndOf="@id/cardViewClientImageRunningOrder"
             app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder"
             app:layout_constraintWidth_percent="0.4" />
@@ -79,6 +81,7 @@
             android:text="@string/user_profile"
             android:textColor="@color/color_orange1"
             android:textSize="13sp"
+            android:visibility="gone"
             app:layout_constraintStart_toStartOf="@+id/tvClientNameRunningOrder"
             app:layout_constraintTop_toBottomOf="@+id/tvClientNameRunningOrder" />
 
