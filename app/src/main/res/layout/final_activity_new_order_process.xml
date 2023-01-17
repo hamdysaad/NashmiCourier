@@ -99,7 +99,7 @@
 
             <include
                 android:id="@+id/include_order_user_info"
-                layout="@layout/order_user_info"
+                layout="@layout/order_user_info_order_process"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:activity="@{activity}"

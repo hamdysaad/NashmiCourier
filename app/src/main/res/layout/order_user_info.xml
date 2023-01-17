@@ -38,8 +38,8 @@
             android:layout_marginStart="15dp"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp"
-            android:elevation="0dp"
-            app:cardCornerRadius="5dp"
+            android:elevation="12dp"
+            app:cardCornerRadius="25dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -50,7 +50,6 @@
                 android:layout_height="match_parent"
                 android:contentDescription="@null"
                 android:scaleType="fitXY"
-                android:background="@color/transparent"
                 android:src="@drawable/ic_avatar_person"
                 app:error="@{@drawable/ic_avatar_person}"
                 app:imageUrl="@{model.loadProfilePictureUrlPath()}"
@@ -67,9 +66,7 @@
             android:text="@{TextUtils.isEmpty(model.userName) ? @string/full_name : model.userName, default=`@string/full_name`}"
             android:textColor="@color/outer_space"
             android:textDirection="locale"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
+            android:textSize="13sp"
             app:layout_constraintStart_toEndOf="@id/cardViewClientImageRunningOrder"
             app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder"
             app:layout_constraintWidth_percent="0.4" />
@@ -82,38 +79,37 @@
             android:text="@string/user_profile"
             android:textColor="@color/color_orange1"
             android:textSize="13sp"
-            android:visibility="gone"
             app:layout_constraintStart_toStartOf="@+id/tvClientNameRunningOrder"
             app:layout_constraintTop_toBottomOf="@+id/tvClientNameRunningOrder" />
 
-
         <ImageView
-            android:id="@+id/call"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="15dp"
-            android:contentDescription="@null"
-            android:onClick="@{(v)-> onCallClickListener.onClick(v)}"
-            android:paddingBottom="5dp"
-            android:src="@drawable/ic_call"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
-            app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
-
-
-        <ImageView
-            android:id="@+id/chat"
+            android:id="@+id/ibChatRunningOrder"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="15dp"
             android:contentDescription="@null"
             android:onClick="@{(v) -> onChatClickListener.onClick(v)}"
             android:paddingBottom="5dp"
-            android:src="@drawable/ic_chat_yellow"
+            android:src="@drawable/user_chat"
             app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
-            app:layout_constraintEnd_toStartOf="@+id/call"
-
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ibCallRunningOrder"
             app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
+
+        <ImageView
+            android:id="@+id/ibCallRunningOrder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="5dp"
+            android:contentDescription="@null"
+            android:onClick="@{(v)-> onCallClickListener.onClick(v)}"
+            android:paddingBottom="5dp"
+            android:src="@drawable/user_call"
+            app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
+            app:layout_constraintEnd_toStartOf="@+id/ibChatRunningOrder"
+            app:layout_constraintStart_toEndOf="@+id/tvClientNameRunningOrder"
+            app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
+
 
         <TextView
             android:id="@+id/tv_number_of_messages_chat_order_process"
@@ -127,8 +123,8 @@
             android:textSize="10sp"
             android:textStyle="bold"
             android:visibility="gone"
-            app:layout_constraintEnd_toEndOf="@+id/chat"
-            app:layout_constraintTop_toTopOf="@+id/chat"
+            app:layout_constraintEnd_toEndOf="@+id/ibChatRunningOrder"
+            app:layout_constraintTop_toTopOf="@+id/ibChatRunningOrder"
             tools:ignore="HardcodedText,SmallSp"
             tools:visibility="visible" />
 
