@@ -149,6 +149,8 @@ dependencies {
     implementation(project("path" to Config.LocalModules.FinanceModule.wallet))
     implementation(project("path" to Config.LocalModules.FinanceModule.walletLibrary))
     implementation( project("path" to Config.LocalModules.payment))
+    implementation(project(path = Config.LocalModules.generalConfig))
+
 
 
     //=================Android component=====================
