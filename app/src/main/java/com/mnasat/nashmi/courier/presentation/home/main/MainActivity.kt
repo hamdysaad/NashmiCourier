@@ -24,6 +24,7 @@ import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
@@ -80,7 +81,8 @@ import kotlin.coroutines.CoroutineContext
 
 
 @AndroidEntryPoint
-open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>(), CoroutineScope {
+open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>(),
+    CoroutineScope {
 
     private var callUsHandler: CallHandler? = null
     var orderPanelFragment: OrderPanelFragment? = null
@@ -168,9 +170,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     /*Check Notification permission For Android 13*/
     private fun initAskNotificationPermission() {
         val askNotificationPermission = AskNotificationPermission(this)
-        val observLocation =  object : Observer<NetworkResource<Location?>> {
+        val observLocation = object : Observer<NetworkResource<Location?>> {
             override fun onChanged(it: NetworkResource<Location?>?) {
-                if(it?.data != null) {
+                if (it?.data != null) {
                     askNotificationPermission.checkAskNotificationPermission()
                     updateDriverLocationSingle.lastLocationLD.removeObserver(this)
                 }
@@ -588,7 +590,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
 
-
     private val mSocketOrderReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             Timber.d("Received Order")
@@ -831,6 +832,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             intent.putExtra(SHOW_TEMP_SUSPENDED_DIALOG, showTempSuspendDialog)
             intent.putExtra(TEMP_SUSPENSION_OBJECT, tempSuspensionObject)
             context?.startActivity(intent)
+            val currentActivity = (context?.applicationContext as NashmiApplication).mCurrentActivity
+            currentActivity?.finish()
+
         }
     }
 }
