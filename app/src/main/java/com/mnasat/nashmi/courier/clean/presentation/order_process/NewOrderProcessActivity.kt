@@ -178,8 +178,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         orderProcessViewModel.getOrderDetails(myOrderId)
 
         orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
-            initOrderTypeInfo(it?.orderType ?: OrderType.FOOD)
-
             if (checkOrderIsNull())
                 return@observe
 
@@ -213,16 +211,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
 
     }
-
-    private fun initOrderTypeInfo(orderType: Int) {
-        val orderTypeTheme = OrderTypeTheme(orderType)
-        tvOrderType.text = getString(orderTypeTheme.stringText)
-        cardview_order_type.background =
-            (AppCompatResources.getDrawable(this, orderTypeTheme.normalBackGround))
-        order_type_icon.setImageResource(orderTypeTheme.drawableStart)
-
-    }
-
 
     private fun finishOrder() {
         hideDialogLoading()
