@@ -783,9 +783,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             tempSuspensionObject: Suspend? = null
         ) {
             val intent = Intent(context, MainActivity::class.java)
-            intent.addFlags(
-                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            )
             intent.putExtra(SHOW_UNSUSPENDED_DIALOG, showUnsuspendedDialog)
             intent.putExtra(SHOW_TEMP_SUSPENDED_DIALOG, showTempSuspendDialog)
             intent.putExtra(TEMP_SUSPENSION_OBJECT, tempSuspensionObject)
