@@ -143,7 +143,6 @@
                     android:layout_marginStart="15dp"
                     android:layout_marginEnd="@dimen/_6sdp"
                     android:layoutDirection="ltr"
-                    android:visibility="invisible"
                     android:text="@{countryUiState.countryCode}"
                     android:textColor="@color/black"
                     app:drawableStart='@{countryUiState.countryIcon}'
@@ -152,11 +151,10 @@
                     app:layout_constraintTop_toTopOf="@id/etPhoneNumberStc" />
 
 
-
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/etPhoneNumberStc"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
-                    android:id="@+id/etPhoneNumberStc"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_8sdp"
                     android:layout_marginTop="@dimen/_10sdp"
@@ -166,7 +164,7 @@
                     app:hintEnabled="false"
                     app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/tvCountryCodeNumber"
                     app:layout_constraintTop_toBottomOf="@+id/tvPhoneNumberStc">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -175,7 +173,8 @@
                         android:hint="@string/phone_number"
                         android:inputType="numberDecimal"
                         android:maxLength="@{countryUiState.maxPhoneNumberLength}"
-                        android:onTextChanged="@{uiState.onTextNumberChanged}"                       android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                        android:onTextChanged="@{uiState.onTextNumberChanged}"
+                        android:textAppearance="@style/TextAppearance.AppCompat.Small"
                         android:textColor="@color/junglegreen"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -185,34 +184,34 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
 
-<!--                <com.google.android.material.textfield.TextInputLayout-->
-<!--                    android:id="@+id/etPhoneNumberStc"-->
-<!--                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"-->
-<!--                    android:layout_width="0dp"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_marginStart="@dimen/_8sdp"-->
-<!--                    android:layout_marginTop="@dimen/_10sdp"-->
-<!--                    android:layout_marginEnd="@dimen/_8sdp"-->
-<!--                    app:error="@{uiState.phoneNumberFormat}"-->
-<!--                    app:errorEnabled="@{uiState.phoneNumberFormat==null?false:true}"-->
-<!--                    app:hintEnabled="false"-->
-<!--                    app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"-->
-<!--                    app:layout_constraintEnd_toEndOf="parent"-->
-<!--                    app:layout_constraintStart_toEndOf="@id/tvCountryCodeNumber"-->
-<!--                    app:layout_constraintTop_toBottomOf="@+id/tvPhoneNumberStc">-->
+                <!--                <com.google.android.material.textfield.TextInputLayout-->
+                <!--                    android:id="@+id/etPhoneNumberStc"-->
+                <!--                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"-->
+                <!--                    android:layout_width="0dp"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_marginStart="@dimen/_8sdp"-->
+                <!--                    android:layout_marginTop="@dimen/_10sdp"-->
+                <!--                    android:layout_marginEnd="@dimen/_8sdp"-->
+                <!--                    app:error="@{uiState.phoneNumberFormat}"-->
+                <!--                    app:errorEnabled="@{uiState.phoneNumberFormat==null?false:true}"-->
+                <!--                    app:hintEnabled="false"-->
+                <!--                    app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"-->
+                <!--                    app:layout_constraintEnd_toEndOf="parent"-->
+                <!--                    app:layout_constraintStart_toEndOf="@id/tvCountryCodeNumber"-->
+                <!--                    app:layout_constraintTop_toBottomOf="@+id/tvPhoneNumberStc">-->
 
-<!--                    <com.google.android.material.textfield.TextInputEditText-->
-<!--                        android:layout_width="match_parent"-->
-<!--                        android:layout_height="wrap_content"-->
-<!--                        android:hint="@string/enter_phone_number"-->
-<!--                        android:inputType="phone"-->
-<!--                        android:layoutDirection="ltr"-->
-<!--                        android:maxLength="@{countryUiState.maxPhoneNumberLength}"-->
-<!--                        android:onTextChanged="@{uiState.onTextNumberChanged}"-->
-<!--                        android:textAppearance="@style/TextAppearance.AppCompat.Small"-->
-<!--                        android:textColor="@color/junglegreen"-->
-<!--                        tools:ignore="TextContrastCheck" />-->
-<!--                </com.google.android.material.textfield.TextInputLayout>-->
+                <!--                    <com.google.android.material.textfield.TextInputEditText-->
+                <!--                        android:layout_width="match_parent"-->
+                <!--                        android:layout_height="wrap_content"-->
+                <!--                        android:hint="@string/enter_phone_number"-->
+                <!--                        android:inputType="phone"-->
+                <!--                        android:layoutDirection="ltr"-->
+                <!--                        android:maxLength="@{countryUiState.maxPhoneNumberLength}"-->
+                <!--                        android:onTextChanged="@{uiState.onTextNumberChanged}"-->
+                <!--                        android:textAppearance="@style/TextAppearance.AppCompat.Small"-->
+                <!--                        android:textColor="@color/junglegreen"-->
+                <!--                        tools:ignore="TextContrastCheck" />-->
+                <!--                </com.google.android.material.textfield.TextInputLayout>-->
 
                 <TextView
                     android:id="@+id/tvStaticConfirmPhoneNumber"
@@ -233,7 +232,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="15dp"
                     android:layoutDirection="ltr"
-                    android:visibility="invisible"
                     android:text="@{countryUiState.countryCode}"
                     android:textColor="@color/black"
                     app:drawableStart='@{countryUiState.countryIcon}'
@@ -241,55 +239,55 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@id/etConfirmPhoneNumberStc" />
 
-<!--                <com.google.android.material.textfield.TextInputLayout-->
-<!--                    android:id="@+id/etConfirmPhoneNumberStc"-->
-<!--                    style="@style/Widget.MaterialComponents.TimePicker.Display.TextInputEditText"-->
-<!--                    android:layout_width="0dp"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_marginStart="@dimen/_8sdp"-->
-<!--                    android:layout_marginTop="@dimen/_10sdp"-->
-<!--                    android:layout_marginEnd="@dimen/_8sdp"-->
-<!--                    android:layout_marginBottom="@dimen/_10sdp"-->
-<!--                    app:error="@{uiState.confirmNumberChanged}"-->
-<!--                    app:errorEnabled="@{uiState.confirmNumberChanged==null?false:true}"-->
-<!--                    app:hintEnabled="true"-->
-<!--                    app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"-->
-<!--                    app:layout_constraintBottom_toBottomOf="parent"-->
-<!--                    app:layout_constraintEnd_toEndOf="parent"-->
-<!--                    app:hintAnimationEnabled="true"-->
-<!--                    app:layout_constraintStart_toEndOf="@id/tvCountryCodeNumberConfirm"-->
-<!--                    app:layout_constraintTop_toBottomOf="@+id/tvStaticConfirmPhoneNumber">-->
+                <!--                <com.google.android.material.textfield.TextInputLayout-->
+                <!--                    android:id="@+id/etConfirmPhoneNumberStc"-->
+                <!--                    style="@style/Widget.MaterialComponents.TimePicker.Display.TextInputEditText"-->
+                <!--                    android:layout_width="0dp"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_marginStart="@dimen/_8sdp"-->
+                <!--                    android:layout_marginTop="@dimen/_10sdp"-->
+                <!--                    android:layout_marginEnd="@dimen/_8sdp"-->
+                <!--                    android:layout_marginBottom="@dimen/_10sdp"-->
+                <!--                    app:error="@{uiState.confirmNumberChanged}"-->
+                <!--                    app:errorEnabled="@{uiState.confirmNumberChanged==null?false:true}"-->
+                <!--                    app:hintEnabled="true"-->
+                <!--                    app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"-->
+                <!--                    app:layout_constraintBottom_toBottomOf="parent"-->
+                <!--                    app:layout_constraintEnd_toEndOf="parent"-->
+                <!--                    app:hintAnimationEnabled="true"-->
+                <!--                    app:layout_constraintStart_toEndOf="@id/tvCountryCodeNumberConfirm"-->
+                <!--                    app:layout_constraintTop_toBottomOf="@+id/tvStaticConfirmPhoneNumber">-->
 
-<!--                    <com.google.android.material.textfield.TextInputEditText-->
-<!--                        android:layout_width="match_parent"-->
-<!--                        android:layout_height="wrap_content"-->
-<!--                        android:hint="@string/confirm_phone_number"-->
-<!--                        android:inputType="phone"-->
-<!--                        android:layoutDirection="ltr"-->
-<!--                        android:maxLength="@{countryUiState.maxPhoneNumberLength}"-->
-<!--                        android:onTextChanged="@{uiState.onTextConfirmNumberChanged}"-->
-<!--                        android:textAppearance="@style/TextAppearance.AppCompat.Small"-->
-<!--                        android:textColor="@color/junglegreen"-->
-<!--                        android:textColorHint="@color/silver_2" />-->
-<!--                </com.google.android.material.textfield.TextInputLayout>-->
+                <!--                    <com.google.android.material.textfield.TextInputEditText-->
+                <!--                        android:layout_width="match_parent"-->
+                <!--                        android:layout_height="wrap_content"-->
+                <!--                        android:hint="@string/confirm_phone_number"-->
+                <!--                        android:inputType="phone"-->
+                <!--                        android:layoutDirection="ltr"-->
+                <!--                        android:maxLength="@{countryUiState.maxPhoneNumberLength}"-->
+                <!--                        android:onTextChanged="@{uiState.onTextConfirmNumberChanged}"-->
+                <!--                        android:textAppearance="@style/TextAppearance.AppCompat.Small"-->
+                <!--                        android:textColor="@color/junglegreen"-->
+                <!--                        android:textColorHint="@color/silver_2" />-->
+                <!--                </com.google.android.material.textfield.TextInputLayout>-->
 
 
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/etConfirmPhoneNumberStc"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
-                    android:id="@+id/etConfirmPhoneNumberStc"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_8sdp"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_8sdp"
+                    android:layout_marginBottom="10dp"
                     app:error="@{uiState.confirmNumberChanged}"
                     app:errorEnabled="@{uiState.confirmNumberChanged==null?false:true}"
                     app:hintEnabled="false"
                     app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    android:layout_marginBottom="10dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/tvCountryCodeNumberConfirm"
                     app:layout_constraintTop_toBottomOf="@+id/tvStaticConfirmPhoneNumber">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -298,7 +296,8 @@
                         android:hint="@string/confirm_phone_number"
                         android:inputType="numberDecimal"
                         android:maxLength="@{countryUiState.maxPhoneNumberLength}"
-                        android:onTextChanged="@{uiState.onTextConfirmNumberChanged}"                        android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                        android:onTextChanged="@{uiState.onTextConfirmNumberChanged}"
+                        android:textAppearance="@style/TextAppearance.AppCompat.Small"
                         android:textColor="@color/junglegreen"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -367,9 +366,9 @@
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:digits="0123456789"
                         android:hint="@{uiState.setUpAmountHint()}"
                         android:inputType="numberDecimal"
-                        android:digits="0123456789"
                         android:onTextChanged="@{uiState.onAmountTextChanged}"
                         android:textAppearance="@style/TextAppearance.AppCompat.Small"
                         android:textColor="@color/junglegreen"
