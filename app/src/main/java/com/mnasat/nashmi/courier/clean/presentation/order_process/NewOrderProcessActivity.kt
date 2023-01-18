@@ -109,7 +109,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         behavior = BottomSheetBehavior.from(
             binding.includeFinalActivityLayout.root
         ).apply {
-            peekHeight = (getScreenHeight() * 0.17).toInt()
+            peekHeight = (getScreenHeight() * 0.19).toInt()
             state = BottomSheetBehavior.STATE_EXPANDED
         }
     }
