@@ -232,7 +232,6 @@ class CreateBankAccountActivity : BaseActivity<ActivityCreateBankAccountBinding>
         }
 
         if (selectedCurrencyItem.isEmpty()) {
-            showErrorMsgDialog(getString(R.string.please_select_currency))
             binding.etBanCurrency.requestFocus()
             binding.etBanCurrency.error = getString(R.string.please_select_currency)
             return false
