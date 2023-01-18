@@ -4,7 +4,7 @@ import base.shgardi.basestructure.app_base.auth.Auth
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.data_layer.BaseResponseModel
 import base.shgardi.basestructure.data_layer.DataLayer
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

@@ -12,7 +12,7 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.App
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.notify_func.testNotificationsFragment.model.TestNotificationModel
 import base.shgardi.basestructure.utils.HmsGmsUtil
 import com.google.android.gms.common.ConnectionResult

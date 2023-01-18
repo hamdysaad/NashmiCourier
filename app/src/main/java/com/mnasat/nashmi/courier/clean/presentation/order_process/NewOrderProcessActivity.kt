@@ -12,9 +12,6 @@ import androidx.activity.viewModels
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
-import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
-import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
@@ -27,6 +24,7 @@ import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.ConfirmOrderWasReadyDialogFragment
+import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.NewConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -36,22 +34,20 @@ import com.mnasat.nashmi.courier.presentation.odrd.custom.NavArguments
 import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdNavFragment
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
-import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.shgardi.network.Status
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
 import com.shgardi.shgardimap.ShgardiMapFragment
 import com.shgardi.shgardimap.ShgardiOnMapReadyCallback
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_accept_order.*
-import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.coroutines.flow.collectLatest
+import timber.log.Timber
 
 @AndroidEntryPoint
 class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderProcessBinding>(),
-    NewConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
+    NewConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface,
+    ConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
     private var myOrderId: String? = null
     private var confirmOrderWasReadyDialogFragment: ConfirmOrderWasReadyDialogFragment? = null
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
@@ -69,7 +65,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
-        initLayout()
         initMap()
         setUi()
         initVars()
@@ -147,13 +142,7 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
                             finishOrder()
                         }
 
-                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> onOrderCancelled(
-                            event
-                        )
-
-
                         is NewOrderProcessViewModel.OrderProcessEvent.OrderReAssignedBySupport -> {
-                            MainActivity.sendRefreshCurrentOrdersBoradCast(baseContext)
                             doToast(baseContext, getString(R.string.order_reassigned_by_support))
                             hideDialogLoading()
                             finish()
@@ -178,12 +167,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
             }
         }
-    }
-
-    private fun onOrderCancelled(event: NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled) {
-        showInfoMsgDialog(OrderCancellationMessage().getCancelMessage(event.orderCancellationStatus))
-        hideDialogLoading()
-        finish()
     }
 
     private fun observeOrderDetails() {
@@ -500,16 +483,19 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         this@NewOrderProcessActivity, orderModel?.id
     )
 
-    override fun onYesClicked() {
-        orderProcessViewModel.setOrderIsReady(true, myOrderId)
+
+    override fun onSubmitClicked(reasondId: String) {
+        orderProcessViewModel.createOrderCourierWaitingTime(reasondId, myOrderId)
         confirmOrderWasReadyDialogFragment?.dismiss()
         orderProcessViewModel.invokeOrderUpdateStatus()
     }
 
+    override fun onYesClicked() {
+
+
+    }
+
     override fun onNoClicked() {
-        orderProcessViewModel.setOrderIsReady(false, myOrderId)
-        confirmOrderWasReadyDialogFragment?.dismiss()
-        orderProcessViewModel.invokeOrderUpdateStatus()
     }
 
     override fun skip() {

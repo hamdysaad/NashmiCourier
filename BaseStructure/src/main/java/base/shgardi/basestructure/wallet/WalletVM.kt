@@ -4,7 +4,7 @@ import androidx.databinding.ObservableField
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 

@@ -7,7 +7,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.databinding.FragmentChargeCodeWalletBinding
 import dagger.hilt.android.AndroidEntryPoint
 

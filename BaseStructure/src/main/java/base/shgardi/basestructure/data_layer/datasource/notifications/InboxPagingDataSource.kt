@@ -4,7 +4,7 @@ import base.shgardi.basestructure.R
 import base.shgardi.basestructure.app_base.data.BaseApiService
 import base.shgardi.basestructure.base_di.IoDispatcher
 import base.shgardi.basestructure.data.service.response.BaseApiResponse
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data_layer.datasource.AbstractPagingSource
 import base.shgardi.basestructure.data_layer.models.response.RemoteInboxItem
 import base.shgardi.basestructure.data_layer.repositories.notifications.NotificationsRepository

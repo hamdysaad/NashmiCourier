@@ -13,7 +13,6 @@ import com.mnasat.nashmi.courier.domain.models.compensation.policy.CompensationP
 import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
-import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import com.mnasat.nashmi.courier.presentation.odrd.provider.request.CreateVehicleBody
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.TokenResponse
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.VehicleResponse
@@ -64,7 +63,6 @@ interface ApiServices {
     ): Deferred<Response<CancellationReasonResponse>>
 
 
-
     @GET(ApiUrlsConstants.GET_COMPLAIN_REASONS)
     fun getComplainReasonsListAsync(@Query("orderType") orderType: Int): Deferred<Response<ComplainResponse?>>
 
@@ -81,7 +79,7 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.ORDERS_HIT_MAP)
-    suspend fun  getOrdersHitMapAsync(
+    suspend fun getOrdersHitMapAsync(
         @Query("latitude") latitude: Double,
         @Query("longitude") longitude: Double
     ): GetOrdersHitMapResponse?
@@ -131,11 +129,11 @@ interface ApiServices {
     suspend fun getDriverAreaCity(): DriverAreaCityResponse
 
     @GET(ApiUrlsConstants.DRIVER_STATE)
-    suspend fun getRunningOrderDetails(@QueryMap map: HashMap<String, Any>):  OrderDetailsResponse?
+    suspend fun getRunningOrderDetails(@QueryMap map: HashMap<String, Any>): OrderDetailsResponse?
 
 
-  @GET(ApiUrlsConstants.DRIVER_STATE)
-  fun getOrderDetailsCallAsync(@QueryMap map: HashMap<String, Any>):  Deferred<Response<OrderDetailsResponse?>>
+    @GET(ApiUrlsConstants.DRIVER_STATE)
+    fun getOrderDetailsCallAsync(@QueryMap map: HashMap<String, Any>): Deferred<Response<OrderDetailsResponse?>>
 
     @GET("ordering/api/1/Orders/OrderQueue")
     suspend fun getOrderQueue(@QueryMap map: LinkedHashMap<String, Any>): OrderQueueResponse?
@@ -214,6 +212,13 @@ interface ApiServices {
 
     @PUT("commonquery/api/1/Orders/SetOrderIsReady")
     suspend fun setOrderIsReady(@Body setOrderIsReady: SetOrderIsReady): AppBaseResponse?
+
+    @POST("ordering/api/OrderExtend/CreateOrderCourierWaitingTime")
+    suspend fun createOrderCourierWaitingTime(@Body createOrderCourierWaitingTimeRequestBody: CreateOrderCourierWaitingTimeRequestBody): AppBaseResponse
+
+    @GET("ordering/api/1/GeneralReason/GeneralReasonList?input=3")
+    suspend fun getCourierWaitingTime(): CourierWaitingTimeResponse
+
 
     @GET
     fun getVehicleAsync(@Url url: String): Deferred<Response<VehicleResponse>>

@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import base.shgardi.basestructure.App
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarActivity
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.databinding.ActivityChargeWalletBinding
 import base.shgardi.basestructure.online_payment.HyperPayMethodType
 import base.shgardi.basestructure.online_payment.OnlinePaymnetVM

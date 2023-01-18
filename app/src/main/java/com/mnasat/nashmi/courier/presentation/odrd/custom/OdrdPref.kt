@@ -14,11 +14,7 @@
  */
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
-import android.content.Context
-import android.content.SharedPreferences
-import base.shgardi.basestructure.base.authentication.ProfilePref
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
+import com.shgardi.basecore.pref.ProfilePref
 import javax.inject.Inject
 
 class OdrdPref @Inject constructor(

@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.google.android.libraries.mapsplatform.transportation.driver.api.base.data.AuthTokenContext
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import javax.inject.Inject

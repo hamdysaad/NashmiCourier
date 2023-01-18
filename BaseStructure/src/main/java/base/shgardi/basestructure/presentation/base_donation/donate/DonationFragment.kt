@@ -13,7 +13,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.databinding.FragmentDonateBinding
 import base.shgardi.basestructure.online_payment.PaymentTypeEnum
 import base.shgardi.basestructure.presentation.base_donation.donate.dialogs.OnlinePaymentSelectionDialog

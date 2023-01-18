@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.TokenResponse
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.VehicleResponse
 import kotlinx.coroutines.launch

@@ -5,7 +5,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.R
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.usecaes.authentication.profile.CompleteProfileUseCase
 import base.shgardi.basestructure.presentation.BaseViewModel
 import base.shgardi.basestructure.presentation.authentication.AuthenticationValidator

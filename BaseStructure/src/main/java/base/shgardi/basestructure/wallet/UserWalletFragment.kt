@@ -6,7 +6,7 @@ import androidx.core.view.isVisible
 import androidx.databinding.Observable
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.R
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.databinding.UserFragmentWalletBinding
 import base.shgardi.basestructure.utils.navigateSafe
 import dagger.hilt.android.AndroidEntryPoint

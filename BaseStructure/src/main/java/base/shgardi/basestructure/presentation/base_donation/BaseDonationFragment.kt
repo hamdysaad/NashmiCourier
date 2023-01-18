@@ -6,7 +6,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.app_base.AppBaseFragment
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.databinding.FragmentHomeDonationBannerBinding
 import base.shgardi.basestructure.presentation.base_donation.donate.AbstractDonationActivity
 import base.shgardi.basestructure.presentation.base_donation.event_listener.HomeDonateListener

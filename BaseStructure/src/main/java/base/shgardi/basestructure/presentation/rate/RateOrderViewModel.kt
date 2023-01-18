@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.viewpager2.widget.ViewPager2
 import base.shgardi.basestructure.R
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data_layer.models.request.RatedUser
 import base.shgardi.basestructure.domain.usecaes.rate.RateOrderUseCase
 import base.shgardi.basestructure.utils.Event

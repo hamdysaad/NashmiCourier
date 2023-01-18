@@ -3,7 +3,7 @@ package base.shgardi.basestructure.presentation.authentication.emailverification
 import android.util.Patterns
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.R
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.usecaes.authentication.profile.GetUserEmailAddressUseCase
 import base.shgardi.basestructure.domain.usecaes.authentication.profile.SaveUserEmailUseCase
 import base.shgardi.basestructure.domain.usecaes.authentication.emailverification.SendEmailUseCase

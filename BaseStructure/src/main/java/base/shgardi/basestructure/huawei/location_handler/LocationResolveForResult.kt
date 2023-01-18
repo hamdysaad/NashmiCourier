@@ -6,7 +6,7 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import com.google.android.gms.common.api.ResolvableApiException
 import timber.log.Timber
 

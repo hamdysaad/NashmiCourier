@@ -14,10 +14,8 @@
  */
 package com.mnasat.nashmi.courier.presentation.odrd.provider.response
 
-import base.shgardi.basestructure.data_layer.BaseResponseModel
 import com.google.gson.annotations.SerializedName
-import org.joda.time.Instant
-
+import com.shgardi.network.BaseResponseModel
 
 
 class TokenResponse(

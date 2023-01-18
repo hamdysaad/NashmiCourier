@@ -14,7 +14,7 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.base.BaseFragment
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.databinding.FragmentTestNotificationsBinding
 import base.shgardi.basestructure.intercom.startIntercom
 import base.shgardi.basestructure.utils.HmsGmsUtil

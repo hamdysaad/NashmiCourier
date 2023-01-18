@@ -7,7 +7,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.base.BaseFragment
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 
 @Deprecated("use TransactionPaymnetV2")
 open class TransactionPaymnet {

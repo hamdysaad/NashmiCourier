@@ -4,7 +4,7 @@ import android.content.Context
 import base.shgardi.basestructure.data.polygons.PolygonsRepository
 import base.shgardi.basestructure.data.polygons.PolygonsResponse
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.utils.PolygonUtils
 import kotlinx.coroutines.CoroutineDispatcher

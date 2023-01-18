@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.data_layer.NotificationType
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data_layer.wrappers.contextwrapper.ShgardiContextWrapper
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
 import base.shgardi.basestructure.domain.usecaes.notifications.UnreadCount

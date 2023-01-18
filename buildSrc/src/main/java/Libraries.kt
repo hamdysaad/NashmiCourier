@@ -229,6 +229,7 @@ object Libraries {
     const val datatransport_api = "com.google.android.datatransport:transport-api:${Versions.datatransport}"
     const val datatransport_back_cct = "com.google.android.datatransport:transport-backend-cct:${Versions.datatransport}"
     const val datatransport_run_time = "com.google.android.datatransport:transport-runtime:${Versions.datatransport}"
+    const val places = "com.google.android.libraries.places:places:${Versions.places}"
 
 
 

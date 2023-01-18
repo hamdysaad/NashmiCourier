@@ -2,7 +2,7 @@ package base.shgardi.basestructure.presentation.authentication.loginWithPassword
 
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.R
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.usecaes.authentication.login.LoginWithPasswordUseCase
 import base.shgardi.basestructure.domain.usecaes.authentication.PreForgetPasswordUseCase
 import base.shgardi.basestructure.presentation.BaseViewModel

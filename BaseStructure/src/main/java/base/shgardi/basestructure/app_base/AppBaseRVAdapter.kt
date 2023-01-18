@@ -5,7 +5,7 @@ import androidx.databinding.ViewDataBinding
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.base.BaseRVAdapter
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 
 abstract class AppBaseRVAdapter<T , BINDING : ViewDataBinding>(context: Context?,  resource: Resource<ArrayList<T>?>? = null) : BaseRVAdapter<T, BINDING>(context , resource) {
 

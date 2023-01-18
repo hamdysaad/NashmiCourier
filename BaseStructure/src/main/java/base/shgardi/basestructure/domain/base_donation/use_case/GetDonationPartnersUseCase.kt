@@ -1,7 +1,7 @@
 package base.shgardi.basestructure.domain.base_donation.use_case
 
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.base_donation.repository.DonationRepository
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.presentation.base_donation.ui_state.DonationPartnerDto

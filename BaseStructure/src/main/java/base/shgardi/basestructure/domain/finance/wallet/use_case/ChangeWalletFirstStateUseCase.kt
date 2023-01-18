@@ -2,7 +2,7 @@ package base.shgardi.basestructure.domain.finance.wallet.use_case
 
 import base.shgardi.basestructure.data.service.response.WalletFirstStat
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.finance.wallet.repository.WalletRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow

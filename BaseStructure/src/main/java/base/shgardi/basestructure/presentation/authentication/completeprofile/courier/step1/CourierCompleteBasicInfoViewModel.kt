@@ -6,7 +6,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.data.identity.UserType
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data.identity.models.responses.courierrelated.City
 import base.shgardi.basestructure.data.identity.models.responses.courierrelated.Region
 import base.shgardi.basestructure.domain.usecaes.authentication.courierrelated.GetRegionsListUseCase

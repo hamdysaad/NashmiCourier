@@ -7,7 +7,7 @@ import androidx.navigation.fragment.navArgs
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.databinding.FragmentCheckMailForTransferBinding
 import base.shgardi.basestructure.presentation.authentication.emailverification.enteremail.EnterEmailViewModel
 import base.shgardi.basestructure.presentation.finance.moneytransfer.ui_state.CheckEmailVerifyToTransferUiState

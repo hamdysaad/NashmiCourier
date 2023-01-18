@@ -3,7 +3,7 @@ package base.shgardi.basestructure.data.service.response
 import android.os.Parcelable
 import base.shgardi.basestructure.app_base.data.AppBaseResponse
 import base.shgardi.basestructure.data.identity.UserType
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import kotlinx.android.parcel.Parcelize
 
 class AddWalletTransferRequestDto(val response: WalletTransferRequestDto) : AppBaseResponse()

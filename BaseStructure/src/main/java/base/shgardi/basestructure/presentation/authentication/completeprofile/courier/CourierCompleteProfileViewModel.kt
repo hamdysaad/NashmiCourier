@@ -2,7 +2,7 @@ package base.shgardi.basestructure.presentation.authentication.completeprofile.c
 
 import androidx.annotation.IntRange
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data.identity.models.requests.CourierCompleteProfileRequest
 import base.shgardi.basestructure.domain.usecaes.authentication.courierrelated.completeprofile.*
 import base.shgardi.basestructure.presentation.BaseViewModel

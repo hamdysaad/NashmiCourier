@@ -1,7 +1,7 @@
 package base.shgardi.basestructure.presentation.authentication.changephonenumber.verifynewphonenumber
 
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.usecaes.authentication.profile.ChangePhoneNumberUseCase
 import base.shgardi.basestructure.presentation.BaseEvent
 import base.shgardi.basestructure.presentation.BaseViewModel

@@ -4,7 +4,7 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.app_base.COUNTRY_CODE_EGYPT
 import base.shgardi.basestructure.app_base.COUNTRY_CODE_SAUDI
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.usecaes.authentication.profile.GetUserPhoneNumberUseCase
 import base.shgardi.basestructure.domain.usecaes.authentication.profile.VerifyPhoneNumberUseCase
 import base.shgardi.basestructure.presentation.BaseUiState

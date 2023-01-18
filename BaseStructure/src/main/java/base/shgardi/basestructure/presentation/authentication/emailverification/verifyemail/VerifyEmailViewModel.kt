@@ -1,7 +1,7 @@
 package base.shgardi.basestructure.presentation.authentication.emailverification.verifyemail
 
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.usecaes.authentication.emailverification.VerifyLaterUseCase
 import base.shgardi.basestructure.presentation.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel

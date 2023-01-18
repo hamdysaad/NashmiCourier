@@ -2,7 +2,7 @@ package base.shgardi.basestructure.domain.usecaes.chat
 
 import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.entities.SendChatMessageRequest
 import base.shgardi.basestructure.domain.repositories.ChatRepository
 import kotlinx.coroutines.CoroutineDispatcher

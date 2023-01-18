@@ -14,8 +14,8 @@
  */
 package com.mnasat.nashmi.courier.presentation.odrd.provider.response
 
-import base.shgardi.basestructure.data_layer.BaseResponseModel
 import com.google.gson.annotations.SerializedName
+import com.shgardi.network.BaseResponseModel
 
 /** Non-extensive POJO representation of a Vehicle response object. */
 class VehicleResponse(

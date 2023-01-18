@@ -2,7 +2,7 @@ package base.shgardi.basestructure.domain.usecaes.rate
 
 import base.shgardi.basestructure.base_di.IoDispatcher
 import base.shgardi.basestructure.data.identity.UserType
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data_layer.models.response.rate.LastUnratedOrderResponse
 import base.shgardi.basestructure.data_layer.repositories.rate.OrderRateRepository
 import base.shgardi.basestructure.presentation.rate.OrderType

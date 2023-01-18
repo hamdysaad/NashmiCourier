@@ -4,7 +4,7 @@ import base.shgardi.basestructure.App
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.utiles.networkconnection.ConnectivityLiveData
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
 import base.shgardi.basestructure.socket.BaseSocket
 import base.shgardi.basestructure.socket.InvalidAccessTokenException

@@ -12,9 +12,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import base.shgardi.basestructure.presentation.dialogs.ForceUpdateDialog
 import base.shgardi.basestructure.presentation.dialogs.SimpleErrorWithRetryDialog
-import com.google.android.libraries.places.api.Places
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
+import com.google.android.libraries.places.api.Places
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity

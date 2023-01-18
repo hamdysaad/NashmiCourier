@@ -14,7 +14,7 @@ import base.shgardi.basestructure.data.identity.repositories.AuthenticationRepos
 import base.shgardi.basestructure.data.identity.repositories.AuthenticationRepositoryImpl
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import kotlinx.coroutines.*
 import timber.log.Timber
 import java.util.*

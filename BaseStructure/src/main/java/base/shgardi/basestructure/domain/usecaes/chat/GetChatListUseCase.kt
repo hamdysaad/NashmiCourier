@@ -4,7 +4,7 @@ import base.shgardi.basestructure.base.utiles.ChatTypes
 import base.shgardi.basestructure.base.utiles.DateUtils.toTimeDate
 import base.shgardi.basestructure.data.chat.responses.ChatMessagesResponse
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status.*
+import com.shgardi.network.Status.*
 import base.shgardi.basestructure.domain.entities.ChatMessage
 import base.shgardi.basestructure.domain.repositories.ChatRepository
 import javax.inject.Inject

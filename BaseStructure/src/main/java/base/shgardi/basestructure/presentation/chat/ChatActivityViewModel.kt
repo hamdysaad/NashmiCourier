@@ -8,7 +8,7 @@ import base.shgardi.basestructure.base.utiles.signalr.SingleLiveEvent
 import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.data_layer.MessageResponse
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.entities.ChatMessage
 import base.shgardi.basestructure.domain.entities.ChatUserItem
 import base.shgardi.basestructure.domain.entities.SendChatMessageRequest

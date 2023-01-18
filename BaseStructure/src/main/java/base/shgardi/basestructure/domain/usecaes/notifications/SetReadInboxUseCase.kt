@@ -2,7 +2,7 @@ package base.shgardi.basestructure.domain.usecaes.notifications
 
 import base.shgardi.basestructure.base_di.IoDispatcher
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data_layer.repositories.notifications.NotificationsRepository
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
 import kotlinx.coroutines.CoroutineDispatcher

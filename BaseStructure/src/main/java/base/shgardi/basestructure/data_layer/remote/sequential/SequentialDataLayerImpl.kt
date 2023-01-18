@@ -4,7 +4,7 @@ import base.shgardi.basestructure.R
 import base.shgardi.basestructure.app_base.auth.Auth
 import base.shgardi.basestructure.data_layer.BaseResponseModel
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
 import kotlinx.coroutines.delay
 import retrofit2.HttpException

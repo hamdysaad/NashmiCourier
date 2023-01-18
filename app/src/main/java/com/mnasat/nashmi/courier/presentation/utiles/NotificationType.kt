@@ -23,6 +23,7 @@ object NotificationType {
     const val COURIER_DOCUMENTS_UPDATED = "31"
     const val FORCE_ORDER_REQUESTED = "38"
     const val PREMIUM_SHIFT = "41"
+    const val IS_DEDICATED_COURIER = "47"
 
 
     // store

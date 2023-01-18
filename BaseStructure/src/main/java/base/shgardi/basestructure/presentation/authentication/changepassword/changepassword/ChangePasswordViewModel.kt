@@ -2,7 +2,7 @@ package base.shgardi.basestructure.presentation.authentication.changepassword.ch
 
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.R
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.usecaes.authentication.profile.ChangePasswordUseCase
 import base.shgardi.basestructure.domain.usecaes.authentication.profile.GetUserPhoneNumberUseCase
 import base.shgardi.basestructure.domain.usecaes.authentication.PreForgetPasswordUseCase

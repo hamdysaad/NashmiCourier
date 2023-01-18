@@ -1,7 +1,7 @@
 package base.shgardi.basestructure.data_layer.datasource.reviews
 
 import base.shgardi.basestructure.base_di.IoDispatcher
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data_layer.datasource.AbstractPagingSource
 import base.shgardi.basestructure.data_layer.models.response.rate.ReviewItemEntity
 import base.shgardi.basestructure.data_layer.repositories.reviews.ReviewsRepository

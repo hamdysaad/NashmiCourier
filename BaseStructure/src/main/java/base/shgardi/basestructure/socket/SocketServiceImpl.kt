@@ -1,7 +1,7 @@
 package base.shgardi.basestructure.socket
 
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.usecaes.authentication.RefreshTokenUseCase
 import base.shgardi.basestructure.domain.usecaes.socket.SocketConnectionUseCase
 import base.shgardi.basestructure.domain.usecaes.socket.SocketErrorListenerUseCase

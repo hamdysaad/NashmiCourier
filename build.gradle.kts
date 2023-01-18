@@ -43,6 +43,7 @@ allprojects {
         maven(url = Config.Dependencies.huwawiPackUrl)
 
 
+
     }
 }
 

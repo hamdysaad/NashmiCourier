@@ -169,6 +169,7 @@ object Versions {
     const val joda = "2.9.9"
     const val guava = "2.9.0"
     const val datatransport = "2.2.0"
+    const val places = "2.7.0"
 
 
 

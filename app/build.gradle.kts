@@ -387,6 +387,7 @@ dependencies {
     implementation(Libraries.datatransport_api)
     implementation(Libraries.datatransport_back_cct)
     implementation(Libraries.datatransport_run_time)
+    implementation(Libraries.places)
 
 
 }
@@ -394,4 +395,10 @@ dependencies {
 
 repositories {
     mavenCentral()
+
+    configurations {
+        all {
+            exclude(group = "com.google.android.gms", module = "play-services-maps")
+        }
+    }
 }

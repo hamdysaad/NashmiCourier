@@ -23,7 +23,7 @@ import base.shgardi.basestructure.app_base.PHOTO_URL
 import base.shgardi.basestructure.base.utiles.networkconnection.ConnectivityLiveData
 import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.data_layer.MessageResponse
-import base.shgardi.basestructure.data_layer.Status.*
+import com.shgardi.network.Status.*
 import base.shgardi.basestructure.databinding.ActivityChatBinding
 import base.shgardi.basestructure.domain.entities.ChatMessage
 import base.shgardi.basestructure.domain.entities.ChatMessage.Companion.TYPE_IMAGE

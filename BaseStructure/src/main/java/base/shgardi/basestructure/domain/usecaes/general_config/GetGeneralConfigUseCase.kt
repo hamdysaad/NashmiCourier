@@ -1,7 +1,7 @@
 package base.shgardi.basestructure.domain.usecaes.general_config
 
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.data.general_config.GeneralConfig
 import base.shgardi.basestructure.data.general_config.GeneralConfigRepository
 import base.shgardi.basestructure.data.general_config.GeneralConfigSingle

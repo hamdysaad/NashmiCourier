@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.databinding.DefaultEmptyDataLayoutBinding
 import base.shgardi.basestructure.databinding.DefaultErrorLayoutBinding
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.interfaces.OnRetryClick
 import base.shgardi.basestructure.R
 

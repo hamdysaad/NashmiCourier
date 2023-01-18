@@ -9,7 +9,7 @@ import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarActivity
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.databinding.FragmentChargeWalletBinding
 import base.shgardi.basestructure.online_payment.HyperPayMethodType
 import base.shgardi.basestructure.online_payment.OnlinePaymnetVM

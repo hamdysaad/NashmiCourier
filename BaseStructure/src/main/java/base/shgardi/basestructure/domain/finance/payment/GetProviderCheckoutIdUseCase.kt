@@ -2,7 +2,7 @@ package base.shgardi.basestructure.domain.finance.payment
 
 import base.shgardi.basestructure.data.service.requests.PaymentRequestDto
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.domain.repositories.FinanceRepository
 import base.shgardi.basestructure.online_payment.PaymentTypeEnum
 import kotlinx.coroutines.CoroutineDispatcher

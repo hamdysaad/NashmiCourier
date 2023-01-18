@@ -7,7 +7,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.base.BaseFragment
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 
 open class TransactionPaymnetV2 {
 

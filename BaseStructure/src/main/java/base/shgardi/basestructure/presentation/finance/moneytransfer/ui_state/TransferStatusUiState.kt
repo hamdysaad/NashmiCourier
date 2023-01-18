@@ -4,7 +4,7 @@ import android.content.Context
 import android.view.View
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.data.service.response.WalletTransferRequest
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.presentation.BaseUiState
 
 class TransferStatusUiState(val walletTransferRequest: WalletTransferRequest) : BaseUiState() {
