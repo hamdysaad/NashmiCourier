@@ -36,7 +36,8 @@
                 layout="@layout/layout_final_order_details"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:viewModel="@{viewModel}" />
+                app:viewModel="@{viewModel}"
+                app:activity="@{activity}" />
 
             <TextView
                 android:id="@+id/tvUpdateOrderStatus"
