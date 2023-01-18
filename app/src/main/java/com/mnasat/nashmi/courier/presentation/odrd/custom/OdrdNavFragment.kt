@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.WindowManager
+import base.shgardi.basestructure.huawei.map_handler.toShgardiLatLng
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.libraries.navigation.*
@@ -11,11 +12,7 @@ import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentNavOdrdBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
-import com.mnasat.nashmi.courier.presentation.utiles.MapUtils
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle_Factory
-import com.mnasat.nashmi.courier.presentation.utiles.loadNavigationView
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import dagger.hilt.EntryPoint
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -62,21 +59,8 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
     }
 
     fun useGoogleMaps() {
-        val destination = mDestinationPlace?.latLng ?: return
-        val source = updateDriverLocationSingle.lastLocationLD.value?.data ?: return
-        ClickUtills.canClick {
-            mDestinationPlace?.latLng?.let {
-
-                loadNavigationView(
-                    source.latitude.toString(),
-                    source.longitude.toString(),
-                    destination.latitude.toString(),
-                    destination.longitude.toString(),
-                    requireActivity()
-                )
-
-            }
-        }
+        val destination = mDestinationPlace?.latLng?.toShgardiLatLng() ?: return
+        ShgardiMapUtils.openGoogleMap(destination, this, {}, {})
     }
 
     override fun onDestroy() {
