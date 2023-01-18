@@ -1,5 +1,7 @@
 object Config {
 
+
+
     object AppConfig {
         const val appId = "com.mnasat.nashmi.courier"
         const val compileSdkVersion = 33
@@ -73,6 +75,7 @@ object Config {
         const val baseIntercom = ":BaseModules:baseLibs:intercom"
         const val payment = ":BaseModules:baseLibs:payment"
         const val baseAuth = ":BaseModules:baseLibs:auth"
+        const val generalConfig = ":BaseModules:baseLibs:generalConfig"
 
         //Base features
         const val baseFeature_orderChatGroup = ":BaseModules:baseFeatures:OrderChatGroup"
@@ -93,4 +96,5 @@ object Config {
 
         }
     }
+
 }

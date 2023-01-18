@@ -5,6 +5,7 @@ import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import dagger.Reusable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import timber.log.Timber
 import javax.inject.Inject
 import kotlin.coroutines.CoroutineContext
 
@@ -26,6 +27,9 @@ class CheckLocationInRangeUseCase @Inject constructor() {
         val distance = FloatArray(2)
         Location.distanceBetween(startLat, startLnt, endLat, endLnt, distance)
 
+        Timber.d("CheckLocationInRangeUseCase : distance is ${distance[0]}")
+        Timber.d("CheckLocationInRangeUseCase : location1 is $location1")
+        Timber.d("CheckLocationInRangeUseCase : location2 is $location2")
         distance[0] <= distanceRestriction //* 100
     }
 }

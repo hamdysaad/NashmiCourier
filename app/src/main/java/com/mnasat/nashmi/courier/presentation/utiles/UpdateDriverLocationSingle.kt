@@ -5,11 +5,11 @@ import android.location.Location
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
+import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
@@ -37,7 +37,8 @@ class UpdateDriverLocationSingle @Inject constructor(
     private val runningShiftSingle: RunningShiftSingle,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     @ApplicationContext context: Context,
-    private val checkIsInPolygonAreaUseCase: CheckIsInPolygonAreaUseCase
+    private val checkIsInPolygonAreaUseCase: CheckIsInPolygonAreaUseCase,
+    private val generalConfigSingle: GeneralConfigSingle
 ) : BasePreferenceStorage(context) {
 
     private var refreshLocationJop: Job? = null
@@ -173,7 +174,7 @@ class UpdateDriverLocationSingle @Inject constructor(
         Timber.e("blockForceAssign")
         requestParam.hasAssigningOrder = true
         invokeUpdateLocation()
-        releaseForceAssign(GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0)
+        releaseForceAssign(generalConfigSingle.getGeneralConfigModel().getOneToOneTimerAcceptance())
     }
 
     private fun releaseForceAssign(timer: Int = 0) {

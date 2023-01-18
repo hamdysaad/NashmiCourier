@@ -14,6 +14,7 @@ import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
+import app.shgardi.generalconfig.GeneralConfigSingle
 import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
@@ -26,6 +27,7 @@ import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplain
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.basecore.utils.callUs
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class ComplainRunningOrderFragment : CourierAppBaseAFragment<LayoutComplainOrderBinding>(), RadioAdapter.OnRadiobuttonItemClick,
@@ -49,6 +51,10 @@ class ComplainRunningOrderFragment : CourierAppBaseAFragment<LayoutComplainOrder
     private var complainTitle = ""
     private var isValidDescription = false
     private var isValidReason = false
+
+    @Inject
+    lateinit var generalConfigSingle: GeneralConfigSingle
+
 
     override val layoutRes: Int
         get() = R.layout.layout_complain_order
@@ -116,7 +122,7 @@ class ComplainRunningOrderFragment : CourierAppBaseAFragment<LayoutComplainOrder
 
             ibChat -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    NavigationHandler.navigateToCustomerSupport(requireActivity())
+                    NavigationHandler.navigateToCustomerSupport(requireActivity(), generalConfigSingle.getGeneralConfigModel().isUseIntercomeChat())
                 } else {
                     Toast.makeText(
                         activity,

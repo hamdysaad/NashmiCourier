@@ -10,12 +10,12 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import app.shgardi.generalconfig.GeneralConfig
 import base.shgardi.basestructure.presentation.dialogs.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
@@ -36,6 +36,7 @@ import com.shgardi.basecore.pref.User
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.review.UserReviewsActivity
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
 import shgardi.finance.wallet.presentation.WalletCourierActivity
 import shgardi.finance.wallet.presentation.bankaccounts.BankAccountsActivity
 import timber.log.Timber
@@ -106,9 +107,13 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
     }
 
     private fun initDonationVisibility() {
-        homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
-            handleDonationSection(it.response?.showDonationSectionForCourier ?: false)
-        })
+        lifecycleScope.launchWhenResumed {
+            homeViewModel.getGeneralConfigLiveData.collectLatest {
+                if(it.status == Status.LOADING ) return@collectLatest
+                handleDonationSection(it.data?.isShowDonationSectionForCourier() ?: false)
+            }
+        }
+
     }
 
     private fun handleDonationSection(show: Boolean) {
@@ -222,20 +227,16 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
 
     private fun initMenuItems() {
         binding.event = this
-        GeneralConfig.instance?.let { config ->
+        homeViewModel.getGeneralConfigModel()?.let { config ->
             with(binding.flFrag) {
-
-                sideRequest.isVisible = config.compensationFeature
-                tvSideRequest.isVisible = config.compensationFeature
-
-                sideContact.isVisible = config.hotlineAppearance
-                tvContact.isVisible = config.hotlineAppearance
-                clPremiumProgram.isVisible = config.isPremiumProgramAvailable
-                clVideo.isVisible =
-                    config.videoTutorial && !config.videoTutorialLink.isNullOrEmpty()
-
+                sideRequest.isVisible = config.isCompensationFeature()
+                tvSideRequest.isVisible = config.isCompensationFeature()
+                sideContact.isVisible = config.isHotlineAppearance()
+                tvContact.isVisible = config.isHotlineAppearance()
+                clPremiumProgram.isVisible = config.isPremiumProgramAvailable()
+                clVideo.isVisible = config.videoTutorial() && !config.getVideoTutorialUrl().isNullOrEmpty()
                 // shgardi pouch visibility
-                clPouch.isVisible = config.isPouchEnabled ?: false
+                clPouch.isVisible = config.isPouchEnabled()
             }
         }
         if (isFinanceCollapsed.not()) {
@@ -325,7 +326,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
 
 
         binding.flFrag.tvSideSupportt.setOnClickListener {
-            NavigationHandler.navigateToCustomerSupport(requireActivity())
+            NavigationHandler.navigateToCustomerSupport(requireActivity() , getGeneralConfigModel().isUseIntercomeChat())
         }
 
         binding.flFrag.tvSideRequest.setOnClickListener {
@@ -347,7 +348,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
         binding.flFrag.clVideo.setOnClickListener {
             when {
                 NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-                    GeneralConfig.instance?.videoTutorialLink,
+                   getVideoTutorialLink(),
                     getString(R.string.video_tutorial),
                     requireActivity()
                 )
@@ -362,11 +363,15 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
         }
     }
 
+    private fun getGeneralConfigModel() = homeViewModel.getGeneralConfigModel()
+
+    private fun getVideoTutorialLink() = homeViewModel.getGeneralConfigModel().getVideoTutorialUrl()
+
     private fun showCompalintsDialog() {
         ComplaintSuggestionBottomSheetFragment.show(
             fm = childFragmentManager,
             userTypeId = UserType.DRIVER.typeId,
-            toEmail = GeneralConfig.instance?.complaintSuggestionEmail ?: ""
+            toEmail = homeViewModel.getGeneralConfigModel().getComplaintSuggestionEmail()
         )
     }
 

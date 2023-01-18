@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.lifecycle.*
+import app.shgardi.generalconfig.GeneralConfigSingle
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderPaymentInfoMapper
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
@@ -11,7 +12,6 @@ import com.mnasat.nashmi.courier.clean.domain.entities.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.requests.CreateOrderCourierWaitingTimeRequestBody
-import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
 import com.mnasat.nashmi.courier.domain.usecases.orders.running_order_details.GetOrderDetailsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.*
@@ -42,15 +42,16 @@ class NewOrderProcessViewModel @Inject constructor(
     private val showUserConfirmedModeUseCase: ShowUserConfirmedModeUseCase,
     private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase,
     private val askUserToPayOrderUseCase: AskUserToPayOrderUseCase,
-    private val createOrderCourierWaitingTimeUseCase: CreateOrderCourierWaitingTimeUseCase,
-    private val orderCancellationSubscription: OrderCancellationSubscription,
-    private val storePickupConfirmationUseCase: StorePickupConfirmationSocketListener,
+    private val orderCancellationSubscription : OrderCancellationSubscription,
+    private val storePickupConfirmationUseCase : StorePickupConfirmationSocketListener,
     private val orderStatusUpdatedSocketListener: OrderStatusUpdatedSocketListener,
     private val storePickNoSocketListener: StorePickupNotConfirmationSocketListener,
-    private val orderDropOffUpdatedSocketListener: OrderDropOffUpdatedSocketListener,
+    private val orderDropOffUpdatedSocketListener: OrderDropOffUpdatedSocketListener ,
     private val orderPaidSocketListener: OrderPaidSocketListener,
     private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
     private val orderDeliveredConfirmationSocketListener: OrderDeliveredConfirmationSocketListener,
+    private val createOrderCourierWaitingTimeUseCase: CreateOrderCourierWaitingTimeUseCase,
+    private val generalConfigSingle : GeneralConfigSingle
 ) : ViewModel() {
 
 
@@ -61,8 +62,7 @@ class NewOrderProcessViewModel @Inject constructor(
 
 
     val orderModelLD = MutableLiveData<OrderModel?>()
-    val cancelOrderReasonLiveData =
-        MutableLiveData<NetworkResource<MutableList<OrderCancelReason>?>>()
+    val cancelOrderReasonLiveData = MutableLiveData<NetworkResource<MutableList<OrderCancelReason>?>>()
 
     private val _unreadMessagesCount = MutableLiveData(0)
     val unreadMessagesCount: LiveData<Int> = _unreadMessagesCount
@@ -85,7 +85,7 @@ class NewOrderProcessViewModel @Inject constructor(
         getOrderDetails(orderModelLD.value?.id)
     }
 
-    fun isSameOrder(id: String?) = id == orderModelLD.value?.id
+    private fun isSameOrder(id: String?) = id == orderModelLD.value?.id
 
     private val storePickupConfirmationObserver = SocketMethodObserver<String?> {
         it ?: return@SocketMethodObserver
@@ -167,7 +167,7 @@ class NewOrderProcessViewModel @Inject constructor(
                 Timber.e("orderCancellationStatus $it")
                 it ?: return@collectLatest
                 cancelOrderJop?.cancel()
-                channel.value = OrderProcessEvent.OrderCanceled
+                channel.value = OrderProcessEvent.OrderCanceled(it)
             }
         }
     }
@@ -288,21 +288,17 @@ class NewOrderProcessViewModel @Inject constructor(
 
     fun cancelOrderBySocket(extra: String?, reason: OrderCancelReason, orderid: String) {
         val coroutineContext = Dispatchers.Default
-        cancelOrderJop = viewModelScope.launch(coroutineContext) {
+        cancelOrderJop  = viewModelScope.launch(coroutineContext) {
             handleLoading(true)
             cancelOrderUseCase.invoke(CancelOrderModel().apply {
                 if (!extra.isNullOrEmpty())
                     cancellationReasonDesc = extra
                 cancellationReasonId = "" + reason.id
                 orderId = orderid
-            }, coroutineContext)
+            } , coroutineContext)
             delay(30 * 1000)
             handleLoading(false)
-            orderCancellationSubscription.notifyOrderCancelled(
-                OrderCancellationStatus.OrderCancelled(
-                    orderid
-                )
-            )
+           orderCancellationSubscription.notifyOrderCancelled(OrderCancellationStatus.OrderCancelled(orderid))
         }
     }
 
@@ -320,8 +316,7 @@ class NewOrderProcessViewModel @Inject constructor(
     sealed class OrderProcessEvent {
         object OrderFinished : OrderProcessEvent()
         object StoreNotConfirmedPickup : OrderProcessEvent()
-        object OrderCanceled : OrderProcessEvent()
-        object OrderReAssignedBySupport : OrderProcessEvent()
+        class OrderCanceled(val orderCancellationStatus: OrderCancellationStatus?) : OrderProcessEvent()
         class SocketError(val message: String) : OrderProcessEvent()
         class HandleLoading(val isLoading: Boolean) : OrderProcessEvent()
     }
@@ -440,4 +435,13 @@ class NewOrderProcessViewModel @Inject constructor(
         }
     }
 
+    fun getGeneralConfigModel() = generalConfigSingle.getGeneralConfigModel()
+
+    fun isFoodRestriction(): Boolean {
+       return getGeneralConfigModel().isFoodRestriction()
+    }
+
+    fun getVideoTutorialUrl() = getGeneralConfigModel().getVideoTutorialUrl()
+
+    fun isUseIntercomeChat() = getGeneralConfigModel().isUseIntercomeChat()
 }
