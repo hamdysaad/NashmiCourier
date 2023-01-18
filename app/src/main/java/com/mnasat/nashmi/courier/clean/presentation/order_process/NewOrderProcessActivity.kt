@@ -85,7 +85,7 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
     override fun onRestart() {
         super.onRestart()
-        callDriverStateAPI()
+        refreshApi()
     }
 
     override fun onResume() {
@@ -318,47 +318,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         }
     }
 
-    fun showPickupToDropOff() {
-        ClickUtills.canClick {
-            showDialogLoading()
-            getCurrentLocation {
-                if(it.status == Status.LOADING ){
-                    showDialogLoading()
-                    return@getCurrentLocation
-                }
-
-                hideDialogLoading()
-                if(it.status == Status.ERROR ) {
-                    showErrorMsgDialog(R.string.cant_get_location)
-                    return@getCurrentLocation
-                }
-
-                val location = it.data
-                if(it.status != Status.LOADING && location == null){
-                    showErrorMsgDialog(R.string.cant_get_location)
-                    return@getCurrentLocation
-                }
-                orderModel?.showGoogleMapPickupToDropOff(this, location)
-            }
-
-            Handler(Looper.getMainLooper()).postDelayed({hideDialogLoading()} , 30*1000)
-        }
-
-    }
-
-    fun showCurrentToPickup() {
-        ClickUtills.canClick {
-
-            getLocationBuilder()?.addOnError {
-                finish()
-            }?.addOnSuccess {
-                checkInternetConnection(action = {
-                    orderModel?.showCurrentToPickup(this, it)
-                })
-            }?.getCurrentLocation()
-        }
-    }
-
     fun cancelOrder() {
         ClickUtills.canClick {
             if (checkOrderIsNull()) return@canClick
@@ -537,6 +496,8 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
                 }
             })
     }
+
+
 
     private fun refreshApi() = orderProcessViewModel.getOrderDetails(orderModel?.id)
 
