@@ -16,9 +16,10 @@
             name="activity"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
 
+
         <variable
             name="config"
-            type="com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig" />
+            type="app.shgardi.generalconfig.GeneralConfig" />
 
     </data>
 
@@ -88,7 +89,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="3dp"
                 android:onClick="@{()->activity.navigateToVideoTutorial()}"
-                android:visibility="@{config.Companion.instance.videoTutorial? View.VISIBLE : View.GONE}"
+                android:visibility="@{config.videoTutorial? View.VISIBLE : View.GONE}"
                 app:icon="@{@drawable/video_circle}"
                 app:layout_constraintEnd_toStartOf="@+id/five"
                 app:layout_constraintStart_toEndOf="@id/three"

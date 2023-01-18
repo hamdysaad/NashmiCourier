@@ -3,22 +3,20 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.WindowManager
-import base.shgardi.basestructure.huawei.map_handler.toShgardiLatLng
 import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.model.LatLng
 import com.google.android.libraries.navigation.*
 import com.google.android.libraries.places.api.model.Place
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentNavOdrdBinding
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import dagger.hilt.EntryPoint
+import com.shgardi.shgardimap.gms_map.toShgardiLatLng
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
+class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
     var mGoogleMap: GoogleMap? = null
 
     @Inject

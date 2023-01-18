@@ -189,9 +189,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
             Timber.e("orderModelLD fired ${it.toString()}")
 
-            initOrderTypeInfo(it?.orderType ?: OrderType.FOOD)
-
-
             if (checkOrderIsNull()) return@observe
 
             if (map != null) addMarkersAndAnimate(it)
@@ -222,16 +219,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
                 text = if (it == 0) null else it.toString()
             }
         }
-
-    }
-
-    private fun initOrderTypeInfo(orderType: Int) {
-        ////set order type info
-        val orderTypeTheme = OrderTypeTheme(orderType)
-        binding.layoutToolbar.tvOrderType.text = getString(orderTypeTheme.stringText)
-        binding.layoutToolbar.cardviewOrderType.background =
-            (AppCompatResources.getDrawable(this, orderTypeTheme.normalBackGround))
-        binding.layoutToolbar.orderTypeIcon.setImageResource(orderTypeTheme.drawableStart)
 
     }
 

@@ -72,10 +72,10 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
     private lateinit var tvProductsCount: TextView
     private lateinit var order_number: TextView
     private lateinit var shgardi_partner: TextView
-    private lateinit var civStoreImage: CircleImageView
+    private lateinit var civStoreImage: ImageView
     private lateinit var civStoreImagePlaceHolder: ImageView
     private lateinit var tvStoreName: TextView
-    private lateinit var iv_user: CircleImageView
+    private lateinit var iv_user: ImageView
     private lateinit var iv_userPlaceHolder: ImageView
     private lateinit var order_type_icon: ImageView
     private lateinit var tvUserName: TextView

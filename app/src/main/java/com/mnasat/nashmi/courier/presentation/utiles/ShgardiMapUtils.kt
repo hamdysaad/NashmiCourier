@@ -3,40 +3,41 @@ package com.mnasat.nashmi.courier.presentation.utiles
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
+import com.shgardi.network.Status
+import com.shgardi.shgardimap.ShgardiMapLatLng
 
 
 object ShgardiMapUtils {
     fun openGoogleMap(
-        destination: ShgardiLatLng?,
-        fragment: CourierAppBaseAFragment<*>? = null,
+        destination: ShgardiMapLatLng?,
+        fragment: CourierLocationBaseFragment<*>? = null,
         onSuccess: (() -> Unit)? = null,
         onFail: (() -> Unit)? = null
     ) {
         destination ?: return
         fragment ?: return
 
-        try {
-            fragment.showDialogLoading()
-            fragment.getLocationBuilder()?.addOnSuccess {
-                fragment.hideDialogLoading()
-                val source = ShgardiLatLng(it?.latitude, it?.longitude)
-                launchGoogleMap(fragment.requireContext(), source, destination)
-                onSuccess?.invoke()
-            }?.addOnError {
-                fragment.hideDialogLoading()
-                onFail?.invoke()
-            }?.addOnPermissionDeny {
-                fragment.hideDialogLoading()
-                onFail?.invoke()
-            }?.getCurrentLocation()
-        } catch (e: Exception) {
+        fragment.getCurrentLocation {
+            when (it.status) {
+                Status.SUCCESS -> {
+                    fragment.hideDialogLoading()
+                    val source = ShgardiMapLatLng(it.data?.latitude, it.data?.longitude)
+                    launchGoogleMap(fragment.requireContext(), source, destination)
+                    onSuccess?.invoke()
+                }
+                Status.LOADING -> {}
+                else -> {
+                    fragment.hideDialogLoading()
+                    onFail?.invoke()
+                }
+            }
         }
+
     }
 
     private fun launchGoogleMap(
-        context: Context, source: ShgardiLatLng, destination: ShgardiLatLng
+        context: Context, source: ShgardiMapLatLng, destination: ShgardiMapLatLng
     ) {
         try {
             val uri =
