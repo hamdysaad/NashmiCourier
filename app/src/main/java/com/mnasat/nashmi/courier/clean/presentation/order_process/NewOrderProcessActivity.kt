@@ -173,7 +173,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     private fun observeOrderDetails() {
         myOrderId = intent?.getStringExtra(EXTRA_ORDER_ID)
-        myOrderId = "c801bf80-65fe-480e-8dfc-d9529b94600a"
         updateDriverLocationSingle.setOrderId(myOrderId)
         orderProcessViewModel.getOrderDetails(myOrderId)
 
