@@ -4,12 +4,18 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.WindowManager
 import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.model.LatLng
 import com.google.android.libraries.navigation.*
 import com.google.android.libraries.places.api.model.Place
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentNavOdrdBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import com.mnasat.nashmi.courier.presentation.utiles.MapUtils
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle_Factory
+import com.mnasat.nashmi.courier.presentation.utiles.loadNavigationView
 import dagger.hilt.EntryPoint
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -20,6 +26,10 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
 
     @Inject
     lateinit var odrdManager: OdrdManager
+
+    @Inject
+    lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
+
     var mNavFragment: SupportNavigationFragment? = null
     var mDestinationPlace: Place? = null
 
@@ -29,10 +39,15 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
 
     override fun initUI(savedInstanceState: Bundle?) {
         getPassedArgs()
+        bindUI()
         mNavFragment =
             requireActivity().supportFragmentManager.findFragmentById(R.id.navigation_fragment) as SupportNavigationFragment?
         requireActivity().window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         initializeNavigationApi()
+    }
+
+    private fun bindUI() {
+        binding.fragment = this
     }
 
     private fun mNavigator() = odrdManager.mNavigator
@@ -43,6 +58,24 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
                 .setLatLng(it?.latLng)
                 .setName("Al Horia Square")
                 .build()
+        }
+    }
+
+    fun useGoogleMaps() {
+        val destination = mDestinationPlace?.latLng ?: return
+        val source = updateDriverLocationSingle.lastLocationLD.value?.data ?: return
+        ClickUtills.canClick {
+            mDestinationPlace?.latLng?.let {
+
+                loadNavigationView(
+                    source.latitude.toString(),
+                    source.longitude.toString(),
+                    destination.latitude.toString(),
+                    destination.longitude.toString(),
+                    requireActivity()
+                )
+
+            }
         }
     }
 
