@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -101,8 +102,10 @@ class HistoryOrderDetailsActivity : CourierAppBaseActivity<ActivityHistoryOrderD
                     unratedOrderModel,
                     object : RateOrderListener {
                         override fun onOrderRated() {
-                            super.onOrderRated()
-                            viewModel.getOrderDetails(unratedOrderModel.orderId)
+                            lifecycleScope.launchWhenResumed {
+                                delay(1500)
+                                viewModel.getOrderDetails(unratedOrderModel.orderId)
+                            }
                         }
                     })
             } else toast(R.string.anErrorOccured.toString())

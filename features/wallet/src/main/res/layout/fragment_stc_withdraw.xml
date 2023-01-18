@@ -369,6 +369,7 @@
                         android:layout_height="wrap_content"
                         android:hint="@{uiState.setUpAmountHint()}"
                         android:inputType="numberDecimal"
+                        android:digits="0123456789"
                         android:onTextChanged="@{uiState.onAmountTextChanged}"
                         android:textAppearance="@style/TextAppearance.AppCompat.Small"
                         android:textColor="@color/junglegreen"

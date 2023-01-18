@@ -7,7 +7,6 @@ import androidx.activity.result.ActivityResultLauncher
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.complaint.ComplaintActivity
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
 import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.AttachInvoiceActivity
@@ -45,16 +44,16 @@ object NavigationHandler {
         )
     }
 
-    fun navigateToVideTutorial(activity: Activity) {
+    fun navigateToVideTutorial(activity: Activity ,  videoTutorialLink : String?) {
         openWebViewActivity(
-            GeneralConfig.instance?.videoTutorialLink,
+           videoTutorialLink,
             activity.getString(R.string.video_tutorial),
             activity
         )
     }
 
-    fun navigateToCustomerSupport(activity: Activity) {
-        if (GeneralConfig.instance?.useIntercomeChat == true) {
+    fun navigateToCustomerSupport(activity: Activity , useIntercomeChat : Boolean) {
+        if (useIntercomeChat) {
             startIntercom()
         } else
             startSupportChat(activity, LauncherType.HOME_MENU)

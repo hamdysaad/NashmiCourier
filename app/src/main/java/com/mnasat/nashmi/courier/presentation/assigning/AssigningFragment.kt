@@ -3,8 +3,8 @@ package com.mnasat.nashmi.courier.presentation.assigning
 import android.os.Bundle
 import android.view.View
 import androidx.activity.addCallback
+import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment
 import com.mnasat.nashmi.courier.presentation.utiles.restartApp
@@ -17,8 +17,8 @@ class AssigningFragment : AcceptOrderFragment() {
 
     private var oneToOneCount: Int = 0
 
-    @Inject
-    lateinit var assigningSingle: AssigningSingle
+    @Inject lateinit var assigningSingle: AssigningSingle
+    @Inject lateinit var generalConfigSingle: GeneralConfigSingle
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -58,7 +58,7 @@ class AssigningFragment : AcceptOrderFragment() {
     private fun checkOneToOneAssigning() {
         acceptBinding.back.gone()
         acceptBinding.oneToOneCounter.apply {
-            oneToOneCount = GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0
+            oneToOneCount = generalConfigSingle.getGeneralConfigModel().getOneToOneTimerAcceptance()
             seekbar.max = oneToOneCount
             seekbar.progress = oneToOneCount
             count.text = oneToOneCount.toString()
