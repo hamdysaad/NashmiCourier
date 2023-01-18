@@ -3,13 +3,16 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.WindowManager
+import base.shgardi.basestructure.huawei.map_handler.toShgardiLatLng
 import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.model.LatLng
 import com.google.android.libraries.navigation.*
 import com.google.android.libraries.places.api.model.Place
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentNavOdrdBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import dagger.hilt.EntryPoint
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -20,6 +23,10 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
 
     @Inject
     lateinit var odrdManager: OdrdManager
+
+    @Inject
+    lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
+
     var mNavFragment: SupportNavigationFragment? = null
     var mDestinationPlace: Place? = null
 
@@ -29,10 +36,15 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
 
     override fun initUI(savedInstanceState: Bundle?) {
         getPassedArgs()
+        bindUI()
         mNavFragment =
             requireActivity().supportFragmentManager.findFragmentById(R.id.navigation_fragment) as SupportNavigationFragment?
         requireActivity().window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         initializeNavigationApi()
+    }
+
+    private fun bindUI() {
+        binding.fragment = this
     }
 
     private fun mNavigator() = odrdManager.mNavigator
@@ -44,6 +56,11 @@ class OdrdNavFragment : CourierAppBaseAFragment<FragmentNavOdrdBinding>() {
                 .setName("Al Horia Square")
                 .build()
         }
+    }
+
+    fun useGoogleMaps() {
+        val destination = mDestinationPlace?.latLng?.toShgardiLatLng() ?: return
+        ShgardiMapUtils.openGoogleMap(destination, this, {}, {})
     }
 
     override fun onDestroy() {
