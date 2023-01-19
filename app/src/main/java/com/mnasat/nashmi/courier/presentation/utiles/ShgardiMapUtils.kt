@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.presentation.utiles
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
+import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.shgardi.network.Status
 import com.shgardi.shgardimap.ShgardiMapLatLng
@@ -29,6 +31,33 @@ object ShgardiMapUtils {
                 Status.LOADING -> {}
                 else -> {
                     fragment.hideDialogLoading()
+                    onFail?.invoke()
+                }
+            }
+        }
+
+    }
+
+    fun openGoogleMap(
+        destination: ShgardiMapLatLng?,
+        activity: CourierLocationBaseActivity<*>? = null,
+        onSuccess: (() -> Unit)? = null,
+        onFail: (() -> Unit)? = null
+    ) {
+        destination ?: return
+        activity ?: return
+
+        activity.getCurrentLocation {
+            when (it.status) {
+                Status.SUCCESS -> {
+                    activity.hideDialogLoading()
+                    val source = ShgardiMapLatLng(it.data?.latitude, it.data?.longitude)
+                    launchGoogleMap(activity, source, destination)
+                    onSuccess?.invoke()
+                }
+                Status.LOADING -> {}
+                else -> {
+                    activity.hideDialogLoading()
                     onFail?.invoke()
                 }
             }

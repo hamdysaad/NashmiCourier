@@ -1,0 +1,28 @@
+package com.mnasat.nashmi.courier.clean.presentation.order_process
+
+import android.os.Bundle
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
+import com.mnasat.nashmi.courier.presentation.odrd.custom.NavArguments
+import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdNavFragment
+
+class OdrdOrderProcessActivity: NewOrderProcessActivity() {
+
+
+    override fun startNavigation(latLng: LatLng) {
+        val fragment = OdrdNavFragment()
+        fragment.arguments = Bundle().apply {
+            putParcelable(NavArguments.key, NavArguments(latLng))
+        }
+
+        supportFragmentManager
+            .beginTransaction()
+            .replace(R.id.navFragment, fragment, null)
+            .setReorderingAllowed(true)
+            .commit()
+
+        behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
+    }
+}

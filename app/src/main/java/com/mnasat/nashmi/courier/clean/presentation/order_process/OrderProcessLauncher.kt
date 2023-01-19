@@ -5,7 +5,6 @@ import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
 import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_ID
 import javax.inject.Inject
-import kotlin.reflect.KClass
 
 
 class OrderProcessLauncher @Inject constructor() {
@@ -30,19 +29,17 @@ class OrderProcessLauncher @Inject constructor() {
     }
 
     fun start() {
-        if (startForResult != null)
-            startForResult?.launch(getIntent())
-        else
-            context?.startActivity(getIntent())
+        if (startForResult != null) startForResult?.launch(getIntent())
+        else context?.startActivity(getIntent())
     }
 
     private fun getIntent(): Intent {
-        return Intent(context, getClass().java).putExtra(
+        val intent = if (true) Intent(context, OdrdOrderProcessActivity::class.java)
+        else Intent(context, NewOrderProcessActivity::class.java)
+
+
+        return intent.putExtra(
             EXTRA_ORDER_ID, orderId
         )
-    }
-
-    fun getClass(): KClass<NewOrderProcessActivity> {
-        return NewOrderProcessActivity::class
     }
 }

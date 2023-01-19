@@ -41,21 +41,24 @@ import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
 import com.shgardi.shgardimap.ShgardiMapFragment
+import com.shgardi.shgardimap.ShgardiMapLatLng
 import com.shgardi.shgardimap.ShgardiOnMapReadyCallback
+import com.shgardi.shgardimap.gms_map.toShgardiLatLng
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderProcessBinding>(),
+open class NewOrderProcessActivity :
+    CourierLocationBaseActivity<ActivityFinalOrderProcessBinding>(),
     NewConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
 
     private var myOrderId: String? = null
     private var confirmOrderWasReadyDialogFragment: NewConfirmOrderWasReadyDialogFragment? = null
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
     private var map: IShgardiMap? = null
-    private var behavior: BottomSheetBehavior<*>? = null
+    protected var behavior: BottomSheetBehavior<*>? = null
     private val orderProcessViewModel by viewModels<NewOrderProcessViewModel>()
     private var startForResult: ActivityResultLauncher<Intent>? = null
     private var startForCancelResult: ActivityResultLauncher<Intent>? = null
@@ -257,20 +260,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         }
     }
 
-    private fun startNavigation(latLng: LatLng) {
-        val fragment = OdrdNavFragment()
-        fragment.arguments = Bundle().apply {
-            putParcelable(NavArguments.key, NavArguments(latLng))
-        }
-
-        supportFragmentManager
-            .beginTransaction()
-            .replace(R.id.navFragment, fragment, null)
-            .setReorderingAllowed(true)
-            .commit()
-
-        behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
-    }
 
     private fun initMap() {
         val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as? ShgardiMapFragment
@@ -290,6 +279,10 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     override val layoutRes: Int
         get() = R.layout.activity_final_order_process
 
+
+    open fun startNavigation(latLng: LatLng) {
+        ShgardiMapUtils.openGoogleMap(latLng.toShgardiLatLng(), this)
+    }
 
     fun navigateToUser() {
         ClickUtills.canClick {
