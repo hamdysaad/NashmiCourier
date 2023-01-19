@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import android.app.Application
+import app.shgardi.generalconfig.GeneralConfigSingle
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
@@ -18,6 +19,7 @@ class OdrdManager @Inject constructor(
     private val vehicleReporter: VehicleReporter,
     private val tokenFactory: TokenFactory,
     private val statusUseCase: GetDriverStatusUseCase,
+    private val generalConfigSingle: GeneralConfigSingle,
     private val odrdPref: OdrdPref
 ) {
     private lateinit var activity: MainActivity
@@ -45,6 +47,9 @@ class OdrdManager @Inject constructor(
     }
 
     fun initialize() {
+        if (!isEnabled())
+            return
+
         getVehicle()
         addObservers()
     }
@@ -79,5 +84,9 @@ class OdrdManager @Inject constructor(
         })
     }
 
+    fun isEnabled(): Boolean {
+        generalConfigSingle.getGeneralConfigModel()
+        return false
+    }
 
 }

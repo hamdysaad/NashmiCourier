@@ -3,11 +3,14 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
+import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_ID
 import javax.inject.Inject
 
 
-class OrderProcessLauncher @Inject constructor() {
+class OrderProcessLauncher @Inject constructor(
+    private val odrdManager: OdrdManager
+) {
     private var orderId: String? = null
     private var context: Context? = null
     private var startForResult: ActivityResultLauncher<Intent>? = null
@@ -34,8 +37,10 @@ class OrderProcessLauncher @Inject constructor() {
     }
 
     private fun getIntent(): Intent {
-        val intent = if (true) Intent(context, OdrdOrderProcessActivity::class.java)
-        else Intent(context, NewOrderProcessActivity::class.java)
+        val intent = if (odrdManager.isEnabled())
+            Intent(context, OdrdOrderProcessActivity::class.java)
+        else
+            Intent(context, NewOrderProcessActivity::class.java)
 
 
         return intent.putExtra(
