@@ -8,8 +8,9 @@ import com.mnasat.nashmi.courier.domain.models.responses.CitcDriverResponse
 import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCity
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
-class CourierProfileRelatedRepositoryImpl(
+class CourierProfileRelatedRepositoryImpl @Inject constructor(
     private val profileRelatedDataSource: CourierProfileRelatedDataSource,
     private val dispatcher: CoroutineDispatcher
 ) : CourierProfileRelatedRepository {

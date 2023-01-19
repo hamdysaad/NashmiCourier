@@ -1,13 +1,24 @@
 package com.mnasat.nashmi.courier.presentation.assigning
 
 import android.content.Context
-import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
+import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.GetLocaleUserUseCase
+import com.shgardi.basecore.pref.ShgardiAuthenticate
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class AssigningSingle @Inject constructor(@ApplicationContext private val context: Context) {
+class AssigningSingle @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val shgardiAuthenticate: ShgardiAuthenticate,
+    private val userProfileUseCase: GetLocaleUserUseCase,
+    private val assigningCounter : AssigningCounter
+) {
     private val orders: MutableList<AssigningOrder> = mutableListOf()
 
 
@@ -24,7 +35,7 @@ class AssigningSingle @Inject constructor(@ApplicationContext private val contex
 
         orders.add(AssigningOrder().apply {
             this.orderId = orderId
-            this.counter = AssigningCounter()
+            this.counter = assigningCounter
             this.status = AssigningOrderStatus.NOT_DISPLAYED
         })
 
@@ -51,17 +62,18 @@ class AssigningSingle @Inject constructor(@ApplicationContext private val contex
     }
 
     private fun launchOrder(orderId: String) {
-        AssigningLog.str("newOrderLD" + " has order=" + hasOrder(orderId))
-
-        if (getOrderStatus(orderId) == AssigningOrderStatus.DISPLAYED) return
-
-
-        if (getOrderStatus(orderId) == AssigningOrderStatus.TIME_OUT) return
-
-
-        (context.applicationContext as NashmiApplication).mCurrentActivity?.let {
-            AssigningActivity.start(it, orderId)
-            updateOrderStatus(orderId, AssigningOrderStatus.DISPLAYED)
+        CoroutineScope(Dispatchers.Default).launch {
+            AssigningLog.str("newOrderLD" + " has order=" + hasOrder(orderId))
+            if (getOrderStatus(orderId) == AssigningOrderStatus.DISPLAYED) return@launch
+            if (getOrderStatus(orderId) == AssigningOrderStatus.TIME_OUT) return@launch
+            if (shgardiAuthenticate.isLoggedIn().not()) return@launch
+            if (userProfileUseCase.invoke().isSuspended == true) return@launch
+            withContext(Dispatchers.Main) {
+                (context.applicationContext as NashmiApplication).mCurrentActivity?.let {
+                    AssigningActivity.start(it, orderId)
+                    updateOrderStatus(orderId, AssigningOrderStatus.DISPLAYED)
+                }
+            }
         }
     }
 

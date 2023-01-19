@@ -1,77 +1,103 @@
 package com.mnasat.nashmi.courier.presentation.orderdetails
 
-import android.os.CountDownTimer
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.wallet.WalletRepo
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
-import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsResponse
-import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
+import com.mnasat.nashmi.courier.domain.usecases.orders.*
+import com.mnasat.nashmi.courier.domain.usecases.orders.accept_order.AcceptOrderState
+import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
+import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
+import com.mnasat.nashmi.courier.domain.usecases.orders.socket.DriverAcceptedOrderSocketListener
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.basecore.utils.SubjectObserver
 import com.shgardi.network.DataLayerError
 import com.shgardi.network.NetworkResource
-import com.shgardi.network.Status
 import com.shgardi.network.deferred.CallDeferedDataLayer
+import com.shgardi.socket.SocketMethodObserver
 import com.shgardi.socket.SocketService
-import com.shgardi.socket.usecases.SocketErrorListenerUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONObject
 import retrofit2.Response
-import timber.log.Timber
 import javax.inject.Inject
 import kotlin.collections.set
 
 @HiltViewModel
 class OrderDetailsViewModel @Inject constructor(
-    val orderRepo: OrderRepo,
     val getOrderDetails: GetOrderDetails,
-    private val walletRepo: WalletRepo,
     val courierSocket: CourierSocket,
-    private val socketErrorListenerUseCase: SocketErrorListenerUseCase,
-    private val socketService: SocketService
+    private val driverAcceptOrderUseCase : DriverAcceptOrderUseCase,
+    private val socketService: SocketService,
+    private val runningOrders: RunningOrders,
+    private val ordersQueue: OrdersQueue,
+    private val orderCancellation: OrderCancellation,
+    private val orderAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener
 ) : ViewModel() {
 
-    val orderDetailsRequest = MutableLiveData<String?>()
+    private var acceptOrderJop: Job? = null
+    private var orderAcceptedObserver: SocketMethodObserver<String?>? = null
+    private var orderId: String? = null
+    private lateinit var orderCancellationObserver: SubjectObserver<OrderCancellationStatus?>
     val orderDetailsResult = MutableLiveData<NetworkResource<OrderModel>>()
-    val canAcceptOrderLiveData = SingleLiveEvent<NetworkResource<Int>>()
     val orderAcceptedLiveData = SingleLiveEvent<NetworkResource<String>>()
-    val socketErrorLiveData = SingleLiveEvent<String?>()
-    var isSocketResponse: Boolean = false
-
-
-    //storeOrderCanceled
-    val isStoreCanceled = courierSocket.storeOrderCanceled.asLiveData()
-
-    // close by system
-    var closeOrderBySystem = courierSocket.closeOrderBySystem.asLiveData()
-
-    var orderedCanceled = courierSocket.orderedCanceled.asLiveData()
-
-    var orderedRemovedFromQueue = courierSocket.removeOrderFromListQueue.asLiveData()
-
-    var orderDismissed = courierSocket.orderDismissed.asLiveData()
-
-    var driverAcceptedOrder = courierSocket.driverAcceptedOrder.asLiveData()
-
-    fun fetchOrder(orderId: String) {
-        orderDetailsRequest.value = orderId
-    }
-
     var orderDetails: OrderModel? = null
 
+    private val _orderCancellationStatus = MutableStateFlow<OrderCancellationStatus?>(null)
+    val orderCancellationStatus = _orderCancellationStatus.asStateFlow()
+
+
+    private val _driverAcceptOrderState = MutableStateFlow<AcceptOrderState?>(null)
+    val driverAcceptOrderState = _driverAcceptOrderState.asStateFlow()
+
+
+    /*must be called in on create view*/
+    fun initView(orderId: String?){
+        initOrderCancellation()
+        initOnDriverAcceptedOrder(orderId)
+    }
+
+    fun onDestroyView(){
+        orderCancellation.unsubscribe(orderCancellationObserver)
+        orderAcceptedOrderSocketListener.unsubscribe(orderAcceptedObserver)
+    }
+
+
+    private fun initOnDriverAcceptedOrder(orderId: String?) {
+        _driverAcceptOrderState.value = null
+        orderAcceptedObserver = SocketMethodObserver { orderId?.let { it1 -> onOrderAccepted(it1) } }
+        orderAcceptedOrderSocketListener.subscribe(orderAcceptedObserver)
+    }
+
+    private fun onOrderAccepted(it: String) {
+        viewModelScope.launch {
+            acceptOrderJop?.cancel()
+            _driverAcceptOrderState.value = AcceptOrderState.AcceptOrderSuccess(it)
+        }
+    }
+
+    private fun initOrderCancellation() {
+        _orderCancellationStatus.value = null
+        orderCancellationObserver = SubjectObserver {  onOrderCancelled(it) }
+        orderCancellation.subscribe(orderCancellationObserver)
+    }
+
+    private fun onOrderCancelled(state : OrderCancellationStatus?) {
+        val orderId = state?.orderId
+       if(this.orderId == orderId){
+           _orderCancellationStatus.value = state
+       }
+    }
+
+
+
     fun getOrderDetails(orderId: String) {
+        this.orderId = orderId
         orderDetailsResult.postValue(NetworkResource.loading(null))
         object : CallDeferedDataLayer<OrderDetailsResponse?>() {
             override fun fetchData(): Deferred<Response<OrderDetailsResponse?>> {
@@ -123,84 +149,17 @@ class OrderDetailsViewModel @Inject constructor(
 
     /*ON DRIVER ACCEPT ORDER*/
     fun onAcceptOrder() {
-        isSocketResponse = false
-        socketErrorLiveData.postValue(null)
-        canAcceptOrderLiveData.postValue(NetworkResource.loading(null))
-        runBlocking {
-            val orderDetails = orderDetails
-            if (orderDetails == null) {
-                canAcceptOrderLiveData.postValue(NetworkResource.error(null))
-                return@runBlocking
+        val coroutineContext = Dispatchers.Default
+        acceptOrderJop = viewModelScope.launch(coroutineContext) {
+            _driverAcceptOrderState.value = AcceptOrderState.Loading
+            val acceptOrderState = driverAcceptOrderUseCase.invoke(orderDetails , coroutineContext)
+            if(acceptOrderState !is AcceptOrderState.AcceptOrderSuccess) {
+                _driverAcceptOrderState.value = acceptOrderState
+                return@launch
             }
-
-            val generalConfig = GeneralConfig.instance
-            val courierBalanceLimitToAcceptOrder =
-                generalConfig?.getCourierBalanceLimitToAcceptOrder() ?: 0
-            val canAcceptOnlineWithNegativeBalance =
-                generalConfig?.getCanAcceptOnlineWithNegativeBalance() ?: true
-            val isOnline = orderDetails.isPaymentOnline()
-
-            if (canAcceptOnlineWithNegativeBalance && isOnline) {
-                //accept
-                acceptOrderWithSocket(orderDetails)
-                return@runBlocking
-            }
-
-            walletRepo.getWalletValue().observeForever {
-                if (it.status == Status.SUCCESS) {
-                    if (it.data?.response?.balance != null) {
-                        val balance = it.data?.response?.balance?.toFloat() ?: 0f
-                        if ((balance < courierBalanceLimitToAcceptOrder.toFloat()))
-                            canAcceptOrderLiveData.postValue(NetworkResource.error(R.string.cant_accept_for_wallet))
-                        else {
-                            startTimer()
-                            acceptOrderWithSocket(orderDetails)
-                        }
-                    } else
-                        canAcceptOrderLiveData.postValue(NetworkResource.error(null))
-                } else if (it.status == Status.ERROR)
-                    canAcceptOrderLiveData.postValue(NetworkResource.error(null))
-            }
+            delay(30 * 1000)
+            _driverAcceptOrderState.value = AcceptOrderState.Error
         }
-
-        driverAcceptedOrder.observeForever {
-            it ?: return@observeForever
-            isSocketResponse = true
-            orderAcceptedLiveData.postValue(NetworkResource(Status.SUCCESS, orderDetails?.id))
-        }
-
-        socketErrorListenerUseCase.subscribe {
-            isSocketResponse = true
-            socketErrorLiveData.postValue(it?.getMessage())
-        }
-    }
-
-    private fun acceptOrderWithSocket(orderDetails: OrderModel) {
-        orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true)) { errorMessage ->
-            orderAcceptedLiveData.postValue(NetworkResource.error(errorMessage))
-        }
-    }
-
-    private fun startTimer() {
-        object : CountDownTimer(1000 * 2000L, 1000) {
-            override fun onTick(p0: Long) {
-                Timber.e("onTick p0 = $p0")
-                if (isSocketResponse)
-                    this.cancel()
-            }
-
-            override fun onFinish() {
-                if (isSocketResponse)
-                    this.cancel()
-                else
-                    orderAcceptedLiveData.postValue(
-                        NetworkResource(
-                            Status.SUCCESS,
-                            orderDetails?.id
-                        )
-                    )
-            }
-        }.start()
     }
 
     private fun getCustomItems(items: List<OrderItemModel>?): List<CustomOrderItemHandler> {
@@ -236,5 +195,10 @@ class OrderDetailsViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) {
             socketService.invoke(DECLINE_ORDER, DeclineOrderModel(orderId))
         }
+    }
+
+    fun refreshCurrentOrders() {
+        ordersQueue.refresh()
+        runningOrders.refresh()
     }
 }

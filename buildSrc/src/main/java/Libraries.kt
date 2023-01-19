@@ -2,19 +2,15 @@ object Libraries {
 
     const val fragment_ktx = "androidx.fragment:fragment-ktx:${Versions.fragment_ktx}"
     const val activity_ktx = "androidx.activity:activity-ktx:${Versions.activity_ktx}"
-    const val services_location =
-        "com.google.android.gms:play-services-location:${Versions.services_location}"
-    const val services_places =
-        "com.google.android.gms:play-services-places:${Versions.services_places}"
-    const val map_utils =
-        "com.google.maps.android:android-maps-utils:${Versions.map_utils}"
-    const val android_map_services =
-        "com.google.android.gms:play-services-maps:${Versions.android_map_services}"
-    const val google_map_services = "com.google.maps:google-maps-services:${Versions.map_services}"
-
+    const val services_location = "com.google.android.gms:play-services-location:${Versions.services_location}"
+    const val services_places = "com.google.android.gms:play-services-places:${Versions.services_places}"
+    const val map_utils = "com.google.maps.android:android-maps-utils:${Versions.map_utils}"
+    const val android_map_services = "com.google.android.gms:play-services-maps:${Versions.android_map_services}"
+    const val lifecycle_viewmodel_ktx = "androidx.lifecycle:lifecycle-viewmodel-ktx:${Versions.lifecycle_viewmodel}"
     const val glide = "com.github.bumptech.glide:glide:${Versions.glide}"
     const val picasso = "com.squareup.picasso:picasso:${Versions.picasso}"
     const val gif_drawable = "pl.droidsonroids.gif:android-gif-drawable:${Versions.gif_drawable}"
+    const val poovamraj_pinEditTextField = "com.github.poovamraj:PinEditTextField:${Versions.poovamraj_pinEditTextField}"
     const val circleimageview = "de.hdodenhof:circleimageview:${Versions.circleimageview}"
     const val nikartm_image = "io.github.nikartm:image-support:${Versions.nikartm_image}"
     const val ccp = "com.hbb20:ccp:${Versions.ccp}"
@@ -167,77 +163,64 @@ object Libraries {
     const val exifinterface = "androidx.exifinterface:exifinterface:${Versions.exifinterface}"
     const val pie_chart = "ir.mahozad.android:pie-chart:${Versions.pie_chart}"
 
-    object CoreLibraries {
-        const val gson = "com.google.code.gson:gson:${Versions.gson}"
-        const val appcompat = "androidx.appcompat:appcompat:${Versions.appcompat}"
-        const val material = "com.google.android.material:material:${Versions.material}"
-        const val constraintlayout =
-            "androidx.constraintlayout:constraintlayout:${Versions.constraintlayout}"
-        const val okhttpBom = "com.squareup.okhttp3:okhttp-bom:${Versions.okhttpBom}"
-        const val okhttp = "com.squareup.okhttp3:okhttp"
-        const val okhttpUrlConnection = "com.squareup.okhttp3:okhttp-urlconnection"
-        const val logging_interceptor = "com.squareup.okhttp3:logging-interceptor"
 
-        const val google_gson = "com.google.code.gson:gson:${Versions.google_gson}"
-        const val retrofit = "com.squareup.retrofit2:retrofit:${Versions.retrofit}"
-        const val retrofit_mock = "com.squareup.retrofit2:retrofit-mock:${Versions.retrofit}"
-        const val retrofit_converter_gson =
-            "com.squareup.retrofit2:converter-gson:${Versions.retrofit}"
-        const val retrofit_coroutine_adapter =
-            "com.jakewharton.retrofit:retrofit2-kotlin-coroutines-adapter:${Versions.retrofit_coroutine_adapter}"
-
-        const val firebase_bom = "com.google.firebase:firebase-bom:${Versions.firebase_bom}"
-        const val firebase_core = "com.google.firebase:firebase-core:${Versions.firebase_core}"
-        const val firebase_auth = "com.google.firebase:firebase-auth:${Versions.firebase_auth}"
-        const val firebase_ui_auth = "com.firebaseui:firebase-ui-auth:${Versions.firebase_ui_auth}"
-        const val firebase_crash = "com.google.firebase:firebase-crash:${Versions.firebase_crash}"
-        const val firebase_database =
-            "com.google.firebase:firebase-database:${Versions.firebase_database}"
-        const val firebase_perf = "com.google.firebase:firebase-perf:${Versions.firebase_perf}"
-        const val firebase_messaging =
-            "com.google.firebase:firebase-messaging:${Versions.firebase_messaging}"
-        const val firebase_links =
-            "com.google.firebase:firebase-dynamic-links:${Versions.firebase_links}"
-        const val firebase_config =
-            "com.google.firebase:firebase-config-ktx:${Versions.firebase_config}"
-        const val firebase_crashlytics = "com.google.firebase:firebase-crashlytics-ktx"
-        const val firebase_analytics = "com.google.firebase:firebase-analytics-ktx"
-        const val firebase_inappmessaging =
-            "com.google.firebase:firebase-inappmessaging-display-ktx"
-        const val kotlinx_coroutines =
-            "org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.kotlinx_coroutines}"
-        const val kotlinx_android =
-            "org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.kotlinx_coroutines}"
-        const val multidex = "androidx.multidex:multidex:${Versions.multidex}"
-        const val rxjava2 = "io.reactivex.rxjava2:rxjava:${Versions.rxjava2}"
-        const val rxandroid = "io.reactivex.rxjava2:rxandroid:${Versions.rxandroid}"
-        const val rxjava2_adapter =
-            "com.jakewharton.retrofit:retrofit2-rxjava2-adapter:${Versions.rxjava2_adapter}"
-        const val slf4j_simple = "org.slf4j:slf4j-simple:${Versions.slf4j_simple}"
-        const val trail_android = "com.github.amalChandran:trail-android:${Versions.trail_android}"
-        const val signalr = "com.microsoft.signalr:signalr:${Versions.signalr}"
+    const val gson = "com.google.code.gson:gson:${Versions.gson}"
+    const val appcompat = "androidx.appcompat:appcompat:${Versions.appcompat}"
+    const val material = "com.google.android.material:material:${Versions.material}"
+    const val constraintlayout = "androidx.constraintlayout:constraintlayout:${Versions.constraintlayout}"
+    const val okhttpBom = "com.squareup.okhttp3:okhttp-bom:${Versions.okhttpBom}"
+    const val okhttp = "com.squareup.okhttp3:okhttp"
+    const val okhttpUrlConnection = "com.squareup.okhttp3:okhttp-urlconnection"
+    const val logging_interceptor = "com.squareup.okhttp3:logging-interceptor"
+    const val google_gson = "com.google.code.gson:gson:${Versions.google_gson}"
+    const val retrofit = "com.squareup.retrofit2:retrofit:${Versions.retrofit}"
+    const val retrofit_mock = "com.squareup.retrofit2:retrofit-mock:${Versions.retrofit}"
+    const val retrofit_converter_gson = "com.squareup.retrofit2:converter-gson:${Versions.retrofit}"
+    const val retrofit_coroutine_adapter = "com.jakewharton.retrofit:retrofit2-kotlin-coroutines-adapter:${Versions.retrofit_coroutine_adapter}"
+    const val firebase_bom = "com.google.firebase:firebase-bom:${Versions.firebase_bom}"
+    const val firebase_core = "com.google.firebase:firebase-core:${Versions.firebase_core}"
+    const val firebase_auth = "com.google.firebase:firebase-auth:${Versions.firebase_auth}"
+    const val firebase_ui_auth = "com.firebaseui:firebase-ui-auth:${Versions.firebase_ui_auth}"
+    const val firebase_crash = "com.google.firebase:firebase-crash:${Versions.firebase_crash}"
+    const val firebase_database = "com.google.firebase:firebase-database:${Versions.firebase_database}"
+    const val firebase_perf = "com.google.firebase:firebase-perf:${Versions.firebase_perf}"
+    const val firebase_messaging = "com.google.firebase:firebase-messaging:${Versions.firebase_messaging}"
+    const val firebase_links = "com.google.firebase:firebase-dynamic-links:${Versions.firebase_links}"
+    const val firebase_config = "com.google.firebase:firebase-config-ktx:${Versions.firebase_config}"
+    const val firebase_crashlytics = "com.google.firebase:firebase-crashlytics-ktx"
+    const val firebase_analytics = "com.google.firebase:firebase-analytics-ktx"
+    const val firebase_inappmessaging = "com.google.firebase:firebase-inappmessaging-display-ktx"
+    const val kotlinx_coroutines =
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.kotlinx_coroutines}"
+    const val kotlinx_android =
+        "org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.kotlinx_coroutines}"
+    const val multidex = "androidx.multidex:multidex:${Versions.multidex}"
+    const val rxjava2 = "io.reactivex.rxjava2:rxjava:${Versions.rxjava2}"
+    const val rxandroid = "io.reactivex.rxjava2:rxandroid:${Versions.rxandroid}"
+    const val rxjava2_adapter =
+        "com.jakewharton.retrofit:retrofit2-rxjava2-adapter:${Versions.rxjava2_adapter}"
+    const val slf4j_simple = "org.slf4j:slf4j-simple:${Versions.slf4j_simple}"
+    const val trail_android = "com.github.amalChandran:trail-android:${Versions.trail_android}"
+    const val signalr = "com.microsoft.signalr:signalr:${Versions.signalr}"
 
 
-        const val rxbinding = "com.jakewharton.rxbinding:rxbinding:${Versions.rxbinding}"
-        const val google_map_services =
-            "com.google.maps:google-maps-services:${Versions.map_services}"
-        const val googleDirections = "com.akexorcist:googledirectionlibrary:${Versions.akexorcist}"
-        const val animatedPolygons =
-            "com.github.amalChandran:trail-android:${Versions.trail_android}"
-        const val legacy_android = "androidx.legacy:legacy-support-v4:${Versions.legacy_android}"
-        const val recyclerview = "androidx.recyclerview:recyclerview:${Versions.recyclerview}"
-        const val easyImage = "com.github.jkwiecien:EasyImage:${Versions.easyImage}"
-        const val chuckerteam = "com.github.chuckerteam.chucker:library:${Versions.chuckerteam}"
-        const val tapadoo_alerter = "com.github.tapadoo:alerter:${Versions.tapadoo_alerter}"
-        const val ihsanbal_loggingInterceptor =
-            "com.github.ihsanbal:LoggingInterceptor:${Versions.ihsanbal_loggingInterceptor}"
-        const val jncryptor = "org.cryptonode.jncryptor:jncryptor:${Versions.jncryptor}"
-        const val multidex_support = "com.android.support:multidex:${Versions.multidex_support}"
-        const val work = "androidx.work:work-runtime-ktx:${Versions.work}"
-        const val swipeRefreshLayout = "androidx.swiperefreshlayout:swiperefreshlayout:${Versions.swipeRefreshLayout}"
+    const val rxbinding = "com.jakewharton.rxbinding:rxbinding:${Versions.rxbinding}"
+    const val google_map_services = "com.google.maps:google-maps-services:${Versions.map_services}"
+    const val googleDirections = "com.akexorcist:googledirectionlibrary:${Versions.akexorcist}"
+    const val animatedPolygons =
+        "com.github.amalChandran:trail-android:${Versions.trail_android}"
+    const val legacy_android = "androidx.legacy:legacy-support-v4:${Versions.legacy_android}"
+    const val recyclerview = "androidx.recyclerview:recyclerview:${Versions.recyclerview}"
+    const val easyImage = "com.github.jkwiecien:EasyImage:${Versions.easyImage}"
+    const val chuckerteam = "com.github.chuckerteam.chucker:library:${Versions.chuckerteam}"
+    const val tapadoo_alerter = "com.github.tapadoo:alerter:${Versions.tapadoo_alerter}"
+    const val ihsanbal_loggingInterceptor =
+        "com.github.ihsanbal:LoggingInterceptor:${Versions.ihsanbal_loggingInterceptor}"
+    const val jncryptor = "org.cryptonode.jncryptor:jncryptor:${Versions.jncryptor}"
+    const val multidex_support = "com.android.support:multidex:${Versions.multidex_support}"
+    const val work = "androidx.work:work-runtime-ktx:${Versions.work}"
+    const val swipeRefreshLayout = "androidx.swiperefreshlayout:swiperefreshlayout:${Versions.swipeRefreshLayout}"
 
-
-    }
 
     object HyperPay {
         const val shgardiHyperpaySDK =

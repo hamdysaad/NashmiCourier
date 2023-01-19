@@ -1,13 +1,16 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
 import androidx.lifecycle.viewModelScope
+import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderStatusUpdatedSocketListener
 import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgressUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardsUseCase
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.socket.SocketMethodObserver
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,9 +24,11 @@ import javax.inject.Inject
 class RewardViewModel @Inject constructor(
     private val rewardsUseCaseUseCase: GetCourierRewardsUseCase,
     private val rewardProgressUseCase: GetCourierRewardProgressUseCase,
+    private val orderStatusUpdatedSocketListener: OrderStatusUpdatedSocketListener,
     val signalRService: CourierSocket
 ) : BaseViewModel() {
 
+    private lateinit var orderStatusObserver: SocketMethodObserver<OrderModel?>
     val rewardListFlowState =
         MutableStateFlow<NetworkResource<List<CourierRewardItemUiState>>>(NetworkResource.empty())
 
@@ -32,12 +37,21 @@ class RewardViewModel @Inject constructor(
 
     init {
         getRewardProgress()
-        viewModelScope.launch {
-            signalRService.orderStatusUpdated.asSharedFlow().collect {
-                if (it?.orderStatus == OrderStateEnum.DELIVERED.status)
-                    getRewardProgress()
-            }
+    }
+
+    private fun initOrderStatusUpdateListener() {
+        orderStatusObserver = SocketMethodObserver {
+            if (it?.isOrderCompleted() == true) getRewardProgress()
         }
+        orderStatusUpdatedSocketListener.subscribe(orderStatusObserver)
+    }
+
+    fun initView(){
+        initOrderStatusUpdateListener()
+    }
+
+    fun onDestroy(){
+        orderStatusUpdatedSocketListener.unsubscribe(orderStatusObserver)
     }
 
     fun getRewardsList() {

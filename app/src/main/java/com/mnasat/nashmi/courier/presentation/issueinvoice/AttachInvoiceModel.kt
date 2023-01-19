@@ -50,7 +50,7 @@ class AttachInvoiceModel : IssueInvoiceModel() {
 
     fun getPriceValue(): String {
         invoicePrice?.let {
-            return if (it >= 0.0) it.toInt().toString() else ""
+            return if (it >= 0.0) it.toString() else ""
         }
 
         return ""

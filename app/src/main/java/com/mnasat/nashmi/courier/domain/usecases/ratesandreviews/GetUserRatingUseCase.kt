@@ -1,10 +1,10 @@
 package com.mnasat.nashmi.courier.domain.usecases.ratesandreviews
 
-import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.data_layer.repositories.reviews.ReviewsRepository
 import com.mnasat.nashmi.courier.presentation.side_menu.UserRateUiState
 import com.shgardi.basecore.data.IoDispatcher
+import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.network.NetworkResource
+import com.shgardi.rating.data.repository.reviews.ReviewsRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import javax.inject.Inject

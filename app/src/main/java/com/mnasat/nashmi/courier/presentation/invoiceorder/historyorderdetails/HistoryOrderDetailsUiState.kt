@@ -4,8 +4,9 @@ import android.content.Context
 import android.view.View
 import androidx.annotation.Keep
 import androidx.annotation.StringRes
-import base.shgardi.basestructure.presentation.rate.OrderType
 import com.mnasat.nashmi.courier.R
+import com.shgardi.basecore.data.OrderType
+
 @Keep
 data class HistoryOrderDetailsUiState(
     val order: OrderUiState? = null,
@@ -116,7 +117,8 @@ data class ProductUiState(
     val name: String = "",
     val description: String = "",
     val totalPrice: Int = 0,
-    val skuSize: String = ""
+    val skuSize: String = "",
+    val priceVisibility: Int = View.VISIBLE
 ) {
 
     val quantityStr

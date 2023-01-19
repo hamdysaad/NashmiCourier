@@ -69,6 +69,12 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
             } else
                 orderProcessViewModel.cancelOrderBySocket(null, selectedReason, orderId)
         }
+
+        initOrderCancellation()
+    }
+
+    private fun initOrderCancellation() {
+        orderProcessViewModel.initOrderCancellation(orderId)
     }
 
 
@@ -89,7 +95,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
 
     private fun collectChannelEvents() {
 
-        lifecycleScope.launchWhenStarted {
+        lifecycleScope.launchWhenResumed {
 
             orderProcessViewModel.channel.collectLatest { event ->
 
@@ -100,10 +106,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
                         finish()
                     }
 
-                    NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
-                        MainActivity.sendRefreshCurrentOrdersBoradCast(this@CancellationOrderActivity)
-                        runningShiftSingle.refreshActiveShifts()
-                        doToast(this@CancellationOrderActivity, getString(R.string.order_cancelled))
+                   is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
                         hideDialogLoading()
                         setResult(RESULT_OK)
                         finish()

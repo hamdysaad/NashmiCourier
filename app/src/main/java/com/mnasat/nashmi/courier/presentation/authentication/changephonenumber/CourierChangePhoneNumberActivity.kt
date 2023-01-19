@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.authentication.changephonenumber
 import android.content.Context
 import android.content.Intent
 import com.shgardi.basecore.data.UserType
-import base.shgardi.basestructure.presentation.authentication.changephonenumber.ChangePhoneNumberActivity
+import com.shgardi.authentication.presentation.changephonenumber.ChangePhoneNumberActivity
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

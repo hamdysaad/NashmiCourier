@@ -119,35 +119,46 @@ val stageReleaseImplementation by configurations.creating
 dependencies {
 
     /*baseStructure*/
-    implementation(  project("path" to Config.LocalModules.baseStructure) )
+    implementation(project("path" to Config.LocalModules.baseStructure))
     /*baseCore*/
-    implementation(  project("path" to Config.LocalModules.baseCore) )
+    implementation(project("path" to Config.LocalModules.baseCore))
     /*libs_network*/
-    implementation(  project("path" to Config.LocalModules.baseNetwork) )
+    implementation(project("path" to Config.LocalModules.baseNetwork))
     /*libs_imageSelector*/
-    implementation(  project("path" to Config.LocalModules.baseImageSelector) )
+    implementation(project("path" to Config.LocalModules.baseImageSelector))
     /*libs_location*/
-    implementation(  project("path" to Config.LocalModules.baseLocation) )
+    implementation(project("path" to Config.LocalModules.baseLocation))
     /*libs_socket*/
-    implementation(  project("path" to Config.LocalModules.baseSocket) )
+    implementation(project("path" to Config.LocalModules.baseSocket))
     /*libs_polygons*/
-    implementation(  project("path" to Config.LocalModules.basePolygons) )
+    implementation(project("path" to Config.LocalModules.basePolygons))
     /*libs_shgardiMap*/
-    implementation(  project("path" to Config.LocalModules.baseShgardiMap) )
+    implementation(project("path" to Config.LocalModules.baseShgardiMap))
     /*libs_gms_hms*/
-    implementation(  project("path" to Config.LocalModules.baseGmsHms) )
+    implementation(project("path" to Config.LocalModules.baseGmsHms))
     /*orderChat*/
-    implementation(  project("path" to Config.LocalModules.baseFeature_orderChatGroup) )
+    implementation(project("path" to Config.LocalModules.baseFeature_orderChatGroup))
     /*notifications*/
     implementation(  project("path" to Config.LocalModules.baseFeature_notifications))
+
+    implementation(project("path" to Config.LocalModules.baseAuth))
+    implementation(project("path" to Config.LocalModules.baseFeature_authentication))
+    implementation(project("path" to Config.LocalModules.baseFeature_notifications))
+    implementation(project("path" to Config.LocalModules.baseFeature_rating))
+    implementation(project("path" to Config.LocalModules.FinanceModule.chargeWallet))
+    implementation(project("path" to Config.LocalModules.FinanceModule.wallet))
+    implementation(project("path" to Config.LocalModules.FinanceModule.walletLibrary))
+    implementation( project("path" to Config.LocalModules.payment))
+    implementation(project(path = Config.LocalModules.generalConfig))
+
 
 
     //=================Android component=====================
     implementation(Libraries.android_core)
-    implementation(Libraries.CoreLibraries.appcompat)
-    implementation(Libraries.CoreLibraries.material)
-    implementation(Libraries.CoreLibraries.constraintlayout)
-    implementation(Libraries.CoreLibraries.legacy_android)
+    implementation(Libraries.appcompat)
+    implementation(Libraries.material)
+    implementation(Libraries.constraintlayout)
+    implementation(Libraries.legacy_android)
 
     //=================Retrieving The ViewModel State With SavedStateHandle=================
     implementation(Libraries.lifecycle_viewmodel)
@@ -162,19 +173,19 @@ dependencies {
     androidTestImplementation(Libraries.test_intents)
 
     //=================firebase=====================
-    implementation(platform(Libraries.CoreLibraries.firebase_bom))
-    implementation(Libraries.CoreLibraries.firebase_core)
-    implementation(Libraries.CoreLibraries.firebase_auth)
-    implementation(Libraries.CoreLibraries.firebase_ui_auth)
-    implementation(Libraries.CoreLibraries.firebase_crash)
-    implementation(Libraries.CoreLibraries.firebase_database)
-    implementation(Libraries.CoreLibraries.firebase_perf)
-    implementation(Libraries.CoreLibraries.firebase_messaging)
-    implementation(Libraries.CoreLibraries.firebase_links)
-    implementation(Libraries.CoreLibraries.firebase_config)
-    implementation(Libraries.CoreLibraries.firebase_crashlytics)
-    implementation(Libraries.CoreLibraries.firebase_analytics)
-    implementation(Libraries.CoreLibraries.firebase_inappmessaging)
+    implementation(platform(Libraries.firebase_bom))
+    implementation(Libraries.firebase_core)
+    implementation(Libraries.firebase_auth)
+    implementation(Libraries.firebase_ui_auth)
+    implementation(Libraries.firebase_crash)
+    implementation(Libraries.firebase_database)
+    implementation(Libraries.firebase_perf)
+    implementation(Libraries.firebase_messaging)
+    implementation(Libraries.firebase_links)
+    implementation(Libraries.firebase_config)
+    implementation(Libraries.firebase_crashlytics)
+    implementation(Libraries.firebase_analytics)
+    implementation(Libraries.firebase_inappmessaging)
 
     //=================navigation=====================
     api(Libraries.navigation_fragment)
@@ -203,18 +214,18 @@ dependencies {
     implementation(Libraries.ccp)
 
     //=================image capture=================
-    implementation(Libraries.CoreLibraries.easyImage)
+    implementation(Libraries.easyImage)
 
     // =====================retrofit=====================
-    implementation(Libraries.CoreLibraries.retrofit)
-    implementation(Libraries.CoreLibraries.retrofit_converter_gson)
-    implementation(Libraries.CoreLibraries.google_gson)
-    implementation(Libraries.CoreLibraries.retrofit_coroutine_adapter)
+    implementation(Libraries.retrofit)
+    implementation(Libraries.retrofit_converter_gson)
+    implementation(Libraries.google_gson)
+    implementation(Libraries.retrofit_coroutine_adapter)
 
     //=================RX=====================
-    implementation(Libraries.CoreLibraries.rxjava2)
-    implementation(Libraries.CoreLibraries.rxandroid)
-    implementation(Libraries.CoreLibraries.rxjava2_adapter)
+    implementation(Libraries.rxjava2)
+    implementation(Libraries.rxandroid)
+    implementation(Libraries.rxjava2_adapter)
 
     //==============arch_lifecycle============
     implementation(Libraries.arch_lifecycle)
@@ -248,14 +259,14 @@ dependencies {
     implementation(Libraries.easyWayLocation)
 
     //=================Google directions=====================
-    api(Libraries.CoreLibraries.googleDirections)
+    api(Libraries.googleDirections)
 
     //=================Jsoup force update=================
     implementation(Libraries.jsoup)
 
     // =====================Coroutine=====================
-    implementation(Libraries.CoreLibraries.kotlinx_coroutines)
-    implementation(Libraries.CoreLibraries.kotlinx_android)
+    implementation(Libraries.kotlinx_coroutines)
+    implementation(Libraries.kotlinx_android)
 
     //=================tutorial=================
     implementation(Libraries.paperonboarding)
@@ -305,7 +316,7 @@ dependencies {
     implementation(Libraries.timber)
 
     //=====================multidex=====================
-    implementation(Libraries.CoreLibraries.multidex)
+    implementation(Libraries.multidex)
 
     //=================google guava=================
     implementation(Libraries.google_guava)
@@ -337,7 +348,7 @@ dependencies {
     implementation(Libraries.datastore)
 
     //=================work=================
-    implementation(Libraries.CoreLibraries.work)
+    implementation(Libraries.work)
 
     //=================Splash screen=================
     implementation(Libraries.splashscreen)

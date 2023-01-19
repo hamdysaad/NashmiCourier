@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
+import android.content.Context
 import androidx.annotation.StringRes
 import com.mnasat.nashmi.courier.R
 
@@ -12,11 +13,30 @@ enum class OrderStateEnum(val status: Int, @StringRes val resId: Int) {
     DELIVERING(5, R.string.order_delivering),
     DELIVERED(6, R.string.order_delivered),
     Canceled(7, R.string.order_cancelled),
-    NoDriverFound(8, R.string.order_no_driver_found),
-    CanceledBySystem(9, R.string.order_cancelled_by_system);
+    ClosedBySystem(8, R.string.order_no_driver_found),
+    ClosedBySupport(9, R.string.order_cancelled_by_system);
 
     companion object {
         private val map = values().associateBy(OrderStateEnum::status)
         fun fromStatus(type: Int) = map[type]
+
+
+        fun getHistoryOrderStatus(context: Context, status: Int?): String {
+            return when (status) {
+                DELIVERED.status -> context.getString(R.string.history_order_status_suscessfull)
+                ClosedBySystem.status -> context.getString(R.string.history_order_status_failed)
+                else -> context.getString(R.string.history_order_status_incomplete)
+            }
+        }
+
+        @StringRes
+        fun getHistoryOrderStatus(status: Int): Int {
+            return when (status) {
+                DELIVERED.status -> R.string.history_order_status_suscessfull
+                ClosedBySystem.status -> R.string.history_order_status_failed
+                else -> R.string.history_order_status_incomplete
+            }
+        }
+
     }
 }

@@ -16,7 +16,7 @@ import kotlin.coroutines.suspendCoroutine
 
 class OrdersRemoteDataSource @Inject constructor(private val apiServices: ApiServices) {
 
-    fun getOrderDetailsAsync(orderId: String): Deferred<Response<OrderDetailsResponse?>> {
+    fun getRunningOrderDetails(orderId: String): Deferred<Response<OrderDetailsResponse?>> {
         val map = HashMap<String, Any>()
         map["orderId"] = orderId
         return apiServices.getOrderDetailsCallAsync(map)

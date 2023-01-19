@@ -11,11 +11,7 @@
 
         <variable
             name="orderDetails"
-            type="com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.NewRunningOrderDetailsInvoiceUiState" />
-
-        <variable
-            name="order"
-            type="com.mnasat.nashmi.courier.presentation.models.Order" />
+            type="com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.RunningOrderDetailsUiState" />
 
     </data>
 
@@ -67,16 +63,16 @@
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:order="@{order}" />
+                            app:order="@{orderDetails.order}" />
 
 
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/layout_notes"
                             android:layout_width="match_parent"
-                            android:paddingBottom="15dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_10sdp"
                             android:background="@color/white"
+                            android:paddingBottom="15dp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/include_view_tool_bar">
@@ -88,9 +84,7 @@
                                 android:background="@color/white_smoke"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-
-                                />
+                                app:layout_constraintTop_toTopOf="parent" />
 
 
                             <androidx.appcompat.widget.AppCompatTextView
@@ -130,8 +124,7 @@
                                 android:layout_height="1dp"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@id/text_view_notes"
-                                />
+                                app:layout_constraintTop_toBottomOf="@id/text_view_notes" />
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 

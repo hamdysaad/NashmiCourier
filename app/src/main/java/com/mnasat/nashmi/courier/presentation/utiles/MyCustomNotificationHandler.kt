@@ -13,16 +13,18 @@ import android.os.Build
 import android.os.Parcelable
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
+import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
+import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
 import com.mnasat.nashmi.courier.getNotificationType
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
@@ -30,6 +32,7 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
@@ -37,11 +40,13 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils.playOrderIsCancelledSound
-import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.basecore.pref.ProfilePref
+import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.intercom.handlePush
 import com.shgardi.notifications.push_notification.ShgardiRemoteMessages
 import kotlinx.android.parcel.Parcelize
+import shgardi.finance.wallet.presentation.WalletCourierActivity
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -55,7 +60,10 @@ class MyCustomNotificationHandler @Inject constructor(
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val appLifeCycleEvents: EventLiveDataSingle,
     private val runningShiftSingle: RunningShiftSingle,
-    private val assigningSingle: AssigningSingle
+    private val assigningSingle: AssigningSingle,
+    private val orderCancellation: OrderCancellation,
+    private val ordersQueue: OrdersQueue,
+    private val getDriverStatusUseCase: GetDriverStatusUseCase
 ) {
 
     private var mNotificationId = 0
@@ -117,6 +125,10 @@ class MyCustomNotificationHandler @Inject constructor(
 
         //ForceOrderRequested
         if (remoteMessage.data["notificationType"] == NotificationType.FORCE_ORDER_REQUESTED) {
+
+            if (auth.isLoggedIn().not()) return
+            if (profilePref.getUserInfo().isSuspended == true) return
+
             updateDriverLocationSingle.blockForceAssign()
             AssigningLog.e("notification = FORCE_ORDER_REQUESTED")
             try {
@@ -136,7 +148,6 @@ class MyCustomNotificationHandler @Inject constructor(
                 }
 
                 (context as? NashmiApplication)?.isApplicationActive ?: return
-
                 sendNotification(context, remoteMessage, false)
                 AssigningSound.play(remoteMessage.data["orderId"])
                 assigningSingle.addOrder(remoteMessage.data["orderId"])
@@ -163,6 +174,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
+            val currentActivity = (context as? NashmiApplication)?.mCurrentActivity
             try {
                 NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
                 SoundUtils.playReceiveChatMessageSound()
@@ -172,7 +184,7 @@ class MyCustomNotificationHandler @Inject constructor(
                 CourierChatActivity.sendNewMessagesFromNotificationBroadcast(
                     context, orderId
                 )
-                if (!getTopActivity(context).equals("base.shgardi.basestructure.presentation.chat.ChatActivity")) {
+                if (currentActivity !is CourierChatActivity || currentActivity.getOrderId() != remoteMessage.data["orderId"]) {
                     sendNotification(context, remoteMessage)
                     context.sendBroadcast(Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
                         putExtra(ORDER_ID_TAG, getRealOrderId(orderId))
@@ -235,39 +247,10 @@ class MyCustomNotificationHandler @Inject constructor(
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
             try {
 
+                updateDriverLocationSingle.refreshGetCurrentLocation()
+
                 sendNotification(context, remoteMessage)
-
-                if (remoteMessage.data.containsKey("Suspend")) {
-
-                    val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
-                    isSuspended?.let { suspended ->
-
-                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                            this.isSuspended = suspended
-                        })
-
-                        if (appLifeCycleEvents.isForeGround) if (auth.isLoggedIn()) {
-                            if (suspended) {
-                                val objStr = remoteMessage.data["Suspend"]
-                                val suspend = Gson().fromJson(objStr, Suspend::class.java)
-                                if (suspend.isTempSuspenden) {
-                                    MainActivity.start(
-                                        context = context,
-                                        showTempSuspendDialog = true,
-                                        tempSuspensionObject = suspend
-                                    )
-                                } else {
-                                    CourierSuspensionActivity.start(
-                                        context = context, loggedIn = true
-                                    )
-                                }
-                            } else {
-                                MainActivity.start(context, showUnsuspendedDialog = true)
-                            }
-                        }
-
-                    }
-                }
+                handleSuspend(remoteMessage, context)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -352,6 +335,42 @@ class MyCustomNotificationHandler @Inject constructor(
 
     }
 
+    private fun handleSuspend(remoteMessage: ShgardiRemoteMessages, context: Context) {
+        if (remoteMessage.data.containsKey("Suspend")) {
+            val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
+            isSuspended?.let { suspended ->
+
+                profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                    this.isSuspended = suspended
+                })
+
+                if (auth.isLoggedIn()) {
+                    val mCurrentActivity =
+                        (context.applicationContext as NashmiApplication).mCurrentActivity
+                    if (mCurrentActivity is SplashActivity) return
+                    if (suspended) {
+                        val objStr = remoteMessage.data["Suspend"]
+                        val suspend = Gson().fromJson(objStr, Suspend::class.java)
+                        if (suspend.isTempSuspenden) {
+                            getDriverStatusUseCase.onTempSuspendFromNotificationListener(context)
+                        } else {
+                            CourierSuspensionActivity.start(
+                                context = context, loggedIn = true
+                            )
+                        }
+                    } else {
+                        if ((mCurrentActivity is MainActivity).not()) {
+                            if (NashmiApplication.isAppInForeground)
+                                MainActivity.start(context)
+                            else launchActivityByPackage(context)
+                        }
+                        getDriverStatusUseCase.onUnTempSuspendNotificationListener(context)
+                    }
+                }
+            }
+        }
+    }
+
     private fun sendActionToDocumentsScreen(context: Context) {
         LocalBroadcastManager.getInstance(context)
             .sendBroadcast(Intent(NotificationType.COURIER_DOCUMENTS_UPDATED))
@@ -360,6 +379,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
     private fun handleUserActivation(context: Context, remoteMessage: ShgardiRemoteMessages) {
         try {
+            updateDriverLocationSingle.refreshGetCurrentLocation()
             val isActivated = remoteMessage.data["isActivated"]?.toBoolean()
             val title = remoteMessage.data["title"]
             val message = remoteMessage.data["message"]
@@ -393,14 +413,14 @@ class MyCustomNotificationHandler @Inject constructor(
 
     private fun onUserOrderRecieveConfirmation(orderId: String?) {
 //        val intent = Intent(USER_ORDER_DELIVERED_CONFIRMATION)
-        courierSignalRService.userOrderDeliveredConfirmation.tryEmit(orderId)
+//        courierSignalRService.userOrderDeliveredConfirmation.tryEmit(orderId)
 //        intent.putExtra(OrderContants.EXTRA_ORDER_ID , orderId)
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
     }
 
     private fun onUserOrderPaid(orderId: String?) {
 //        val intent = Intent(USER_ORDER__PAID_CONFIRMATION)
-        courierSignalRService.userOrderPaidConfirmation.tryEmit(orderId)
+//        courierSignalRService.userOrderPaidConfirmation.tryEmit(orderId)
 //        intent.putExtra(OrderContants.EXTRA_ORDER_ID , orderId)
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
     }
@@ -414,9 +434,12 @@ class MyCustomNotificationHandler @Inject constructor(
 
     private fun orderCancelledBySystem(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("orderCancelledBySystem $remoteMessage")
-
-        courierSignalRService.orderedCanceled.tryEmit(remoteMessage.data["orderId"])
-
+        val orderId = remoteMessage.data["orderId"]
+        orderCancellation.onOrderCancelledFromPushNotification(
+            OrderCancellationStatus.OrderCancelled(
+                orderId
+            )
+        )
 //        val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM).putExtra("fcmOrderId", remoteMessage.data["orderId"])
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
@@ -424,12 +447,10 @@ class MyCustomNotificationHandler @Inject constructor(
     private fun NewOrder(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("NewOrder ${remoteMessage.data}")
         try {
-            courierSignalRService.addToOrderQueue.tryEmit(
-                Gson().fromJson(
-                    remoteMessage.data["order"], OrderModel::class.java
-                )
-            )
+            val orderModel = Gson().fromJson(remoteMessage.data["order"], OrderModel::class.java)
+            ordersQueue.newOrderFromPushNotification(orderModel)
         } catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
         }
 
 
@@ -440,20 +461,27 @@ class MyCustomNotificationHandler @Inject constructor(
     private fun forceOrderRequested(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("forceOrderRequested ${remoteMessage.data}")
         try {
-            courierSignalRService.forceAssigned.tryEmit(
-                Gson().fromJson(
-                    remoteMessage.data["order"], OrderModel::class.java
-                )
-            )
+//            courierSignalRService.forceAssigned.tryEmit(
+//                Gson().fromJson(
+//                    remoteMessage.data["order"], OrderModel::class.java
+//                )
+//            )
         } catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
         }
     }
 
     private fun userChangeCourier(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("userChangeCourier ${remoteMessage.data}")
         try {
-            courierSignalRService.driverChanged.tryEmit(remoteMessage.data["orderId"])
+            val orderId = remoteMessage.data["orderId"]
+            orderCancellation.onOrderCancelledFromPushNotification(
+                OrderCancellationStatus.DriverChanged(
+                    orderId
+                )
+            )
         } catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
         }
     }
 
@@ -476,7 +504,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
         val pendingIntent: PendingIntent
         if (remoteMessage.data["notificationType"] == NotificationType.PAYMENT) {
-            val walletIntent = Intent(context, WalletActivity::class.java)
+            val walletIntent = Intent(context, WalletCourierActivity::class.java)
             pendingIntent = PendingIntent.getActivity(
                 context, 0, walletIntent, getPendingIntentFlag()
             )
@@ -673,4 +701,5 @@ class MyCustomNotificationHandler @Inject constructor(
 @Parcelize
 data class Suspend(
     val isTempSuspenden: Boolean, val suspendedTill: Long, val reason: String
-) : Parcelable
+) : Parcelable {
+}

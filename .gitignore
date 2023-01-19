@@ -10,6 +10,8 @@
 
 /BaseStructure
 /libs
-/features
 /buildSrc/.gradle/
 /buildSrc/build/
+build/
+/settings.gradle
+/buildSrc/.gradle/

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
@@ -56,15 +57,10 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     override val layoutRes: Int
         get() = R.layout.fragment_heat_map
 
-    override fun initUI(savedInstanceState: Bundle?) {}
-
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+    override fun initUI(savedInstanceState: Bundle?) {
         initMap()
         addProgressBarContainerFragment()
     }
-
 
     private fun addProgressBarContainerFragment() {
         ProgressContainerFragment.startFragment(
@@ -74,8 +70,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
 
     private fun initMap() {
-        val mapFragment =
-            childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
+        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 initOnMapReady(iMyMap)
@@ -84,14 +79,16 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     }
 
     private fun initOnMapReady(iMyMap: IShgardiMap) {
-        if (isAdded.not()) return
-        map = iMyMap
-        map?.uiSettingsIsRotateGesturesEnabled = false
-        map?.uiSettingsIsCompassEnabled(false)
-        initDetectCurrentLocation(iMyMap)
-        initHeadMap(iMyMap)
-        initPolygons(iMyMap)
-        initRunningShift(iMyMap)
+        lifecycleScope.launchWhenResumed {
+            map = iMyMap
+            map?.uiSettingsIsRotateGesturesEnabled = false
+            map?.uiSettingsIsCompassEnabled(false)
+            initDetectCurrentLocation(iMyMap)
+            initHeadMap(iMyMap)
+            initPolygons(iMyMap)
+            initRunningShift(iMyMap)
+        }
+
     }
 
     private fun initRunningShift(iMyMap: IShgardiMap) {
@@ -167,14 +164,14 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     }
 
     private fun initDetectCurrentLocation(map: IShgardiMap) {
-        updateDriverLocationSingle.refreshGetCurrentLocation()
-        updateDriverLocationSingle.lastLocationLD.observe(viewLifecycleOwner) {
+
+        getCurrentLocation {
             when (it.status) {
                 LOADING -> showLoading()
                 SUCCESS -> {
-                    val shgardiMapLatLng = it.data?.toShgardiLatLng() ?: return@observe
-                    mapMarkersModel.courierLocation = shgardiMapLatLng
-                    getHeatPoint(shgardiMapLatLng)
+                    val shgardiLatLng = it.data ?: return@getCurrentLocation
+                    mapMarkersModel.courierLocation = shgardiLatLng
+                    getHeatPoint(ShgardiMapLatLng(shgardiLatLng.latitude , shgardiLatLng.longitude))
                     updateMap(map)
                 }
                 else -> showLocationError()
@@ -186,6 +183,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
                 updateDriverLocationSingle.refreshGetCurrentLocation()
             }
         }
+
     }
 
     private fun showLoading() {
@@ -271,7 +269,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
         }
     }
 
-    private fun drawCourierMarker(map: IShgardiMap, location: ShgardiMapLatLng?) {
+    private fun drawCourierMarker(map: IShgardiMap, location: ShgardiLatLng?) {
         if (location == null) {
             showLocationError()
             return

@@ -8,6 +8,7 @@ import android.os.Looper
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPremiumProgressBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
@@ -62,7 +63,7 @@ class PremiumProgressFragment : CourierLocationBaseFragment<FragmentPremiumProgr
         }
     }
 
-    private fun updateInZoneState(currentLocation: ShgardiMapLatLng?, polygon: Polygon?) {
+    private fun updateInZoneState(currentLocation: ShgardiLatLng?, polygon: Polygon?) {
         polygon ?: return
         currentLocation?.let {
             viewLifecycleOwner.lifecycleScope.launch {

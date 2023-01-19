@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.lifecycle.*
+import app.shgardi.generalconfig.GeneralConfigSingle
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderPaymentInfoMapper
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
@@ -11,20 +12,21 @@ import com.mnasat.nashmi.courier.clean.domain.entities.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.requests.CreateOrderCourierWaitingTimeRequestBody
+import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
+import com.mnasat.nashmi.courier.domain.usecases.orders.running_order_details.GetOrderDetailsUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.socket.*
 import com.mnasat.nashmi.courier.presentation.models.*
+import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationSubscription
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.ORDER_ID_TAG
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
-import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
-import com.shgardi.socket.SocketErrorModel
-import com.shgardi.socket.usecases.SocketErrorListenerUseCase
+import com.shgardi.socket.SocketMethodObserver
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.conflate
 import shgardi.order.chat.group.domain.GetUnreadMessagesUseCase
 import shgardi.order.chat.group.presentation.ChatOtherSideInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
@@ -38,35 +40,29 @@ class NewOrderProcessViewModel @Inject constructor(
     private val showPartnerConfirmedModeUseCase: ShowPartnerConfirmedModeUseCase,
     private val updateOrderStatusUseCase: UpdateOrderStatusUseCase,
     private val showUserConfirmedModeUseCase: ShowUserConfirmedModeUseCase,
-    private val socket: CourierSocket,
-    private val socketErrorListenerUseCase: SocketErrorListenerUseCase,
     private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase,
     private val askUserToPayOrderUseCase: AskUserToPayOrderUseCase,
-    private val createOrderCourierWaitingTimeUseCase: CreateOrderCourierWaitingTimeUseCase
+    private val orderCancellationSubscription : OrderCancellationSubscription,
+    private val storePickupConfirmationUseCase : StorePickupConfirmationSocketListener,
+    private val orderStatusUpdatedSocketListener: OrderStatusUpdatedSocketListener,
+    private val storePickNoSocketListener: StorePickupNotConfirmationSocketListener,
+    private val orderDropOffUpdatedSocketListener: OrderDropOffUpdatedSocketListener ,
+    private val orderPaidSocketListener: OrderPaidSocketListener,
+    private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
+    private val orderDeliveredConfirmationSocketListener: OrderDeliveredConfirmationSocketListener,
+    private val createOrderCourierWaitingTimeUseCase: CreateOrderCourierWaitingTimeUseCase,
+    private val generalConfigSingle : GeneralConfigSingle
 ) : ViewModel() {
 
 
+    private var cancelOrderJop: Job? = null
     private var job: Job? = null
     private val updateOrderStatusTimerJob = CoroutineScope(Dispatchers.IO)
     private val cancelOrderTimerJob = CoroutineScope(Dispatchers.IO)
 
-    private val storePickupConfirmationListener = socket.storePickupConfirmation.asLiveData()
-    private val orderStatusUpdateListener = socket.orderStatusUpdated.asLiveData()
-    private val storeNotConfirmedPickupListener = socket.StoreNotConfirmedPickup.asLiveData()
-    private val orderDropOffUpdated = socket.orderDropOffUpdated.asLiveData()
-    private val isDriverChanged = socket.driverChanged.conflate().asLiveData()
-    private val isOrderCanceled = socket.orderedCanceled.asLiveData()
-    private val isStoreCanceled = socket.storeOrderCanceled.asLiveData()
-    private val closeOrderBySystem = socket.closeOrderBySystem.asLiveData()
-    private val isPaidConfirmation = socket.userOrderPaidConfirmation.asLiveData()
-    val orderReassignedBySupport = socket.orderReassignedBySupport.asLiveData()
-    private val paymentMethodUpdated = socket.userOrderPaymentTypeUpdated.asLiveData()
-    private val userOrderDelivered = socket.userOrderDeliveredConfirmation.asLiveData()
-    private val socketErrorHandler = socket.socketErrorHandler.asLiveData()
 
     val orderModelLD = MutableLiveData<OrderModel?>()
-    val cancelOrderReasonLiveData =
-        MutableLiveData<NetworkResource<MutableList<OrderCancelReason>?>>()
+    val cancelOrderReasonLiveData = MutableLiveData<NetworkResource<MutableList<OrderCancelReason>?>>()
 
     private val _unreadMessagesCount = MutableLiveData(0)
     val unreadMessagesCount: LiveData<Int> = _unreadMessagesCount
@@ -83,22 +79,19 @@ class NewOrderProcessViewModel @Inject constructor(
 
     val channel = MutableStateFlow<OrderProcessEvent>(OrderProcessEvent.HandleLoading(true))
 
-    private val userPaidConfirmationObserver = Observer<String?> {
-        it ?: return@Observer
-
-        if (!isSameOrder(it)) return@Observer
-
+    private val userPaidConfirmationObserver = SocketMethodObserver<String?> {
+        it ?: return@SocketMethodObserver
+        if (!isSameOrder(it)) return@SocketMethodObserver
         getOrderDetails(orderModelLD.value?.id)
-
     }
 
-    fun isSameOrder(id: String?) = id == orderModelLD.value?.id
+    private fun isSameOrder(id: String?) = id == orderModelLD.value?.id
 
-    private val storePickupConfirmationObserver = Observer<String?> {
-        it ?: return@Observer
+    private val storePickupConfirmationObserver = SocketMethodObserver<String?> {
+        it ?: return@SocketMethodObserver
         Timber.e("NewOrderProcessViewModel fired storePickupConfirmationListener")
 
-        if (!isSameOrder(it)) return@Observer
+        if (!isSameOrder(it)) return@SocketMethodObserver
 
         getOrderDetails(orderModelLD.value?.id) { order ->
             orderModelLD.value = order?.apply {
@@ -108,22 +101,22 @@ class NewOrderProcessViewModel @Inject constructor(
 
     }
 
-    private val orderStatusUpdateObserver = Observer<OrderModel?> {
-        it ?: return@Observer
+    private val orderStatusUpdateObserver = SocketMethodObserver<OrderModel?> {
+        it ?: return@SocketMethodObserver
         Timber.e("NewOrderProcessViewModel fired orderStatusUpdated")
 
-        if (!isSameOrder(it.id)) return@Observer
+        if (!isSameOrder(it.id)) return@SocketMethodObserver
 
         job?.cancel()
 
         handleLoading(false)
 
-        if (it.orderUpdateBySupport == true) it.orderUpdateBySupport = false
+        if (it.orderUpdateBySupport) it.orderUpdateBySupport = false
 
         if (it.isOrderCompleted()) {
             channel.value = OrderProcessEvent.OrderFinished
 
-            return@Observer
+            return@SocketMethodObserver
         }
 //        viewModelScope.launch {
 //        courierSignalRService.orderStatusUpdated.emit(it)
@@ -133,11 +126,11 @@ class NewOrderProcessViewModel @Inject constructor(
 
     }
 
-    private val storeNotConfirmedObserver = Observer<String?> {
-        it ?: return@Observer
+    private val storeNotConfirmedObserver = SocketMethodObserver<String?> {
+        it ?: return@SocketMethodObserver
         Timber.e("NewOrderProcessViewModel fired storeNotConfirmedPickupListener")
 
-        if (!isSameOrder(it)) return@Observer
+        if (!isSameOrder(it)) return@SocketMethodObserver
 
         getOrderDetails(orderModelLD.value?.id) { order ->
             orderModelLD.value = order?.apply {
@@ -149,73 +142,40 @@ class NewOrderProcessViewModel @Inject constructor(
 
     }
 
-    private val orderDropOffChangedObserver = Observer<String?> {
-        it ?: return@Observer
+    private val orderDropOffChangedObserver = SocketMethodObserver<String?> {
+        it ?: return@SocketMethodObserver
         Timber.e("NewOrderProcessViewModel fired orderDropOffUpdated")
-
-        if (!isSameOrder(it)) return@Observer
-
+        if (!isSameOrder(it)) return@SocketMethodObserver
         getOrderDetails(orderModelLD.value?.id)
-
-
     }
 
-    private val driverChangedObserver = Observer<String?> {
-        it ?: return@Observer
-        Timber.e("NewOrderProcessViewModel fired isDriverChanged")
-
-        if (!isSameOrder(it)) return@Observer
-
-        channel.value = OrderProcessEvent.OrderCanceled
-
-
-    }
-
-    private val orderReAssignedBySupportObserver = Observer<String?> {
-        it ?: return@Observer
-        Timber.e("OrderReAssigned fired Observer")
-
-        if (!isSameOrder(it)) return@Observer
-
-        channel.value = OrderProcessEvent.OrderReAssignedBySupport
-
-    }
-
-    private val orderCanceledObserver = Observer<String?> {
-        it ?: return@Observer
-        Timber.e("NewOrderProcessViewModel fired isStoreCanceled")
-        if (isSameOrder(it)) {
-            cancelOrderTimerJob.cancel()
-            handleLoading(false)
-            channel.value = OrderProcessEvent.OrderCanceled
-        }
-
-    }
-
-    private val socketErrorObserver = Observer<SocketErrorModel?> {
-        it ?: return@Observer
-        cancelOrderTimerJob.cancel()
-        handleLoading(false)
-        channel.value = OrderProcessEvent.SocketError(it.getMessage())
-    }
 
     init {
-        storePickupConfirmationListener.observeForever(storePickupConfirmationObserver)
-        isPaidConfirmation.observeForever(userPaidConfirmationObserver)
-        paymentMethodUpdated.observeForever(userPaidConfirmationObserver)
-        userOrderDelivered.observeForever(userPaidConfirmationObserver)
-        orderStatusUpdateListener.observeForever(orderStatusUpdateObserver)
-        storeNotConfirmedPickupListener.observeForever(storeNotConfirmedObserver)
-        orderDropOffUpdated.observeForever(orderDropOffChangedObserver)
-        isDriverChanged.observeForever(driverChangedObserver)
-        orderReassignedBySupport.observeForever(orderReAssignedBySupportObserver)
-        isOrderCanceled.observeForever(orderCanceledObserver)
-        isStoreCanceled.observeForever(orderCanceledObserver)
-        closeOrderBySystem.observeForever(orderCanceledObserver)
-//        socketErrorHandler.observeForever(socketErrorObserver)
-        socketErrorListenerUseCase.subscribe {
-            socket.socketErrorHandler.tryEmit(it)
+        storePickupConfirmationUseCase.subscribe(storePickupConfirmationObserver)
+        orderPaidSocketListener.subscribe(userPaidConfirmationObserver)
+        orderPaymentTypeUpdatedSocketListener.subscribe(userPaidConfirmationObserver)
+        orderDeliveredConfirmationSocketListener.subscribe(userPaidConfirmationObserver)
+        orderStatusUpdatedSocketListener.subscribe(orderStatusUpdateObserver)
+        storePickNoSocketListener.subscribe(storeNotConfirmedObserver)
+        orderDropOffUpdatedSocketListener.subscribe(orderDropOffChangedObserver)
+        initOrderCancellationState()
+    }
+
+    private fun initOrderCancellationState() {
+        viewModelScope.launch {
+            orderCancellationSubscription.orderCancellationStatus.collectLatest {
+                Timber.e("orderCancellationStatus $it")
+                it ?: return@collectLatest
+                cancelOrderJop?.cancel()
+                channel.value = OrderProcessEvent.OrderCanceled(it)
+            }
         }
+    }
+
+
+    /*init Order Cancellation*/
+    fun initOrderCancellation(orderId: String?) {
+        orderCancellationSubscription.init(orderId)
     }
 
     fun invokePartnerUserConfirmed(order: OrderModel) {
@@ -240,34 +200,30 @@ class NewOrderProcessViewModel @Inject constructor(
         }
     }
 
-
     fun getOrderDetails(orderId: String?, callback: ((OrderModel?) -> Unit)? = null) {
-        if (orderId.isNullOrEmpty()) {
-            viewModelScope.launch {
-                orderModelLD.value = null
+        initOrderCancellation(orderId)
+        viewModelScope.launch {
+            if (orderId.isNullOrEmpty()) {
+                viewModelScope.launch {
+                    orderModelLD.value = null
+                }
+                return@launch
             }
-            return
-        }
-        handleLoading(true)
-        getOrderDetailsUseCase.invoke(orderId = orderId) {
+            handleLoading(true)
+            val orderDetailsResource = getOrderDetailsUseCase.invoke(orderId = orderId)
+            val it = orderDetailsResource.data
             handleLoading(false)
-
             val order = mapOrderType(it)
-
             if (order?.updateOrderStatusIfInvoiceIssued() == true) {
                 invokeOrderUpdateStatus()
-                return@invoke
+                return@launch
             }
 
-            viewModelScope.launch {
-                orderModelLD.value = order
-                callback?.invoke(order)
-            }
-
+            orderModelLD.value = order
+            callback?.invoke(order)
             updateUnreadMessagesCount()
         }
     }
-
 
     fun getOrderCancellationReasons(orderType: Int, orderStatues: Int) {
         handleLoading(true)
@@ -291,7 +247,7 @@ class NewOrderProcessViewModel @Inject constructor(
         channel.value = OrderProcessEvent.HandleLoading(isLoading)
     }
 
-    fun mapOrderType(order: OrderModel?): OrderModel? {
+    private fun mapOrderType(order: OrderModel?): OrderModel? {
         val gson = Gson()
 
         return when (order?.orderType) {
@@ -331,40 +287,36 @@ class NewOrderProcessViewModel @Inject constructor(
     }
 
     fun cancelOrderBySocket(extra: String?, reason: OrderCancelReason, orderid: String) {
-        handleLoading(true)
-        cancelOrderUseCase(CancelOrderModel().apply {
-            if (!extra.isNullOrEmpty()) cancellationReasonDesc = extra
-            cancellationReasonId = "" + reason.id
-            orderId = orderid
-
-        }) {
+        val coroutineContext = Dispatchers.Default
+        cancelOrderJop  = viewModelScope.launch(coroutineContext) {
+            handleLoading(true)
+            cancelOrderUseCase.invoke(CancelOrderModel().apply {
+                if (!extra.isNullOrEmpty())
+                    cancellationReasonDesc = extra
+                cancellationReasonId = "" + reason.id
+                orderId = orderid
+            } , coroutineContext)
+            delay(30 * 1000)
             handleLoading(false)
-            channel.value = OrderProcessEvent.OrderCanceled
+           orderCancellationSubscription.notifyOrderCancelled(OrderCancellationStatus.OrderCancelled(orderid))
         }
-
     }
 
     override fun onCleared() {
-        orderStatusUpdateListener.removeObserver(orderStatusUpdateObserver)
-        storePickupConfirmationListener.removeObserver(storePickupConfirmationObserver)
-        isPaidConfirmation.removeObserver(userPaidConfirmationObserver)
-        paymentMethodUpdated.removeObserver(userPaidConfirmationObserver)
-        userOrderDelivered.removeObserver(userPaidConfirmationObserver)
-        storeNotConfirmedPickupListener.removeObserver(storeNotConfirmedObserver)
-        orderDropOffUpdated.removeObserver(orderDropOffChangedObserver)
-        isDriverChanged.removeObserver(driverChangedObserver)
-        orderReassignedBySupport.removeObserver(orderReAssignedBySupportObserver)
-        isOrderCanceled.removeObserver(orderCanceledObserver)
-        isStoreCanceled.removeObserver(orderCanceledObserver)
-        closeOrderBySystem.removeObserver(orderCanceledObserver)
+        orderStatusUpdatedSocketListener.unsubscribe(orderStatusUpdateObserver)
+        storePickupConfirmationUseCase.unsubscribe(storePickupConfirmationObserver)
+        orderPaidSocketListener.unsubscribe(userPaidConfirmationObserver)
+        orderPaymentTypeUpdatedSocketListener.unsubscribe(userPaidConfirmationObserver)
+        orderDeliveredConfirmationSocketListener.unsubscribe(userPaidConfirmationObserver)
+        storePickNoSocketListener.unsubscribe(storeNotConfirmedObserver)
+        orderDropOffUpdatedSocketListener.unsubscribe(orderDropOffChangedObserver)
         super.onCleared()
     }
 
     sealed class OrderProcessEvent {
         object OrderFinished : OrderProcessEvent()
         object StoreNotConfirmedPickup : OrderProcessEvent()
-        object OrderCanceled : OrderProcessEvent()
-        object OrderReAssignedBySupport : OrderProcessEvent()
+        class OrderCanceled(val orderCancellationStatus: OrderCancellationStatus?) : OrderProcessEvent()
         class SocketError(val message: String) : OrderProcessEvent()
         class HandleLoading(val isLoading: Boolean) : OrderProcessEvent()
     }
@@ -482,4 +434,14 @@ class NewOrderProcessViewModel @Inject constructor(
             }
         }
     }
+
+    fun getGeneralConfigModel() = generalConfigSingle.getGeneralConfigModel()
+
+    fun isFoodRestriction(): Boolean {
+       return getGeneralConfigModel().isFoodRestriction()
+    }
+
+    fun getVideoTutorialUrl() = getGeneralConfigModel().getVideoTutorialUrl()
+
+    fun isUseIntercomeChat() = getGeneralConfigModel().isUseIntercomeChat()
 }

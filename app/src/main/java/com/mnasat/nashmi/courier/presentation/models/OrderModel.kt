@@ -7,12 +7,13 @@ import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.Keep
-import com.shgardi.shgardimap.ShgardiMapLatLng
+import app.shgardi.generalconfig.GeneralConfig
+import app.shgardi.generalconfig.GeneralConfigSingle
+import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.CourierLocationBaseActivity
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeA
@@ -203,6 +204,10 @@ open class OrderModel(
 
     var orderPaymentInfo: OrderPaymentInfo? = null,
 
+    //Moved from old Order.kt class with setters
+    var walletAction: Float = 0f,
+    var driverProfit: Float = 0f,
+
     ) : Serializable, Parcelable {
 
     val deliveryFeeR: Double? get() = deliveryFee?.roundDecimal()
@@ -229,7 +234,7 @@ open class OrderModel(
         return String.format(Locale.ENGLISH, "%.1f", distanceTimesR)
     }
 
-    fun getFromCourierToStoreDistanceFormat(currentLocaion: ShgardiMapLatLng): CharSequence? {
+    fun getFromCourierToStoreDistanceFormat(currentLocaion: ShgardiLatLng): CharSequence? {
         val distance = calcDistanceBetweenTwoLocations(
             pickupLocation?.latitude,
             pickupLocation?.longitude,
@@ -239,7 +244,7 @@ open class OrderModel(
         return String.format(Locale.ENGLISH, "%.1f", distance.times(1.7))
     }
 
-    fun getFromCourierToClientDistanceFormat(currentLocaion: ShgardiMapLatLng): CharSequence? {
+    fun getFromCourierToClientDistanceFormat(currentLocaion: ShgardiLatLng): CharSequence? {
         val distance = calcDistanceBetweenTwoLocations(
             dropOffLocation?.latitude ?: pickupLocation?.latitude,
             dropOffLocation?.longitude ?: pickupLocation?.longitude,
@@ -378,7 +383,7 @@ open class OrderModel(
         else context?.getText(R.string.you_not_pay_to_store).toString()
     }
 
-    fun showGoogleMapPickupToDropOff(activity: Activity, currentLocation: Location?) {
+    fun showGoogleMapPickupToDropOff(activity: Activity, currentLocation: ShgardiLatLng?) {
 
         try {
             loadNavigationView(
@@ -408,7 +413,18 @@ open class OrderModel(
         }
     }
 
-    open fun getOrderTitle(context: Context) = pickupLocationDetails
+    open fun getOrderTitle(mContext: Context) : String?{
+        return when (orderType) {
+            OrderType.FOOD -> mContext.getText(R.string.shgardi_partner).toString().plus("-")
+                .plus(pickupLocationDetails)
+            OrderType.PHARMACY -> mContext.getText(R.string.nearest_pharmacy).toString()
+            OrderType.GROCERY -> mContext.getText(R.string.nearest_supermarket).toString()
+            OrderType.SERVE -> mContext.getText(R.string.serve_you).toString()
+            OrderType.PACKAGE -> mContext.getText(R.string.send_package).toString()
+            OrderType.NORMAL -> pickupLocationDetails
+            else -> mContext.getString(R.string.app_name2)
+        }
+    }
 
     open fun needInvoice() = false
 
@@ -443,12 +459,9 @@ open class OrderModel(
 
     open fun clientShouldConfirmPickup() = !isDelivered && paymentType != PaymentType.Cash
 
-    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.orderCancellation ?: false
+    open fun enableCancelFromGeneralConfig() = GeneralConfigSingle.instance?.isOrderCancellation() ?: false
 
-    open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.complainFeature
-
-    open fun enableComplaintAndCancel() =
-        enableCancelFromGeneralConfig() == true || enableComplaintFromGeneralConfig() == true
+    open fun enableComplaintFromGeneralConfig() = GeneralConfigSingle.instance?.isCompensationFeature()
 
     var shouldStoreConfirm: Boolean? = false
 
@@ -539,17 +552,14 @@ open class OrderModel(
         )
     }
 
-    fun checkIfCourierInRangeInFood(
-        activity: CourierLocationBaseActivity<*>, callback: (Boolean) -> Unit
-    ) {
-        activity.getLocationBuilder()?.addOnSuccess {
+    fun checkIfCourierInRangeInFood(activity: CourierLocationBaseActivity<*>,  distanceRange : Int , callback: (Boolean) -> Unit, ) { activity.getLocationBuilder()?.addOnSuccess {
             it ?: return@addOnSuccess
             if (!isDriverInRange(
                     it.latitude,
                     it.longitude,
                     pickupLocation?.latitude,
                     pickupLocation?.longitude,
-                    GeneralConfig.instance?.distanceRange ?: 0
+                    distanceRange
                 )
             ) {
                 callback(false)
@@ -559,20 +569,6 @@ open class OrderModel(
         }?.getLocation()
     }
 
-    fun inPickupRange(location: Location, callback: (Boolean) -> Unit) {
-        if (isDriverInRange(
-                location.latitude,
-                location.longitude,
-                pickupLocation?.latitude,
-                pickupLocation?.longitude,
-                GeneralConfig.instance?.maxAcceptDistance?.times(1000) ?: 0
-            )
-        ) {
-            callback(true)
-            return
-        }
-        callback(false)
-    }
 
     fun getOrderTitle(orderType: Int, mContext: Context?): String? {
         return when (orderType) {
@@ -587,6 +583,16 @@ open class OrderModel(
     }
 
     fun isPaymentOnline(): Boolean = paymentType != PaymentType.Cash
+
+    fun getOrderId()  = id ?: ""
+
+    fun isCash(): Boolean {
+        return paymentType == PaymentType.Cash
+    }
+
+    fun isFood(): Boolean {
+        return orderType == OrderType.FOOD
+    }
 }
 
 

@@ -1,9 +1,9 @@
 package com.mnasat.nashmi.courier.domain.usecases.courierprofile
 
 import com.shgardi.basecore.data.IoDispatcher
-import base.shgardi.basestructure.data.identity.repositories.AuthenticationRepository
 import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileUiState
+import com.shgardi.auth.data.repositories.AuthenticationRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow

@@ -1,10 +1,7 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder
 
-import com.shgardi.basecore.data.IoDispatcher
+import android.view.View
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
-import com.shgardi.basecore.data.utils.imageIdentityURL
-import com.shgardi.basecore.data.utils.imageCatalogUrl
-import base.shgardi.basestructure.presentation.rate.OrderType
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.mnasat.nashmi.courier.R
@@ -18,6 +15,9 @@ import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.DATE_WITH_DASHES_
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
+import com.shgardi.basecore.data.IoDispatcher
+import com.shgardi.basecore.data.OrderType
+import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.shgardi.basecore.data.utils.imageOrderingURL
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -45,18 +45,15 @@ class GetHistoryOrderDetailsUseCase @Inject constructor(
                         orderType = OrderType.Type.fromType(
                             orderType
                         ) ?: OrderType.Type.FOOD,
-                        status = (OrderStateEnum.fromStatus(
+                        status = OrderStateEnum.getHistoryOrderStatus(
                             orderStatus
-                        )
-                            ?: OrderStateEnum.SUBMITTED).resId,
+                        ),
                         payment = mapPaymentType(paymentType),
                         date = DateUtils.convertServerDateWithFormat(
-                            date,
-                            DateUtils.simpleDateFormat(DATE_WITH_DASHES_FORMAT)
+                            date, DateUtils.simpleDateFormat(DATE_WITH_DASHES_FORMAT)
                         ),
                         time = DateUtils.convertServerDateWithFormat(
-                            date,
-                            DateUtils.simpleDateFormat(DateUtils.TIME_12_FORMAT)
+                            date, DateUtils.simpleDateFormat(DateUtils.TIME_12_FORMAT)
                         ),
                         address = mapAddress(data),
                         invoice = InvoiceUiState(
@@ -65,10 +62,10 @@ class GetHistoryOrderDetailsUseCase @Inject constructor(
                                     url
                                 )
                             },
-                            cashFromCustomerUi = cashFromCustomer.roundDecimal().toFloat(),
+                            cashFromCustomerUi = cashFromCustomer.toFloat(),
                             cashToStoreUi = (if (cashToStore < 0.0) 0.0 else cashToStore).roundDecimal()
                                 .toFloat(),
-                            deliveryFees = deliveryFee.roundDecimal().toFloat(),
+                            deliveryFees = deliveryFee.toFloat(),
                             tips = extraFee.roundDecimal().toFloat(),
                             estimatingOrderPrice = estimatingOrderPrice,
                             profit = driverProfit,
@@ -100,7 +97,8 @@ class GetHistoryOrderDetailsUseCase @Inject constructor(
                                     quantity = item.quantity,
                                     totalPrice = details?.price?.roundToInt() ?: 0,
                                     description = getDescriptionFromDetails(details) ?: "",
-                                    skuSize = details?.skus?.get(0)?.localizedName?.getName() ?: ""
+                                    skuSize = details?.skus?.get(0)?.localizedName?.getName() ?: "",
+                                    priceVisibility = if (data.order.orderType == OrderType.FOOD) View.VISIBLE else View.GONE
                                 )
                             }
                         },
@@ -114,17 +112,13 @@ class GetHistoryOrderDetailsUseCase @Inject constructor(
 
     private fun mapStore(order: HistoryOrderDetails): StoreUiState {
         val orderType = OrderType.Type.fromType(order.order.orderType) ?: OrderType.Type.FOOD
-        return if (orderType == OrderType.Type.FOOD && order.store != null)
-            with(order.store) {
-                StoreUiState(
-                    name = fullName,
-                    rate = rate.toString(),
-                    image = profilePictureURL?.let { url -> imageIdentityURL.plus(url) }
-                )
-            }
+        return if (orderType == OrderType.Type.FOOD && order.store != null) with(order.store) {
+            StoreUiState(name = fullName,
+                rate = rate.toString(),
+                image = profilePictureURL?.let { url -> imageIdentityURL.plus(url) })
+        }
         else StoreUiState(
-            nameRes = orderType.nameResId,
-            isRealStore = false
+            nameRes = orderType.nameResId, isRealStore = false
         )
 
     }
@@ -132,12 +126,14 @@ class GetHistoryOrderDetailsUseCase @Inject constructor(
     private fun mapAddress(order: HistoryOrderDetails): AddressUiState {
         val orderType = OrderType.Type.fromType(order.order.orderType) ?: OrderType.Type.FOOD
         return AddressUiState(
-            from = if (orderType in arrayOf(OrderType.Type.FOOD, OrderType.Type.PACKAGE)) {
+            from = if (orderType in arrayOf(
+                    OrderType.Type.FOOD, OrderType.Type.PACKAGE, OrderType.Type.NORMAL
+                )
+            ) {
                 order.order.pickupGeoLocation
             } else {
                 wrapper.getString(orderType.nameResId)
-            },
-            to = order.order.dropOffGeoLocation
+            }, to = order.order.dropOffGeoLocation
         )
     }
 

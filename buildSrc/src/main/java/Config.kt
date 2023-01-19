@@ -1,5 +1,7 @@
 object Config {
 
+
+
     object AppConfig {
         const val appId = "com.mnasat.nashmi.courier"
         const val compileSdkVersion = 33
@@ -23,12 +25,16 @@ object Config {
         const val gradleVersion = "com.android.tools.build:gradle:${Versions.gradleVersion}"
         const val appGalleryConnect = "com.huawei.agconnect:agcp:${Versions.appGalleryConnect}"
         const val kotlin = "org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlin}"
-        const val navigationSafeArgs = "androidx.navigation:navigation-safe-args-gradle-plugin:${Versions.androidNavigation}"
+        const val navigationSafeArgs =
+            "androidx.navigation:navigation-safe-args-gradle-plugin:${Versions.androidNavigation}"
         const val hilt = "com.google.dagger:hilt-android-gradle-plugin:${Versions.hiltVersion}"
         const val google_services = "com.google.gms:google-services:${Versions.google_services}"
-        const val crashlytics = "com.google.firebase:firebase-crashlytics-gradle:${Versions.crashlytics}"
-        const val app_distribution = "com.google.firebase:firebase-appdistribution-gradle:${Versions.app_distribution}"
-        const val google_secrets = "com.google.android.libraries.mapsplatform.secrets-gradle-plugin:secrets-gradle-plugin:${Versions.google_secrets}"
+        const val crashlytics =
+            "com.google.firebase:firebase-crashlytics-gradle:${Versions.crashlytics}"
+        const val app_distribution =
+            "com.google.firebase:firebase-appdistribution-gradle:${Versions.app_distribution}"
+        const val google_secrets =
+            "com.google.android.libraries.mapsplatform.secrets-gradle-plugin:secrets-gradle-plugin:${Versions.google_secrets}"
     }
 
     object Plugins {
@@ -53,6 +59,7 @@ object Config {
 
     object LocalModules {
         const val app = ":app"
+
         const val baseStructure = ":BaseModules:BaseStructure"
 
         //Libs
@@ -65,9 +72,28 @@ object Config {
         const val baseNetwork = ":BaseModules:baseLibs:network"
         const val baseSocket = ":BaseModules:baseLibs:socket"
         const val baseIntercom = ":BaseModules:baseLibs:intercom"
+        const val payment = ":BaseModules:baseLibs:payment"
+        const val baseAuth = ":BaseModules:baseLibs:auth"
+        const val generalConfig = ":BaseModules:baseLibs:generalConfig"
 
         //Base features
         const val baseFeature_orderChatGroup = ":BaseModules:baseFeatures:OrderChatGroup"
+        const val baseFeature_authentication = ":BaseModules:baseFeatures:Authentication"
         const val baseFeature_notifications = ":BaseModules:baseFeatures:notifications"
+        const val baseFeature_rating = ":BaseModules:baseFeatures:Rating"
+
+        object FinanceModule {
+            const val wallet = ":features:wallet"
+            const val withDraw = ":features:withDraw"
+            const val loyalty = ":features:loyalty"
+            const val walletLibrary = ":BaseModules:baseLibs:wallet"
+            const val wallet_transactions = ":BaseModules:baseFeatures:wallet:walletTransactions"
+            const val money_transfer = ":BaseModules:baseFeatures:wallet:moneyTransfer"
+            const val charge_wallet_with_code =
+                ":BaseModules:baseFeatures:wallet:chargeWalletWithCode"
+            const val chargeWallet = ":BaseModules:baseFeatures:wallet:ChargeWallet"
+
+        }
     }
+
 }

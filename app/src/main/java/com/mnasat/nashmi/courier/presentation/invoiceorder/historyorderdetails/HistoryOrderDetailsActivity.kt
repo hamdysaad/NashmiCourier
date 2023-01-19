@@ -7,14 +7,15 @@ import android.view.View
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DividerItemDecoration
-import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
-import base.shgardi.basestructure.presentation.rate.RateOrderListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityHistoryOrderDetailsBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
+import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
+import com.shgardi.rating.presentation.rate.RateOrderListener
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -101,8 +102,10 @@ class HistoryOrderDetailsActivity : CourierAppBaseActivity<ActivityHistoryOrderD
                     unratedOrderModel,
                     object : RateOrderListener {
                         override fun onOrderRated() {
-                            super.onOrderRated()
-                            viewModel.getOrderDetails(unratedOrderModel.orderId)
+                            lifecycleScope.launchWhenResumed {
+                                delay(1500)
+                                viewModel.getOrderDetails(unratedOrderModel.orderId)
+                            }
                         }
                     })
             } else toast(R.string.anErrorOccured.toString())

@@ -35,7 +35,10 @@ class NotificationsActivity: AbstractNotificationsActivity() {
             else context.startActivity(intent)
         }
 
-        fun sendRefreshUnreadCountBroadCast(context: Context,type: NotificationType) {
+        fun sendRefreshUnreadCountBroadCast(
+            context: Context,
+            type: NotificationType
+        ) {
             AbstractNotificationsActivity.sendRefreshUnreadCountBroadCast(context,type)
         }
 

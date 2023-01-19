@@ -2,8 +2,8 @@ package com.mnasat.nashmi.courier.presentation.authentication.changepassword
 
 import android.content.Context
 import android.content.Intent
+import com.shgardi.authentication.presentation.changepassword.ChangePasswordActivity
 import com.shgardi.basecore.data.UserType
-import base.shgardi.basestructure.presentation.authentication.changepassword.ChangePasswordActivity
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

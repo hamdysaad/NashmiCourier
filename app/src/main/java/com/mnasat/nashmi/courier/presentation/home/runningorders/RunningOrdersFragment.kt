@@ -65,48 +65,45 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
     }
 
     private fun addObservers() {
-
-        runningOrderViewModel.courierSignalRService.closeOrderBySystem.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                getRunningOrders()
-            })
-
-        runningOrderViewModel.courierSignalRService.orderDropOffUpdated.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                getRunningOrders()
-            })
-
-        runningOrderViewModel.courierSignalRService.userOrderPaidConfirmation.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                getRunningOrders()
-            })
-        runningOrderViewModel.courierSignalRService.orderStatusUpdated.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                getRunningOrders()
-            })
-
-        runningOrderViewModel.courierSignalRService.orderedCanceled.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                doToast(requireContext(), getString(R.string.order_cancelled))
-                getRunningOrders()
-
-            })
-
-        runningOrderViewModel.courierSignalRService.driverChanged.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                doToast(requireContext(), getString(R.string.driver_changed))
-                getRunningOrders()
-            })
-
-        runningOrderViewModel.courierSignalRService.orderReassignedBySupport.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                doToast(requireContext(), getString(R.string.order_reassigned_by_support))
-                getRunningOrders()
-            })
-
-        runningOrderViewModel.errorMessage.observe(viewLifecycleOwner, Observer {
-            binding.swipeRefreshLayout.isRefreshing = false
-        })
+//
+//        runningOrderViewModel.courierSignalRService.closeOrderBySystem.asLiveData()
+//            .observe(viewLifecycleOwner, Observer {
+//                getRunningOrders()
+//            })
+//
+//        runningOrderViewModel.courierSignalRService.orderDropOffUpdated.asLiveData()
+//            .observe(viewLifecycleOwner, Observer {
+//                getRunningOrders()
+//            })
+//
+//        runningOrderViewModel.courierSignalRService.userOrderPaidConfirmation.asLiveData()
+//            .observe(viewLifecycleOwner, Observer {
+//                getRunningOrders()
+//            })
+//
+//
+//        runningOrderViewModel.courierSignalRService.orderedCanceled.asLiveData()
+//            .observe(viewLifecycleOwner, Observer {
+//                doToast(requireContext(), getString(R.string.order_cancelled))
+//                getRunningOrders()
+//
+//            })
+//
+//        runningOrderViewModel.courierSignalRService.driverChanged.asLiveData()
+//            .observe(viewLifecycleOwner, Observer {
+//                doToast(requireContext(), getString(R.string.driver_changed))
+//                getRunningOrders()
+//            })
+//
+//        runningOrderViewModel.courierSignalRService.orderReassignedBySupport.asLiveData()
+//            .observe(viewLifecycleOwner, Observer {
+//                doToast(requireContext(), getString(R.string.order_reassigned_by_support))
+//                getRunningOrders()
+//            })
+//
+//        runningOrderViewModel.errorMessage.observe(viewLifecycleOwner, Observer {
+//            binding.swipeRefreshLayout.isRefreshing = false
+//        })
 
 
         runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
