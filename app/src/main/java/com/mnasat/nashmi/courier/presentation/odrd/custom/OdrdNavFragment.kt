@@ -63,9 +63,7 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
 
     override fun onDestroy() {
         super.onDestroy()
-        if (mNavigator() != null && BuildConfig.DEBUG) {
-            mNavigator()?.simulator?.unsetUserLocation()
-        }
+
     }
 
     private fun initializeNavigationApi() {
@@ -93,9 +91,6 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
             mNavigator()?.stopGuidance()
             startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
 
-            if (BuildConfig.DEBUG) {
-                mNavigator()?.simulator?.unsetUserLocation()
-            }
         }
         mNavigator()?.addRouteChangedListener {
             showToast("onRouteChanged: the driver's route changed")
@@ -120,12 +115,6 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
                     registerNavigationListeners()
 
                     mNavigator()?.setAudioGuidance(Navigator.AudioGuidance.VOICE_ALERTS_AND_GUIDANCE)
-
-                    if (BuildConfig.DEBUG) {
-                        mNavigator()?.simulator?.simulateLocationsAlongExistingRoute(
-                            SimulationOptions().speedMultiplier(5f)
-                        )
-                    }
 
                     startFollowingLocationIfReady(GoogleMap.CameraPerspective.TILTED)
 
