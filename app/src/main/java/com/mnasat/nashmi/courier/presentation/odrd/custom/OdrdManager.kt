@@ -86,7 +86,7 @@ class OdrdManager @Inject constructor(
 
     fun isEnabled(): Boolean {
         generalConfigSingle.getGeneralConfigModel()
-        return false
+        return true
     }
 
 }

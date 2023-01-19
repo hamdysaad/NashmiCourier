@@ -399,7 +399,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
             } else {
                 iv_user.visibility = View.VISIBLE
                 Glide.with(requireContext()).load(clientProfilePic)
-                    .error(R.drawable.ic_shgardi_user)
+                    .error(R.drawable.ic_user_orange)
                     .into(iv_user)
             }
         }
@@ -415,7 +415,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
             } else {
                 civStoreImage.visibility = View.VISIBLE
                 Glide.with(requireContext()).load(storeProfilePic)
-                    .error(R.drawable.bitmap_store_new_2)
+                    .error(R.drawable.ic_store_red)
                     .into(civStoreImage)
             }
         }
@@ -548,7 +548,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
             addMarker(
                 location,
                 getString(R.string.you),
-                R.drawable.ic_shgardi_delivery_new
+                R.drawable.ic_driver_yellow
             )
             map?.animateCamera(
                 ShgardiMapLatLng(
@@ -562,7 +562,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
                 orderModel.pickupLocation?.latitude ?: 0.0,
                 orderModel.pickupLocation?.longitude ?: 0.0
             )
-            addMarker(storeLocation, getString(R.string.store), R.drawable.bitmap_store_new_2)
+            addMarker(storeLocation, getString(R.string.store), R.drawable.ic_store_red)
 
             //client marker
             val clientLocation = ShgardiLatLng(
@@ -570,7 +570,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
                 orderModel.dropOffLocation?.longitude ?: 0.0
             )
 
-            addMarker(clientLocation, getString(R.string.client), R.drawable.ic_shgardi_user)
+            addMarker(clientLocation, getString(R.string.client), R.drawable.ic_user_orange)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }

@@ -217,7 +217,7 @@
                                     android:layout_height="45dp"
                                     android:minWidth="@dimen/_30sdp"
                                     android:minHeight="@dimen/_30sdp"
-                                    android:src="@drawable/bitmap_store_new_2"
+                                    android:src="@drawable/ic_store_red"
                                     android:visibility="gone"
                                     tools:ignore="ContentDescription"
                                     tools:visibility="gone" />
@@ -473,7 +473,7 @@
                             android:layout_height="45dp"
                             android:minWidth="@dimen/_35sdp"
                             android:minHeight="@dimen/_35sdp"
-                            android:src="@drawable/ic_shgardi_user"
+                            android:src="@drawable/ic_user_orange"
                             android:visibility="gone"
                             tools:ignore="ContentDescription" />
 
