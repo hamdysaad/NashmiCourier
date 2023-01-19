@@ -37,6 +37,7 @@ class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
             } else {
                 MainActivity.start(this)
             }
+            finish()
         }
     }
 

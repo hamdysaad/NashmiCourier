@@ -248,17 +248,22 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
                     object : RateOrderListener {
                         override fun onFragmentDismissed() {
                             super.onFragmentDismissed()
-                            MainActivity.start(this@NewOrderProcessActivity)
+                            goToMainActivity()
                         }
 
                         override fun onOrderRated() {
                             super.onOrderRated()
-                            MainActivity.start(this@NewOrderProcessActivity)
+                            goToMainActivity()
                         }
                     })
 
             }
         }
+    }
+
+    private fun goToMainActivity(){
+        MainActivity.start(this)
+        finish()
     }
 
 
