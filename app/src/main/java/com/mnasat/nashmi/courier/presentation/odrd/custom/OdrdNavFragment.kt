@@ -63,7 +63,7 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
 
     override fun onDestroy() {
         super.onDestroy()
-
+        odrdManager.mNavigator?.stopGuidance()
     }
 
     private fun initializeNavigationApi() {
