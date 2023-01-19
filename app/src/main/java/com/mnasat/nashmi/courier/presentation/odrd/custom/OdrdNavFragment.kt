@@ -36,7 +36,7 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
         getPassedArgs()
         bindUI()
         mNavFragment =
-            requireActivity().supportFragmentManager.findFragmentById(R.id.navigation_fragment) as SupportNavigationFragment?
+            requireActivity().supportFragmentManager.findFragmentById(R.id.navigation_fragment) as ShgardiNavigationFragment?
         requireActivity().window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         initializeNavigationApi()
     }
@@ -72,15 +72,11 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
 
         navigateToPlace(mDestinationPlace ?: return)
         startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
-        customNavigator()
 
         mNavFragment?.getMapAsync { googleMap ->
             mGoogleMap = googleMap
             startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
         }
-    }
-
-    private fun customNavigator() {
     }
 
     @SuppressLint("MissingPermission")
