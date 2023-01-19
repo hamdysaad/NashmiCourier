@@ -1,8 +1,8 @@
 package com.shgardi.intro.data.datasource
 
-import com.bumptech.glide.load.engine.Resource
 import com.shgardi.intro.data.models.IntroResponse
 import com.shgardi.intro.data.network.IntroApiService
+import com.shgardi.network.AppBaseResponse
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.remoteDataLayerOf
 import kotlinx.coroutines.CoroutineDispatcher
@@ -17,6 +17,17 @@ class IntroDataSourceImpl @Inject constructor(
         return withContext(dispatcher){
             remoteDataLayerOf {
                 api.getIntroPages()
+            }.run()
+        }
+    }
+
+    override suspend fun setIsWatchedIntro(
+        userId: String,
+        isWatchedIntro: Boolean
+    ): NetworkResource<AppBaseResponse?> {
+        return withContext(dispatcher){
+            remoteDataLayerOf {
+                api.setIsWatchedIntro(userId , isWatchedIntro)
             }.run()
         }
     }

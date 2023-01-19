@@ -89,6 +89,7 @@ class GetDriverStatusUseCase @Inject constructor(
                     isActive = userStatus.data?.isActivated ?: false,
                     isSuspended = userStatus.data?.isSuspended ?: false,
                     isTempSuspended = userStatus.data?.suspend?.isTempSuspenden ?: false,
+                    isWatchedIntro = userStatus.data?.isWatchedIntro ?: false,
                     suspensionTime = userStatus.data?.suspend?.suspendedTill ?: 0L,
                     reason = userStatus.data?.suspend?.reason ?: "",
                     enabled = isEnabled(runningOrders.data, driverStatus.data?.isOnline)

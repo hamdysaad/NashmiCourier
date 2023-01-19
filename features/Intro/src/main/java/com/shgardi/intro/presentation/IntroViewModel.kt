@@ -21,8 +21,6 @@ class IntroViewModel @Inject constructor(
         return state.filterIsInstance()
     }
 
-    var itemList: List<IntroResponse.IntroListResponse?> = emptyList()
-
     fun getIntroPages() {
         viewModelScope.launch {
             getIntroUseCase.invoke().collectLatest { response ->

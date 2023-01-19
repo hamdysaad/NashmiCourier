@@ -1,12 +1,13 @@
 package com.shgardi.intro.presentation
 
-import android.media.MediaPlayer
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.View
 import androidx.activity.viewModels
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.commit
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.lifecycleScope
-import androidx.viewpager2.widget.ViewPager2
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.intro.R
 import com.shgardi.intro.databinding.ActivityIntroBinding
@@ -18,23 +19,39 @@ import kotlinx.coroutines.launch
 @AndroidEntryPoint
 class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
 
+    private var currentPosition: Int = 0
     override val layoutRes: Int
         get() = R.layout.activity_intro
 
     private val viewModel by viewModels<IntroViewModel>()
-
-    var media: MediaPlayer? = null
-    private lateinit var slideViewPager: ViewPager2
+    val fragments = mutableListOf<Fragment>()
+    private val showGetStarted = MutableLiveData(false)
 
     override fun initUI(savedInstanceState: Bundle?) {
         binding.listener = this
         skipButtonCounter()
+        observeUiState()
+        viewModel.getIntroPages()
         enableFullScreen(this)
         if (supportActionBar != null) {
             supportActionBar!!.hide()
         }
-        observeUiState()
-        viewModel.getIntroPages()
+        observeGetStarted()
+    }
+
+    private fun observeGetStarted() {
+        showGetStarted.observe(this) {
+            when (it) {
+                true -> {
+                    binding.nextView.visibility = View.GONE
+                    binding.getStart.visibility = View.VISIBLE
+                }
+                false -> {
+                    binding.nextView.visibility = View.VISIBLE
+                    binding.getStart.visibility = View.GONE
+                }
+            }
+        }
     }
 
     private fun observeUiState() {
@@ -53,18 +70,32 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
 
         lifecycleScope.launch {
             viewModel.state().collectLatest {
-                initViewPager(it.list)
+                initFragments(it.list)
             }
         }
     }
 
-    private fun initViewPager(list: List<IntroUiState.IntroItemsUiState>) {
-        slideViewPager = binding.introViewPager
-        slideViewPager.adapter = IntroAdapter(this, list)
-        slideViewPager.scrollBarFadeDuration = 500
-        slideViewPager.isUserInputEnabled = false
-        val dotsIndicator = binding.pageIndicator
-        dotsIndicator.attachTo(slideViewPager)
+    private fun initFragments(list: List<IntroUiState.IntroItemsUiState>) {
+        fragments.clear()
+        list.forEach {
+            fragments.add(IntroFragment.newInstance(it))
+        }
+        initAddFragment()
+    }
+
+    private fun initAddFragment() {
+        addFragment(currentPosition, 1)
+    }
+
+    private fun addNextFragment() {
+        if (currentPosition != fragments.size - 1)
+            addFragment(++currentPosition, 1)
+    }
+
+    private fun addPreviousFragment() {
+        if (currentPosition != 0) {
+            addFragment(--currentPosition, 0)
+        }
     }
 
     private fun skipButtonCounter() {
@@ -78,16 +109,30 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
         }.start()
     }
 
-    private fun getItem(): Int {
-        return slideViewPager.currentItem
+    private fun addFragment(position: Int, action: Int) {
+        val fragment = fragments[position]
+        supportFragmentManager.commit {
+            setCustomAnimations(
+                if (action == 1) R.anim.slide_out else R.anim.slide_in, R.anim.fade_in
+            )
+            replace(R.id.intro_fragment_container , fragment)
+        }
+        checkPosition(position)
+    }
+
+    private fun checkPosition(position: Int) {
+        when (position) {
+            fragments.size - 1 -> showGetStarted.value = true
+            else -> showGetStarted.value = false
+        }
     }
 
     override fun onClickNext() {
-        slideViewPager.setCurrentItem(getItem() + 1, true)
+        addNextFragment()
     }
 
     override fun onClickGetStart() {
-
+        finish()
     }
 
     override fun onClickSkip() {
@@ -95,11 +140,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
     }
 
     override fun onClickBack() {
-        slideViewPager.setCurrentItem(getItem() - 1, true)
-    }
-
-    interface IntroListener{
-        fun onClickNext()
-        fun onClickBack()
+        addPreviousFragment()
     }
 }

@@ -13,15 +13,15 @@ class IntroAdapter(
         return itemList.size
     }
 
-    override fun createFragment(position: Int): Fragment {
-        return when (position) {
-            0 -> IntroFragment.newInstance(itemList[0])
-            1 -> IntroFragment.newInstance(itemList[1])
-            2 -> IntroFragment.newInstance(itemList[2])
-            3 -> IntroFragment.newInstance(itemList[3])
-            4 -> IntroFragment.newInstance(itemList[4])
-            5 -> IntroFragment.newInstance(itemList[5])
-            else -> IntroFragment.newInstance(itemList[5])
+    val fragments = mutableListOf<Fragment>()
+
+    init {
+        itemList.forEach {
+            fragments.add(IntroFragment.newInstance(it))
         }
+    }
+
+    override fun createFragment(position: Int): Fragment {
+        return fragments[position]
     }
 }

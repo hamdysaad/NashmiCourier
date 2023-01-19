@@ -88,7 +88,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                 when (event) {
                     is SplashEvents.ShowNewUpdateDialog -> showVersionUpdateDialog(event.isForceUpdate)
                     is SplashEvents.GoToLoginAndSignUpScreen -> logout()
-                    is SplashEvents.GoToMainScreen -> openIntro()
+                    is SplashEvents.GoToMainScreen -> openHomeActivity()
                     is SplashEvents.OpenTutorialScreen -> openTutorialScreen()
                     is SplashEvents.GoToCompleteProfileScreen -> openCompleteProfileActivity()
                     is SplashEvents.GoToCreatePasswordScreen -> openCreatePasswordActivity()
@@ -102,11 +102,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private fun openTutorialScreen() {
         startActivity(Intent(this, TutorialActivity::class.java))
-        finish()
-    }
-
-    private fun openIntro(){
-        startActivity(Intent(this ,IntroActivity::class.java))
         finish()
     }
 

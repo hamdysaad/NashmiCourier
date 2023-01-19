@@ -2,6 +2,7 @@ package com.shgardi.intro.data.repo
 
 import com.shgardi.intro.data.datasource.IntroDataSource
 import com.shgardi.intro.data.models.IntroResponse
+import com.shgardi.network.AppBaseResponse
 import com.shgardi.network.NetworkResource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -14,6 +15,15 @@ class IntroRepositoryImpl @Inject constructor(
     override suspend fun getIntroPages(): NetworkResource<List<IntroResponse.IntroListResponse?>> {
         return withContext(dispatcher){
             introDataSource.getIntroPages().map { it!!.response }
+        }
+    }
+
+    override suspend fun setIsWatchedIntro(
+        userId: String,
+        isWatchedIntro: Boolean
+    ): NetworkResource<AppBaseResponse?> {
+        return withContext(dispatcher){
+            introDataSource.setIsWatchedIntro(userId , isWatchedIntro)
         }
     }
 }
