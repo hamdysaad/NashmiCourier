@@ -20,6 +20,7 @@ class VehicleReporter @Inject constructor(
     private lateinit var application: Application
     private var vehicleReporter: RidesharingVehicleReporter? = null
     private var mNavigator: Navigator? = null
+    var isOnline: Boolean = false
 
     private val roadSnapped: RoadSnappedLocationProvider
         get() = NavigationApi.getRoadSnappedLocationProvider(application)
@@ -50,6 +51,8 @@ class VehicleReporter @Inject constructor(
                         OdrdLog.fleetUpdate(status, msg)
                     }.build()
             ).ridesharingVehicleReporter
+
+        setVehicleStatus(isOnline)
     }
 
     private fun setVehicleOnline() {
@@ -67,7 +70,8 @@ class VehicleReporter @Inject constructor(
         vehicleReporter?.setVehicleState(RidesharingVehicleReporter.VehicleState.OFFLINE)
     }
 
-    fun setVehicleStatus(isOnline: Boolean) {
+    fun setVehicleStatus(mIsOnline: Boolean) {
+        isOnline = mIsOnline
         if (isOnline)
             setVehicleOnline()
         else

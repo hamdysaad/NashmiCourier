@@ -1,12 +1,13 @@
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import android.app.Application
-import androidx.lifecycle.MutableLiveData
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -15,12 +16,10 @@ import javax.inject.Singleton
 class OdrdManager @Inject constructor(
     private val viewModel: OdrdViewModel,
     private val vehicleReporter: VehicleReporter,
+    private val statusUseCase: GetDriverStatusUseCase,
     private val odrdPref: OdrdPref
 ) {
     private lateinit var activity: MainActivity
-    var isOnline = MutableLiveData<Boolean>()
-
-
     var mNavigator: Navigator? = null
 
     fun with(activity: MainActivity): OdrdManager {
@@ -36,8 +35,11 @@ class OdrdManager @Inject constructor(
 
 
     private fun addObservers() {
-        isOnline.observeForever {
-            vehicleReporter.setVehicleStatus(it)
+        CoroutineScope(Dispatchers.IO).launch {
+            statusUseCase.driverStatusState.collectLatest {
+                val isOnline = it.data?.canFetchOrdered() ?: return@collectLatest
+                vehicleReporter.setVehicleStatus(isOnline)
+            }
         }
     }
 

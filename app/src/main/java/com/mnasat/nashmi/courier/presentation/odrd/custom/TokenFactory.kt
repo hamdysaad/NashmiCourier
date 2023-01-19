@@ -3,7 +3,9 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 import com.google.android.libraries.mapsplatform.transportation.driver.api.base.data.AuthTokenContext
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class TokenFactory @Inject constructor(
     private val viewModel: OdrdViewModel,
     private val odrdPref: OdrdPref
