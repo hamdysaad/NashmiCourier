@@ -19,13 +19,15 @@ class TokenFactory @Inject constructor(
 
     override fun getToken(authTokenContext: AuthTokenContext): String {
         if (DateUtils.currentTimeMillis() > expiryTimeMs || vehicleId != authTokenContext.vehicleId) {
-            fetchNewToken(vehicleId)
+            fetchNewToken(vehicleId) {
+
+            }
         }
         return token ?: ""
     }
 
 
-    private fun fetchNewToken(vehicleId: String) {
+     fun fetchNewToken(vehicleId: String, onSuccess: (() -> Unit)? =null) {
         viewModel.getToken(vehicleId) {
             if (it == null) {
                 OdrdLog.d("Token Generating failed")
@@ -35,6 +37,7 @@ class TokenFactory @Inject constructor(
             token = it.token
             expiryTimeMs = it.expirationTimestampMs
             OdrdLog.d("Token Generated Success")
+            onSuccess?.invoke()
         }
     }
 }

@@ -16,6 +16,7 @@ import javax.inject.Singleton
 class OdrdManager @Inject constructor(
     private val viewModel: OdrdViewModel,
     private val vehicleReporter: VehicleReporter,
+    private val tokenFactory: TokenFactory,
     private val statusUseCase: GetDriverStatusUseCase,
     private val odrdPref: OdrdPref
 ) {
@@ -51,7 +52,9 @@ class OdrdManager @Inject constructor(
     private fun getVehicle() {
         CoroutineScope(Dispatchers.IO).launch {
             viewModel.getVehicle(vehicleId) {
-                initializeSDK()
+                tokenFactory.fetchNewToken(vehicleId) {
+                    initializeSDK()
+                }
             }
         }
     }
