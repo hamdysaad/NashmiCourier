@@ -4,9 +4,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
 import android.view.View
-import android.view.ViewGroup
-import android.widget.FrameLayout
-import android.widget.LinearLayout
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
@@ -28,7 +25,6 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdLog
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -280,14 +276,14 @@ open class NewOrderProcessActivity :
         get() = R.layout.activity_final_order_process
 
 
-    open fun startNavigation(latLng: LatLng) {
+    open fun navigateTo(latLng: LatLng) {
         ShgardiMapUtils.openGoogleMap(latLng.toShgardiLatLng(), this)
     }
 
     fun navigateToUser() {
         ClickUtills.canClick {
             orderModel?.dropOffLocation?.let {
-                startNavigation(LatLng(it.latitude ?: return@let, it.longitude ?: return@let))
+                navigateTo(LatLng(it.latitude ?: return@let, it.longitude ?: return@let))
             }
         }
     }
@@ -295,7 +291,7 @@ open class NewOrderProcessActivity :
     fun navigateToStore() {
         ClickUtills.canClick {
             orderModel?.pickupLocation?.let {
-                startNavigation(LatLng(it.latitude, it.longitude))
+                navigateTo(LatLng(it.latitude, it.longitude))
             }
         }
     }
