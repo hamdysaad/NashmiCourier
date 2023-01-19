@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
 import android.os.Bundle
+import android.view.ViewGroup
+import android.widget.FrameLayout
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
@@ -8,9 +10,22 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProces
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.odrd.custom.NavArguments
 import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdNavFragment
+import com.mnasat.nashmi.courier.presentation.utiles.getScreenHeight
 
 class OdrdOrderProcessActivity : NewOrderProcessActivity() {
 
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        super.initUI(savedInstanceState)
+        setHeightOfNavigationFrame()
+    }
+
+    private fun setHeightOfNavigationFrame() {
+        val layout: FrameLayout = binding.navFragment
+        val params: ViewGroup.LayoutParams = layout.layoutParams
+        params.height = getScreenHeight() - getScrollHeight()
+        layout.layoutParams = params
+    }
 
     override fun onOrderModelFetched(it: OrderModel?) {
         super.onOrderModelFetched(it)

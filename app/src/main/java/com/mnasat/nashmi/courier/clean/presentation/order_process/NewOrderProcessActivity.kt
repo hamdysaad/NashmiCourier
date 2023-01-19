@@ -4,6 +4,9 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.LinearLayout
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
@@ -25,6 +28,7 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdLog
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -113,10 +117,12 @@ open class NewOrderProcessActivity :
         behavior = BottomSheetBehavior.from(
             binding.includeFinalActivityLayout.root
         ).apply {
-            peekHeight = (getScreenHeight() * 0.19).toInt()
+            peekHeight = getScrollHeight()
             state = BottomSheetBehavior.STATE_EXPANDED
         }
     }
+
+    protected fun getScrollHeight() = (getScreenHeight() * 0.19).toInt()
 
     private fun initVars() {
         startForResult =
