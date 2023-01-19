@@ -134,7 +134,7 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
         startForCancelResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                if (it.resultCode == RESULT_OK)  finish()
+                if (it.resultCode == RESULT_OK) finish()
             }
     }
 
@@ -149,7 +149,9 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
                             finishOrder()
                         }
 
-                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> onOrderCancelled(event)
+                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> onOrderCancelled(
+                            event
+                        )
 
                         is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
                             if (event.isLoading) showDialogLoading() else hideDialogLoading()
@@ -175,7 +177,7 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     private fun onOrderCancelled(event: NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled) {
         showInfoMsgDialog(OrderCancellationMessage().getCancelMessage(event.orderCancellationStatus))
         hideDialogLoading()
-         finish()
+        finish()
     }
 
     private fun observeOrderDetails() {
@@ -225,7 +227,7 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
     private fun finishOrder() {
         hideDialogLoading()
-         finish()
+        finish()
         updateDriverLocationSingle.setOrderId(null)
         goToRateUserScreen()
         this.sendBroadcast(Intent(ORDER_FINISHED))
@@ -324,13 +326,13 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         if (orderModel == null) {
             doToast(this@NewOrderProcessActivity, getString(R.string.something_went_wrong))
             hideDialogLoading()
-             finish()
+            finish()
             return true
         }
         if (orderModel?.orderStatus !in OrderStatus.DRIVER_ASSIGNED..OrderStatus.DELIVERING) {
             doToast(this@NewOrderProcessActivity, getString(R.string.something_went_wrong))
             hideDialogLoading()
-             finish()
+            finish()
             return true
         }
         return false
@@ -385,7 +387,8 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
                     if (orderModel?.orderType == OrderType.FOOD && isFoodRestriction()) {
                         orderModel?.checkIfCourierInRangeInFood(
                             this@NewOrderProcessActivity,
-                            orderProcessViewModel.getGeneralConfigModel().getDistanceRange()) {
+                            orderProcessViewModel.getGeneralConfigModel().getDistanceRange()
+                        ) {
                             if (!it) {
                                 doToast(
                                     this@NewOrderProcessActivity,
@@ -485,23 +488,28 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     }
 
 
-
     private fun refreshApi() = orderProcessViewModel.getOrderDetails(orderModel?.id)
 
     fun navigateToVideoTutorial() = ClickUtills.canClick {
-        NavigationHandler.navigateToVideTutorial(this@NewOrderProcessActivity , getVideoTutorialUrl())
+        NavigationHandler.navigateToVideTutorial(
+            this@NewOrderProcessActivity,
+            getVideoTutorialUrl()
+        )
     }
 
     private fun getVideoTutorialUrl(): String? {
-       return orderProcessViewModel.getVideoTutorialUrl()
+        return orderProcessViewModel.getVideoTutorialUrl()
     }
 
     fun navigateToCustomerSupport() = ClickUtills.canClick {
-        NavigationHandler.navigateToCustomerSupport(this@NewOrderProcessActivity, isUseIntercomeChat())
+        NavigationHandler.navigateToCustomerSupport(
+            this@NewOrderProcessActivity,
+            isUseIntercomeChat()
+        )
     }
 
     private fun isUseIntercomeChat(): Boolean {
-       return orderProcessViewModel.isUseIntercomeChat() ?: true
+        return orderProcessViewModel.isUseIntercomeChat() ?: true
     }
 
     fun navigateToComplaint() = NavigationHandler.navigateToComplaintRunningOrder(
@@ -516,7 +524,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     )
 
 
-
     // implement ConfirmOrderWasReadyInterface
     override fun onSubmitClicked(reasondId: String) {
         orderProcessViewModel.createOrderCourierWaitingTime(reasondId, myOrderId)
@@ -527,28 +534,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     override fun skip() {
         confirmOrderWasReadyDialogFragment?.dismiss()
         orderProcessViewModel.invokeOrderUpdateStatus()
-    }
-
-    companion object {
-
-        fun start(context: Context?, orderId: String?) {
-            context?.startActivity(Intent(context, NewOrderProcessActivity::class.java).apply {
-                putExtra(EXTRA_ORDER_ID, orderId)
-            })
-        }
-
-        fun start(
-            activity: Activity,
-            startForResult: ActivityResultLauncher<Intent>?,
-            orderId: String?
-        ) {
-
-            startForResult?.launch(
-                Intent(activity, NewOrderProcessActivity::class.java).putExtra(
-                    EXTRA_ORDER_ID, orderId
-                )
-            )
-        }
     }
 
 }
