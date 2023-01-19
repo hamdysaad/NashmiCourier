@@ -1,17 +1,12 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
-import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
@@ -23,7 +18,6 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.Dialo
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
-import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.NewConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
@@ -31,23 +25,18 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.odrd.custom.NavArguments
-import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdNavFragment
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.shgardi.network.Status
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
 import com.shgardi.shgardimap.ShgardiMapFragment
-import com.shgardi.shgardimap.ShgardiMapLatLng
 import com.shgardi.shgardimap.ShgardiOnMapReadyCallback
 import com.shgardi.shgardimap.gms_map.toShgardiLatLng
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
-import javax.inject.Inject
 
 @AndroidEntryPoint
 open class NewOrderProcessActivity :
@@ -193,29 +182,9 @@ open class NewOrderProcessActivity :
 
         orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
             Timber.e("orderModelLD fired ${it.toString()}")
-
             if (checkOrderIsNull()) return@observe
+            onOrderModelFetched(it)
 
-            if (map != null) addMarkersAndAnimate(it)
-            else {
-                initMap()
-                addMarkersAndAnimate(it)
-            }
-
-            binding.activity = this@NewOrderProcessActivity
-            binding.viewModel = orderProcessViewModel
-            binding.includeFinalActivityLayout.includeOrderUserInfo.onChatClickListener =
-                View.OnClickListener { navigateToChat() }
-            binding.includeFinalActivityLayout.includeOrderUserInfo.onCallClickListener =
-                View.OnClickListener { callUser() }
-
-            binding.includeFinalActivityLayout.orderPaymentInfoContainer.apply {
-                orderProcessViewModel.getOrderPaymentInfo().controlVisibilityContainers(
-                    binding.includeFinalActivityLayout.orderPaymentInfoContainer.cashFromUserContainer2,
-                    binding.includeFinalActivityLayout.orderPaymentInfoContainer.cashToStoreContainer2,
-                    binding.includeFinalActivityLayout.orderPaymentInfoContainer.estimatedCostContainer2
-                )
-            }
         }
 
         orderProcessViewModel.unreadMessagesCount.observe(this) {
@@ -225,6 +194,31 @@ open class NewOrderProcessActivity :
             }
         }
 
+    }
+
+    open fun onOrderModelFetched(it: OrderModel?) {
+
+
+        if (map != null) addMarkersAndAnimate(it)
+        else {
+            initMap()
+            addMarkersAndAnimate(it)
+        }
+
+        binding.activity = this@NewOrderProcessActivity
+        binding.viewModel = orderProcessViewModel
+        binding.includeFinalActivityLayout.includeOrderUserInfo.onChatClickListener =
+            View.OnClickListener { navigateToChat() }
+        binding.includeFinalActivityLayout.includeOrderUserInfo.onCallClickListener =
+            View.OnClickListener { callUser() }
+
+        binding.includeFinalActivityLayout.orderPaymentInfoContainer.apply {
+            orderProcessViewModel.getOrderPaymentInfo().controlVisibilityContainers(
+                binding.includeFinalActivityLayout.orderPaymentInfoContainer.cashFromUserContainer2,
+                binding.includeFinalActivityLayout.orderPaymentInfoContainer.cashToStoreContainer2,
+                binding.includeFinalActivityLayout.orderPaymentInfoContainer.estimatedCostContainer2
+            )
+        }
     }
 
 
