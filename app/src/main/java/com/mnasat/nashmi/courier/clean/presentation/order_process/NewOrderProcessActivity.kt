@@ -47,7 +47,7 @@ open class NewOrderProcessActivity :
     private var confirmOrderWasReadyDialogFragment: NewConfirmOrderWasReadyDialogFragment? = null
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
     private var map: IShgardiMap? = null
-    protected var behavior: BottomSheetBehavior<*>? = null
+    private var behavior: BottomSheetBehavior<*>? = null
     private val orderProcessViewModel by viewModels<NewOrderProcessViewModel>()
     private var startForResult: ActivityResultLauncher<Intent>? = null
     private var startForCancelResult: ActivityResultLauncher<Intent>? = null
@@ -278,6 +278,10 @@ open class NewOrderProcessActivity :
 
     open fun navigateTo(latLng: LatLng) {
         ShgardiMapUtils.openGoogleMap(latLng.toShgardiLatLng(), this)
+    }
+
+    protected fun collapseScroll(){
+        behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
     }
 
     fun navigateToUser() {
