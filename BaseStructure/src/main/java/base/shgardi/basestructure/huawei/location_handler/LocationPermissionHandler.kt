@@ -16,6 +16,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale
 import androidx.core.content.ContextCompat.checkSelfPermission
+import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.R
 import timber.log.Timber
 
@@ -123,12 +124,15 @@ class LocationPermissionHandler(
             }
         }
         else if (!shouldShowRequestPermissionRationale(activity, Manifest.permission.ACCESS_FINE_LOCATION))
-            requestPermission?.launch(
-                arrayOf(
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_COARSE_LOCATION,
+            activity.lifecycleScope.launchWhenResumed {
+                requestPermission?.launch(
+                    arrayOf(
+                        Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION,
+                    )
                 )
-            )else showDialogToOpenSetting()
+            }
+            else showDialogToOpenSetting()
     }
 
     private fun showDialogToOpenSettingForAccessBackground() {

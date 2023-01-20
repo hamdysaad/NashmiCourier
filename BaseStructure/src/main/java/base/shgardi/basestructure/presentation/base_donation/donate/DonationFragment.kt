@@ -160,7 +160,9 @@ open class DonationFragment : BackToolbarFragment<FragmentDonateBinding>(), Dona
             if (bundle.get("onTopUp") == "onTopUp") {
                 val activity = activity
                 if (activity is AbstractDonationActivity) {
-                    activity.navigateToChargeWallet(chargeWalletResult)
+                    lifecycleScope.launchWhenResumed {
+                        activity.navigateToChargeWallet(chargeWalletResult)
+                    }
                 }
 
             }

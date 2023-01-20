@@ -4,6 +4,7 @@ import android.app.Activity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -33,10 +34,12 @@ class LocationResolveForResult(val activity: BaseActivity<*>? , val listener : L
 
     @Synchronized
     fun startResolveForResult(exception: ResolvableApiException) {
-        if(isLoading()) return
-        setLoading()
-        val intentSenderRequest = IntentSenderRequest.Builder(exception.resolution).build()
-        resolutionForResult?.launch(intentSenderRequest)
+        activity?.lifecycleScope?.launchWhenResumed {
+            if (isLoading()) return@launchWhenResumed
+            setLoading()
+            val intentSenderRequest = IntentSenderRequest.Builder(exception.resolution).build()
+            resolutionForResult?.launch(intentSenderRequest)
+        }
     }
 
     private fun setSuccess() {
@@ -55,8 +58,10 @@ class LocationResolveForResult(val activity: BaseActivity<*>? , val listener : L
 
     /*Huaawei*/
     fun startResolveForResult(exception: com.huawei.hms.common.ResolvableApiException) {
-        val intentSenderRequest = IntentSenderRequest.Builder(exception.resolution).build()
-        resolutionForResult?.launch(intentSenderRequest)
+        activity?.lifecycleScope?.launchWhenResumed {
+            val intentSenderRequest = IntentSenderRequest.Builder(exception.resolution).build()
+            resolutionForResult?.launch(intentSenderRequest)
+        }
     }
 
 

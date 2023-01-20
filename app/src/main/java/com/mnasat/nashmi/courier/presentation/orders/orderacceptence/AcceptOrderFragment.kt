@@ -217,8 +217,9 @@ open class AcceptOrderFragment : BaseFragment() {
                 Status.ERROR -> {
                     hideDialogLoading()
                     DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
-                        ChargeWalletActivity.startActivityForResult(context, chargeWalletResult)
-                        // CourierChargeWalletActivity.startChargeWallet(context)
+                        lifecycleScope.launchWhenResumed {
+                            ChargeWalletActivity.startActivityForResult(context, chargeWalletResult)
+                        }
                     }
                 }
                 Status.LOADING -> showDialogLoading()
