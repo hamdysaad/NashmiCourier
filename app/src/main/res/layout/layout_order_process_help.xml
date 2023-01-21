@@ -6,6 +6,7 @@
     <data>
 
         <import type="android.view.View" />
+
         <variable
             name="viewModel"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel" />
@@ -15,11 +16,6 @@
         <variable
             name="activity"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
-
-
-        <variable
-            name="config"
-            type="app.shgardi.generalconfig.GeneralConfig" />
 
     </data>
 
@@ -89,7 +85,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="3dp"
                 android:onClick="@{()->activity.navigateToVideoTutorial()}"
-                android:visibility="@{config.videoTutorial? View.VISIBLE : View.GONE}"
+                android:visibility="@{viewModel.orderModelLD.enableVideoTutorialFromGeneralConfig() ? View.VISIBLE : View.GONE}"
                 app:icon="@{@drawable/video_circle}"
                 app:layout_constraintEnd_toStartOf="@+id/five"
                 app:layout_constraintStart_toEndOf="@id/three"
@@ -99,12 +95,12 @@
                 android:id="@+id/five"
                 layout="@layout/layout_order_process_controll_item"
                 android:layout_width="0dp"
-                android:clickable="@{!viewModel.orderModelLD.hideCancelOrder()}"
-                android:onClick="@{() ->activity.cancelOrder() }"
-                android:visibility="@{viewModel.orderModelLD.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE}"
-                android:focusable="@{!viewModel.orderModelLD.hideCancelOrder()}"
                 android:layout_height="wrap_content"
                 android:layout_margin="3dp"
+                android:clickable="@{!viewModel.orderModelLD.hideCancelOrder()}"
+                android:focusable="@{!viewModel.orderModelLD.hideCancelOrder()}"
+                android:onClick="@{() ->activity.cancelOrder() }"
+                android:visibility="@{viewModel.orderModelLD.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE}"
                 app:icon="@{@drawable/ic_close_red_circle}"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/four"

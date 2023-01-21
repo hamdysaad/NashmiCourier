@@ -461,6 +461,8 @@ open class OrderModel(
 
     open fun enableCancelFromGeneralConfig() = GeneralConfigSingle.instance?.isOrderCancellation() ?: false
 
+    open fun enableVideoTutorialFromGeneralConfig() = GeneralConfigSingle.instance?.isOrderCancellation() ?: false
+
     open fun enableComplaintFromGeneralConfig() = GeneralConfigSingle.instance?.isCompensationFeature()
 
     var shouldStoreConfirm: Boolean? = false
