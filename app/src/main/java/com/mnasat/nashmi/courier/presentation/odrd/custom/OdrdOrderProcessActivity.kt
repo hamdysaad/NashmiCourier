@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.clean.presentation.order_process
+package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import android.os.Bundle
 import android.view.ViewGroup
@@ -6,11 +6,9 @@ import android.widget.FrameLayout
 import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.odrd.custom.NavArguments
-import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdNavFragment
 import com.mnasat.nashmi.courier.presentation.utiles.getScreenHeight
-import kotlinx.coroutines.delay
 
 class OdrdOrderProcessActivity : NewOrderProcessActivity() {
     private lateinit var odrdNavFragment: OdrdNavFragment

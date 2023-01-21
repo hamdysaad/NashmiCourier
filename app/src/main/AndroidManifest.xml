@@ -295,7 +295,7 @@
             android:name=".clean.presentation.order_process.NewOrderProcessActivity"
             android:exported="true" />
         <activity
-            android:name=".clean.presentation.order_process.OdrdOrderProcessActivity"
+            android:name=".presentation.odrd.custom.OdrdOrderProcessActivity"
             android:exported="true" />
         <activity
             android:name=".clean.presentation.complaint.ComplaintActivity"
