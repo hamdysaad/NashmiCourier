@@ -4,8 +4,10 @@ import android.app.Application
 import app.shgardi.generalconfig.GeneralConfigSingle
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.shgardi.gms_hms.GmsHmsModule
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -20,6 +22,7 @@ class OdrdManager @Inject constructor(
     private val tokenFactory: TokenFactory,
     private val statusUseCase: GetDriverStatusUseCase,
     private val generalConfigSingle: GeneralConfigSingle,
+    private val gmsHmsModule: GmsHmsModule,
     private val odrdPref: OdrdPref
 ) {
     private lateinit var activity: MainActivity
@@ -85,7 +88,11 @@ class OdrdManager @Inject constructor(
     }
 
     fun isEnabled(): Boolean {
+        if(!gmsHmsModule.isGmsAvailable())
+            return false
+
         generalConfigSingle.getGeneralConfigModel()
+
         return true
     }
 
