@@ -8,6 +8,8 @@ import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderStatus
+import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.getScreenHeight
 
 class OdrdOrderProcessActivity : NewOrderProcessActivity() {
@@ -36,12 +38,25 @@ class OdrdOrderProcessActivity : NewOrderProcessActivity() {
             return
         }
 
-        val storeLatLng =
-            LatLng(it.pickupLocation?.latitude ?: return, it.pickupLocation?.longitude ?: return)
+        when (it.orderStatus) {
+            in OrderStatus.DRIVER_ASSIGNED..OrderStatus.PICKING_UP -> {
+                val storeLatLng =
+                    LatLng(
+                        it.pickupLocation?.latitude ?: return,
+                        it.pickupLocation?.longitude ?: return
+                    )
+                navigateTo(storeLatLng)
+            }
+            in OrderStatus.DELIVERING..OrderStatus.DELIVERED -> {
+                val userLatLng =
+                    LatLng(
+                        it.dropOffLocation?.latitude ?: return,
+                        it.dropOffLocation?.longitude ?: return
+                    )
+                navigateTo(userLatLng)
+            }
+            else -> {}
 
-        lifecycleScope.launchWhenResumed {
-            collapseScroll()
-            navigateTo(storeLatLng)
         }
     }
 
