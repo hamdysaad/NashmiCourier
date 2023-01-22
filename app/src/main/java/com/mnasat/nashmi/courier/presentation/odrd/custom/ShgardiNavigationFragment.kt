@@ -8,7 +8,8 @@ import com.mnasat.nashmi.courier.R
 
 class ShgardiNavigationFragment : SupportNavigationFragment() {
 
-    override fun onResume() {
+    override fun onStart() {
+        super.onStart()
         val options = StylingOptions().apply {
             headerDistanceValueTextColor(getHeaderTextColor())
             headerDistanceUnitsTextColor(getHeaderTextColor())
@@ -26,7 +27,6 @@ class ShgardiNavigationFragment : SupportNavigationFragment() {
         }
 
         setStylingOptions(options)
-        super.onResume()
     }
 
     private fun getHeaderTextColor() = ContextCompat.getColor(
