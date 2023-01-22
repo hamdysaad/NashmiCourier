@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
+import android.content.Context
 import android.view.View
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
@@ -36,12 +37,11 @@ data class CourierProfileUiState(
         val emailIconTint: Int
             @ColorRes get() = if (isEmailConfirmed) R.color.colorLimeGreen else R.color.colorMostlyPureOrange
 
-        @StringRes
-        fun translatedGender(): Int? {
+        fun getTranslatedGender(context: Context): String? {
             return when {
                 gender.isEmpty() -> null
-                gender.equals("male", true) -> R.string.male
-                else -> R.string.female
+                gender.lowercase().equals("male", true) -> context.getString(R.string.male)
+                else -> context.getString(R.string.female)
             }
         }
 

@@ -10,7 +10,7 @@ object Libraries {
     const val glide = "com.github.bumptech.glide:glide:${Versions.glide}"
     const val picasso = "com.squareup.picasso:picasso:${Versions.picasso}"
     const val gif_drawable = "pl.droidsonroids.gif:android-gif-drawable:${Versions.gif_drawable}"
-    const val poovamraj_pinEditTextField = "com.github.poovamraj:PinEditTextField:${Versions.poovamraj_pinEditTextField}"
+    const val aabhasr1_otp_view = "com.github.aabhasr1:OtpView:${Versions.aabhasr1_otp_view}"
     const val circleimageview = "de.hdodenhof:circleimageview:${Versions.circleimageview}"
     const val nikartm_image = "io.github.nikartm:image-support:${Versions.nikartm_image}"
     const val ccp = "com.hbb20:ccp:${Versions.ccp}"

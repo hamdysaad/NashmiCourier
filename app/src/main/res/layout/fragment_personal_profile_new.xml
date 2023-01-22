@@ -601,7 +601,7 @@
                             app:layout_constraintEnd_toStartOf="@+id/imageView37"
                             app:layout_constraintStart_toStartOf="@+id/textView75"
                             app:layout_constraintTop_toBottomOf="@+id/textView75"
-                            android:text="@{user.gender}"
+                            android:text="@{user.getTranslatedGender(context)}"
                             tools:ignore="RtlSymmetry"
                             tools:text="Male" />
 
