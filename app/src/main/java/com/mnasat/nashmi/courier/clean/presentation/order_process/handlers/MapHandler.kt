@@ -17,6 +17,8 @@ object MapHandler {
         try {
             activity.getLocationBuilder()?.addOnSuccess { location ->
 
+                map?.clear()
+
                     location ?: return@addOnSuccess
                     val myLatLng = ShgardiMapLatLng(
                         location.latitude, location.longitude

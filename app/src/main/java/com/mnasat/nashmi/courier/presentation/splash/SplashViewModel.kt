@@ -4,11 +4,11 @@ package com.mnasat.nashmi.courier.presentation.splash
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.domain.usecaes.common.CheckForUpdatesUseCase
 import base.shgardi.basestructure.utils.getVersionName
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.data.remote.ApiServices
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.shgardi.auth.domain.CheckSessionUseCase
@@ -36,8 +36,9 @@ class SplashViewModel @Inject constructor(
     private val updatesUseCase: CheckForUpdatesUseCase,
     private val checkSessionUseCase: CheckSessionUseCase,
     private val checkStatusUseCase: GetUserStatusUseCase,
-    val apiService: ApiServices,
-    private val updateDriverLocationSingle: UpdateDriverLocationSingle
+    private val apiService: ApiServices,
+    private val updateDriverLocationSingle: UpdateDriverLocationSingle,
+    private val generalConfigSingle: GeneralConfigSingle
 ) : BaseViewModel<BaseUiState, SplashEvents>() {
 
 
@@ -136,12 +137,9 @@ class SplashViewModel @Inject constructor(
     fun getGeneralConfig(): Flow<NetworkResource<Unit>> {
         return flow {
             emit(NetworkResource.loading(null))
-            emit(remoteDataLayerOf {
-                apiService.getGeneralConfiguration()
-            }.run().map {
-                val slogan = it?.response?.slogan
+            emit(generalConfigSingle.getGeneralConfig().map {
+                val slogan = it.getCourierAppSlogan()
                 CommonPrefs.setSlogan(slogan)
-                GeneralConfig.instance = it?.response
             })
         }.flowOn(Dispatchers.IO)
     }

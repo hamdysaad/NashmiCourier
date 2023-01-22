@@ -33,9 +33,6 @@ interface ApiServices {
     @POST(ApiUrlsConstants.DRIVER_STATUS)
     suspend fun setDriverStatus(@Body status: ChangeDriverStatusModel): DriverStatusResponse
 
-    @GET(ApiUrlsConstants.IS_DRIVER_ACTIVE)
-    fun isDriverActiveAsync(): Deferred<Response<GetIsActiveResponse>>
-
     @POST(ApiUrlsConstants.COMPLAINS)
     fun complainsAsync(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>
 
@@ -108,17 +105,9 @@ interface ApiServices {
     fun getCompensationDetailsAsync(@Path("id") id: String)
             : Deferred<Response<CompensationDetailsResponse>>
 
-
     @POST(ApiUrlsConstants.CREATE_COMPENSATION)
     fun createCompensationAsync(@Body request: CreateCompensationRequest)
             : Deferred<Response<CreateCompensationResponse>>
-
-    @GET(ApiUrlsConstants.GENERAL_CONFIGURATION)
-    fun getGeneralConfigurationAsync()
-            : Deferred<Response<GetGeneralConfigurationResponse>>
-
-    @GET(ApiUrlsConstants.GENERAL_CONFIGURATION)
-    suspend fun getGeneralConfiguration(): GetGeneralConfigurationResponse
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
     suspend fun getRunningOrders(): GetRunningOrdersResponse?

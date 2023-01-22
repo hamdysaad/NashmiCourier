@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.lifecycle.*
+import app.shgardi.generalconfig.GeneralConfigSingle
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderPaymentInfoMapper
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
@@ -49,7 +50,8 @@ class NewOrderProcessViewModel @Inject constructor(
     private val orderPaidSocketListener: OrderPaidSocketListener,
     private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
     private val orderDeliveredConfirmationSocketListener: OrderDeliveredConfirmationSocketListener,
-    private val createOrderCourierWaitingTimeUseCase: CreateOrderCourierWaitingTimeUseCase
+    private val createOrderCourierWaitingTimeUseCase: CreateOrderCourierWaitingTimeUseCase,
+    private val generalConfigSingle : GeneralConfigSingle
 ) : ViewModel() {
 
 
@@ -83,7 +85,7 @@ class NewOrderProcessViewModel @Inject constructor(
         getOrderDetails(orderModelLD.value?.id)
     }
 
-    fun isSameOrder(id: String?) = id == orderModelLD.value?.id
+    private fun isSameOrder(id: String?) = id == orderModelLD.value?.id
 
     private val storePickupConfirmationObserver = SocketMethodObserver<String?> {
         it ?: return@SocketMethodObserver
@@ -432,4 +434,14 @@ class NewOrderProcessViewModel @Inject constructor(
             }
         }
     }
+
+    fun getGeneralConfigModel() = generalConfigSingle.getGeneralConfigModel()
+
+    fun isFoodRestriction(): Boolean {
+       return getGeneralConfigModel().isFoodRestriction()
+    }
+
+    fun getVideoTutorialUrl() = getGeneralConfigModel().getVideoTutorialUrl()
+
+    fun isUseIntercomeChat() = getGeneralConfigModel().isUseIntercomeChat()
 }

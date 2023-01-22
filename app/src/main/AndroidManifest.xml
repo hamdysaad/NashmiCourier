@@ -248,7 +248,7 @@
             android:name=".presentation.home.main.MainActivity"
             android:hardwareAccelerated="true"
             android:label=""
-            android:launchMode="singleInstance"
+            android:launchMode="singleTask"
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustPan" />
         <activity android:name=".presentation.nointernetconnection.NoInternetConnection" />

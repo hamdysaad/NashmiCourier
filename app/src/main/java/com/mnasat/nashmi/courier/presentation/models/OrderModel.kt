@@ -7,12 +7,13 @@ import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.Keep
+import app.shgardi.generalconfig.GeneralConfig
+import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeA
@@ -458,12 +459,9 @@ open class OrderModel(
 
     open fun clientShouldConfirmPickup() = !isDelivered && paymentType != PaymentType.Cash
 
-    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.orderCancellation ?: false
+    open fun enableCancelFromGeneralConfig() = GeneralConfigSingle.instance?.isOrderCancellation() ?: false
 
-    open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.complainFeature
-
-    open fun enableComplaintAndCancel() =
-        enableCancelFromGeneralConfig() == true || enableComplaintFromGeneralConfig() == true
+    open fun enableComplaintFromGeneralConfig() = GeneralConfigSingle.instance?.isCompensationFeature()
 
     var shouldStoreConfirm: Boolean? = false
 
@@ -554,17 +552,14 @@ open class OrderModel(
         )
     }
 
-    fun checkIfCourierInRangeInFood(
-        activity: CourierLocationBaseActivity<*>, callback: (Boolean) -> Unit
-    ) {
-        activity.getLocationBuilder()?.addOnSuccess {
+    fun checkIfCourierInRangeInFood(activity: CourierLocationBaseActivity<*>,  distanceRange : Int , callback: (Boolean) -> Unit, ) { activity.getLocationBuilder()?.addOnSuccess {
             it ?: return@addOnSuccess
             if (!isDriverInRange(
                     it.latitude,
                     it.longitude,
                     pickupLocation?.latitude,
                     pickupLocation?.longitude,
-                    GeneralConfig.instance?.distanceRange ?: 0
+                    distanceRange
                 )
             ) {
                 callback(false)
@@ -574,20 +569,6 @@ open class OrderModel(
         }?.getLocation()
     }
 
-    fun inPickupRange(location: Location, callback: (Boolean) -> Unit) {
-        if (isDriverInRange(
-                location.latitude,
-                location.longitude,
-                pickupLocation?.latitude,
-                pickupLocation?.longitude,
-                GeneralConfig.instance?.maxAcceptDistance?.times(1000) ?: 0
-            )
-        ) {
-            callback(true)
-            return
-        }
-        callback(false)
-    }
 
     fun getOrderTitle(orderType: Int, mContext: Context?): String? {
         return when (orderType) {

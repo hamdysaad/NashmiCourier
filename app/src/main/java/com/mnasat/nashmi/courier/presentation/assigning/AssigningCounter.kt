@@ -1,11 +1,11 @@
 package com.mnasat.nashmi.courier.presentation.assigning
 
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import app.shgardi.generalconfig.GeneralConfigSingle
 import kotlinx.coroutines.*
+import javax.inject.Inject
 
-class AssigningCounter {
+class AssigningCounter @Inject constructor(private val  generalConfigSingle: GeneralConfigSingle) {
     private var count: Int = acceptTime()
     private var counterJob: Job? = null
     val counterLD = MutableLiveData<Int>()
@@ -30,6 +30,6 @@ class AssigningCounter {
         counterJob?.cancel()
     }
 
-    private fun acceptTime() = GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0
+    private fun acceptTime() = generalConfigSingle.getGeneralConfigModel().getOneToOneTimerAcceptance()
 
 }

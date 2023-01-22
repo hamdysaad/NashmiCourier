@@ -16,7 +16,8 @@ import javax.inject.Singleton
 class AssigningSingle @Inject constructor(
     @ApplicationContext private val context: Context,
     private val shgardiAuthenticate: ShgardiAuthenticate,
-    private val userProfileUseCase: GetLocaleUserUseCase
+    private val userProfileUseCase: GetLocaleUserUseCase,
+    private val assigningCounter : AssigningCounter
 ) {
     private val orders: MutableList<AssigningOrder> = mutableListOf()
 
@@ -34,7 +35,7 @@ class AssigningSingle @Inject constructor(
 
         orders.add(AssigningOrder().apply {
             this.orderId = orderId
-            this.counter = AssigningCounter()
+            this.counter = assigningCounter
             this.status = AssigningOrderStatus.NOT_DISPLAYED
         })
 

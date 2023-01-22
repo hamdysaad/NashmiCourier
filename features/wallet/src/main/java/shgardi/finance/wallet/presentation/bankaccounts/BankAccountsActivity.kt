@@ -34,9 +34,13 @@ class BankAccountsActivity : BackToolbarActivity<ActivityBankAccountsBinding>(),
     override val titleBold: Boolean
         get() = true
 
+    override fun onStartIconClick() {
+        finish()
+    }
+
     private fun observeGetBankAccounts() {
         bankAccountsAdapter.addLoadStateListener { loadState ->
-            if (loadState.refresh is LoadState.Loading ) {
+            if (loadState.refresh is LoadState.Loading) {
                 binding.contentLoading.shimmerFrameLayout.visibility = View.VISIBLE
             } else {
                 binding.contentLoading.shimmerFrameLayout.visibility = View.GONE
@@ -66,6 +70,7 @@ class BankAccountsActivity : BackToolbarActivity<ActivityBankAccountsBinding>(),
                 binding.rvBankAccounts.adapter = bankAccountsAdapter
             }
         }
+
     }
 
     private fun observeActionBankAccount() {
@@ -122,13 +127,13 @@ class BankAccountsActivity : BackToolbarActivity<ActivityBankAccountsBinding>(),
     }
 
     override fun deleteBankAccount(bankId: String) {
-            DeleteBankAccountDialog().showDialog(
-                this,
-                object : DeleteBankAccountDialog.DeleteBankAccountDialogListener {
-                    override fun onDialogConfirmed() {
-                        bankAccountViewModel.deleteBankAccount(bankId)
-                    }
-                })
+        DeleteBankAccountDialog().showDialog(
+            this,
+            object : DeleteBankAccountDialog.DeleteBankAccountDialogListener {
+                override fun onDialogConfirmed() {
+                    bankAccountViewModel.deleteBankAccount(bankId)
+                }
+            })
     }
 
     private val resultLauncher: ActivityResultLauncher<Intent> =

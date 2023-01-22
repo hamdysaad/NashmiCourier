@@ -30,6 +30,7 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
         val builder = AlertDialog.Builder(context).setView(binding.root)
         val dialog = builder.create()
         dialog.window?.decorView?.setBackgroundResource(R.drawable.white_border_cornered_bg)
+        dialog.setCancelable(false)
 
         return dialog
     }

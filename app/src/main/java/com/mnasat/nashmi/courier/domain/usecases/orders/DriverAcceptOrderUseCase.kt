@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
-import base.shgardi.basestructure.domain.usecaes.general_config.GetGeneralConfigUseCase
+import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.domain.usecases.orders.accept_order.AcceptOrderState
@@ -8,9 +8,6 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.shgardi.socket.SocketStatus
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.withContext
 import shgardi.lib.wallet.domain.use_case.WalletAmountUseCase
 import javax.inject.Inject
@@ -19,7 +16,7 @@ import kotlin.coroutines.CoroutineContext
 class DriverAcceptOrderUseCase @Inject constructor(
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val checkLocationInRangeUseCase: CheckLocationInRangeUseCase,
-    private val getGeneralConfigUseCase: GetGeneralConfigUseCase,
+    private val generalConfigSingle: GeneralConfigSingle,
     private val getAvailableWalletAmount: WalletAmountUseCase,
     private val ordersRepository: OrdersRepository
 ) {
@@ -33,7 +30,7 @@ class DriverAcceptOrderUseCase @Inject constructor(
                 return@withContext AcceptOrderState.OrderNotFound
 
 
-            val generalConfig = getGeneralConfigUseCase.getGeneralConfig(coroutineContext)?.data
+            val generalConfig = generalConfigSingle.getGeneralConfig(coroutineContext)?.data
 
             val driverLocation = updateDriverLocationSingle.getCurrentLocation()
                 ?: return@withContext AcceptOrderState.CantGetLocation
@@ -42,7 +39,7 @@ class DriverAcceptOrderUseCase @Inject constructor(
                 ?: return@withContext AcceptOrderState.OrderPickupNotFound
 
 
-            val maxAcceptDistance = generalConfig?.maxAcceptDistance ?: 0
+            val maxAcceptDistance = generalConfig?.getMaxAcceptDistance() ?: 5000
             val location2 = ShgardiLatLng(pickingUpLocation.latitude, pickingUpLocation.longitude)
             val isOrderInPickupRange = checkLocationInRangeUseCase(
                 driverLocation,
@@ -56,16 +53,16 @@ class DriverAcceptOrderUseCase @Inject constructor(
                 return@withContext AcceptOrderState.OrderNotInPickupRang
             }
 
-
-            val courierBalanceLimitToAcceptOrder =
-                generalConfig?.getCourierBalanceLimitToAcceptOrder() ?: 0f
-            val canAcceptOnlineWithNegativeBalance =
-                generalConfig?.getCanAcceptOnlineWithNegativeBalance() ?: true
+            val canAcceptOnlineWithNegativeBalance = generalConfig?.getCanAcceptOnlineWithNegativeBalance() ?: true
             val isOnline = orderModel.isPaymentOnline()
 
-            if (!canAcceptOnlineWithNegativeBalance && !isOnline) {
-                    getAvailableWalletAmount.invoke(Dispatchers.IO).last().data?.toFloat()
-                        ?: return@withContext AcceptOrderState.CantGetWallet
+
+            /*Check Wallet balance greater than limit*/
+            if (!(canAcceptOnlineWithNegativeBalance && isOnline)) {
+                val courierBalanceLimitToAcceptOrder = generalConfig?.getCourierBalanceLimitToAcceptOrder() ?: 0f
+                val walletBalance =  getAvailableWalletAmount.invoke().data ?: 0f
+                 if(walletBalance < courierBalanceLimitToAcceptOrder)
+                     return@withContext AcceptOrderState.CantGetWallet
             }
 
             /*Accept with socket*/

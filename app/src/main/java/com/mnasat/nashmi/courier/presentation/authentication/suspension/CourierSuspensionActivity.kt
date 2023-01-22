@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.authentication.suspension
 
 import android.content.Context
 import android.content.Intent
+import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
@@ -16,10 +17,17 @@ class CourierSuspensionActivity : TempSuspendedActivity() {
     @Inject
     lateinit var logoutManger: CourierLogoutManger
 
+
+    @Inject
+    lateinit var generalConfigSingle: GeneralConfigSingle
+
     override fun onContactBtnClicked() {
         if (!isLoggedIn)
             Intercom.client().registerUnidentifiedUser()
-        NavigationHandler.navigateToCustomerSupport(this)
+        NavigationHandler.navigateToCustomerSupport(
+            this,
+            generalConfigSingle.getGeneralConfigModel().isUseIntercomeChat()
+        )
     }
 
     override fun onDoneBtnClicked() {

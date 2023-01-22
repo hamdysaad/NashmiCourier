@@ -147,7 +147,9 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
         initMap()
         listenObserver()
         listenClicksListeners()
-        chargeWalletResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { }
+        chargeWalletResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+
+        }
         initViewModel()
         initOrderAccepted()
         initOrderCancellation()
@@ -211,7 +213,9 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
 
     private fun cantGetWallet(it: AcceptOrderState.CantGetWallet) {
         hideDialogLoading()
-        TODO("Not yet implemented")
+        DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
+            ChargeWalletActivity.startActivityForResult(context, chargeWalletResult)
+        }
     }
 
     private fun acceptOrderError(it: AcceptOrderState.AcceptOrderError) {

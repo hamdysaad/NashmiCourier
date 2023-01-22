@@ -84,7 +84,6 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
                 prepareInvoiceModel()
                 updateUI()
             })
-
     }
 
     private fun updateUI() {
@@ -249,6 +248,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     }
 
     private fun invokeIssueInvoice() {
+        showDialogLoading()
         binding.body.ivInvoicePhoto.drawable?.toBitmap()?.let {
             finalPicEncoded = encodeBitmapToBase64(
                 it

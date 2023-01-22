@@ -643,6 +643,8 @@
     <string name="submit_2">تأكيد</string>
     <string name="cancelled_by_shgardi">تم الالغاء بواسطة المندوب</string>
 
-
+    <string name="history_order_status_suscessfull">ناجح</string>
+    <string name="history_order_status_failed">فاشل</string>
+    <string name="history_order_status_incomplete">متعثر</string>
 
 </resources>

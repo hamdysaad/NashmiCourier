@@ -24,6 +24,7 @@ object Versions {
     const val glide = "4.13.0"
     const val picasso = "2.71828"
     const val gif_drawable = "1.2.20"
+    const val aabhasr1_otp_view = "v1.1.2-ktx"
     const val circleimageview = "3.1.0"
     const val nikartm_image = "2.0.0"
     const val ccp = "2.6.1"
@@ -120,7 +121,7 @@ object Versions {
     const val appcompat = "1.5.1"
     const val material = "1.6.1"
     const val constraintlayout = "2.1.4"
-    const val okhttpBom = "4.9.3"
+    const val okhttpBom = "4.10.0"
 
     const val google_gson = "2.10"
     const val retrofit = "2.9.0"
