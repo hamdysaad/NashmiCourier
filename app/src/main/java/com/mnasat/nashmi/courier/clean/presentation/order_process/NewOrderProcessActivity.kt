@@ -250,12 +250,11 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
     private fun finishOrder() {
         hideDialogLoading()
-        finish()
-        updateDriverLocationSingle.setOrderId(null)
         goToRateUserScreen()
+        updateDriverLocationSingle.setOrderId(null)
         this.sendBroadcast(Intent(ORDER_FINISHED))
     }
-
+    private  val TAG = "NewOrderProcessActivity"
     private fun goToRateUserScreen() {
         orderModel?.run {
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
