@@ -102,6 +102,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     lateinit var assigningSingle: AssigningSingle
     @Inject
     lateinit var generalConfigSingle: GeneralConfigSingle
+    @Inject
+    lateinit var odrdManager: OdrdManager
 
     @Inject
     lateinit var orderProcessLauncher: OrderProcessLauncher
