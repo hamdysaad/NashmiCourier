@@ -58,10 +58,13 @@ dependencies {
 
     //=================Dot Indicator=====================
     implementation(Libraries.dotsindicator)
+    implementation(Libraries.custom_dot_indicator)
 
     //=====================test=====================
     testImplementation(Libraries.junit)
     androidTestImplementation(Libraries.ext_junit)
     androidTestImplementation(Libraries.test_espresso)
+
+
 
 }

@@ -28,7 +28,6 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:src="@drawable/mute_icon"
             tools:visibility="visible" />
-
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -71,7 +70,6 @@
                 android:id="@+id/tv_full_screen"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/cairo_bold"
                 android:text="@{introUiState.getTextHtml(introUiState.description)}"
                 android:textAlignment="center"
                 android:textColor="@color/black"
@@ -90,7 +88,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginTop="50dp"
-                android:fontFamily="@font/cairo_bold"
                 android:text="@{introUiState.getTextHtml(introUiState.description)}"
                 android:textAlignment="center"
                 android:textColor="@color/black"

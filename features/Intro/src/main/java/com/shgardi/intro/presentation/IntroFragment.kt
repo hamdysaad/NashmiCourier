@@ -30,8 +30,12 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
             arguments?.getSerializable(INTRO_PARAM_RESPONSE) as IntroUiState.IntroItemsUiState?
         if (item != null) itemsUiState = item
         binding.introUiState = item
-        checkValues()
         muteClick()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        checkValues()
     }
 
     private fun checkValues() {
@@ -89,9 +93,8 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
 
     override fun onPause() {
         super.onPause()
-        if (mediaPlayer != null){
+        if (mediaPlayer?.isPlaying == true){
             mediaPlayer?.stop()
-            mediaPlayer?.release()
         }
     }
 

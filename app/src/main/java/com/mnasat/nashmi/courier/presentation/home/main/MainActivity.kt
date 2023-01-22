@@ -251,7 +251,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun showIntro() {
-        val introActivityIntent = Intent(this , IntroActivity::class.java , )
+        val introActivityIntent = Intent(this , IntroActivity::class.java )
         startActivity(introActivityIntent)
     }
 

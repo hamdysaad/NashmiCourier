@@ -39,6 +39,14 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
         observeGetStarted()
     }
 
+    private fun handleDotIndicator(dotCount: Int){
+        val pageIndicator = binding.pageIndicator
+        pageIndicator.initDots(dotCount)
+        pageIndicator.firstSelectedDotResource = R.drawable.selected_dot
+        pageIndicator.unselectedDotResource = R.drawable.unselected_dot
+        pageIndicator.selectedDotResource = R.drawable.selected_dot
+    }
+
     private fun observeGetStarted() {
         showGetStarted.observe(this) {
             when (it) {
@@ -71,6 +79,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
         lifecycleScope.launch {
             viewModel.state().collectLatest {
                 initFragments(it.list)
+                handleDotIndicator(it.list.size+1)
             }
         }
     }
@@ -85,16 +94,20 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
 
     private fun initAddFragment() {
         addFragment(currentPosition, 1)
+        binding.pageIndicator.setDotSelection(currentPosition+1)
     }
 
     private fun addNextFragment() {
-        if (currentPosition != fragments.size - 1)
+        if (currentPosition != fragments.size - 1){
             addFragment(++currentPosition, 1)
+            binding.pageIndicator.setDotSelection(currentPosition+1)
+        }
     }
 
     private fun addPreviousFragment() {
         if (currentPosition != 0) {
             addFragment(--currentPosition, 0)
+            binding.pageIndicator.setDotSelection(currentPosition+1)
         }
     }
 

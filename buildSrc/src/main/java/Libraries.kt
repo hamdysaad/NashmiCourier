@@ -148,6 +148,7 @@ object Libraries {
     const val splashscreen = "androidx.core:core-splashscreen:${Versions.splashscreen}"
     const val shimmer = "com.facebook.shimmer:shimmer:${Versions.shimmer}"
     const val dotsindicator = "com.tbuonomo:dotsindicator:${Versions.dotsindicator}"
+    const val custom_dot_indicator = "com.github.mazenrashed:DotsIndicatorWithoutViewpager:${Versions.custom_dot_indicator}"
     const val hilt_android = "com.google.dagger:hilt-android:${Versions.hiltVersion}"
     const val hilt_compiler = "com.google.dagger:hilt-compiler:${Versions.hiltVersion}"
     const val hilt_work = "androidx.hilt:hilt-work:${Versions.hiltWorkVersion}"
@@ -214,8 +215,8 @@ object Libraries {
 
 
         const val rxbinding = "com.jakewharton.rxbinding:rxbinding:${Versions.rxbinding}"
-//        const val google_map_services =
-//            "com.google.maps:google-maps-services:${Versions.map_services}"
+        const val google_map_services =
+            "com.google.maps:google-maps-services:${Versions.map_services}"
         const val googleDirections = "com.akexorcist:googledirectionlibrary:${Versions.akexorcist}"
         const val animatedPolygons =
             "com.github.amalChandran:trail-android:${Versions.trail_android}"
