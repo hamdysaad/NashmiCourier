@@ -32,7 +32,6 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
@@ -299,9 +298,8 @@ class MyCustomNotificationHandler @Inject constructor(
         /*USER_ORDER__PAID_CONFIRMATION*/
         if (remoteMessage.data["notificationType"] == NotificationType.USER_ORDER__PAID_CONFIRMATION) {
             try {
-                onUserOrderPaid(remoteMessage.data["orderId"])
+                appLifeCycleEvents.setOnUserPaidOrder(remoteMessage.data["orderId"])
                 sendNotification(context, remoteMessage)
-
             } catch (e: Exception) {
                 e.printStackTrace()
             }

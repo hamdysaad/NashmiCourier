@@ -3,7 +3,10 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import androidx.lifecycle.*
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import app.shgardi.generalconfig.GeneralConfigSingle
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderPaymentInfoMapper
@@ -42,16 +45,16 @@ class NewOrderProcessViewModel @Inject constructor(
     private val showUserConfirmedModeUseCase: ShowUserConfirmedModeUseCase,
     private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase,
     private val askUserToPayOrderUseCase: AskUserToPayOrderUseCase,
-    private val orderCancellationSubscription : OrderCancellationSubscription,
-    private val storePickupConfirmationUseCase : StorePickupConfirmationSocketListener,
+    private val orderCancellationSubscription: OrderCancellationSubscription,
+    private val storePickupConfirmationUseCase: StorePickupConfirmationSocketListener,
     private val orderStatusUpdatedSocketListener: OrderStatusUpdatedSocketListener,
     private val storePickNoSocketListener: StorePickupNotConfirmationSocketListener,
-    private val orderDropOffUpdatedSocketListener: OrderDropOffUpdatedSocketListener ,
+    private val orderDropOffUpdatedSocketListener: OrderDropOffUpdatedSocketListener,
     private val orderPaidSocketListener: OrderPaidSocketListener,
     private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
     private val orderDeliveredConfirmationSocketListener: OrderDeliveredConfirmationSocketListener,
     private val createOrderCourierWaitingTimeUseCase: CreateOrderCourierWaitingTimeUseCase,
-    private val generalConfigSingle : GeneralConfigSingle
+    private val generalConfigSingle: GeneralConfigSingle
 ) : ViewModel() {
 
 
@@ -62,7 +65,8 @@ class NewOrderProcessViewModel @Inject constructor(
 
 
     val orderModelLD = MutableLiveData<OrderModel?>()
-    val cancelOrderReasonLiveData = MutableLiveData<NetworkResource<MutableList<OrderCancelReason>?>>()
+    val cancelOrderReasonLiveData =
+        MutableLiveData<NetworkResource<MutableList<OrderCancelReason>?>>()
 
     private val _unreadMessagesCount = MutableLiveData(0)
     val unreadMessagesCount: LiveData<Int> = _unreadMessagesCount
@@ -80,8 +84,12 @@ class NewOrderProcessViewModel @Inject constructor(
     val channel = MutableStateFlow<OrderProcessEvent>(OrderProcessEvent.HandleLoading(true))
 
     private val userPaidConfirmationObserver = SocketMethodObserver<String?> {
-        it ?: return@SocketMethodObserver
-        if (!isSameOrder(it)) return@SocketMethodObserver
+        whenUserPaidOrder(it)
+    }
+
+    fun whenUserPaidOrder(orderId: String?) {
+        orderId ?: return
+        if (!isSameOrder(orderId)) return
         getOrderDetails(orderModelLD.value?.id)
     }
 
@@ -231,8 +239,7 @@ class NewOrderProcessViewModel @Inject constructor(
             handleLoading(false)
             if (it.status == Status.SUCCESS) cancelOrderReasonLiveData.postValue(
                 NetworkResource(
-                    Status.SUCCESS,
-                    data = it.data
+                    Status.SUCCESS, data = it.data
                 )
             )
             else if (it.status == Status.ERROR) cancelOrderReasonLiveData.postValue(
@@ -288,17 +295,20 @@ class NewOrderProcessViewModel @Inject constructor(
 
     fun cancelOrderBySocket(extra: String?, reason: OrderCancelReason, orderid: String) {
         val coroutineContext = Dispatchers.Default
-        cancelOrderJop  = viewModelScope.launch(coroutineContext) {
+        cancelOrderJop = viewModelScope.launch(coroutineContext) {
             handleLoading(true)
             cancelOrderUseCase.invoke(CancelOrderModel().apply {
-                if (!extra.isNullOrEmpty())
-                    cancellationReasonDesc = extra
+                if (!extra.isNullOrEmpty()) cancellationReasonDesc = extra
                 cancellationReasonId = "" + reason.id
                 orderId = orderid
-            } , coroutineContext)
+            }, coroutineContext)
             delay(30 * 1000)
             handleLoading(false)
-           orderCancellationSubscription.notifyOrderCancelled(OrderCancellationStatus.OrderCancelled(orderid))
+            orderCancellationSubscription.notifyOrderCancelled(
+                OrderCancellationStatus.OrderCancelled(
+                    orderid
+                )
+            )
         }
     }
 
@@ -316,7 +326,9 @@ class NewOrderProcessViewModel @Inject constructor(
     sealed class OrderProcessEvent {
         object OrderFinished : OrderProcessEvent()
         object StoreNotConfirmedPickup : OrderProcessEvent()
-        class OrderCanceled(val orderCancellationStatus: OrderCancellationStatus?) : OrderProcessEvent()
+        class OrderCanceled(val orderCancellationStatus: OrderCancellationStatus?) :
+            OrderProcessEvent()
+
         class SocketError(val message: String) : OrderProcessEvent()
         class HandleLoading(val isLoading: Boolean) : OrderProcessEvent()
     }
@@ -426,8 +438,7 @@ class NewOrderProcessViewModel @Inject constructor(
         viewModelScope.launch {
             createOrderCourierWaitingTimeUseCase.invoke(
                 CreateOrderCourierWaitingTimeRequestBody(
-                    reasonId = reasonId,
-                    orderId = orderId
+                    reasonId = reasonId, orderId = orderId
                 )
             ).collectLatest {
                 Timber.d("createOrderCourierWaitingTimeUseCase: $it")
@@ -438,10 +449,11 @@ class NewOrderProcessViewModel @Inject constructor(
     fun getGeneralConfigModel() = generalConfigSingle.getGeneralConfigModel()
 
     fun isFoodRestriction(): Boolean {
-       return getGeneralConfigModel().isFoodRestriction()
+        return getGeneralConfigModel().isFoodRestriction()
     }
 
     fun getVideoTutorialUrl() = getGeneralConfigModel().getVideoTutorialUrl()
 
     fun isUseIntercomeChat() = getGeneralConfigModel().isUseIntercomeChat()
+
 }
