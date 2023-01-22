@@ -15,7 +15,6 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import app.shgardi.generalconfig.GeneralConfigSingle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
@@ -43,7 +42,6 @@ import com.shgardi.shgardimap.ShgardiOnMapReadyCallback
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderProcessBinding>(),
@@ -231,12 +229,11 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
     private fun finishOrder() {
         hideDialogLoading()
-         finish()
-        updateDriverLocationSingle.setOrderId(null)
         goToRateUserScreen()
+        updateDriverLocationSingle.setOrderId(null)
         this.sendBroadcast(Intent(ORDER_FINISHED))
     }
-
+    private  val TAG = "NewOrderProcessActivity"
     private fun goToRateUserScreen() {
         orderModel?.run {
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
