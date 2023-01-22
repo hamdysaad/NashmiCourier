@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 import com.shgardi.basecore.data.IoDispatcher
 import com.shgardi.basecore.data.OrderType
+import com.shgardi.basecore.data.utils.imageCatalogUrl
 import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.shgardi.basecore.data.utils.imageOrderingURL
 import kotlinx.coroutines.CoroutineDispatcher
@@ -115,7 +116,7 @@ class GetHistoryOrderDetailsUseCase @Inject constructor(
         return if (orderType == OrderType.Type.FOOD && order.store != null) with(order.store) {
             StoreUiState(name = fullName,
                 rate = rate.toString(),
-                image = profilePictureURL?.let { url -> imageIdentityURL.plus(url) })
+                image = profilePictureURL?.let { url -> imageCatalogUrl.plus(url) })
         }
         else StoreUiState(
             nameRes = orderType.nameResId, isRealStore = false
