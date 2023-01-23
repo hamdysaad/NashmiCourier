@@ -17,6 +17,7 @@ buildscript {
         classpath(Config.Dependencies.crashlytics)
         classpath(Config.Dependencies.hilt)
         classpath(Config.Dependencies.navigationSafeArgs)
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.20")
     }
 }
 
