@@ -4,15 +4,11 @@ import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Bundle
 import android.webkit.WebChromeClient
-import android.webkit.WebViewClient
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.lifecycleScope
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.intro.R
 import com.shgardi.intro.databinding.FragmentIntroBinding
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 
 @AndroidEntryPoint
@@ -23,7 +19,6 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
     private var mediaPlayer: MediaPlayer? = null
     lateinit var itemsUiState: IntroUiState.IntroItemsUiState
     private val mute = MutableLiveData(false)
-
 
     override fun initUI(savedInstanceState: Bundle?) {
         val item =
@@ -44,17 +39,18 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
     }
 
     private fun handleAudio() {
-            if (!itemsUiState.audioSrc.isNullOrEmpty()) {
-                mediaPlayer = MediaPlayer()
-                mediaPlayer?.setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
-                        .build())
-                mediaPlayer!!.setDataSource(itemsUiState.audioSrc!!.trim())
-                mediaPlayer!!.isLooping = true
-                mediaPlayer!!.prepare()
-                mediaPlayer!!.start()
+        if (!itemsUiState.audioSrc.isNullOrEmpty()) {
+            mediaPlayer = MediaPlayer()
+            mediaPlayer?.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .build()
+            )
+            mediaPlayer!!.setDataSource(itemsUiState.audioSrc!!.trim())
+            mediaPlayer!!.isLooping = true
+            mediaPlayer!!.prepare()
+            mediaPlayer!!.start()
         }
     }
 
@@ -93,7 +89,7 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
 
     override fun onPause() {
         super.onPause()
-        if (mediaPlayer?.isPlaying == true){
+        if (mediaPlayer?.isPlaying == true) {
             mediaPlayer?.stop()
         }
     }

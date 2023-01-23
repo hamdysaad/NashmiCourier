@@ -3,7 +3,6 @@ package com.shgardi.intro.presentation
 import androidx.lifecycle.viewModelScope
 import com.shgardi.basecore.presentation.bases.BaseEvent
 import com.shgardi.basecore.presentation.bases.BaseViewModel2
-import com.shgardi.intro.data.models.IntroResponse
 import com.shgardi.intro.domain.usecase.GetIntroUseCase
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel

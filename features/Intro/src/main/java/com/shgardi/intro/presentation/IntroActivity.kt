@@ -25,7 +25,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
 
     private val viewModel by viewModels<IntroViewModel>()
     val fragments = mutableListOf<Fragment>()
-    private val showGetStarted = MutableLiveData(false)
+    private val pageState = MutableLiveData(0)
 
     override fun initUI(savedInstanceState: Bundle?) {
         binding.listener = this
@@ -36,25 +36,23 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
         if (supportActionBar != null) {
             supportActionBar!!.hide()
         }
-        observeGetStarted()
     }
 
-    private fun handleDotIndicator(dotCount: Int){
-        val pageIndicator = binding.pageIndicator
-        pageIndicator.initDots(dotCount)
-        pageIndicator.firstSelectedDotResource = R.drawable.selected_dot
-        pageIndicator.unselectedDotResource = R.drawable.unselected_dot
-        pageIndicator.selectedDotResource = R.drawable.selected_dot
-    }
-
-    private fun observeGetStarted() {
-        showGetStarted.observe(this) {
+    private fun observeButtons(size: Int) {
+        pageState.observe(this) {
             when (it) {
-                true -> {
+                0 -> {
+                    binding.nextView.visibility = View.VISIBLE
+                    binding.getStart.visibility = View.GONE
+                    binding.backView.visibility = View.GONE
+                }
+                size - 1 -> {
                     binding.nextView.visibility = View.GONE
                     binding.getStart.visibility = View.VISIBLE
+                    binding.backView.visibility = View.VISIBLE
                 }
-                false -> {
+                else -> {
+                    binding.backView.visibility = View.VISIBLE
                     binding.nextView.visibility = View.VISIBLE
                     binding.getStart.visibility = View.GONE
                 }
@@ -79,7 +77,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
         lifecycleScope.launch {
             viewModel.state().collectLatest {
                 initFragments(it.list)
-                handleDotIndicator(it.list.size+1)
+                observeButtons(it.list.size)
             }
         }
     }
@@ -94,20 +92,17 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
 
     private fun initAddFragment() {
         addFragment(currentPosition, 1)
-        binding.pageIndicator.setDotSelection(currentPosition+1)
     }
 
     private fun addNextFragment() {
-        if (currentPosition != fragments.size - 1){
+        if (currentPosition != fragments.size - 1) {
             addFragment(++currentPosition, 1)
-            binding.pageIndicator.setDotSelection(currentPosition+1)
         }
     }
 
     private fun addPreviousFragment() {
         if (currentPosition != 0) {
             addFragment(--currentPosition, 0)
-            binding.pageIndicator.setDotSelection(currentPosition+1)
         }
     }
 
@@ -128,16 +123,10 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
             setCustomAnimations(
                 if (action == 1) R.anim.slide_out else R.anim.slide_in, R.anim.fade_in
             )
-            replace(R.id.intro_fragment_container , fragment)
+            replace(R.id.intro_fragment_container, fragment)
         }
-        checkPosition(position)
-    }
-
-    private fun checkPosition(position: Int) {
-        when (position) {
-            fragments.size - 1 -> showGetStarted.value = true
-            else -> showGetStarted.value = false
-        }
+        binding.rvDotIndicator.adapter = DotIndicatorAdapter(fragments.size, position, this)
+        pageState.value = position
     }
 
     override fun onClickNext() {
