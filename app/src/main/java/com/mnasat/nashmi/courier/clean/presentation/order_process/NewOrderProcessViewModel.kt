@@ -83,13 +83,9 @@ class NewOrderProcessViewModel @Inject constructor(
 
     val channel = MutableStateFlow<OrderProcessEvent>(OrderProcessEvent.HandleLoading(true))
 
-    private val userPaidConfirmationObserver = SocketMethodObserver<String?> {
-        whenUserPaidOrder(it)
-    }
-
-    fun whenUserPaidOrder(orderId: String?) {
-        orderId ?: return
-        if (!isSameOrder(orderId)) return
+    private val updateOrderStatusObserver = SocketMethodObserver<String?> { orderId ->
+        orderId ?: return@SocketMethodObserver
+        if (!isSameOrder(orderId)) return@SocketMethodObserver
         getOrderDetails(orderModelLD.value?.id)
     }
 
@@ -160,9 +156,9 @@ class NewOrderProcessViewModel @Inject constructor(
 
     init {
         storePickupConfirmationUseCase.subscribe(storePickupConfirmationObserver)
-        orderPaidSocketListener.subscribe(userPaidConfirmationObserver)
-        orderPaymentTypeUpdatedSocketListener.subscribe(userPaidConfirmationObserver)
-        orderDeliveredConfirmationSocketListener.subscribe(userPaidConfirmationObserver)
+        orderPaidSocketListener.subscribe(updateOrderStatusObserver)
+        orderPaymentTypeUpdatedSocketListener.subscribe(updateOrderStatusObserver)
+        orderDeliveredConfirmationSocketListener.subscribe(updateOrderStatusObserver)
         orderStatusUpdatedSocketListener.subscribe(orderStatusUpdateObserver)
         storePickNoSocketListener.subscribe(storeNotConfirmedObserver)
         orderDropOffUpdatedSocketListener.subscribe(orderDropOffChangedObserver)
@@ -315,9 +311,9 @@ class NewOrderProcessViewModel @Inject constructor(
     override fun onCleared() {
         orderStatusUpdatedSocketListener.unsubscribe(orderStatusUpdateObserver)
         storePickupConfirmationUseCase.unsubscribe(storePickupConfirmationObserver)
-        orderPaidSocketListener.unsubscribe(userPaidConfirmationObserver)
-        orderPaymentTypeUpdatedSocketListener.unsubscribe(userPaidConfirmationObserver)
-        orderDeliveredConfirmationSocketListener.unsubscribe(userPaidConfirmationObserver)
+        orderPaidSocketListener.unsubscribe(updateOrderStatusObserver)
+        orderPaymentTypeUpdatedSocketListener.unsubscribe(updateOrderStatusObserver)
+        orderDeliveredConfirmationSocketListener.unsubscribe(updateOrderStatusObserver)
         storePickNoSocketListener.unsubscribe(storeNotConfirmedObserver)
         orderDropOffUpdatedSocketListener.unsubscribe(orderDropOffChangedObserver)
         super.onCleared()

@@ -25,12 +25,12 @@ import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusU
 import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
+import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderPaidSocketListener
 import com.mnasat.nashmi.courier.getNotificationType
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
-import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -39,7 +39,6 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils.playOrderIsCancelledSound
-import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.intercom.handlePush
@@ -54,15 +53,14 @@ import javax.inject.Singleton
 class MyCustomNotificationHandler @Inject constructor(
     private val profilePref: ProfilePref,
     private val auth: ShgardiAuthenticate,
-    private val courierSignalRService: CourierSocket,
     private val logoutUtils: CourierLogoutManger,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
-    private val appLifeCycleEvents: EventLiveDataSingle,
     private val runningShiftSingle: RunningShiftSingle,
     private val assigningSingle: AssigningSingle,
     private val orderCancellation: OrderCancellation,
     private val ordersQueue: OrdersQueue,
-    private val getDriverStatusUseCase: GetDriverStatusUseCase
+    private val getDriverStatusUseCase: GetDriverStatusUseCase,
+    private val orderPaidListenerUseCase: OrderPaidSocketListener
 ) {
 
     private var mNotificationId = 0
@@ -298,7 +296,8 @@ class MyCustomNotificationHandler @Inject constructor(
         /*USER_ORDER__PAID_CONFIRMATION*/
         if (remoteMessage.data["notificationType"] == NotificationType.USER_ORDER__PAID_CONFIRMATION) {
             try {
-                appLifeCycleEvents.setOnUserPaidOrder(remoteMessage.data["orderId"])
+                val orderId = remoteMessage.data["orderId"]
+                orderPaidListenerUseCase.notify(orderId ?: return)
                 sendNotification(context, remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -358,8 +357,7 @@ class MyCustomNotificationHandler @Inject constructor(
                         }
                     } else {
                         if ((mCurrentActivity is MainActivity).not()) {
-                            if (NashmiApplication.isAppInForeground)
-                                MainActivity.start(context)
+                            if (NashmiApplication.isAppInForeground) MainActivity.start(context)
                             else launchActivityByPackage(context)
                         }
                         getDriverStatusUseCase.onUnTempSuspendNotificationListener(context)
@@ -699,5 +697,4 @@ class MyCustomNotificationHandler @Inject constructor(
 @Parcelize
 data class Suspend(
     val isTempSuspenden: Boolean, val suspendedTill: Long, val reason: String
-) : Parcelable {
-}
+) : Parcelable {}

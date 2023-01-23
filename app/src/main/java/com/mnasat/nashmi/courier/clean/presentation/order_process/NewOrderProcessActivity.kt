@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
 import android.app.Activity
-import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -62,18 +61,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         }
     val orderModel: OrderModel? get() = orderProcessViewModel.orderModelLD.value
 
-
-    private val orderUpdatesReceiver = object : BroadcastReceiver() {
-        override fun onReceive(p0: Context?, p1: Intent?) {
-            when (p1?.action) {
-                WHEN_USER_PAY_ORDER -> {
-                    orderProcessViewModel.whenUserPaidOrder(p1.getStringExtra(ORDER_ID))
-                }
-            }
-        }
-    }
-
-
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
         initLayout()
@@ -98,7 +85,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
                 orderProcessViewModel.refreshUnreadMessagesCountReceiver,
                 IntentFilter(MyCustomNotificationHandler.REFRESH_UNREAD_MESSAGES_COUNT_ACTION)
             )
-            registerReceiver(orderUpdatesReceiver, IntentFilter(WHEN_USER_PAY_ORDER))
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -113,7 +99,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         super.onPause()
         try {
             unregisterReceiver(orderProcessViewModel.refreshUnreadMessagesCountReceiver)
-            unregisterReceiver(orderUpdatesReceiver)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -254,13 +239,13 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         updateDriverLocationSingle.setOrderId(null)
         this.sendBroadcast(Intent(ORDER_FINISHED))
     }
-    private  val TAG = "NewOrderProcessActivity"
+
+    private val TAG = "NewOrderProcessActivity"
     private fun goToRateUserScreen() {
         orderModel?.run {
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
             OrderMapper.mapOrderModelToUnratedOrderModel(orderModel!!)?.let {
-                RateOrderBottomSheetFragment.show(
-                    supportFragmentManager,
+                RateOrderBottomSheetFragment.show(supportFragmentManager,
                     true,
                     it,
                     object : RateOrderListener {
@@ -305,9 +290,6 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
         get() = R.layout.activity_final_order_process
 
     companion object {
-
-        const val WHEN_USER_PAY_ORDER = "userPaidOrder"
-        const val ORDER_ID = "orderId"
 
         fun start(context: Context?, orderId: String?) {
             context?.startActivity(Intent(context, NewOrderProcessActivity::class.java).apply {
@@ -554,8 +536,7 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
     fun navigateToVideoTutorial() = ClickUtills.canClick {
         NavigationHandler.navigateToVideTutorial(
-            this@NewOrderProcessActivity,
-            getVideoTutorialUrl()
+            this@NewOrderProcessActivity, getVideoTutorialUrl()
         )
     }
 
@@ -565,8 +546,7 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
     fun navigateToCustomerSupport() = ClickUtills.canClick {
         NavigationHandler.navigateToCustomerSupport(
-            this@NewOrderProcessActivity,
-            isUseIntercomeChat()
+            this@NewOrderProcessActivity, isUseIntercomeChat()
         )
     }
 
