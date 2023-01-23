@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.assigning
 
 import android.content.Context
+import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.GetLocaleUserUseCase
 import com.shgardi.basecore.pref.ShgardiAuthenticate
@@ -17,10 +18,10 @@ class AssigningSingle @Inject constructor(
     @ApplicationContext private val context: Context,
     private val shgardiAuthenticate: ShgardiAuthenticate,
     private val userProfileUseCase: GetLocaleUserUseCase,
-    private val assigningCounter : AssigningCounter
+    private val generalConfigSingle: GeneralConfigSingle
 ) {
-    private val orders: MutableList<AssigningOrder> = mutableListOf()
 
+    private val orders: MutableList<AssigningOrder> = mutableListOf()
 
     fun initObservers() {
         observerForegroundStatus()
@@ -35,7 +36,9 @@ class AssigningSingle @Inject constructor(
 
         orders.add(AssigningOrder().apply {
             this.orderId = orderId
-            this.counter = assigningCounter
+            this.counter = AssigningCounter(
+                generalConfigSingle.getGeneralConfigModel().getOneToOneTimerAcceptance()
+            )
             this.status = AssigningOrderStatus.NOT_DISPLAYED
         })
 
