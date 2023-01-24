@@ -38,14 +38,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:padding="3dp">
+            android:padding="5dp">
 
             <include
                 android:id="@+id/one"
                 layout="@layout/layout_order_process_controll_item"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_margin="9.9dp"
+                android:layout_margin="3.5dp"
                 android:alpha="@{viewModel.orderModelLD.hasStorePoint()? 1f : 0.4f}"
                 android:clickable="@{viewModel.orderModelLD.hasStorePoint()}"
                 android:focusable="@{viewModel.orderModelLD.hasStorePoint()}"
@@ -60,7 +60,7 @@
                 layout="@layout/layout_order_process_controll_item"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_margin="9.9dp"
+                android:layout_margin="3.5dp"
                 android:onClick="@{()-> activity.navigateToUser()}"
                 app:icon="@{@drawable/user_octagon}"
                 app:layout_constraintEnd_toStartOf="@+id/three"
@@ -72,7 +72,7 @@
                 layout="@layout/layout_order_process_controll_item"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_margin="9.9dp"
+                android:layout_margin="3.5dp"
                 android:onClick="@{()-> activity.navigateToOrderDetails()}"
                 app:icon="@{@drawable/cube}"
                 app:layout_constraintEnd_toStartOf="@+id/four"
@@ -84,7 +84,7 @@
                 layout="@layout/layout_order_process_controll_item"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_margin="9.9dp"
+                android:layout_margin="3.5dp"
                 android:alpha="@{viewModel.orderModelLD.canUploadInvoice()? 1f : 0.4f}"
                 android:clickable="@{viewModel.orderModelLD.canUploadInvoice()}"
                 android:focusable="@{viewModel.orderModelLD.canUploadInvoice()}"
