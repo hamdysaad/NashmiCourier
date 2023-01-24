@@ -339,6 +339,10 @@ open class OrderModel(
         } else finalTotalR?.toString().plus(" ").plus(mContext?.getString(R.string.sar))
     }
 
+    fun hasStorePoint(): Boolean {
+        return orderType in listOf(OrderType.FOOD, OrderType.NORMAL, OrderType.PACKAGE)
+    }
+
     fun shouldShowPaid(): Boolean {
         return (orderType in listOf(
             com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type,

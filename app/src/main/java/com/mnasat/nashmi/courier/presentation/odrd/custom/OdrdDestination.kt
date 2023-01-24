@@ -25,6 +25,3 @@ internal fun OrderModel.nextDestination(): OdrdDestination {
     return OdrdDestination.NONE
 }
 
-internal fun OrderModel.hasStorePoint(): Boolean {
-    return orderType in listOf(FOOD, NORMAL, PACKAGE)
-}
