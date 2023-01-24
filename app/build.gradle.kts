@@ -154,6 +154,7 @@ dependencies {
     implementation(project("path" to Config.LocalModules.baseFeature_authentication))
     implementation(project("path" to Config.LocalModules.baseFeature_notifications))
     implementation(project("path" to Config.LocalModules.baseFeature_rating))
+    implementation(project("path" to Config.LocalModules.baseFeature_compalint))
     implementation(project("path" to Config.LocalModules.FinanceModule.chargeWallet))
     implementation(project("path" to Config.LocalModules.FinanceModule.wallet))
     implementation(project("path" to Config.LocalModules.FinanceModule.walletLibrary))
