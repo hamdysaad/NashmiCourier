@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import android.os.Bundle
+import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import com.google.android.gms.maps.model.LatLng
@@ -61,6 +62,8 @@ class OdrdOrderProcessActivity : NewOrderProcessActivity() {
 
         }
     }
+
+    override fun getToolBarVisibility() = View.GONE
 
     override fun navigateTo(latLng: LatLng) {
         odrdNavFragment = OdrdNavFragment()

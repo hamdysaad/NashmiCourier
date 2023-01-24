@@ -7,6 +7,7 @@ import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
@@ -18,6 +19,7 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.Dialo
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
+import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.NewConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
@@ -75,6 +77,17 @@ open class NewOrderProcessActivity :
         }
     }
 
+
+    private fun initOrderTypeInfo(orderType: Int) {
+        ////set order type info
+        val orderTypeTheme = OrderTypeTheme(orderType)
+        binding.layoutToolbar.tvOrderType.text = getString(orderTypeTheme.stringText)
+        binding.layoutToolbar.cardviewOrderType.background =
+            (AppCompatResources.getDrawable(this, orderTypeTheme.normalBackGround))
+        binding.layoutToolbar.orderTypeIcon.setImageResource(orderTypeTheme.drawableStart)
+
+    }
+
     override fun onRestart() {
         super.onRestart()
         refreshApi()
@@ -101,6 +114,7 @@ open class NewOrderProcessActivity :
         }
     }
 
+    open fun getToolBarVisibility() = View.VISIBLE
 
     private fun initLayout() {
         val window = this.window
@@ -200,6 +214,7 @@ open class NewOrderProcessActivity :
 
     open fun onOrderModelFetched(it: OrderModel?) {
 
+        initOrderTypeInfo(it?.orderType ?: OrderType.FOOD)
 
         if (map != null) addMarkersAndAnimate(it)
         else {
@@ -232,7 +247,8 @@ open class NewOrderProcessActivity :
         updateDriverLocationSingle.setOrderId(null)
         this.sendBroadcast(Intent(ORDER_FINISHED))
     }
-    private  val TAG = "NewOrderProcessActivity"
+
+    private val TAG = "NewOrderProcessActivity"
     private fun goToRateUserScreen() {
         orderModel?.run {
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
@@ -257,7 +273,7 @@ open class NewOrderProcessActivity :
         }
     }
 
-    private fun goToMainActivity(){
+    private fun goToMainActivity() {
         MainActivity.start(this)
         finish()
     }
@@ -286,7 +302,7 @@ open class NewOrderProcessActivity :
         ShgardiMapUtils.openGoogleMap(latLng.toShgardiLatLng(), this)
     }
 
-    protected fun collapseScroll(){
+    protected fun collapseScroll() {
         behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
     }
 
