@@ -3,17 +3,16 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 import android.os.Bundle
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
-import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.getScreenHeight
 
 class OdrdOrderProcessActivity : NewOrderProcessActivity() {
     private lateinit var odrdNavFragment: OdrdNavFragment
+    private var destination = OdrdDestination.UNDEFINED
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
@@ -33,10 +32,13 @@ class OdrdOrderProcessActivity : NewOrderProcessActivity() {
         navigateToNextDestination(it ?: return)
     }
 
+
     private fun navigateToNextDestination(it: OrderModel) {
-        if (::odrdNavFragment.isInitialized) {
+        if (it.orderStatus?.toDestination() == destination) {
             return
         }
+
+        destination = it.orderStatus?.toDestination() ?: OdrdDestination.UNDEFINED
 
         when (it.orderStatus) {
             in OrderStatus.DRIVER_ASSIGNED..OrderStatus.PICKING_UP -> {
