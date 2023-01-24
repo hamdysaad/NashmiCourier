@@ -145,4 +145,9 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
     override fun onClickBack() {
         addPreviousFragment()
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        viewModel.stopAudio()
+    }
 }
