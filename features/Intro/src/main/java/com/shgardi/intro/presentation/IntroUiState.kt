@@ -15,7 +15,7 @@ class IntroUiState(
         val isImage: Boolean,
         val isVideo: Boolean,
         val videoSrc: String?
-    ) : java.io.Serializable {
+    ) {
 
         fun getTextHtml(stringValue: String): Spanned? {
             val html =

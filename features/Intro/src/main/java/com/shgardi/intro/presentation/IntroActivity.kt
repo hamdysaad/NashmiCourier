@@ -31,6 +31,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
         binding.listener = this
         skipButtonCounter()
         observeUiState()
+        viewModel.mediaPlayer
         viewModel.getIntroPages()
         enableFullScreen(this)
         if (supportActionBar != null) {
@@ -77,6 +78,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
         lifecycleScope.launch {
             viewModel.state().collectLatest {
                 initFragments(it.list)
+                viewModel.introList = it.list
                 observeButtons(it.list.size)
             }
         }
@@ -84,7 +86,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
 
     private fun initFragments(list: List<IntroUiState.IntroItemsUiState>) {
         fragments.clear()
-        list.forEach {
+        repeat(list.size) {
             fragments.add(IntroFragment.newInstance(it))
         }
         initAddFragment()

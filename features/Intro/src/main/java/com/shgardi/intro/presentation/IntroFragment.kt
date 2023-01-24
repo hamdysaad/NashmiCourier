@@ -4,11 +4,16 @@ import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Bundle
 import android.webkit.WebChromeClient
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.MutableLiveData
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.intro.R
 import com.shgardi.intro.databinding.FragmentIntroBinding
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 
 @AndroidEntryPoint
@@ -16,13 +21,14 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
     override val layoutRes: Int
         get() = R.layout.fragment_intro
 
-    private var mediaPlayer: MediaPlayer? = null
-    lateinit var itemsUiState: IntroUiState.IntroItemsUiState
+    private var itemsUiState: IntroUiState.IntroItemsUiState? = null
     private val mute = MutableLiveData(false)
 
+    private val viewModel: IntroViewModel by activityViewModels()
+
+
     override fun initUI(savedInstanceState: Bundle?) {
-        val item =
-            arguments?.getSerializable(INTRO_PARAM_RESPONSE) as IntroUiState.IntroItemsUiState?
+        val item = arguments?.let { viewModel.getItem(it.getInt(INTRO_PARAM_RESPONSE)) }
         if (item != null) itemsUiState = item
         binding.introUiState = item
         muteClick()
@@ -34,29 +40,36 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
     }
 
     private fun checkValues() {
-        if (itemsUiState.isVideo) handleVideo()
+        if (itemsUiState?.isVideo == true)
+            handleVideo()
         else handleAudio()
     }
 
     private fun handleAudio() {
-        if (!itemsUiState.audioSrc.isNullOrEmpty()) {
-            mediaPlayer = MediaPlayer()
-            mediaPlayer?.setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .build()
-            )
-            mediaPlayer!!.setDataSource(itemsUiState.audioSrc!!.trim())
-            mediaPlayer!!.isLooping = true
-            mediaPlayer!!.prepare()
-            mediaPlayer!!.start()
-        }
+        itemsUiState?.audioSrc?.let { viewModel.startAudio(it) }
+//
+//        if (!itemsUiState?.audioSrc.isNullOrEmpty()) {
+//           stopAudio()
+//            audioJop = CoroutineScope(Dispatchers.Default).launch {
+//                mediaPlayer = MediaPlayer()
+//                mediaPlayer?.setAudioAttributes(
+//                    AudioAttributes.Builder()
+//                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+//                        .setUsage(AudioAttributes.USAGE_MEDIA)
+//                        .build()
+//                )
+//                mediaPlayer!!.setDataSource(itemsUiState?.audioSrc!!.trim())
+//                mediaPlayer!!.isLooping = true
+//                mediaPlayer!!.prepare()
+//                mediaPlayer!!.start()
+//            }
+//        }
     }
 
     private fun muteClick() {
         binding.btnMute.setOnClickListener {
-            handleMute()
+            viewModel.muteAudio(mute)
+//            handleMute()
         }
 
         mute.observe(this) {
@@ -68,13 +81,13 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
     }
 
     private fun handleMute() {
-        if (mediaPlayer!!.isPlaying && mute.value == false) {
-            mediaPlayer?.setVolume(0F, 0F)
-            mute.value = true
-        } else {
-            mediaPlayer?.setVolume(1F, 1F)
-            mute.value = false
-        }
+//        if (mediaPlayer!!.isPlaying && mute.value == false) {
+//            mediaPlayer?.setVolume(0F, 0F)
+//            mute.value = true
+//        } else {
+//            mediaPlayer?.setVolume(1F, 1F)
+//            mute.value = false
+//        }
     }
 
     private fun handleVideo() {
@@ -83,15 +96,16 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
         binding.videoView.settings.domStorageEnabled = true
         binding.videoView.settings.mediaPlaybackRequiresUserGesture = false
         binding.videoView.loadUrl("about:blank")
-        itemsUiState.videoSrc?.let { binding.videoView.loadUrl("https://www.youtube.com/embed/$it") }
+        itemsUiState?.videoSrc?.let { binding.videoView.loadUrl("https://www.youtube.com/embed/$it") }
         binding.videoView.webChromeClient = WebChromeClient()
     }
 
     override fun onPause() {
         super.onPause()
-        if (mediaPlayer?.isPlaying == true) {
-            mediaPlayer?.stop()
-        }
+        viewModel.stopAudio()
+//        if (mediaPlayer?.isPlaying == true) {
+//            stopAudio()
+//        }
     }
 
 
@@ -100,12 +114,12 @@ class IntroFragment : BaseFragment<FragmentIntroBinding>() {
         private const val INTRO_PARAM_RESPONSE = "intro1"
 
         fun newInstance(
-            response: IntroUiState.IntroItemsUiState
+            position: Int
         ) =
             IntroFragment().apply {
                 val fragment = IntroFragment()
                 val args = Bundle()
-                args.putSerializable(INTRO_PARAM_RESPONSE, response as java.io.Serializable)
+                args.putInt(INTRO_PARAM_RESPONSE, position)
                 fragment.arguments = args
                 return fragment
 

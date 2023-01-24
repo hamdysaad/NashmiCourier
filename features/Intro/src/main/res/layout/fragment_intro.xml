@@ -39,23 +39,44 @@
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/btn_mute">
-
-            <ImageView
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="300dp"
-                android:visibility="@{introUiState.showImage()? View.VISIBLE : View.GONE}"
-                app:imageCompleteUrl="@{introUiState.imageSrc}"
-                tools:src="@drawable/mute_icon" />
+                android:visibility="gone"
+                tools:visibility="visible"
+                app:visibility="@{introUiState.showImage()? View.VISIBLE : View.GONE}"
+                >
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    tools:src="@drawable/mute_icon"
+                    app:imageUrl="@{introUiState.imageSrc}"
+                    app:isProgress="@{true}"
+                    />
+            </FrameLayout>
+
+
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_gravity="center"
+                app:cardCornerRadius="10dp"
+                android:layout_marginHorizontal="30dp"
+                android:visibility="gone"
+                app:visibility="@{introUiState.showVideo()? View.VISIBLE : View.GONE}"
+                tools:visibility="visible">
 
             <WebView
                 android:id="@+id/video_view"
                 android:layout_width="match_parent"
-                android:layout_height="300dp"
+                android:layout_height="match_parent"
                 android:layout_gravity="center"
-                android:layout_marginHorizontal="30dp"
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:visibility="@{introUiState.showVideo()? View.VISIBLE : View.GONE}"
                 tools:visibility="gone" />
+
+            </androidx.cardview.widget.CardView>
 
             <androidx.core.widget.NestedScrollView
                 android:layout_width="match_parent"
