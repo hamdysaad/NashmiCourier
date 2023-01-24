@@ -88,10 +88,11 @@ class OdrdManager @Inject constructor(
     }
 
     fun isEnabled(): Boolean {
-        if(!gmsHmsModule.isGmsAvailable())
+        if (!gmsHmsModule.isGmsAvailable())
             return false
 
-        generalConfigSingle.getGeneralConfigModel()
+        if (!generalConfigSingle.getGeneralConfigModel().isGoogleOdrdFeature())
+            return false
 
         return true
     }
