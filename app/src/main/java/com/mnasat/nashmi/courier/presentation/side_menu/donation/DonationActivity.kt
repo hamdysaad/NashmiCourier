@@ -18,14 +18,14 @@ class DonationActivity : AbstractDonationActivity() {
 
     override fun navigateToChargeWallet(chargeWalletResult: ActivityResultLauncher<Intent>?) {
         Log.e("navigateToChargeWallet", "navigateToChargeWallet: ")
-        val intent = Intent(this, ChargeWalletActivity::class.java)
-        intent.putExtra("USERTYPE", UserType.DRIVER.typeId)
-        startActivity(intent)
-//        ChargeWalletActivity.startActivityForResult(
-//            this,
-//            chargeWalletResult,
-//            UserType.DRIVER.typeId
-//        )
+//        val intent = Intent(this, ChargeWalletActivity::class.java)
+//        intent.putExtra("USERTYPE", UserType.DRIVER.typeId)
+//        startActivity(intent)
+        ChargeWalletActivity.startActivityForResult(
+            this,
+            chargeWalletResult,
+            UserType.DRIVER.typeId
+        )
     }
 
 }
