@@ -31,8 +31,6 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
         binding.listener = this
         skipButtonCounter()
         observeUiState()
-        viewModel.mediaPlayer
-        viewModel.getIntroPages()
         enableFullScreen(this)
         if (supportActionBar != null) {
             supportActionBar!!.hide()
@@ -79,6 +77,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
             viewModel.state().collectLatest {
                 initFragments(it.list)
                 viewModel.introList = it.list
+                viewModel.setIsWatchedIntro()
                 observeButtons(it.list.size)
             }
         }

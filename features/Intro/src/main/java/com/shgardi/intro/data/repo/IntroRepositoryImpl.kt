@@ -2,6 +2,7 @@ package com.shgardi.intro.data.repo
 
 import com.shgardi.intro.data.datasource.IntroDataSource
 import com.shgardi.intro.data.models.IntroResponse
+import com.shgardi.intro.data.models.SetIsWatchedRequest
 import com.shgardi.network.AppBaseResponse
 import com.shgardi.network.NetworkResource
 import kotlinx.coroutines.CoroutineDispatcher
@@ -23,7 +24,7 @@ class IntroRepositoryImpl @Inject constructor(
         isWatchedIntro: Boolean
     ): NetworkResource<AppBaseResponse?> {
         return withContext(dispatcher){
-            introDataSource.setIsWatchedIntro(userId , isWatchedIntro)
+            introDataSource.setIsWatchedIntro(SetIsWatchedRequest(userId , isWatchedIntro))
         }
     }
 }

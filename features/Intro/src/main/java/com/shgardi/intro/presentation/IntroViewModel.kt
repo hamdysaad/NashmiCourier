@@ -7,10 +7,12 @@ import androidx.lifecycle.viewModelScope
 import com.shgardi.basecore.presentation.bases.BaseEvent
 import com.shgardi.basecore.presentation.bases.BaseViewModel2
 import com.shgardi.intro.domain.usecase.GetIntroUseCase
+import com.shgardi.intro.domain.usecase.SetIsWatchedIntroUseCase
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
@@ -18,7 +20,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class IntroViewModel @Inject constructor(
-    private val getIntroUseCase: GetIntroUseCase
+    private val getIntroUseCase: GetIntroUseCase,
+    private val isWatchedIntroUseCase: SetIsWatchedIntroUseCase,
 ) : BaseViewModel2<IntroUiState, BaseEvent>() {
     override fun state(): Flow<IntroUiState> {
         return state.filterIsInstance()
@@ -26,12 +29,15 @@ class IntroViewModel @Inject constructor(
 
     var introList: List<IntroUiState.IntroItemsUiState?>? = null
     var mediaPlayer: MediaPlayer? = null
+    val mute = MutableLiveData(false)
 
     init {
         setUpMediaPlayer()
+        setIsWatchedIntro()
+        getIntroPages()
     }
 
-    fun getIntroPages() {
+    private fun getIntroPages() {
         viewModelScope.launch {
             getIntroUseCase.invoke().collectLatest { response ->
                 when (response.status) {
@@ -54,42 +60,55 @@ class IntroViewModel @Inject constructor(
             }
         }
     }
+    fun setIsWatchedIntro(){
+        viewModelScope.launch {
+            isWatchedIntroUseCase.invoke().collect()
+        }
+    }
 
     private fun setUpMediaPlayer() {
-        viewModelScope.launch(Dispatchers.Default) {
-            mediaPlayer = MediaPlayer()
-            mediaPlayer!!.setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .build()
-            )
-            mediaPlayer!!.isLooping = true
-        }
+        mediaPlayer = MediaPlayer()
+        mediaPlayer!!.setAudioAttributes(
+            AudioAttributes.Builder()
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .build()
+        )
+        mediaPlayer!!.isLooping = true
     }
 
     fun startAudio(audioSource: String) {
-        mediaPlayer?.reset()
         viewModelScope.launch(Dispatchers.Default) {
-            mediaPlayer?.setDataSource(audioSource.trim())
-            mediaPlayer?.prepare()
-            mediaPlayer?.start()
-        }
-    }
-
-    fun stopAudio() {
             try {
-                mediaPlayer?.stop()
+                mediaPlayer?.setDataSource(audioSource.trim())
+                mediaPlayer?.prepareAsync()
+                mediaPlayer?.setOnPreparedListener {
+                    mediaPlayer?.start()
+                }
             } catch (ex: Exception) {
                 ex.printStackTrace()
             }
         }
+    }
 
-    fun muteAudio(mute: MutableLiveData<Boolean>) {
+    fun stopAudio() {
+        viewModelScope.launch(Dispatchers.Default) {
+            try {
+                mediaPlayer?.stop()
+                mediaPlayer?.reset()
+            } catch (ex: Exception) {
+                ex.printStackTrace()
+            }
+        }
+    }
+
+    fun muteAudio() {
         if (mediaPlayer!!.isPlaying && mute.value == false) {
             mediaPlayer!!.setVolume(0F, 0F)
+            mute.value = true
         } else {
             mediaPlayer!!.setVolume(1F, 1F)
+            mute.value = false
         }
     }
 

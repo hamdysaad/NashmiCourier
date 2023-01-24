@@ -25,15 +25,3 @@ fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
 
 
 }
-
-@BindingAdapter(value = ["app:imageCompleteUrl", "app:placeHolder"], requireAll = false)
-fun setImageUrl(image: ImageView, completeUrl: String?, placeHolder: Drawable?) {
-    val requestOptions = RequestOptions()
-    placeHolder?.let { requestOptions.placeholder(it) }
-    completeUrl?.let {
-        Glide.with(image.context)
-            .load(it)
-            .apply(requestOptions)
-            .into(image)
-    }
-}
