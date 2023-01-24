@@ -59,7 +59,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     override fun initUI(savedInstanceState: Bundle?) {
         binding.slogan = CommonPrefs.getSlogan()
         getConfigThenPrepareApp()
-
         observeUiState()
         observeEvents()
     }
@@ -138,13 +137,13 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                     Status.LOADING -> {
 
                     }
-                    Status.SUCCESS -> {
+                    else -> {
                         hideDialogLoading()
                         viewModel.start()
                     }
-                    else -> showErrorRetryDialog(it.message ?: getString(R.string.anErrorOccured)) {
-                        getConfigThenPrepareApp()
-                    }
+//                    else -> showErrorRetryDialog(it.message ?: getString(R.string.anErrorOccured)) {
+//                        getConfigThenPrepareApp()
+//                    }
                 }
             }
         }
