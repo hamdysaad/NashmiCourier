@@ -13,7 +13,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.getScreenHeight
 
 class OdrdOrderProcessActivity : NewOrderProcessActivity() {
     private lateinit var odrdNavFragment: OdrdNavFragment
-    private var destination = OdrdDestination.UNDEFINED
+    private var destination = OdrdDestination.NONE
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
@@ -35,11 +35,11 @@ class OdrdOrderProcessActivity : NewOrderProcessActivity() {
 
 
     private fun navigateToNextDestination(it: OrderModel) {
-        if (it.orderStatus?.toDestination() == destination) {
+        if (it.nextDestination() == destination) {
             return
         }
 
-        destination = it.orderStatus?.toDestination() ?: OdrdDestination.UNDEFINED
+        destination = it.nextDestination()
 
         when (it.orderStatus) {
             in OrderStatus.DRIVER_ASSIGNED..OrderStatus.PICKING_UP -> {
@@ -63,7 +63,12 @@ class OdrdOrderProcessActivity : NewOrderProcessActivity() {
         }
     }
 
-    override fun getToolBarVisibility() = View.GONE
+    override fun getToolBarVisibility(): Int {
+        if (orderModel?.nextDestination() == OdrdDestination.NONE)
+            return View.VISIBLE
+
+        return View.GONE
+    }
 
     override fun navigateTo(latLng: LatLng) {
         odrdNavFragment = OdrdNavFragment()

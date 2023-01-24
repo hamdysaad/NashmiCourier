@@ -52,7 +52,7 @@
                 android:text="@{viewModel.orderModelLD.getOrderStepBtnText(context), default=`@string/change_status`}"
                 android:textAlignment="center"
                 android:textAllCaps="false"
-                android:textColor="@{viewModel.orderModelLD.needCustomBg() ? @color/color_orange1 :@color/black, default=`@color/black`}"
+                android:textColor="@color/taupe"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
