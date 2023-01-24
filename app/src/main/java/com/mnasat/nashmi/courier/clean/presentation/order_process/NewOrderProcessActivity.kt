@@ -302,8 +302,12 @@ open class NewOrderProcessActivity :
         ShgardiMapUtils.openGoogleMap(latLng.toShgardiLatLng(), this)
     }
 
-    protected fun collapseScroll() {
+    public fun collapseScroll() {
         behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
+    }
+
+    public fun expandScroll() {
+        behavior?.state = BottomSheetBehavior.STATE_EXPANDED
     }
 
     fun navigateToUser() {

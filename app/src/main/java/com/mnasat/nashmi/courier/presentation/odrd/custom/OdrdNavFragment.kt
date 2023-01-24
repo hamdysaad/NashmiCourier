@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.WindowManager
+import android.widget.Toast
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.libraries.navigation.*
 import com.google.android.libraries.places.api.model.Place
@@ -44,6 +45,8 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
     private fun bindUI() {
         binding.fragment = this
     }
+
+    private fun hostActivity() = requireActivity() as? OdrdOrderProcessActivity
 
     private fun mNavigator() = odrdManager.mNavigator
 
@@ -87,8 +90,8 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
     private fun registerNavigationListeners() {
         mNavigator()?.addArrivalListener {
             showToast("User has arrived at the destination!")
-
             mNavigator()?.stopGuidance()
+            hostActivity()?.expandScroll()
             startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
 
         }
