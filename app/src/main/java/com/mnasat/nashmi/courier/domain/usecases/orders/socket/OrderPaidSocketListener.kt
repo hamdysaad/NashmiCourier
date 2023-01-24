@@ -4,6 +4,7 @@ import com.shgardi.socket.BaseSocketMethods
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import dagger.Reusable
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -28,6 +29,7 @@ class OrderPaidSocketListener @Inject constructor(socket: CourierSocket) : BaseS
     ) {
         socket.userOrderPaidConfirmationCallback = socketSocketListener
     }
+
 
 
 }
