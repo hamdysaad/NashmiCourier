@@ -16,6 +16,7 @@ class ShgardiNavigationFragment : SupportNavigationFragment() {
             headerInstructionsTextColor(getHeaderTextColor())
             headerLargeManeuverIconColor(getHeaderTextColor())
             headerGuidanceRecommendedLaneColor(getHeaderTextColor())
+            setForceNightMode(1)
 
 
             //then
