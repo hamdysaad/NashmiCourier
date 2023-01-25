@@ -38,7 +38,7 @@ class OrderProcessLauncher @Inject constructor(
     }
 
     private fun getIntent(): Intent {
-        val intent = if (odrdManager.isEnabled())
+        val intent = if (odrdManager.isOdrdEnabled())
             Intent(context, OdrdOrderProcessActivity::class.java)
         else
             Intent(context, NewOrderProcessActivity::class.java)
