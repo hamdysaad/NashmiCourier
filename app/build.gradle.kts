@@ -12,6 +12,15 @@ plugins {
 }
 
 android {
+
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("${project.rootDir}/app/debug_keystore.keystore")
+            storePassword = "user_debug_keystore"
+            keyAlias = "user_debug_keystore"
+            keyPassword = "user_debug_keystore"
+        }
+    }
     compileSdk = Config.AppConfig.compileSdkVersion
     defaultConfig {
         applicationId = Config.AppConfig.appId

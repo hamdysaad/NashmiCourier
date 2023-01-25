@@ -63,7 +63,7 @@
                 android:textColor="@color/taupe"
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:text="@{courierItems.driverName}"
+                android:text="@{courierItems.raterUserName}"
                 tools:text="karim"
                 android:textAlignment="viewStart"
                 tools:ignore="MissingConstraints" />
