@@ -4,7 +4,6 @@ import android.app.Application
 import app.shgardi.generalconfig.GeneralConfigSingle
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
-import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.shgardi.gms_hms.GmsHmsModule
@@ -49,8 +48,17 @@ class OdrdManager @Inject constructor(
         }
     }
 
+    private fun showTermsAndConditionsDialog() {
+        NavigationApi.showTermsAndConditionsDialog(activity, "") { accepted ->
+            if (accepted)
+                initializeSDK()
+            else
+                showTermsAndConditionsDialog()
+        }
+    }
+
     fun initialize() {
-        if (!isEnabled())
+        if (!isOdrdEnabled())
             return
 
         getVehicle()
@@ -70,10 +78,11 @@ class OdrdManager @Inject constructor(
     private fun initializeSDK() {
         if (!NavigationApi.areTermsAccepted(application)) {
             NavigationApi.showTermsAndConditionsDialog(activity, "") {
-                initializeSDK()
+                showTermsAndConditionsDialog()
             }
             return
         }
+
 
         NavigationApi.getNavigator(application, object : NavigationApi.NavigatorListener {
             override fun onNavigatorReady(navigator: Navigator) {
@@ -87,7 +96,7 @@ class OdrdManager @Inject constructor(
         })
     }
 
-    fun isEnabled(): Boolean {
+    fun isOdrdEnabled(): Boolean {
         if (!gmsHmsModule.isGmsAvailable())
             return false
 
@@ -96,5 +105,11 @@ class OdrdManager @Inject constructor(
 
         return true
     }
+
+    fun clear() {
+        vehicleReporter.setVehicleStatus(false)
+    }
+
+
 
 }

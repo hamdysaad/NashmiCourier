@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.WindowManager
+import android.widget.Toast
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.libraries.navigation.*
 import com.google.android.libraries.places.api.model.Place
@@ -46,6 +47,8 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
         binding.fragment = this
     }
 
+    private fun hostActivity() = activity as? OdrdOrderProcessActivity
+
     private fun mNavigator() = odrdManager.mNavigator
 
     private fun getPassedArgs() {
@@ -64,7 +67,10 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
 
     override fun onDestroy() {
         super.onDestroy()
-        odrdManager.mNavigator?.stopGuidance()
+        if (mNavigator() != null && BuildConfig.DEBUG) {
+            mNavigator()?.simulator?.unsetUserLocation()
+        }
+        mNavigator()?.stopGuidance()
     }
 
     private fun initializeNavigationApi() {
@@ -88,10 +94,12 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
     private fun registerNavigationListeners() {
         mNavigator()?.addArrivalListener {
             showToast("User has arrived at the destination!")
-
-            mNavigator()?.stopGuidance()
+            hostActivity()?.onNavigationArrived()
             startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
 
+            if (BuildConfig.DEBUG) {
+                mNavigator()?.simulator?.unsetUserLocation()
+            }
         }
         mNavigator()?.addRouteChangedListener {
             showToast("onRouteChanged: the driver's route changed")
@@ -116,6 +124,12 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
                     registerNavigationListeners()
 
                     mNavigator()?.setAudioGuidance(Navigator.AudioGuidance.VOICE_ALERTS_AND_GUIDANCE)
+
+                    if (BuildConfig.DEBUG) {
+                        mNavigator()?.simulator?.simulateLocationsAlongExistingRoute(
+                            SimulationOptions().speedMultiplier(9f)
+                        )
+                    }
 
                     startFollowingLocationIfReady(GoogleMap.CameraPerspective.TILTED)
 

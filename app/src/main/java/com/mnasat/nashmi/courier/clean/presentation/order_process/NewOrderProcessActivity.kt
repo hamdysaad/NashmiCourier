@@ -19,6 +19,7 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHa
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
+import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.NewConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
@@ -29,6 +30,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.visible
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
@@ -298,6 +300,18 @@ open class NewOrderProcessActivity :
 
     protected fun collapseScroll() {
         behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
+    }
+
+    protected fun expandScroll() {
+        behavior?.state = BottomSheetBehavior.STATE_EXPANDED
+    }
+
+    protected fun hideToolBar() {
+        binding.layoutToolbar.root.gone()
+    }
+
+    protected fun showToolBar() {
+        binding.layoutToolbar.root.visible()
     }
 
     fun navigateToUser() {
