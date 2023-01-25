@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -11,7 +13,6 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
@@ -30,6 +31,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.network.Status
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
@@ -58,7 +60,6 @@ open class NewOrderProcessActivity :
             orderProcessViewModel.clearUnreadMessagesCount()
         }
     val orderModel: OrderModel? get() = orderProcessViewModel.orderModelLD.value
-
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
@@ -157,9 +158,7 @@ open class NewOrderProcessActivity :
                             finishOrder()
                         }
 
-                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> onOrderCancelled(
-                            event
-                        )
+                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> onOrderCancelled(event)
 
                         is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
                             if (event.isLoading) showDialogLoading() else hideDialogLoading()
@@ -304,6 +303,48 @@ open class NewOrderProcessActivity :
 
     protected fun collapseScroll() {
         behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
+    }
+
+
+    fun showPickupToDropOff() {
+        ClickUtills.canClick {
+            showDialogLoading()
+            getCurrentLocation {
+                if (it.status == Status.LOADING) {
+                    showDialogLoading()
+                    return@getCurrentLocation
+                }
+
+                hideDialogLoading()
+                if (it.status == Status.ERROR) {
+                    showErrorMsgDialog(R.string.cant_get_location)
+                    return@getCurrentLocation
+                }
+
+                val location = it.data
+                if (it.status != Status.LOADING && location == null) {
+                    showErrorMsgDialog(R.string.cant_get_location)
+                    return@getCurrentLocation
+                }
+                orderModel?.showGoogleMapPickupToDropOff(this, location)
+            }
+
+            Handler(Looper.getMainLooper()).postDelayed({ hideDialogLoading() }, 30 * 1000)
+        }
+
+    }
+
+    fun showCurrentToPickup() {
+        ClickUtills.canClick {
+
+            getLocationBuilder()?.addOnError {
+                finish()
+            }?.addOnSuccess {
+                checkInternetConnection(action = {
+                    orderModel?.showCurrentToPickup(this, it)
+                })
+            }?.getCurrentLocation()
+        }
     }
 
     fun navigateToUser() {

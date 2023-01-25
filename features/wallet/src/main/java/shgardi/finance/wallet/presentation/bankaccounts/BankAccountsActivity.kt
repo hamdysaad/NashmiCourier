@@ -12,12 +12,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import androidx.paging.LoadState
 import androidx.paging.PagingData
-import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.presentation.bases.toolbar.BackToolbarActivity
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import shgardi.finance.BANK_ACCOUNTS
+import shgardi.finance.wallet.BANK_ACCOUNTS
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.databinding.ActivityBankAccountsBinding
 import shgardi.finance.wallet.domain.models.BankAccountModel

@@ -16,7 +16,7 @@ import com.shgardi.basecore.presentation.extensions.navigateSafe
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
-import shgardi.finance.hideBankAccountNumber
+import shgardi.finance.wallet.hideBankAccountNumber
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.data.dto.ClaimResponse
 import shgardi.finance.wallet.databinding.FragmentWithdrawConfirmTransactionBinding

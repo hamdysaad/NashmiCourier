@@ -423,6 +423,7 @@
     <string name="you_cant_receive_orders">لا يمكنك استقبال الطلبات</string>
     <string name="order_number__">رقم الطلب.#</string>
     <string name="paid_electronic">قام العميل بالدفع اليكترونينا</string>
+    <string name="paid_electronic_description">قام العميل بالدفع اليكترونيا سيتم أضافة كامل المبلغ الى محفظتك بعد تاكيد اللإستلام.</string>
     <string name="ask_store_confirm_order">اطلب من المتجر تأكيد استلام الطلب</string>
     <string name="attach_invoice_photo">رفع صورة الفاتورة</string>
     <string name="enter_invoice_price">أدخل سعر الفاتورة</string>

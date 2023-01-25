@@ -310,6 +310,7 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
         showErrorMsgDialog(stringRes)
         dismissOrderView()
     }
+
     private fun onOrderRemovedFromQueue(it: String?) {
         if (it != orderDetailsViewModel.orderDetails?.id)
             return

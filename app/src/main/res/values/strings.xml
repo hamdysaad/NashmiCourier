@@ -379,6 +379,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="you_cant_receive_orders">You can\'t receive orders</string>
     <string name="order_number__">Order No.#</string>
     <string name="paid_electronic">Paid electronic</string>
+    <string name="paid_electronic_description">The customer has paid electronically, the full amount will be added to your wallet upon user confirmation.</string>
     <string name="ask_store_confirm_order">Ask the store to confirm receiving the order</string>
     <string name="attach_invoice_photo">Upload invoice image</string>
     <string name="enter_invoice_price">Enter invoice price</string>
