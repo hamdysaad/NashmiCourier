@@ -7,6 +7,7 @@ import android.widget.FrameLayout
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
+import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.utiles.getScreenHeight
@@ -83,6 +84,13 @@ class OdrdOrderProcessActivity : NewOrderProcessActivity() {
             .commit()
 
         collapseScroll()
+        hideToolBar()
+
+    }
+
+
+    fun onNavigationArrived() {
+        expandScroll()
     }
 
 

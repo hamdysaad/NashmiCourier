@@ -91,7 +91,7 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
         mNavigator()?.addArrivalListener {
             showToast("User has arrived at the destination!")
             mNavigator()?.stopGuidance()
-            hostActivity()?.expandScroll()
+            hostActivity()?.onNavigationArrived()
             startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
 
         }
