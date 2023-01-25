@@ -182,7 +182,6 @@
                 android:layout_gravity="center"
                 android:layout_margin="10dp"
                 android:layout_weight="5"
-
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="3dp"
                 android:gravity="center"
