@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentNavOdrdBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.shgardimap.gms_map.toGmsLatLng
 import com.shgardi.shgardimap.gms_map.toShgardiLatLng
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -50,7 +51,7 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
     private fun getPassedArgs() {
         arguments?.getParcelable<NavArguments>(NavArguments.key).let {
             mDestinationPlace = Place.builder()
-                .setLatLng(it?.latLng)
+                .setLatLng(it?.latLng?.toGmsLatLng())
                 .setName("Al Horia Square")
                 .build()
         }

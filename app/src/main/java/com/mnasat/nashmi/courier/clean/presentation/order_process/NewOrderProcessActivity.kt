@@ -3,8 +3,6 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -31,13 +29,12 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.shgardi.network.Status
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
 import com.shgardi.shgardimap.ShgardiMapFragment
+import com.shgardi.shgardimap.ShgardiMapLatLng
 import com.shgardi.shgardimap.ShgardiOnMapReadyCallback
-import com.shgardi.shgardimap.gms_map.toShgardiLatLng
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
@@ -247,7 +244,6 @@ open class NewOrderProcessActivity :
         this.sendBroadcast(Intent(ORDER_FINISHED))
     }
 
-    private val TAG = "NewOrderProcessActivity"
     private fun goToRateUserScreen() {
         orderModel?.run {
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
@@ -267,7 +263,6 @@ open class NewOrderProcessActivity :
                             goToMainActivity()
                         }
                     })
-
             }
         }
     }
@@ -297,60 +292,18 @@ open class NewOrderProcessActivity :
         get() = R.layout.activity_final_order_process
 
 
-    open fun navigateTo(latLng: LatLng) {
-        ShgardiMapUtils.openGoogleMap(latLng.toShgardiLatLng(), this)
+    open fun navigateTo(latLng: ShgardiMapLatLng) {
+        ShgardiMapUtils.openGoogleMap(latLng, this)
     }
 
     protected fun collapseScroll() {
         behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
     }
 
-
-    fun showPickupToDropOff() {
-        ClickUtills.canClick {
-            showDialogLoading()
-            getCurrentLocation {
-                if (it.status == Status.LOADING) {
-                    showDialogLoading()
-                    return@getCurrentLocation
-                }
-
-                hideDialogLoading()
-                if (it.status == Status.ERROR) {
-                    showErrorMsgDialog(R.string.cant_get_location)
-                    return@getCurrentLocation
-                }
-
-                val location = it.data
-                if (it.status != Status.LOADING && location == null) {
-                    showErrorMsgDialog(R.string.cant_get_location)
-                    return@getCurrentLocation
-                }
-                orderModel?.showGoogleMapPickupToDropOff(this, location)
-            }
-
-            Handler(Looper.getMainLooper()).postDelayed({ hideDialogLoading() }, 30 * 1000)
-        }
-
-    }
-
-    fun showCurrentToPickup() {
-        ClickUtills.canClick {
-
-            getLocationBuilder()?.addOnError {
-                finish()
-            }?.addOnSuccess {
-                checkInternetConnection(action = {
-                    orderModel?.showCurrentToPickup(this, it)
-                })
-            }?.getCurrentLocation()
-        }
-    }
-
     fun navigateToUser() {
         ClickUtills.canClick {
             orderModel?.dropOffLocation?.let {
-                navigateTo(LatLng(it.latitude ?: return@let, it.longitude ?: return@let))
+                navigateTo(ShgardiMapLatLng(it.latitude ?: return@let, it.longitude ?: return@let))
             }
         }
     }
@@ -358,7 +311,7 @@ open class NewOrderProcessActivity :
     fun navigateToStore() {
         ClickUtills.canClick {
             orderModel?.pickupLocation?.let {
-                navigateTo(LatLng(it.latitude, it.longitude))
+                navigateTo(ShgardiMapLatLng(it.latitude, it.longitude))
             }
         }
     }
@@ -400,7 +353,7 @@ open class NewOrderProcessActivity :
         }
     }
 
-    fun navigateToPutPriceFragment() {
+    private fun navigateToPutPriceFragment() {
         ClickUtills.canClick {
             NavigationHandler.navigateToPutPriceFragment(
                 startForResult, this@NewOrderProcessActivity, orderModel?.id
@@ -408,19 +361,8 @@ open class NewOrderProcessActivity :
         }
     }
 
-    fun navigateToEitherWhatsappOrChat() {
 
-        ClickUtills.canClick {
-            if (orderModel?.orderType == com.mnasat.nashmi.courier.presentation.utiles.OrderType.INTEGRATION.type) {
-                goToWhatsappIfNotInContacts(
-                    this@NewOrderProcessActivity, orderModel?.buyerInfo?.phoneNumber
-                )
-            } else navigateToChat()
-        }
-    }
-
-    fun navigateToChat() {
-
+    private fun navigateToChat() {
         checkInternetConnection(action = {
             val chatOtherSideInfo =
                 orderProcessViewModel.getChatOtherSideInfo(orderModel?.getOrderTitle(this))
@@ -428,7 +370,6 @@ open class NewOrderProcessActivity :
                 this, chatActivityResult, orderModel?.id ?: "", chatOtherSideInfo
             )
         })
-
     }
 
     fun navigateToIssueInvoice() {

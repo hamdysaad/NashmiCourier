@@ -4,12 +4,12 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.utiles.getScreenHeight
+import com.shgardi.shgardimap.ShgardiMapLatLng
 
 class OdrdOrderProcessActivity : NewOrderProcessActivity() {
     private lateinit var odrdNavFragment: OdrdNavFragment
@@ -44,7 +44,7 @@ class OdrdOrderProcessActivity : NewOrderProcessActivity() {
         when (it.orderStatus) {
             in OrderStatus.DRIVER_ASSIGNED..OrderStatus.PICKING_UP -> {
                 val storeLatLng =
-                    LatLng(
+                    ShgardiMapLatLng(
                         it.pickupLocation?.latitude ?: return,
                         it.pickupLocation?.longitude ?: return
                     )
@@ -52,7 +52,7 @@ class OdrdOrderProcessActivity : NewOrderProcessActivity() {
             }
             in OrderStatus.DELIVERING..OrderStatus.DELIVERED -> {
                 val userLatLng =
-                    LatLng(
+                    ShgardiMapLatLng(
                         it.dropOffLocation?.latitude ?: return,
                         it.dropOffLocation?.longitude ?: return
                     )
@@ -70,7 +70,7 @@ class OdrdOrderProcessActivity : NewOrderProcessActivity() {
         return View.GONE
     }
 
-    override fun navigateTo(latLng: LatLng) {
+    override fun navigateTo(latLng: ShgardiMapLatLng) {
         odrdNavFragment = OdrdNavFragment()
         odrdNavFragment.arguments = Bundle().apply {
             putParcelable(NavArguments.key, NavArguments(latLng))
