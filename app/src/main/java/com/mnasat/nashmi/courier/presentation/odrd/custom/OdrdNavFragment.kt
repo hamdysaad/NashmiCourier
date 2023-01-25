@@ -46,7 +46,7 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
         binding.fragment = this
     }
 
-    private fun hostActivity() = requireActivity() as? OdrdOrderProcessActivity
+    private fun hostActivity() = activity as? OdrdOrderProcessActivity
 
     private fun mNavigator() = odrdManager.mNavigator
 
