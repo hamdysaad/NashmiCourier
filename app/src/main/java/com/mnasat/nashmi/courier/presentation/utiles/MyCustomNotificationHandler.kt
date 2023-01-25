@@ -36,6 +36,7 @@ import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiStat
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
+import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShiftNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
@@ -62,6 +63,7 @@ class MyCustomNotificationHandler @Inject constructor(
     private val runningShiftSingle: RunningShiftSingle,
     private val assigningSingle: AssigningSingle,
     private val orderCancellation: OrderCancellation,
+    private val odrdManager: OdrdManager,
     private val ordersQueue: OrdersQueue,
     private val getDriverStatusUseCase: GetDriverStatusUseCase
 ) {
@@ -210,6 +212,7 @@ class MyCustomNotificationHandler @Inject constructor(
         if (remoteMessage.data["Action"] == "logout") {
             doHandlerToast(context, context.getString(R.string.signed_in_from_another_device))
             logoutUtils.logout(context)
+            odrdManager.clear()
             return
         }
 

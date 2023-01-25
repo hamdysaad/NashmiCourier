@@ -106,4 +106,10 @@ class OdrdManager @Inject constructor(
         return true
     }
 
+    fun clear() {
+        vehicleReporter.setVehicleStatus(false)
+    }
+
+
+
 }
