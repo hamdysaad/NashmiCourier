@@ -1,4 +1,4 @@
-package shgardi.finance
+package shgardi.finance.wallet
 
 fun hideBankAccountNumber(number: String): String {
     if (number.isNullOrBlank())
@@ -16,6 +16,7 @@ fun hideBankAccountNumber(number: String): String {
     }
     return finalText
 }
+
 
 const val BANK_ACCOUNTS = 1
 const val SELECT_BANK_ACCOUNT_WITH_DRAW = 2

@@ -12,6 +12,15 @@ plugins {
 }
 
 android {
+
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("${project.rootDir}/app/debug_keystore.keystore")
+            storePassword = "user_debug_keystore"
+            keyAlias = "user_debug_keystore"
+            keyPassword = "user_debug_keystore"
+        }
+    }
     compileSdk = Config.AppConfig.compileSdkVersion
     defaultConfig {
         applicationId = Config.AppConfig.appId
@@ -145,6 +154,7 @@ dependencies {
     implementation(project("path" to Config.LocalModules.baseFeature_authentication))
     implementation(project("path" to Config.LocalModules.baseFeature_notifications))
     implementation(project("path" to Config.LocalModules.baseFeature_rating))
+    implementation(project("path" to Config.LocalModules.baseFeature_compalint))
     implementation(project("path" to Config.LocalModules.FinanceModule.chargeWallet))
     implementation(project("path" to Config.LocalModules.FinanceModule.wallet))
     implementation(project("path" to Config.LocalModules.FinanceModule.walletLibrary))

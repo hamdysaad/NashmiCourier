@@ -33,6 +33,7 @@ object HsmMessageUtils {
 
                 } catch (e: ApiException) {
                     e.printStackTrace()
+                    callback("")
                 }
             }
         }.start()

@@ -28,7 +28,7 @@ class GetUserReviewsResponse : AppBaseResponse() {
         val  commentWithProperties: RatePropertyList?= null,
         // not displaying
         val userName: String?,
-        val ratedUserName: String?,
+        val raterUserName: String?,
         val raterUserProfileImageURL: String?,
         val orderNumber: String?,
         val ratingType: Int?,
@@ -36,7 +36,7 @@ class GetUserReviewsResponse : AppBaseResponse() {
         val userType: Int?,
         val id: String?
     ) {
-        fun getDriverLogo() = imageIdentityURL.plus(driverImage)
+        fun getDriverLogo() = imageIdentityURL.plus(raterUserProfileImageURL)
 
         fun getTimeAndDateString(): String? {
             return orderTime?.let {

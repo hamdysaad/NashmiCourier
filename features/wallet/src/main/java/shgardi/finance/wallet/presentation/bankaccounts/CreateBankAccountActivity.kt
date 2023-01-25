@@ -13,7 +13,6 @@ import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.utils.isInternetConnected
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
-import shgardi.finance.BANK_ACCOUNTS
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.databinding.ActivityCreateBankAccountBinding
 import shgardi.finance.wallet.domain.models.ActiveBankItem
