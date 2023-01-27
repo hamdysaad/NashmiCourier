@@ -43,9 +43,7 @@ class MainActivityViewModel @Inject constructor(
     }
 
     private fun reconnectSocket() {
-        viewModelScope.launch {
-            socketConnectionUseCase.connect(Dispatchers.IO).collect {}
-        }
+        socketConnectionUseCase.reconnect()
     }
 
     override fun onCleared() {
