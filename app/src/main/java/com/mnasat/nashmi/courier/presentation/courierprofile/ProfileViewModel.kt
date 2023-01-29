@@ -47,7 +47,7 @@ class ProfileViewModel @Inject constructor(
     fun getProfileDocuments() {
         getDocumentsLiveData.postValue(NetworkResource.loading(null))
         object : CallDeferedDataLayer<UpdateDocumentResponse?>() {
-            override fun fetchData(): Deferred<Response<UpdateDocumentResponse?>> {
+            override suspend fun fetchData(): Deferred<Response<UpdateDocumentResponse?>> {
                 return updateProfileDocuments.getWaitingCourierDocuments()
             }
 
@@ -153,7 +153,7 @@ class ProfileViewModel @Inject constructor(
             }
 
             object : CallDeferedDataLayer<UpdateDocumentResponse?>() {
-                override fun fetchData(): Deferred<Response<UpdateDocumentResponse?>> {
+                override suspend fun fetchData(): Deferred<Response<UpdateDocumentResponse?>> {
                     return updateProfileDocuments.invoke(builder.build())
                 }
 
