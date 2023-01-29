@@ -165,7 +165,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
                 toast(getString(R.string.no_internet))
                 return@setOnClickListener
             }
-            settingViewModel.changeServerLanguage(requireContext(), getFlippedAppLanguage())
+            settingViewModel.changeServerLanguage(requireContext())
         }
     }
 

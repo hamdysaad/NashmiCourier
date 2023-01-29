@@ -156,17 +156,16 @@ class OrdersRepositoryImpl @Inject constructor(
     ) {
         callback?.invoke(NetworkResource.loading(null))
         object : CallDeferedDataLayer<CancellationReasonResponse>() {
-
-            override fun fetchData(): Deferred<Response<CancellationReasonResponse>> {
-                return apiService.getCancellationReasonAsync(orderType, orderStatues)
-            }
-
             override fun onError(messageError: DataLayerError) {
-                callback?.let { it(messageError?.let { NetworkResource.error(it) }!!) }
+                callback?.let { it(messageError.let { NetworkResource.error(it) }) }
             }
 
             override fun onFetchSuccess(response: CancellationReasonResponse?) {
                 callback?.let { it(NetworkResource.success(data = response?.response)) }
+            }
+
+            override suspend fun fetchData(): Deferred<Response<CancellationReasonResponse>>? {
+                return apiService.getCancellationReasonAsync(orderType, orderStatues)
             }
         }
     }

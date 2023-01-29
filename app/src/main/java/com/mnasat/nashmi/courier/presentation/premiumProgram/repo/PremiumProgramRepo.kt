@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toUIState
+import com.shgardi.auth.domain.RefreshTokenUseCase
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 
 import javax.inject.Inject
@@ -20,10 +21,12 @@ import kotlin.coroutines.suspendCoroutine
 class PremiumProgramRepo @Inject constructor(
     shgardiAuthenticate: ShgardiAuthenticate,
     app: App,
+    refreshTokenUseCase: RefreshTokenUseCase,
     val apiServices: ApiServices
 ) : BaseRepository(
     shgardiAuthenticate,
-    app
+    app,
+    refreshTokenUseCase
 ) {
 
     var response: GuaranteeConfigurationResponse? = null

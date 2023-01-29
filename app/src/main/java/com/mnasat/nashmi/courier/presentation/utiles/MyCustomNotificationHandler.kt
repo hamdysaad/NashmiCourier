@@ -26,6 +26,7 @@ import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderPaidSocketListener
+import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderPaymentTypeUpdatedSocketListener
 import com.mnasat.nashmi.courier.getNotificationType
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
@@ -62,7 +63,8 @@ class MyCustomNotificationHandler @Inject constructor(
     private val odrdManager: OdrdManager,
     private val ordersQueue: OrdersQueue,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
-    private val orderPaidListenerUseCase: OrderPaidSocketListener
+    private val orderPaidListenerUseCase: OrderPaidSocketListener,
+    private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener
 ) {
 
     private var mNotificationId = 0
@@ -311,7 +313,8 @@ class MyCustomNotificationHandler @Inject constructor(
         /*USER ORDER PAID METHOS */
         if (remoteMessage.data["notificationType"] == NotificationType.ORDER_PAYMENT_METHOD) {
             try {
-                onUserOrderPaid(remoteMessage.data["orderId"])
+                val orderId = remoteMessage.data["orderId"]
+                onOrderPaymentTypeUpdated(orderId)
                 sendNotification(context, remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -417,11 +420,8 @@ class MyCustomNotificationHandler @Inject constructor(
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
     }
 
-    private fun onUserOrderPaid(orderId: String?) {
-//        val intent = Intent(USER_ORDER__PAID_CONFIRMATION)
-//        courierSignalRService.userOrderPaidConfirmation.tryEmit(orderId)
-//        intent.putExtra(OrderContants.EXTRA_ORDER_ID , orderId)
-//        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
+    private fun onOrderPaymentTypeUpdated(orderId: String?) {
+        orderPaymentTypeUpdatedSocketListener.notify(orderId)
     }
 
 
