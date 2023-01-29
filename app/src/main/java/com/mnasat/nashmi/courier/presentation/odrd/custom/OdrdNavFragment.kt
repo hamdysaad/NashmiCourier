@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.WindowManager
 import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.libraries.navigation.*
 import com.google.android.libraries.places.api.model.Place
@@ -15,6 +16,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.shgardimap.gms_map.toGmsLatLng
 import com.shgardi.shgardimap.gms_map.toShgardiLatLng
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -95,15 +98,19 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
         mNavigator()?.addArrivalListener {
             showToast("User has arrived at the destination!")
             hostActivity()?.onNavigationArrived()
-            startFollowingLocationIfReady(GoogleMap.CameraPerspective.TOP_DOWN_NORTH_UP)
-
-            if (BuildConfig.DEBUG) {
-                mNavigator()?.simulator?.unsetUserLocation()
-            }
+            stopGuidance()
         }
         mNavigator()?.addRouteChangedListener {
             showToast("onRouteChanged: the driver's route changed")
         }
+    }
+
+    private fun stopGuidance() {
+        lifecycleScope.launch {
+            delay(10*1000)
+            mNavigator()?.stopGuidance()
+        }
+
     }
 
     private fun navigateToPlace(place: Place) {
