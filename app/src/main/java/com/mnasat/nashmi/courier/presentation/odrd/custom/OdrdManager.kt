@@ -87,6 +87,7 @@ class OdrdManager @Inject constructor(
         NavigationApi.getNavigator(application, object : NavigationApi.NavigatorListener {
             override fun onNavigatorReady(navigator: Navigator) {
                 mNavigator = navigator
+                removeForegroundService()
                 vehicleReporter.init(application, mNavigator)
             }
 
@@ -94,6 +95,10 @@ class OdrdManager @Inject constructor(
                 OdrdLog.initializeSDK(errorCode)
             }
         })
+    }
+
+    private fun removeForegroundService() {
+        mNavigator?.unregisterServiceForNavUpdates()
     }
 
     fun isOdrdEnabled(): Boolean {
