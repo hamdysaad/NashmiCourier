@@ -8,6 +8,7 @@ import com.mnasat.nashmi.courier.presentation.odrd.provider.ProviderUtils
 import com.mnasat.nashmi.courier.presentation.odrd.provider.request.CreateVehicleBody
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.TokenResponse
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.VehicleResponse
+import com.shgardi.auth.domain.RefreshTokenUseCase
 import com.shgardi.basecore.App
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.DataLayerFactory
@@ -21,11 +22,13 @@ import kotlin.coroutines.suspendCoroutine
 @Singleton
 class OdrdRepo @Inject constructor(
     shgardiAuthenticate: ShgardiAuthenticate,
+    refreshTokenUseCase: RefreshTokenUseCase,
     app: App,
     val apiServices: ApiServices
 ) : BaseRepository(
     shgardiAuthenticate,
-    app
+    app,
+    refreshTokenUseCase
 ) {
     private val odrdURL = ProviderUtils.getProviderBaseUrl(NashmiApplication.context)
 
