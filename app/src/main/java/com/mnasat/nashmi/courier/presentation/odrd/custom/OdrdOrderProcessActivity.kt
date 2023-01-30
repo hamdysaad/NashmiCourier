@@ -1,9 +1,12 @@
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
+import android.content.res.Resources
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.gone
@@ -22,11 +25,13 @@ class OdrdOrderProcessActivity : NewOrderProcessActivity() {
     }
 
     private fun setHeightOfNavigationFrame() {
-        val layout: FrameLayout = binding.navFragment
-        val params: ViewGroup.LayoutParams = layout.layoutParams
-        params.height = getScreenHeight() - getScrollHeight()
-        layout.layoutParams = params
+        binding.includeFinalActivityLayout.root.post {
+            val layout: FrameLayout = binding.navFragment
+            val params = layout.layoutParams as ViewGroup.MarginLayoutParams
+            params.setMargins(0, 0, 0, getScrollHeight())
+        }
     }
+
 
     override fun onOrderModelFetched(it: OrderModel?) {
         super.onOrderModelFetched(it)

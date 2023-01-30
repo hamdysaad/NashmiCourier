@@ -30,31 +30,39 @@
             android:focusable="true"
             android:orientation="vertical">
 
-            <include
-                android:id="@+id/include_layout_order_details"
-                layout="@layout/layout_final_order_details"
+            <LinearLayout
+                android:id="@+id/collapseFrame"
+                android:orientation="vertical"
+                android:paddingBottom="30dp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:viewModel="@{viewModel}"
-                app:activity="@{activity}" />
+                android:layout_height="wrap_content">
+                <include
+                    android:id="@+id/include_layout_order_details"
+                    layout="@layout/layout_final_order_details"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:viewModel="@{viewModel}"
+                    app:activity="@{activity}" />
 
-            <TextView
-                android:id="@+id/tvUpdateOrderStatus"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:background="@{viewModel.orderModelLD.needCustomBg() ?@drawable/bg_rounded_light_yellow_5 :@drawable/bg_rounded_light_yellow_5, default=`@drawable/bg_rounded_light_yellow_5`}"
-                android:elevation="0dp"
+                <TextView
+                    android:id="@+id/tvUpdateOrderStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@{viewModel.orderModelLD.needCustomBg() ?@drawable/bg_rounded_light_yellow_5 :@drawable/bg_rounded_light_yellow_5, default=`@drawable/bg_rounded_light_yellow_5`}"
+                    android:elevation="0dp"
 
-                android:onClick="@{() -> activity.updateOrderStatus()}"
-                android:padding="9dp"
-                android:text="@{viewModel.orderModelLD.getOrderStepBtnText(context), default=`@string/change_status`}"
-                android:textAlignment="center"
-                android:textAllCaps="false"
-                android:textColor="@color/taupe"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                    android:onClick="@{() -> activity.updateOrderStatus()}"
+                    android:padding="9dp"
+                    android:text="@{viewModel.orderModelLD.getOrderStepBtnText(context), default=`@string/change_status`}"
+                    android:textAlignment="center"
+                    android:textAllCaps="false"
+                    android:textColor="@color/taupe"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
 
             <include
                 android:id="@+id/order_payment_type_container"
@@ -62,7 +70,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="17dp"
-                android:layout_marginTop="25dp"
                 android:layout_marginEnd="17dp"
                 app:orderPaymentInfo="@{viewModel.getOrderPaymentInfo()}" />
 

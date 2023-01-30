@@ -127,12 +127,16 @@ open class NewOrderProcessActivity :
         behavior = BottomSheetBehavior.from(
             binding.includeFinalActivityLayout.root
         ).apply {
-            peekHeight = getScrollHeight()
-            state = BottomSheetBehavior.STATE_EXPANDED
+            binding.includeFinalActivityLayout.collapseFrame.post {
+                peekHeight = getScrollHeight()
+                state = BottomSheetBehavior.STATE_EXPANDED
+            }
+
         }
     }
 
-    protected fun getScrollHeight() = (getScreenHeight() * 0.19).toInt()
+    // protected fun getScrollHeight() = (getScreenHeight() * 0.19).toInt()
+    protected fun getScrollHeight() = binding.includeFinalActivityLayout.collapseFrame.height
 
     private fun initVars() {
         startForResult =
@@ -157,7 +161,9 @@ open class NewOrderProcessActivity :
                             finishOrder()
                         }
 
-                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> onOrderCancelled(event)
+                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> onOrderCancelled(
+                            event
+                        )
 
                         is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
                             if (event.isLoading) showDialogLoading() else hideDialogLoading()
