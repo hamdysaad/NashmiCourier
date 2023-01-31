@@ -8,6 +8,7 @@ import android.widget.LinearLayout
 import androidx.annotation.Keep
 import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges
@@ -26,14 +27,18 @@ class OrderPaymentInfo(
     var cashFromCustomer: Float? = 0f,
     var cashToStore: Float? = 0f,
     var showPaymentStatues: Boolean = true,
-    var isOrderRunning: Boolean = false
+    var isOrderRunning: Boolean = false,
+    var orderStatus: Int? = null
 ) : Parcelable {
 
     fun getDeliveryFee(context: Context): String {
         if (deliverFee == null || deliverFee!! <= 0.0)
             return context.getString(R.string.to_be_determined)
 
-        return deliverFee?.plus(userTips).toString()
+        return if ((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) > OrderStatus.ASSIGNING_DRIVER)
+            deliverFee?.toString().toString()
+        else
+            deliverFee?.plus(userTips).toString()
     }
 
 
