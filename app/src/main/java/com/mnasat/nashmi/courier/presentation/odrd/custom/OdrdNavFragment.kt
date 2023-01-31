@@ -113,6 +113,16 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
 
     }
 
+    override fun onResume() {
+        mNavigator()?.setAudioGuidance(Navigator.AudioGuidance.VOICE_ALERTS_AND_GUIDANCE)
+        super.onResume()
+    }
+
+    override fun onPause() {
+        mNavigator()?.setAudioGuidance(Navigator.AudioGuidance.SILENT)
+        super.onPause()
+    }
+
     private fun navigateToPlace(place: Place) {
         val waypoint = Waypoint.builder()
             .setLatLng(place.latLng?.latitude ?: 0.0, place.latLng?.longitude ?: 0.0)
