@@ -131,22 +131,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
             }
             return
         }
-        lifecycleScope.launch {
-            viewModel.getGeneralConfig().collectLatest {
-                when (it.status) {
-                    Status.LOADING -> {
-
-                    }
-                    else -> {
-                        hideDialogLoading()
-                        viewModel.start()
-                    }
-//                    else -> showErrorRetryDialog(it.message ?: getString(R.string.anErrorOccured)) {
-//                        getConfigThenPrepareApp()
-//                    }
-                }
-            }
-        }
+        viewModel.getGeneralConfig()
+        viewModel.start()
     }
 
     private fun showErrorRetryDialog(message: String, onRetry: () -> Unit) {
