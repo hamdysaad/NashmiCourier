@@ -45,7 +45,6 @@ class OrderDetailsViewModel @Inject constructor(
     private var orderId: String? = null
     private lateinit var orderCancellationObserver: SubjectObserver<OrderCancellationStatus?>
     val orderDetailsResult = MutableLiveData<NetworkResource<OrderModel>>()
-    val orderAcceptedLiveData = SingleLiveEvent<NetworkResource<String>>()
     var orderDetails: OrderModel? = null
 
     private val _orderCancellationStatus = MutableStateFlow<OrderCancellationStatus?>(null)
@@ -100,7 +99,7 @@ class OrderDetailsViewModel @Inject constructor(
         this.orderId = orderId
         orderDetailsResult.postValue(NetworkResource.loading(null))
         object : CallDeferedDataLayer<OrderDetailsResponse?>() {
-            override fun fetchData(): Deferred<Response<OrderDetailsResponse?>> {
+            override suspend fun fetchData(): Deferred<Response<OrderDetailsResponse?>> {
                 val map = HashMap<String, Any>()
                 map["orderId"] = orderId
                 return getOrderDetails.invoke(orderId)
@@ -124,6 +123,7 @@ class OrderDetailsViewModel @Inject constructor(
                 orderDetailsResult.postValue(NetworkResource.error(message))
                 return super.onFetchErrorFromBody(errorBody)
             }
+
         }
     }
 

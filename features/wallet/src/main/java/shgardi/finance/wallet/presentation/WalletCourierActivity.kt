@@ -11,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.presentation.utils.setupStatusBar
+import com.shgardi.basecore.utils.to2DigitString
 import com.shgardi.chargewallet.presentation.ChargeWalletActivity
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
@@ -50,7 +51,7 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
                         chargedAmount?.plus(binding.tvWalletAmount.text.toString().toFloat())
                     ChargeWalletSuccessDialog().showDialog(this, chargedAmount) {
                         binding.tvWalletAmount.text =
-                            walletValue.toString()
+                            walletValue?.toDouble()?.to2DigitString().toString()
                     }
                 }
             }

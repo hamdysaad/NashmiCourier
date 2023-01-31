@@ -146,14 +146,13 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider, SocketApp, App
         }
     }
 
-    override fun getSocketRefreshTokenInstance(): SocketRefreshToken? {
+    override fun getSocketRefreshTokenInstance(): SocketRefreshToken {
         return object : SocketRefreshToken {
-            override fun isRefreshingToken(): Boolean {
-                return refreshTokenUseCase.isRefreshingToken()
+            override suspend fun  checkCallRefreshToken(){
+                refreshTokenUseCase.checkCallRefreshToken()
             }
-
-            override fun invoke(): SocketResource<SocketAuthData?>? {
-                return refreshTokenUseCase.invoke().let {
+            override suspend fun refreshToken(): SocketResource<SocketAuthData> {
+                return refreshTokenUseCase.refreshToken().let {
                     val data = it.data
                     it.status.toSocketStatus().let { it1 ->
                         SocketResource(
@@ -186,7 +185,7 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider, SocketApp, App
         }
     }
 
-    override fun getNetworkAuthenticateInstance(): NetworkAuthenticate? {
+    override fun getNetworkAuthenticateInstance(): NetworkAuthenticate {
         return object : NetworkAuthenticate {
             override fun isHasAccessTokenAndRefreshToken(): Boolean {
                 return authenticate.isHasAccessTokenAndRefreshToken()
@@ -208,19 +207,15 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider, SocketApp, App
     }
 
     override fun getRefreshTokenInstance(): RefreshToken {
-
         return object : RefreshToken {
-            override fun isRefreshingToken(): Boolean {
-                return refreshTokenUseCase.isRefreshingToken()
+            override suspend fun  checkCallRefreshToken(){
+                refreshTokenUseCase.checkCallRefreshToken()
             }
-
-            override fun invoke(): NetworkResource<NetworkAuthData?> {
-                return refreshTokenUseCase.invoke().let {
+            override suspend fun refreshToken(): NetworkResource<NetworkAuthData> {
+                return refreshTokenUseCase.refreshToken().let {
                     val data = it.data
                     it.status.let { it1 ->
-                        NetworkResource(
-                            it1, NetworkAuthData(data?.accessToken), it.message
-                        )
+                        NetworkResource(it1, NetworkAuthData(data?.accessToken), it.message)
                     }
                 }
             }

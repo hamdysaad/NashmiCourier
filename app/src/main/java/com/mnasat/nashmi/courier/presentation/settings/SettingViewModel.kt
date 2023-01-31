@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.settings
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import com.shgardi.auth.domain.ChangeLanguageUseCase
 import com.shgardi.basecore.data.utils.localization.LocalizationUtils
 import com.shgardi.basecore.presentation.bases.BaseUiState
@@ -20,10 +21,10 @@ class SettingViewModel @Inject constructor(
     private val changeLanguageUseCase: ChangeLanguageUseCase
 ) : BaseViewModel2<BaseUiState, SettingsEvent>() {
 
-    fun changeServerLanguage(context: Context, lang: String) {
+    fun changeServerLanguage(context: Context) {
         viewModelScope.launch {
             LocalizationUtils.changeAppLang(context)
-            changeLanguageUseCase.invoke(lang).collectLatest {
+            changeLanguageUseCase.invoke(getAppLanguage()).collectLatest {
                 when (it.status) {
                     Status.LOADING -> triggerLoadingState()
                     Status.SUCCESS -> {

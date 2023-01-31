@@ -18,7 +18,7 @@ import com.shgardi.basecore.presentation.extensions.showSuccessMsgDialog
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import shgardi.finance.SELECT_BANK_ACCOUNT_WITH_DRAW
+import shgardi.finance.wallet.SELECT_BANK_ACCOUNT_WITH_DRAW
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.data.dto.ClaimResponse
 import shgardi.finance.wallet.databinding.WithdrawFragmentSelectAccountBinding

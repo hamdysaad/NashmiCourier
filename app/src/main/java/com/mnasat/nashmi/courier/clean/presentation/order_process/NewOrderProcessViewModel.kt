@@ -15,6 +15,10 @@ import com.mnasat.nashmi.courier.clean.domain.entities.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.requests.CreateOrderCourierWaitingTimeRequestBody
+import com.mnasat.nashmi.courier.domain.order_paid.OrderPaid
+import com.mnasat.nashmi.courier.domain.order_paid.OrderPaidListener
+import com.mnasat.nashmi.courier.domain.order_payment_type_update.OnOrderPaymentTypeUpdatedListener
+import com.mnasat.nashmi.courier.domain.order_payment_type_update.OrderPaymentTypeUpdated
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
 import com.mnasat.nashmi.courier.domain.usecases.orders.running_order_details.GetOrderDetailsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.*
@@ -54,8 +58,10 @@ class NewOrderProcessViewModel @Inject constructor(
     private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
     private val orderDeliveredConfirmationSocketListener: OrderDeliveredConfirmationSocketListener,
     private val createOrderCourierWaitingTimeUseCase: CreateOrderCourierWaitingTimeUseCase,
-    private val generalConfigSingle: GeneralConfigSingle
-) : ViewModel() {
+    private val generalConfigSingle: GeneralConfigSingle,
+    private val orderPaid: OrderPaid,
+    private val orderPaymentTypeUpdated: OrderPaymentTypeUpdated
+) : ViewModel(), OrderPaidListener, OnOrderPaymentTypeUpdatedListener {
 
 
     private var cancelOrderJop: Job? = null
@@ -163,6 +169,29 @@ class NewOrderProcessViewModel @Inject constructor(
         storePickNoSocketListener.subscribe(storeNotConfirmedObserver)
         orderDropOffUpdatedSocketListener.subscribe(orderDropOffChangedObserver)
         initOrderCancellationState()
+        initOrderPaid()
+        initOrderPaymentTypeUpdated()
+    }
+
+    override fun onCleared() {
+        orderStatusUpdatedSocketListener.unsubscribe(orderStatusUpdateObserver)
+        storePickupConfirmationUseCase.unsubscribe(storePickupConfirmationObserver)
+        orderPaidSocketListener.unsubscribe(updateOrderStatusObserver)
+        orderPaymentTypeUpdatedSocketListener.unsubscribe(updateOrderStatusObserver)
+        orderDeliveredConfirmationSocketListener.unsubscribe(updateOrderStatusObserver)
+        storePickNoSocketListener.unsubscribe(storeNotConfirmedObserver)
+        orderDropOffUpdatedSocketListener.unsubscribe(orderDropOffChangedObserver)
+        orderPaid.unSubscribe()
+        orderPaymentTypeUpdated.unSubscribe()
+        super.onCleared()
+    }
+
+    private fun initOrderPaymentTypeUpdated() {
+        orderPaymentTypeUpdated.onOrderPaymentTypeUpdatedListener(this)
+    }
+
+    private fun initOrderPaid() {
+        orderPaid.onOrderPaidListener(this)
     }
 
     private fun initOrderCancellationState() {
@@ -308,16 +337,6 @@ class NewOrderProcessViewModel @Inject constructor(
         }
     }
 
-    override fun onCleared() {
-        orderStatusUpdatedSocketListener.unsubscribe(orderStatusUpdateObserver)
-        storePickupConfirmationUseCase.unsubscribe(storePickupConfirmationObserver)
-        orderPaidSocketListener.unsubscribe(updateOrderStatusObserver)
-        orderPaymentTypeUpdatedSocketListener.unsubscribe(updateOrderStatusObserver)
-        orderDeliveredConfirmationSocketListener.unsubscribe(updateOrderStatusObserver)
-        storePickNoSocketListener.unsubscribe(storeNotConfirmedObserver)
-        orderDropOffUpdatedSocketListener.unsubscribe(orderDropOffChangedObserver)
-        super.onCleared()
-    }
 
     sealed class OrderProcessEvent {
         object OrderFinished : OrderProcessEvent()
@@ -451,5 +470,23 @@ class NewOrderProcessViewModel @Inject constructor(
     fun getVideoTutorialUrl() = getGeneralConfigModel().getVideoTutorialUrl()
 
     fun isUseIntercomeChat() = getGeneralConfigModel().isUseIntercomeChat()
+
+    override fun onOrderPaid(orderId: String?) {
+        if(isSameOrder(orderId))
+            refresh()
+    }
+
+    private fun refresh() {
+        getOrderDetails(getOrderId())
+    }
+
+    private fun getOrderId(): String? {
+        return orderModelLD.value?.getOrderId()
+    }
+
+    override fun onOrderPaymentTypeUpdated(orderId: String?) {
+        if(isSameOrder(orderId))
+            refresh()
+    }
 
 }

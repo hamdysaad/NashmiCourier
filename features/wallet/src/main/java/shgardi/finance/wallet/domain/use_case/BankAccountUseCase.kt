@@ -8,7 +8,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
-import shgardi.finance.BANK_ACCOUNTS
+import shgardi.finance.wallet.BANK_ACCOUNTS
 import shgardi.finance.wallet.domain.models.EmptyBankAccounts
 import shgardi.finance.wallet.domain.repository.WalletRepository
 import shgardi.finance.wallet.presentation.uistate.BankAccountsUiState
