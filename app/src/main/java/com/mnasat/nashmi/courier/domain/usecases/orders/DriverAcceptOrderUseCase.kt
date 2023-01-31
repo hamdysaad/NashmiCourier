@@ -30,7 +30,7 @@ class DriverAcceptOrderUseCase @Inject constructor(
                 return@withContext AcceptOrderState.OrderNotFound
 
 
-            val generalConfig = generalConfigSingle.getGeneralConfig(coroutineContext)?.data
+            val generalConfig = generalConfigSingle.getGeneralConfig(coroutineContext)
 
             val driverLocation = updateDriverLocationSingle.getCurrentLocation()
                 ?: return@withContext AcceptOrderState.CantGetLocation
