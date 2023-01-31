@@ -95,6 +95,8 @@ object Config {
             const val chargeWallet = ":BaseModules:baseFeatures:wallet:ChargeWallet"
 
         }
+        const val intro = ":features:Intro"
+
     }
 
 }
