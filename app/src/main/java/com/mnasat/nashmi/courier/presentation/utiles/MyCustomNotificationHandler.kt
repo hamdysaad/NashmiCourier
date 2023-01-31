@@ -210,7 +210,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
         //silent notification
         if (remoteMessage.data["Action"] == "logout") {
-            val currActivity = (context as LifecycleApp).mCurrentActivity
+            val currActivity = (app as LifecycleApp).mCurrentActivity
             currActivity?.getString(R.string.signed_in_from_another_device)
                 ?.let { doHandlerToast(context, it) }
             logoutUtils.logout(context)
