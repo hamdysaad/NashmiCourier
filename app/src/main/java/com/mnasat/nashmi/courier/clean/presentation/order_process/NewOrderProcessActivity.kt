@@ -265,7 +265,7 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     }
 
     private fun goToMainActivity() {
-        MainActivity.start(this)
+//        MainActivity.start(this)
         finish()
     }
 
