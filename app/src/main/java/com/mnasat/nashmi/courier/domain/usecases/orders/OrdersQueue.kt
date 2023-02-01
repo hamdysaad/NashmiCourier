@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
+import androidx.lifecycle.Observer
+import androidx.lifecycle.asLiveData
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
@@ -26,6 +28,8 @@ import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
 
 @Singleton
 class OrdersQueue @Inject constructor(
@@ -33,9 +37,9 @@ class OrdersQueue @Inject constructor(
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val receiveOrderSocketListener: ReceiveOrderSocketListener,
     private val getOrdersQueueUseCase: GetOrdersQueueUseCase,
-    private val removeOrderFromQueueListSocketListener : RemoveOrderFromQueueListSocketListener,
-    private val driverAcceptedOrderSocketListener : DriverAcceptedOrderSocketListener,
-    private val addOrderToOrderQueueSocketListener : AddOrderToOrderQueueSocketListener,
+    private val removeOrderFromQueueListSocketListener: RemoveOrderFromQueueListSocketListener,
+    private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
+    private val addOrderToOrderQueueSocketListener: AddOrderToOrderQueueSocketListener,
     private val driverChangedSocketListener: OrderDriverChangedSocketListener,
     private val orderCancellation: OrderCancellation
 ) {
@@ -45,7 +49,8 @@ class OrdersQueue @Inject constructor(
     private var filter: Int = OrdersFilter.NEARBY
     private var location: ShgardiLatLng? = null
     private var allOrdersQueueResource: NetworkResource<HashMap<String, OrderModel>>? = null
-    private val _orderPanelState = MutableStateFlow<OrderPanelUiState>(OrderPanelUiState.OrderQueueLoading)
+    private val _orderPanelState =
+        MutableStateFlow<OrderPanelUiState>(OrderPanelUiState.OrderQueueLoading)
     val orderPanelState = _orderPanelState.asStateFlow()
 
     init {
@@ -64,14 +69,14 @@ class OrdersQueue @Inject constructor(
     }
 
     private fun initDriverChangedSocketListener() {
-        driverChangedSocketListener.subscribe{
+        driverChangedSocketListener.subscribe {
             Timber.e("OnCancelledOrderUseCase driverChangedSocketListener $it")
             loadOrdersQueue()
         }
     }
 
     private fun initRemoveOrderFromQueueSocketListener() {
-        removeOrderFromQueueListSocketListener.subscribe{
+        removeOrderFromQueueListSocketListener.subscribe {
             removeOrderFromList(it)
             notifyOrdersQueue(location)
         }
@@ -96,7 +101,7 @@ class OrdersQueue @Inject constructor(
         }
     }
 
-    private fun removeOrderFromList(orderId : String?) {
+    private fun removeOrderFromList(orderId: String?) {
         getAllOrderQueueMap().remove(orderId)
     }
 
@@ -187,7 +192,7 @@ class OrdersQueue @Inject constructor(
         location: ShgardiLatLng,
     ): NetworkResource<List<OrderModel>> {
         this.location = location
-        allOrdersQueueResource = getOrdersQueueUseCase.invoke(location , filter)
+        allOrdersQueueResource = getOrdersQueueUseCase.invoke(location, filter)
             .map {
                 val list = it.filterNotNull()
                 val hashMap = HashMap<String, OrderModel>()
@@ -201,7 +206,7 @@ class OrdersQueue @Inject constructor(
 
     private fun loadOrdersQueue() {
         CoroutineScope(Dispatchers.Default).launch {
-           initOrderPanelUiState()
+            initOrderPanelUiState()
         }
     }
 
@@ -264,4 +269,39 @@ class OrdersQueue @Inject constructor(
         orderModel?.let { handlerOnReceiveOrder(it) }
     }
 
+    suspend fun getOrderQueue(coroutineContext: CoroutineContext = Dispatchers.Default) =
+        withContext(coroutineContext) {
+            val orderPanelStateCallback: (OrderPanelUiState?) -> List<OrderItemUiState<OrderPanelListener>>? =
+                orderPanelStateCallback@{ orderPanelState ->
+                    if (orderPanelState is OrderPanelUiState.LocationError)
+                        return@orderPanelStateCallback emptyList()
+
+                    if (orderPanelState is OrderPanelUiState.OrderQueueSuccess)
+                        return@orderPanelStateCallback orderPanelState.ordersList.filterIsInstance<OrderPanelItemUiState>()
+
+                    //else loading
+                    return@orderPanelStateCallback null
+                }
+
+            val callbackResult = orderPanelStateCallback(_orderPanelState.value)
+            if (callbackResult != null)
+                return@withContext callbackResult
+
+            return@withContext suspendCoroutine { continuation ->
+                val orderPanelStateLivedata = _orderPanelState.asLiveData()
+                CoroutineScope(Dispatchers.Main).launch{
+                    orderPanelStateLivedata.observeForever(object : Observer<OrderPanelUiState> {
+                        override fun onChanged(OrderPanelUiState : OrderPanelUiState?) {
+                            Timber.e("initOrderQueue getOrderQueue onChanged $OrderPanelUiState")
+                            val callbackResultObserved = orderPanelStateCallback(OrderPanelUiState)
+                            if (callbackResultObserved != null) {
+                                continuation.resume(callbackResultObserved)
+                                orderPanelStateLivedata.removeObserver(this)
+                            }
+                        }
+                    })
+                }
+
+            }
+        }
 }

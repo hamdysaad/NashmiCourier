@@ -276,7 +276,7 @@ open class NewOrderProcessActivity :
     }
 
     private fun goToMainActivity() {
-        MainActivity.start(this)
+//        MainActivity.start(this)
         finish()
     }
 

@@ -115,6 +115,7 @@ object Versions {
     const val splashscreen = "1.0.0"
     const val shimmer = "0.5.0"
     const val dotsindicator = "4.3"
+    const val custom_dot_indicator = "1.0.0"
     const val stepview = "1.5.1"
     const val braze = "23.0.0"
     const val appcompat = "1.5.1"

@@ -64,6 +64,7 @@ import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
+import com.shgardi.intro.presentation.IntroActivity
 import com.shgardi.basecore.utils.AskNotificationPermission
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
@@ -247,12 +248,22 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             return
         }
 
+        if (driverStatus.isActive && driverStatus.isWatchedIntro.not()){
+            showIntro()
+            return
+        }
+
         /*If courier suspended*/
         if (driverStatus.isTempSuspended) {
             showTempSuspendDialog(driverStatus)
 
             return
         }
+    }
+
+    private fun showIntro() {
+        val introActivityIntent = Intent(this , IntroActivity::class.java )
+        startActivity(introActivityIntent)
     }
 
     private fun showTempSuspendDialog(driverStatus: DriverStatusUiState.DriverStatus?) {
