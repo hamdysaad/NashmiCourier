@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
+import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -40,6 +41,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils.playOrderIsCancelledSound
+import com.shgardi.basecore.App
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.intercom.handlePush
@@ -62,7 +64,8 @@ class MyCustomNotificationHandler @Inject constructor(
     private val ordersQueue: OrdersQueue,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     private val orderPaidListenerUseCase: OrderPaidSocketListener,
-    private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener
+    private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
+    private val app: App
 ) {
 
     private var mNotificationId = 0
@@ -207,7 +210,9 @@ class MyCustomNotificationHandler @Inject constructor(
 
         //silent notification
         if (remoteMessage.data["Action"] == "logout") {
-            doHandlerToast(context, context.getString(R.string.signed_in_from_another_device))
+            val currActivity = (app as LifecycleApp).mCurrentActivity
+            currActivity?.getString(R.string.signed_in_from_another_device)
+                ?.let { doHandlerToast(context, it) }
             logoutUtils.logout(context)
             return
         }
