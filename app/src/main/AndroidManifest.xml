@@ -13,7 +13,6 @@
         tools:ignore="ScopedStorage"
         tools:node="replace" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
@@ -37,6 +36,9 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="true" />
 
     <queries>
         <!-- Gallery -->
@@ -193,10 +195,9 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
 
-        <activity android:name=".presentation.addbankaccount.CreateBankAccountActivity"
-            android:windowSoftInputMode="adjustResize"
-            >
-        </activity>
+        <activity
+            android:name=".presentation.addbankaccount.CreateBankAccountActivity"
+            android:windowSoftInputMode="adjustResize"></activity>
         <activity android:name=".presentation.photoviewer.PhotoViewActivity" />
         <activity android:name=".presentation.suggestcomplain.SuggestAndComplainActivity" />
         <activity android:name=".presentation.notifications.TestNotificationActivity" />
@@ -287,7 +288,6 @@
             android:screenOrientation="portrait"
             android:theme="@style/FinanceTheme"
             android:windowSoftInputMode="adjustResize|stateHidden" />
-
         <activity
             android:name=".presentation.tutorial.TutorialActivity"
             android:screenOrientation="portrait"
@@ -298,7 +298,6 @@
         <activity
             android:name=".presentation.supportchat.SupportChatActivity"
             android:exported="true" />
-
         <activity
             android:name=".clean.presentation.order_process.CancellationOrderActivity"
             android:exported="true" />
@@ -307,6 +306,9 @@
             android:exported="true" />
         <activity
             android:name=".clean.presentation.complaint.ComplaintActivity"
+            android:exported="true" />
+        <activity
+            android:name="com.shgardi.intro.presentation.IntroActivity"
             android:exported="true" />
         <activity
             android:name=".presentation.notifications.NotificationsActivity"
@@ -341,6 +343,7 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
         <activity
             android:name=".presentation.finance.loyalty.LoyaltyActivity"
             android:exported="false"
@@ -362,7 +365,6 @@
             </intent-filter>
 
         </activity>
-
     </application>
 
 </manifest>

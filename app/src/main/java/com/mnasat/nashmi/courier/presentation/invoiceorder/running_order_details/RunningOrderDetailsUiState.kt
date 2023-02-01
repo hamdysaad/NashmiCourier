@@ -71,12 +71,16 @@ data class RunningOrderDetailsUiState(var order: OrderModel?) : BaseUiState() {
             } ?: getOrdercashToStoreRange(context)
         }
 
-    fun getCashFromCustomer(context: Context) =
-        cashFromCustomer?.plus(" ${context.getString(R.string.sar)}") ?: cashFromCustomerRes?.let {
-            context.getString(
-                it
-            )
+    fun getCashFromCustomer(context: Context): String {
+        return try{
+            if (cashFromCustomer.isNullOrEmpty() || (cashFromCustomer?.toFloat() ?: 0F) == 0F)
+                context.getString(cashFromCustomerRes?: R.string.nothing)
+            else cashFromCustomer!!.plus(context.getString(R.string.sar))
+        }catch (e: Exception){
+            e.printStackTrace()
+            context.getString(cashFromCustomerRes?: R.string.nothing)
         }
+    }
 
     fun getDelivery(context: Context) = deliveryFee?.plus(" ${context.getString(R.string.sar)}")
         ?: "0.0 ${context.getString(R.string.sar)}"

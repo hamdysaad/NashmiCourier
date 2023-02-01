@@ -36,23 +36,11 @@ class RunningOrderViewModel @Inject constructor(
     private val runningOrders: RunningOrders
 ) : ViewModel() {
 
-    val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
-    val messageBadgesCount = MutableLiveData<HashMap<String, ArrayList<MessageResponse>>>()
-
-    // val newRunningOrdersLiveData = MutableLiveData<Resource<GetRunningOrdersResponse?>>()
-
+    private val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
+    private val messageBadgesCount = MutableLiveData<HashMap<String, ArrayList<MessageResponse>>>()
     val errorMessage = MutableLiveData<String>()
-
     val runningOrdersLiveData = MutableLiveData<NetworkResource<List<RunningOrdersResponse>?>>()
-    val countRunningOrdersLiveData = MutableLiveData<Int>()
-    val startTabPos = MutableLiveData<Int>()
 
-
-    fun setSelectedPosition(pos: Int) {
-        viewModelScope.launch {
-            startTabPos.value = pos
-        }
-    }
 
     val refreshUnreadMessagesCountReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -103,7 +91,6 @@ class RunningOrderViewModel @Inject constructor(
     }
 
 
-    @Synchronized
     private suspend fun getUnreadMessages(ordersList: List<RunningOrdersResponse>) {
         withContext(Dispatchers.IO) {
             val ids = ordersList.filter { !it.id.isNullOrEmpty() }.map { it.id!! }
