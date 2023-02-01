@@ -7,11 +7,8 @@ import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import app.shgardi.generalconfig.GeneralConfig
-import base.shgardi.basestructure.presentation.dialogs.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
@@ -33,6 +30,7 @@ import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
+import com.shgardi.complaint.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.review.UserReviewsActivity
 import dagger.hilt.android.AndroidEntryPoint
@@ -167,7 +165,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
                 toast(getString(R.string.no_internet))
                 return@setOnClickListener
             }
-            settingViewModel.changeServerLanguage(requireContext(), getFlippedAppLanguage())
+            settingViewModel.changeServerLanguage(requireContext())
         }
     }
 

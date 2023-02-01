@@ -27,6 +27,7 @@ import com.shgardi.authentication.presentation.AuthScreenName
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.presentation.utils.openExternalBrowser
+import com.shgardi.intro.presentation.IntroActivity
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
@@ -131,22 +132,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
             }
             return
         }
-        lifecycleScope.launch {
-            viewModel.getGeneralConfig().collectLatest {
-                when (it.status) {
-                    Status.LOADING -> {
-
-                    }
-                    else -> {
-                        hideDialogLoading()
-                        viewModel.start()
-                    }
-//                    else -> showErrorRetryDialog(it.message ?: getString(R.string.anErrorOccured)) {
-//                        getConfigThenPrepareApp()
-//                    }
-                }
-            }
-        }
+        viewModel.getGeneralConfig()
+        viewModel.start()
     }
 
     private fun showErrorRetryDialog(message: String, onRetry: () -> Unit) {

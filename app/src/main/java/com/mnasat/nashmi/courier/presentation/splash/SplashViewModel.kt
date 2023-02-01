@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.splash
 
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.domain.usecaes.common.CheckForUpdatesUseCase
@@ -134,14 +135,14 @@ class SplashViewModel @Inject constructor(
     }
 
     //TODO to be refactored
-    fun getGeneralConfig(): Flow<NetworkResource<Unit>> {
-        return flow {
-            emit(NetworkResource.loading(null))
-            emit(generalConfigSingle.getGeneralConfig().map {
+    fun getGeneralConfig() {
+        viewModelScope.launch {
+            generalConfigSingle.getGeneralConfig().let {
                 val slogan = it.getCourierAppSlogan()
                 CommonPrefs.setSlogan(slogan)
-            })
-        }.flowOn(Dispatchers.IO)
+            }
+        }
+
     }
 
     override val loadingUiState: BaseUiState
