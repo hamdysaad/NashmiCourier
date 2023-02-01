@@ -3,8 +3,6 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.WindowManager
-import android.widget.Toast
-import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.libraries.navigation.*
 import com.google.android.libraries.places.api.model.Place
@@ -16,8 +14,6 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.shgardimap.gms_map.toGmsLatLng
 import com.shgardi.shgardimap.gms_map.toShgardiLatLng
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -26,6 +22,9 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
 
     @Inject
     lateinit var odrdManager: OdrdManager
+
+    @Inject
+    lateinit var navAudioGuidance: NavAudioGuidance
 
     @Inject
     lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
@@ -63,6 +62,11 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
         }
     }
 
+    fun flip() {
+        navAudioGuidance.flip()
+        bindUI()
+    }
+
     fun useGoogleMaps() {
         val destination = mDestinationPlace?.latLng?.toShgardiLatLng() ?: return
         ShgardiMapUtils.openGoogleMap(destination, this, {}, {})
@@ -98,28 +102,22 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
         mNavigator()?.addArrivalListener {
             showToast("User has arrived at the destination!")
             hostActivity()?.onNavigationArrived()
-            stopGuidance()
+            navAudioGuidance.stopGuidance()
         }
         mNavigator()?.addRouteChangedListener {
             showToast("onRouteChanged: the driver's route changed")
         }
     }
 
-    private fun stopGuidance() {
-        lifecycleScope.launch {
-            delay(10*1000)
-            mNavigator()?.stopGuidance()
-        }
 
-    }
 
     override fun onResume() {
-        mNavigator()?.setAudioGuidance(Navigator.AudioGuidance.VOICE_ALERTS_AND_GUIDANCE)
+        navAudioGuidance.enableAudioGuidance()
         super.onResume()
     }
 
     override fun onPause() {
-        mNavigator()?.setAudioGuidance(Navigator.AudioGuidance.SILENT)
+        navAudioGuidance.disableAudioGuidance()
         super.onPause()
     }
 
@@ -140,11 +138,12 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
 
                     registerNavigationListeners()
 
-                    mNavigator()?.setAudioGuidance(Navigator.AudioGuidance.VOICE_ALERTS_AND_GUIDANCE)
+                    navAudioGuidance.enableAudioGuidance()
+                    bindUI()
 
                     if (BuildConfig.DEBUG) {
                         mNavigator()?.simulator?.simulateLocationsAlongExistingRoute(
-                            SimulationOptions().speedMultiplier(9f)
+                            SimulationOptions().speedMultiplier(6f)
                         )
                     }
 
