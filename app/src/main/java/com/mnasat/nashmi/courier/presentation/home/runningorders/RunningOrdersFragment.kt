@@ -153,6 +153,7 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
 
     override fun onResume() {
         super.onResume()
+        runningOrderViewModel.refreshUnreadMessagesCount()
         registerMessageBroadcastReceiver(true)
     }
 
