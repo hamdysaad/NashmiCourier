@@ -121,6 +121,7 @@ fun restartApp(activity: Activity) {
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
     restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
     activity.finish()
+    MyPrefs.setMainState(1)
     activity.startActivity(restartApp)
     activity.overridePendingTransition(0, 0)
 }
