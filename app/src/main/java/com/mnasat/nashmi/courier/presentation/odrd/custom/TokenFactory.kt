@@ -1,7 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import com.google.android.libraries.mapsplatform.transportation.driver.api.base.data.AuthTokenContext
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
+import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -27,7 +30,10 @@ class TokenFactory @Inject constructor(
     }
 
 
-     fun fetchNewToken(vehicleId: String, onSuccess: (() -> Unit)? =null) {
+    fun fetchNewToken(vehicleId: String, onSuccess: (() -> Unit)? = null) {
+        if (!isInternetConnected(NashmiApplication.context))
+            return
+
         viewModel.getToken(vehicleId) {
             if (it == null) {
                 OdrdLog.d("Token Generating failed")
