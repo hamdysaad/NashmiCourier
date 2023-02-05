@@ -315,6 +315,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="order_on_way">Extra Order</string>
     <string name="paid_with_cash2">Cash</string>
     <string name="paid_with_wallet2">Wallet</string>
+    <string name="paid_with_elctronic_wallet">Electronic wallet</string>
     <string name="paid_with_bank2">Online Payment</string>
     <string name="nearest_pharmacy">Nearest Pharmacy</string>
 
