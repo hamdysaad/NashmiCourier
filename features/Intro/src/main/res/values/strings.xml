@@ -2,7 +2,7 @@
 <resources>
     <string name="next">Next</string>
     <string name="skip">Skip</string>
-    <string name="back">Back</string>
+    <string name="back_btn">Back</string>
     <string name="get_started">Get Started</string>
 
 </resources>
