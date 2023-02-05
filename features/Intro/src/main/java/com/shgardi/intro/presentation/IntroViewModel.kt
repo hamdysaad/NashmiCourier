@@ -33,7 +33,6 @@ class IntroViewModel @Inject constructor(
 
     init {
         setUpMediaPlayer()
-        setIsWatchedIntro()
         getIntroPages()
     }
 
@@ -62,7 +61,9 @@ class IntroViewModel @Inject constructor(
     }
     fun setIsWatchedIntro(){
         viewModelScope.launch {
-            isWatchedIntroUseCase.invoke().collect()
+            isWatchedIntroUseCase.invoke().collectLatest {
+
+            }
         }
     }
 

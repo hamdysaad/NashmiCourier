@@ -262,8 +262,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun showIntro() {
-        val introActivityIntent = Intent(this , IntroActivity::class.java )
-        startActivity(introActivityIntent)
+        if (MyPrefs.getMainState() == 0){
+            val introActivityIntent = Intent(this , IntroActivity::class.java )
+            startActivity(introActivityIntent)
+        }
     }
 
     private fun showTempSuspendDialog(driverStatus: DriverStatusUiState.DriverStatus?) {
@@ -673,6 +675,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             e.printStackTrace()
         }
         job?.cancel()
+        MyPrefs.setMainState(0)
     }
 
     private fun saveLocale(it: ProfileResponse) {
