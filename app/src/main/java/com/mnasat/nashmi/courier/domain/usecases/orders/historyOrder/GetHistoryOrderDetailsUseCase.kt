@@ -195,7 +195,11 @@ class GetHistoryOrderDetailsUseCase @Inject constructor(
 
 
     private fun mapPaymentType(type: Int): Int {
-        return if (type == PaymentType.Cash) R.string.paid_with_cash2 else R.string.electronic
+        return when (type) {
+            PaymentType.Cash -> R.string.paid_with_cash2
+            PaymentType.NWallet -> R.string.paid_with_elctronic_wallet
+            else -> R.string.electronic
+        }
     }
 
     private fun parseItemDetails(itemDetail: String): ItemDetailsModel? {
