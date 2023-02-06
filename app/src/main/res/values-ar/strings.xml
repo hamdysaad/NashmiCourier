@@ -650,5 +650,6 @@
     <string name="history_order_status_incomplete">متعثر</string>
     <string name="reassign_dialog_title">لماذا تريد إعادة تعيين الأمر إلى شقردي آخر ؟</string>
     <string name="title_request_been_processed">طلبك قيد المراجعة</string>
+    <string name="title_are_you_sure_reassigning">هل أنت متأكد من أنك لا تريد إكمال هذا الطلب ؟</string>
 
 </resources>
