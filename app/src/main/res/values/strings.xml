@@ -626,5 +626,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="history_order_status_suscessfull">Successful</string>
     <string name="history_order_status_failed">Failed</string>
     <string name="history_order_status_incomplete">Incomplete</string>
+    <string name="reassign_dialog_title">Why do you want to reassign the order to another Shgardi captain?</string>
 </resources>
 

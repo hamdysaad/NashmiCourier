@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <RadioButton xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/rb"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:buttonTint="@color/rb_option_color"
+        android:fontFamily="@font/lato"
+        android:paddingHorizontal="16dp"
+        android:textAlignment="viewStart"
+        android:paddingVertical="24dp"
+        android:textColor="@color/very_dark_grey"
+        android:textSize="14sp"
+        tools:checked="true"
+        tools:text="Reason 1">
+
+    </RadioButton>
+</layout>
+
