@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.data.remote
 
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryDTO
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.OrderHistoryDetailsDTO
+import com.mnasat.nashmi.courier.data.reassign.models.DriverGeneralReasonsResponse
 import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeResponse
 import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
@@ -52,10 +53,8 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.CANCELLATION_REASONS)
     fun getCancellationReasonAsync(
-        @Query("orderType") orderType: Int = 1,
-        @Query("orderStatus") orderStatus: Int
+        @Query("orderType") orderType: Int = 1, @Query("orderStatus") orderStatus: Int
     ): Deferred<Response<CancellationReasonResponse>>
-
 
 
     @GET(ApiUrlsConstants.GET_COMPLAIN_REASONS)
@@ -74,9 +73,8 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.ORDERS_HIT_MAP)
-    suspend fun  getOrdersHitMapAsync(
-        @Query("latitude") latitude: Double,
-        @Query("longitude") longitude: Double
+    suspend fun getOrdersHitMapAsync(
+        @Query("latitude") latitude: Double, @Query("longitude") longitude: Double
     ): GetOrdersHitMapResponse?
 
     @GET(ApiUrlsConstants.GET_COMPENSATION_QUESTIONS)
@@ -89,25 +87,21 @@ interface ApiServices {
     fun getAvailableCurrenciesAsync(): Deferred<BaseResponse<List<CurrenciesResponse>?>>
 
     @GET(ApiUrlsConstants.CLAIM_REQUEST_TYPE)
-    fun getAvailableClaimsAsync():
-            Deferred<Response<AvailableClaimsResponse>>
+    fun getAvailableClaimsAsync(): Deferred<Response<AvailableClaimsResponse>>
 
     @GET(ApiUrlsConstants.GET_COMPENSATION_POLICIES)
     fun getCompensationsPoliciesAsync(): Deferred<Response<CompensationPoliciesResponse>>
 
     @GET(ApiUrlsConstants.GET_COMPENSATION_LIST)
     fun getCompensationsListAsync(
-        @Query("PageIndex") PageIndex: Int = 1,
-        @Query("PageSize") PageSize: Int = 10
+        @Query("PageIndex") PageIndex: Int = 1, @Query("PageSize") PageSize: Int = 10
     ): Deferred<Response<CompensationListResponse>>
 
     @GET(ApiUrlsConstants.GET_COMPENSATION_DETAILS)
-    fun getCompensationDetailsAsync(@Path("id") id: String)
-            : Deferred<Response<CompensationDetailsResponse>>
+    fun getCompensationDetailsAsync(@Path("id") id: String): Deferred<Response<CompensationDetailsResponse>>
 
     @POST(ApiUrlsConstants.CREATE_COMPENSATION)
-    fun createCompensationAsync(@Body request: CreateCompensationRequest)
-            : Deferred<Response<CreateCompensationResponse>>
+    fun createCompensationAsync(@Body request: CreateCompensationRequest): Deferred<Response<CreateCompensationResponse>>
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
     suspend fun getRunningOrders(): GetRunningOrdersResponse?
@@ -116,11 +110,11 @@ interface ApiServices {
     suspend fun getDriverAreaCity(): DriverAreaCityResponse
 
     @GET(ApiUrlsConstants.DRIVER_STATE)
-    suspend fun getRunningOrderDetails(@QueryMap map: HashMap<String, Any>):  OrderDetailsResponse?
+    suspend fun getRunningOrderDetails(@QueryMap map: HashMap<String, Any>): OrderDetailsResponse?
 
 
-  @GET(ApiUrlsConstants.DRIVER_STATE)
-  fun getOrderDetailsCallAsync(@QueryMap map: HashMap<String, Any>):  Deferred<Response<OrderDetailsResponse?>>
+    @GET(ApiUrlsConstants.DRIVER_STATE)
+    fun getOrderDetailsCallAsync(@QueryMap map: HashMap<String, Any>): Deferred<Response<OrderDetailsResponse?>>
 
     @GET("ordering/api/1/Orders/OrderQueue")
     suspend fun getOrderQueue(@QueryMap map: LinkedHashMap<String, Any>): OrderQueueResponse?
@@ -202,4 +196,12 @@ interface ApiServices {
 
     @GET("ordering/api/1/GeneralReason/GeneralReasonList?input=3")
     suspend fun getCourierWaitingTime(): CourierWaitingTimeResponse
+
+    @GET(DRIVER_GENERAL_REASONS)
+    suspend fun getDriverReassignReasons(): DriverGeneralReasonsResponse
+
+
+    companion object {
+        const val DRIVER_GENERAL_REASONS = "ordering/api/1/GeneralReason/GeneralReasonDriver"
+    }
 }
