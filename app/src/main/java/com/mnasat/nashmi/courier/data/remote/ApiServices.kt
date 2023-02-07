@@ -6,6 +6,8 @@ import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeRespons
 import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.data.reassign.models.CheckReassignResponse
 import com.mnasat.nashmi.courier.data.reassign.models.DriverGeneralReasonsResponse
+import com.mnasat.nashmi.courier.data.reassign.models.ReassignBody
+import com.mnasat.nashmi.courier.data.reassign.models.ReassignResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.details.CompensationDetailsResponse
@@ -210,6 +212,9 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.CHECK_REASSIGN_DRIVER)
     suspend fun checkReAssignDriver(): CheckReassignResponse
+
+    @POST(ApiUrlsConstants.CREATE_REASSIGN_REQUEST)
+    suspend fun checkReassignRequest(@Body reassignBody: ReassignBody): ReassignResponse
 
     @GET
     fun getVehicleAsync(@Url url: String): Deferred<Response<VehicleResponse>>

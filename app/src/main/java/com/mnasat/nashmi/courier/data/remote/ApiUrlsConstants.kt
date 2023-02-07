@@ -42,6 +42,7 @@ object ApiUrlsConstants {
     const val DRIVER_AREA_CITY = "location/api/1/DriverLocation/DriverAreaCity"
     const val DRIVER_GENERAL_REASONS = "ordering/api/1/GeneralReason/GeneralReasonDriver"
     const val CHECK_REASSIGN_DRIVER = "ordering/api/1/GeneralRequest/CheckReAssignDriver"
+    const val CREATE_REASSIGN_REQUEST = "ordering/api/1/GeneralRequest/Save"
 
 
     ////////////// Payment    //////////////
