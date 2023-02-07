@@ -163,4 +163,7 @@ object Versions {
     const val work = "2.7.1"
     const val swipeRefreshLayout = "1.1.0"
 
+    const val biometric_version = "1.0.1"
+
+
 }
