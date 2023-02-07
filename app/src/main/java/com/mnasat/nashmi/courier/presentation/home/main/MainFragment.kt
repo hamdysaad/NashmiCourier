@@ -13,6 +13,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.Navigation
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
@@ -32,6 +33,7 @@ import com.shgardi.notifications.AbstractNotificationsActivity
 import com.shgardi.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_POSITION
 import com.shgardi.notifications.NotificationsPagerAdapter.Companion.NOTIFICATIONS_TAB_POSITION
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
 
 @AndroidEntryPoint
@@ -43,7 +45,6 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     private var mapTab: CustomTabLayoutBinding? = null
     private val profileViewModel by activityViewModels<ProfileViewModel>()
     private val mainFragmentViewModel by activityViewModels<MainFragmentViewModel>()
-    private val runningOrderViewModel by activityViewModels<RunningOrderViewModel>()
     private val homeViewModel by activityViewModels<HomeViewModel>()
 
 
@@ -57,7 +58,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             }
         }
     }
-    val notificationsLauncher =
+    private val notificationsLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             if (it.resultCode == Activity.RESULT_OK) {
                 it.data?.let { intent ->
@@ -77,12 +78,25 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             }
         }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        listenSocketMethods()
+
+    override fun initUI(savedInstanceState: Bundle?) {
         setUpTabsWithViewPager2()
+        initTabSelected()
+        initNavigateToMap()
+    }
+
+    private fun initNavigateToMap(){
         homeViewModel.navigateToMapLiveData.observe(viewLifecycleOwner) {
             navigateToMap()
+        }
+    }
+
+    private fun initTabSelected(){
+        lifecycleScope.launchWhenResumed {
+            mainFragmentViewModel.startTabPos.collectLatest {
+                Timber.e("startTabPos $it")
+                binding.tabLayout.getTabAt(it)?.select()
+            }
         }
     }
 
@@ -142,11 +156,6 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             }
         }.attach()
 
-        runningOrderViewModel.startTabPos.observe(viewLifecycleOwner) {
-            Timber.e("startTabPos $it")
-            tab_layout.getTabAt(it)?.select()
-        }
-
 
         binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
@@ -154,12 +163,8 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
                 this@MainFragment.onTabSelected(tab?.position ?: 0)
             }
 
-            override fun onTabUnselected(tab: TabLayout.Tab?) {
-            }
-
-            override fun onTabReselected(tab: TabLayout.Tab?) {
-            }
-
+            override fun onTabUnselected(tab: TabLayout.Tab?) {}
+            override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
 
         binding.viewPagerMain.registerOnPageChangeCallback(object :
@@ -180,16 +185,11 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         })
     }
 
-
-    private fun listenSocketMethods() {
-        mainFragmentViewModel.listenSocketMethods()
-    }
-
     private fun onTabSelected(position: Int) {
-        runningOrderViewModel.setSelectedPosition(position)
+        mainFragmentViewModel.setSelectedPosition(position)
     }
 
-    fun navigateToMap() {
+    private fun navigateToMap() {
         binding.tabLayout.getTabAt(2)?.select()
     }
 
@@ -312,8 +312,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     override val layoutRes: Int
         get() = R.layout.fragment_main
 
-    override fun initUI(savedInstanceState: Bundle?) {
-    }
+
 
     companion object {
         fun getInstance(): MainFragment? {

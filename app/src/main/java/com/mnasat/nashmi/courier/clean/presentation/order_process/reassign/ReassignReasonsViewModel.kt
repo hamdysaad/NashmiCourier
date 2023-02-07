@@ -1,0 +1,47 @@
+package com.mnasat.nashmi.courier.clean.presentation.order_process.reassign
+
+import com.mnasat.nashmi.courier.domain.reassign.GetReassignReasonsUseCase
+import com.shgardi.basecore.presentation.bases.BaseEvent
+import com.shgardi.basecore.presentation.bases.BaseViewModel2
+import com.shgardi.network.Status
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterIsInstance
+import javax.inject.Inject
+
+@HiltViewModel
+class ReassignReasonsViewModel @Inject constructor(
+    private val getReassignReasonsUseCase: GetReassignReasonsUseCase
+) : BaseViewModel2<ReassignReasonUiState, BaseEvent>() {
+
+
+
+    init {
+        loadReasons()
+    }
+
+    private fun loadReasons() {
+        launchInViewModelScope {
+            getReassignReasonsUseCase.invoke().collectLatest {
+                when (it.status) {
+                    Status.LOADING -> triggerLoadingState()
+                    Status.SUCCESS -> {
+                        triggerUiState(ReassignReasonUiState(list = it.data?.map { reason ->
+                            ReassignReasonUiState.Reason(
+                                id = reason.id, name = reason.getLocalizedName()
+                            )
+                        } ?: emptyList()))
+                    }
+                    else -> triggerErrorState(it.message)
+                }
+            }
+        }
+    }
+
+    override fun state(): Flow<ReassignReasonUiState> {
+        return state.filterIsInstance()
+    }
+
+
+}

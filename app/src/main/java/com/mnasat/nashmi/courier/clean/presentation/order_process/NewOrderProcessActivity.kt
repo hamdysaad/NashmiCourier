@@ -23,7 +23,6 @@ import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.NewConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
@@ -276,7 +275,7 @@ open class NewOrderProcessActivity :
     }
 
     private fun goToMainActivity() {
-        MainActivity.start(this)
+//        MainActivity.start(this)
         finish()
     }
 

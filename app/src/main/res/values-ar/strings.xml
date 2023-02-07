@@ -332,6 +332,7 @@
     <string name="order_on_way">طلب في الطريق</string>
     <string name="paid_with_cash2">نقدا</string>
     <string name="paid_with_wallet2">محفظه</string>
+    <string name="paid_with_elctronic_wallet">محفظة إلكترونية</string>
     <string name="paid_with_bank2">حساب بنكي</string>
     <string name="nearest_pharmacy">أقرب صيدلية</string>
 
@@ -647,6 +648,9 @@
     <string name="history_order_status_suscessfull">ناجح</string>
     <string name="history_order_status_failed">فاشل</string>
     <string name="history_order_status_incomplete">متعثر</string>
+    <string name="reassign_dialog_title">لماذا تريد إعادة تعيين الأمر إلى شقردي آخر ؟</string>
+    <string name="title_request_been_processed">طلبك قيد المراجعة</string>
+    <string name="title_are_you_sure_reassigning">هل أنت متأكد من أنك لا تريد إكمال هذا الطلب ؟</string>
 
     <!--    odrd-->
     <string name="msg_require_permissions">App will not function unless the following permissions are granted: %1$s</string>

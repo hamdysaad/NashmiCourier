@@ -180,10 +180,9 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
         binding.btnDetectLocation.setOnClickListener {
             ClickUtils.canClick {
-                updateDriverLocationSingle.refreshGetCurrentLocation()
+                initDetectCurrentLocation(map)
             }
         }
-
     }
 
     private fun showLoading() {

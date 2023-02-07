@@ -1,0 +1,21 @@
+package com.mnasat.nashmi.courier.data.reassign.datasources
+
+import com.mnasat.nashmi.courier.data.reassign.models.DriverGeneralReasonsResponse
+import com.mnasat.nashmi.courier.data.remote.ApiServices
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.remoteDataLayerOf
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
+
+internal class ReassignDataSourceImpl(
+    private val apiServices: ApiServices, private val dispatcher: CoroutineDispatcher
+) : ReassignDataSource {
+
+    override suspend fun getDriverGeneralReasons(): NetworkResource<DriverGeneralReasonsResponse?> {
+        return withContext(dispatcher) {
+            remoteDataLayerOf {
+                apiServices.getDriverReassignReasons()
+            }.run()
+        }
+    }
+}
