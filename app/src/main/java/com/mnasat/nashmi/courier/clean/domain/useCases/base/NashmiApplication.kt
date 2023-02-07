@@ -24,7 +24,6 @@ import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetCon
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
 import com.shgardi.auth.domain.RefreshTokenUseCase
-import com.shgardi.authentication.presentation.biometrics.BiometricsPref
 import com.shgardi.basecore.data.utils.FlavorType
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.gms_hms.GmsHmsModule
@@ -78,7 +77,6 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider, SocketApp, App
         UserSettingPrefs.init(applicationContext)
         CommonPrefs.init(applicationContext)
         MyPrefs.init(applicationContext)
-        BiometricsPref.init(applicationContext)
         context = applicationContext
         createNotificationChannel(CHANNEL_ID)
         subscribeMainTopic()
