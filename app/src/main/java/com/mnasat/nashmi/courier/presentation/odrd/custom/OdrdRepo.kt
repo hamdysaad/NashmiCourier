@@ -6,6 +6,7 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.presentation.odrd.provider.ProviderUtils
 import com.mnasat.nashmi.courier.presentation.odrd.provider.request.CreateVehicleBody
+import com.mnasat.nashmi.courier.presentation.odrd.provider.response.FleetTokenResponse
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.TokenResponse
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.VehicleResponse
 import com.shgardi.auth.domain.RefreshTokenUseCase
@@ -45,7 +46,7 @@ class OdrdRepo @Inject constructor(
         }
     }
 
-    suspend fun getToken(vehicleId: String): NetworkResource<TokenResponse> {
+    suspend fun getToken(vehicleId: String): NetworkResource<FleetTokenResponse> {
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
                 apiServices.getFleetTokenAsync(odrdURL + "token/driver/$vehicleId")

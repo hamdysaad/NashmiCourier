@@ -40,8 +40,8 @@ class TokenFactory @Inject constructor(
                 return@getToken
             }
 
-            token = it.token
-            expiryTimeMs = it.expirationTimestampMs
+            token = it.response.token
+            expiryTimeMs = it.response.expirationTimestampMs
             OdrdLog.d("Token Generated Success")
             onSuccess?.invoke()
         }

@@ -22,26 +22,4 @@ class TokenResponse(
     @SerializedName("jwt") val token: String? = null,
     @SerializedName("creationTimestamp") val creationTimestampMs: Long = 0,
     @SerializedName("expirationTimestamp") val expirationTimestampMs: Long = 0
-) : BaseResponseModel(
-
-) {
-    override fun getError(): String? {
-        return null
-    }
-
-    override fun getMessageError(): String? {
-        return null
-    }
-
-    override fun getSuccess(): TokenResponse {
-        return this
-    }
-
-    override fun isEmpty(): Boolean? {
-        return null
-    }
-
-    override fun isError(): Boolean {
-        return false
-    }
-}
+)
