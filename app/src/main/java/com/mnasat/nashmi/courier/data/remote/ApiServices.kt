@@ -16,6 +16,7 @@ import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompens
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.odrd.provider.request.CreateVehicleBody
+import com.mnasat.nashmi.courier.presentation.odrd.provider.response.FleetTokenResponse
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.TokenResponse
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.VehicleResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
@@ -214,7 +215,7 @@ interface ApiServices {
     fun getVehicleAsync(@Url url: String): Deferred<Response<VehicleResponse>>
 
     @GET
-    fun getFleetTokenAsync(@Url url: String): Deferred<Response<TokenResponse>>
+    fun getFleetTokenAsync(@Url url: String): Deferred<Response<FleetTokenResponse>>
 
     @POST
     fun createVehicleAsync(
