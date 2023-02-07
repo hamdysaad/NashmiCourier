@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.Dialo
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist.ReassignReasonsFragment
+import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist.ReassignReasonsViewModel
 import com.mnasat.nashmi.courier.data.reassign.ReassignReasonsDI
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
@@ -53,6 +54,7 @@ open class NewOrderProcessActivity :
     private var map: IShgardiMap? = null
     private var behavior: BottomSheetBehavior<*>? = null
     private val orderProcessViewModel by viewModels<NewOrderProcessViewModel>()
+    private val reassignReasonsViewModel by viewModels<ReassignReasonsViewModel>()
     private var startForResult: ActivityResultLauncher<Intent>? = null
     private var startForCancelResult: ActivityResultLauncher<Intent>? = null
     private val chatActivityResult =
@@ -526,7 +528,14 @@ open class NewOrderProcessActivity :
 
     fun reassign() = ClickUtills.canClick {
 
-        ReassignReasonsFragment.show(supportFragmentManager)
+        reassignReasonsViewModel.checkReassignDriver { canReassign ->
+            if (canReassign == false) {
+                doToast(this, "you cant make reassign")
+                return@checkReassignDriver
+            }
+
+            ReassignReasonsFragment.show(supportFragmentManager)
+        }
     }
 
     private fun isUseIntercomeChat(): Boolean {
