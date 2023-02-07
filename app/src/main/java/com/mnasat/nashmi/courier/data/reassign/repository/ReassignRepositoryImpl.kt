@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.data.reassign.repository
 
 import com.mnasat.nashmi.courier.data.reassign.datasources.ReassignDataSource
+import com.mnasat.nashmi.courier.data.reassign.models.CheckReassignResponse
 import com.mnasat.nashmi.courier.data.reassign.models.DriverGeneralReasonsResponse
 import com.shgardi.network.NetworkResource
 import kotlinx.coroutines.CoroutineDispatcher
@@ -15,6 +16,12 @@ internal class ReassignRepositoryImpl(
             datasource.getDriverGeneralReasons().map {
                 it!!.response
             }
+        }
+    }
+
+    override suspend fun checkDriverReassign(): NetworkResource<CheckReassignResponse?> {
+        return withContext(dispatcher) {
+            datasource.checkDriverReassign()
         }
     }
 

@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.data.reassign.datasources
 
+import com.mnasat.nashmi.courier.data.reassign.models.CheckReassignResponse
 import com.mnasat.nashmi.courier.data.reassign.models.DriverGeneralReasonsResponse
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.shgardi.network.NetworkResource
@@ -15,6 +16,14 @@ internal class ReassignDataSourceImpl(
         return withContext(dispatcher) {
             remoteDataLayerOf {
                 apiServices.getDriverReassignReasons()
+            }.run()
+        }
+    }
+
+    override suspend fun checkDriverReassign(): NetworkResource<CheckReassignResponse?> {
+        return withContext(dispatcher) {
+            remoteDataLayerOf {
+                apiServices.checkReAssignDriver()
             }.run()
         }
     }

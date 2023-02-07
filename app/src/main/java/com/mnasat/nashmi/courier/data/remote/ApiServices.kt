@@ -4,6 +4,7 @@ import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.Ord
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.OrderHistoryDetailsDTO
 import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeResponse
 import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
+import com.mnasat.nashmi.courier.data.reassign.models.CheckReassignResponse
 import com.mnasat.nashmi.courier.data.reassign.models.DriverGeneralReasonsResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
@@ -203,14 +204,11 @@ interface ApiServices {
     @GET("ordering/api/1/GeneralReason/GeneralReasonList?input=3")
     suspend fun getCourierWaitingTime(): CourierWaitingTimeResponse
 
-    @GET(DRIVER_GENERAL_REASONS)
+    @GET(ApiUrlsConstants.DRIVER_GENERAL_REASONS)
     suspend fun getDriverReassignReasons(): DriverGeneralReasonsResponse
 
-
-    companion object {
-        const val DRIVER_GENERAL_REASONS = "ordering/api/1/GeneralReason/GeneralReasonDriver"
-    }
-
+    @GET(ApiUrlsConstants.CHECK_REASSIGN_DRIVER)
+    suspend fun checkReAssignDriver(): CheckReassignResponse
 
     @GET
     fun getVehicleAsync(@Url url: String): Deferred<Response<VehicleResponse>>

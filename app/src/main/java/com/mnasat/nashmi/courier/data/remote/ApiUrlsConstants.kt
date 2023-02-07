@@ -40,6 +40,8 @@ object ApiUrlsConstants {
     const val ORDER_QUEUE = "ordering/api/1/Orders/OrderQueue"
     const val NEW_RUNNING_ORDERS = "ordering/api/1/Orders/Driver/CurrentOrders"
     const val DRIVER_AREA_CITY = "location/api/1/DriverLocation/DriverAreaCity"
+    const val DRIVER_GENERAL_REASONS = "ordering/api/1/GeneralReason/GeneralReasonDriver"
+    const val CHECK_REASSIGN_DRIVER = "ordering/api/1/GeneralRequest/CheckReAssignDriver"
 
 
     ////////////// Payment    //////////////

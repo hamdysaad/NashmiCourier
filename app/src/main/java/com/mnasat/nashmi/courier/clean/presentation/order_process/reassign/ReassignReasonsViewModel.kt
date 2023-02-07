@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process.reassign
 
+import com.mnasat.nashmi.courier.domain.reassign.CheckReassignDriverUseCase
 import com.mnasat.nashmi.courier.domain.reassign.GetReassignReasonsUseCase
 import com.shgardi.basecore.presentation.bases.BaseEvent
 import com.shgardi.basecore.presentation.bases.BaseViewModel2
@@ -12,7 +13,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ReassignReasonsViewModel @Inject constructor(
-    private val getReassignReasonsUseCase: GetReassignReasonsUseCase
+    private val getReassignReasonsUseCase: GetReassignReasonsUseCase,
+    private val checkReassignDriverUseCase: CheckReassignDriverUseCase,
 ) : BaseViewModel2<ReassignReasonUiState, BaseEvent>() {
 
 
