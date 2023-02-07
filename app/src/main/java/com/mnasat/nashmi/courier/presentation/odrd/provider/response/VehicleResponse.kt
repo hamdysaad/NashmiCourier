@@ -19,9 +19,9 @@ import com.shgardi.network.BaseResponseModel
 
 /** Non-extensive POJO representation of a Vehicle response object. */
 class VehicleResponse(
-    @SerializedName("name") val name: String? = null,
-    @SerializedName("vehicleState") val vehicleState: String? = null,
-    @SerializedName("currentTripsIds") val currentTripsIds: List<String> = listOf()
+    val message: String,
+    val response: Vehicle,
+    val status: String
 ) : BaseResponseModel(
 
 ) {
@@ -45,3 +45,9 @@ class VehicleResponse(
         return false
     }
 }
+
+class Vehicle(
+    @SerializedName("name") val name: String? = null,
+    @SerializedName("vehicleState") val vehicleState: String? = null,
+    @SerializedName("currentTripsIds") val currentTripsIds: List<String> = listOf()
+)

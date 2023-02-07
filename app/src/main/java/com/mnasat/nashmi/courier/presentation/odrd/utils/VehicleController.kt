@@ -77,15 +77,15 @@ class VehicleController(
 
     override fun onVehicleStateUpdate(vehicleResponse: VehicleResponse) {
         // No trip loaded but there's a paired trip.
-        if (tripState == null && vehicleResponse.currentTripsIds.isNotEmpty()) {
-            val tripId = vehicleResponse.currentTripsIds[0]
+        if (tripState == null && vehicleResponse.response.currentTripsIds.isNotEmpty()) {
+            val tripId = vehicleResponse.response.currentTripsIds[0]
             fetchTrip(tripId)
             return
         }
 
         // There's an ongoing trip and a second trip has been matched (B2B).
-        if (tripState != null && vehicleResponse.currentTripsIds.size == 2) {
-            val backToBackTripId = vehicleResponse.currentTripsIds[1]
+        if (tripState != null && vehicleResponse.response.currentTripsIds.size == 2) {
+            val backToBackTripId = vehicleResponse.response.currentTripsIds[1]
             tripState?.also { it.backToBackTripId = backToBackTripId }
             presenterRef.get()
                 ?.also { mainExecutor.execute { it.showNextTripId(backToBackTripId) } }
@@ -201,7 +201,7 @@ class VehicleController(
             registerVehicleFuture,
             object : FutureCallback<VehicleResponse> {
                 override fun onSuccess(vehicleResponse: VehicleResponse?) {
-                    vehicleResponse?.name
+                    vehicleResponse?.response?.name
                     OdrdLog.d("Vehicle created successfully ", vehicleResponse)
                 }
 
