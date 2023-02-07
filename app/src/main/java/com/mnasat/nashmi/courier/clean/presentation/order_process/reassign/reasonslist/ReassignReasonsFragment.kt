@@ -9,6 +9,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.reassign.models.ReassignBody
 import com.mnasat.nashmi.courier.databinding.FragmentReassignReasonsBinding
 import com.shgardi.basecore.presentation.extensions.showErrorMsgDialog
 import com.shgardi.basecore.presentation.extensions.showLoadingDialog
@@ -47,12 +48,15 @@ class ReassignReasonsFragment : BottomSheetDialogFragment() {
                 return@setSafeOnClickListener
             }
             Timber.i("selectedID: $id")
-            //TODO
+
+            viewModel.createReassignRequest(ReassignBody())
+            {
+
+            }
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.loadReasons()
-
 
 
             viewModel.loadingState().collectLatest {
