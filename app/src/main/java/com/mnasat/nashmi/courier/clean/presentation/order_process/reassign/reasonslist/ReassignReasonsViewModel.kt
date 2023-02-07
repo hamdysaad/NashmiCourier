@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist
 
+import com.mnasat.nashmi.courier.domain.reassign.CheckReassignDriverUseCase
 import com.mnasat.nashmi.courier.domain.reassign.GetReassignReasonsUseCase
 import com.shgardi.basecore.presentation.bases.BaseEvent
 import com.shgardi.basecore.presentation.bases.BaseViewModel2
@@ -12,7 +13,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ReassignReasonsViewModel @Inject constructor(
-    private val getReassignReasonsUseCase: GetReassignReasonsUseCase
+    private val getReassignReasonsUseCase: GetReassignReasonsUseCase,
+    private val checkReassignDriverUseCase: CheckReassignDriverUseCase
 ) : BaseViewModel2<ReassignReasonUiState, BaseEvent>() {
 
 
@@ -33,6 +35,21 @@ class ReassignReasonsViewModel @Inject constructor(
             }
         }
     }
+
+    fun checkReassignDriver(onSuccess: (Boolean?) -> Unit) {
+        launchInViewModelScope {
+            checkReassignDriverUseCase.invoke().collectLatest {
+                when (it.status) {
+                    Status.LOADING -> triggerLoadingState()
+                    Status.SUCCESS -> {
+                        onSuccess.invoke(it.data?.response)
+                    }
+                    else -> triggerErrorState(it.message)
+                }
+            }
+        }
+    }
+
 
     override fun state(): Flow<ReassignReasonUiState> {
         return state.filterIsInstance()

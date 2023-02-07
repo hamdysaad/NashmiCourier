@@ -52,6 +52,9 @@ class ReassignReasonsFragment : BottomSheetDialogFragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.loadReasons()
+
+
+
             viewModel.loadingState().collectLatest {
                 showLoadingDialog(it)
             }
