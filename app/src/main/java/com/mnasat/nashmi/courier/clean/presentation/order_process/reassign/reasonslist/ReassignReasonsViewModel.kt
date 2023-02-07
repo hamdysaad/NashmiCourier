@@ -16,12 +16,7 @@ class ReassignReasonsViewModel @Inject constructor(
 ) : BaseViewModel2<ReassignReasonUiState, BaseEvent>() {
 
 
-
-    init {
-        loadReasons()
-    }
-
-    private fun loadReasons() {
+    fun loadReasons() {
         launchInViewModelScope {
             getReassignReasonsUseCase.invoke().collectLatest {
                 when (it.status) {

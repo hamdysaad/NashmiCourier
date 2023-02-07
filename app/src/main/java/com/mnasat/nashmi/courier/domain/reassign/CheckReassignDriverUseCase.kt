@@ -16,7 +16,6 @@ import javax.inject.Inject
 @Reusable
 class CheckReassignDriverUseCase @Inject constructor(
     private val reassignRepository: ReassignRepository,
-    @IoDispatcher private val dispatcher: CoroutineDispatcher
 ) {
 
     suspend operator fun invoke(): Flow<NetworkResource<CheckReassignResponse?>> {
