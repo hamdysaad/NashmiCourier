@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="next">التالي</string>
+    <string name="skip">تخطي</string>
+    <string name="back_btn">الرجوع</string>
+    <string name="get_started">لنبدأ</string>
+</resources>
