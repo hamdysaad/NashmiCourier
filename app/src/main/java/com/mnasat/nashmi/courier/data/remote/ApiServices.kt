@@ -4,10 +4,7 @@ import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.Ord
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.OrderHistoryDetailsDTO
 import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeResponse
 import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
-import com.mnasat.nashmi.courier.data.reassign.models.CheckReassignResponse
-import com.mnasat.nashmi.courier.data.reassign.models.DriverGeneralReasonsResponse
-import com.mnasat.nashmi.courier.data.reassign.models.ReassignBody
-import com.mnasat.nashmi.courier.data.reassign.models.ReassignResponse
+import com.mnasat.nashmi.courier.data.reassign.models.*
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.details.CompensationDetailsResponse
@@ -214,7 +211,7 @@ interface ApiServices {
     suspend fun checkReAssignDriver(): CheckReassignResponse
 
     @POST(ApiUrlsConstants.CREATE_REASSIGN_REQUEST)
-    suspend fun checkReassignRequest(@Body reassignBody: ReassignBody): ReassignResponse
+    suspend fun createReassignRequest(@Body reassignBody: ReassignBody): CreateReassignResponse
 
     @GET
     fun getVehicleAsync(@Url url: String): Deferred<Response<VehicleResponse>>

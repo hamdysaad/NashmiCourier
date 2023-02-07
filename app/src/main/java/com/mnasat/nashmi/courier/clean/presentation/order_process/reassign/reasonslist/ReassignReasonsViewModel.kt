@@ -1,6 +1,9 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist
 
+import com.mnasat.nashmi.courier.data.reassign.models.ReassignBody
+import com.mnasat.nashmi.courier.data.reassign.models.ReassignResponse
 import com.mnasat.nashmi.courier.domain.reassign.CheckReassignDriverUseCase
+import com.mnasat.nashmi.courier.domain.reassign.CreateReassignRequestUseCase
 import com.mnasat.nashmi.courier.domain.reassign.GetReassignReasonsUseCase
 import com.shgardi.basecore.presentation.bases.BaseEvent
 import com.shgardi.basecore.presentation.bases.BaseViewModel2
@@ -14,7 +17,8 @@ import javax.inject.Inject
 @HiltViewModel
 class ReassignReasonsViewModel @Inject constructor(
     private val getReassignReasonsUseCase: GetReassignReasonsUseCase,
-    private val checkReassignDriverUseCase: CheckReassignDriverUseCase
+    private val checkReassignDriverUseCase: CheckReassignDriverUseCase,
+    private val reassignRequestUseCase: CreateReassignRequestUseCase
 ) : BaseViewModel2<ReassignReasonUiState, BaseEvent>() {
 
 
@@ -39,6 +43,20 @@ class ReassignReasonsViewModel @Inject constructor(
     fun checkReassignDriver(onSuccess: (Boolean?) -> Unit) {
         launchInViewModelScope {
             checkReassignDriverUseCase.invoke().collectLatest {
+                when (it.status) {
+                    Status.LOADING -> triggerLoadingState()
+                    Status.SUCCESS -> {
+                        onSuccess.invoke(it.data?.response)
+                    }
+                    else -> triggerErrorState(it.message)
+                }
+            }
+        }
+    }
+
+    fun createReassignRequest(reassignBody: ReassignBody,onSuccess: (ReassignResponse?) -> Unit) {
+        launchInViewModelScope {
+            reassignRequestUseCase.invoke(reassignBody).collectLatest {
                 when (it.status) {
                     Status.LOADING -> triggerLoadingState()
                     Status.SUCCESS -> {
