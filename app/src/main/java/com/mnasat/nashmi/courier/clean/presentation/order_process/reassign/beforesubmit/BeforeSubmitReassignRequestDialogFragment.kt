@@ -27,6 +27,7 @@ class BeforeSubmitReassignRequestDialogFragment : BottomSheetDialogFragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.btnYes.setSafeOnClickListener {
+            dismiss()
             ReassignReasonsFragment.show(
                 activity?.supportFragmentManager ?: return@setSafeOnClickListener
             )

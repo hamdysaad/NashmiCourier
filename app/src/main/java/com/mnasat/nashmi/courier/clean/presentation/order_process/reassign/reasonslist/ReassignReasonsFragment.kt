@@ -10,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
+import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.underproccessing.RequestUnderProcessingDialogFragment
 import com.mnasat.nashmi.courier.data.reassign.models.ReassignBody
 import com.mnasat.nashmi.courier.databinding.FragmentReassignReasonsBinding
 import com.shgardi.basecore.presentation.extensions.showErrorMsgDialog
@@ -57,7 +58,10 @@ class ReassignReasonsFragment : BottomSheetDialogFragment() {
 
             viewModel.createReassignRequest(body)
             {
-
+                dismiss()
+                RequestUnderProcessingDialogFragment.show(
+                    activity?.supportFragmentManager ?: return@createReassignRequest
+                )
             }
         }
 

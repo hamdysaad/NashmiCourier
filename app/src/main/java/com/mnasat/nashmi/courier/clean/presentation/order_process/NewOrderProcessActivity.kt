@@ -529,11 +529,14 @@ open class NewOrderProcessActivity :
 
     fun reassign() = ClickUtills.canClick {
 
+        showDialogLoading()
         reassignReasonsViewModel.checkReassignDriver { canReassign ->
+            hideDialogLoading()
             if (canReassign == false) {
                 doToast(this, "you cant make reassign")
                 return@checkReassignDriver
             }
+
 
             BeforeSubmitReassignRequestDialogFragment.show(supportFragmentManager)
         }
