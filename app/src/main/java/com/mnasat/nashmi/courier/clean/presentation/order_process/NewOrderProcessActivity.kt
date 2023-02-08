@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseA
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
+import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.ReassignStatus
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.beforesubmit.BeforeSubmitReassignRequestDialogFragment
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist.ReassignReasonsFragment
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist.ReassignReasonsViewModel
@@ -530,17 +531,25 @@ open class NewOrderProcessActivity :
     fun reassign() = ClickUtills.canClick {
 
         showDialogLoading()
-        reassignReasonsViewModel.checkReassignDriver { canReassign ->
+        reassignReasonsViewModel.checkReassignDriver { it ->
             hideDialogLoading()
-            if (canReassign == false) {
-                doToast(this, "you cant make reassign")
-                return@checkReassignDriver
+
+            when (it?.requestStatus) {
+                ReassignStatus.NONE.value -> {
+                    BeforeSubmitReassignRequestDialogFragment.show(supportFragmentManager)
+                }
+                ReassignStatus.NEW.value -> {
+
+                }
+                ReassignStatus.REJECTED.value -> {
+
+                }
+                else -> {}
             }
 
-
-            BeforeSubmitReassignRequestDialogFragment.show(supportFragmentManager)
         }
     }
+
 
     private fun isUseIntercomeChat(): Boolean {
         return orderProcessViewModel.isUseIntercomeChat() ?: true

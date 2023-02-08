@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reas
 
 import com.mnasat.nashmi.courier.data.reassign.models.ReassignBody
 import com.mnasat.nashmi.courier.data.reassign.models.ReassignResponse
+import com.mnasat.nashmi.courier.data.reassign.models.CheckReassignDto
 import com.mnasat.nashmi.courier.domain.reassign.CheckReassignDriverUseCase
 import com.mnasat.nashmi.courier.domain.reassign.CreateReassignRequestUseCase
 import com.mnasat.nashmi.courier.domain.reassign.GetReassignReasonsUseCase
@@ -40,7 +41,7 @@ class ReassignReasonsViewModel @Inject constructor(
         }
     }
 
-    fun checkReassignDriver(onSuccess: (Boolean?) -> Unit) {
+    fun checkReassignDriver(onSuccess: (CheckReassignDto?) -> Unit) {
         launchInViewModelScope {
             checkReassignDriverUseCase.invoke().collectLatest {
                 when (it.status) {
