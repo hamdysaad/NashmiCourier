@@ -9,6 +9,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.data.reassign.models.ReassignBody
 import com.mnasat.nashmi.courier.databinding.FragmentReassignReasonsBinding
 import com.shgardi.basecore.presentation.extensions.showErrorMsgDialog
@@ -42,14 +43,19 @@ class ReassignReasonsFragment : BottomSheetDialogFragment() {
         }
 
         binding.btnConfirm.setSafeOnClickListener {
-            val id = adapter.getSelectedReasonId()
-            if (id.isNullOrEmpty()) {
+            val reasonId = adapter.getSelectedReasonId()
+            if (reasonId.isNullOrEmpty()) {
                 showErrorMessageAndDismiss(getString(R.string.anErrorOccured))
                 return@setSafeOnClickListener
             }
-            Timber.i("selectedID: $id")
+            Timber.i("selectedID: $reasonId")
 
-            viewModel.createReassignRequest(ReassignBody())
+            val body = ReassignBody().apply {
+                orderId = (activity as? NewOrderProcessActivity)?.orderModel?.id ?: ""
+                generalReasonId = reasonId
+            }
+
+            viewModel.createReassignRequest(body)
             {
 
             }
