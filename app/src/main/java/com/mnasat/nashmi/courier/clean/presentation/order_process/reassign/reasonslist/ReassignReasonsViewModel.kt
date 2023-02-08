@@ -41,9 +41,9 @@ class ReassignReasonsViewModel @Inject constructor(
         }
     }
 
-    fun checkReassignDriver(onSuccess: (CheckReassignDto?) -> Unit) {
+    fun checkReassignDriver(orderId: String?, onSuccess: (CheckReassignDto?) -> Unit) {
         launchInViewModelScope {
-            checkReassignDriverUseCase.invoke().collectLatest {
+            checkReassignDriverUseCase.invoke(orderId).collectLatest {
                 when (it.status) {
                     Status.LOADING -> triggerLoadingState()
                     Status.SUCCESS -> {
@@ -55,7 +55,7 @@ class ReassignReasonsViewModel @Inject constructor(
         }
     }
 
-    fun createReassignRequest(reassignBody: ReassignBody,onSuccess: (ReassignResponse?) -> Unit) {
+    fun createReassignRequest(reassignBody: ReassignBody, onSuccess: (ReassignResponse?) -> Unit) {
         launchInViewModelScope {
             reassignRequestUseCase.invoke(reassignBody).collectLatest {
                 when (it.status) {

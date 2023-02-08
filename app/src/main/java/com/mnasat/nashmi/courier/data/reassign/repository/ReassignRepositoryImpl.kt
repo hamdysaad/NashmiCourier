@@ -21,9 +21,9 @@ internal class ReassignRepositoryImpl(
         }
     }
 
-    override suspend fun checkDriverReassign(): NetworkResource<CheckReassignResponse?> {
+    override suspend fun checkDriverReassign(orderId: String?): NetworkResource<CheckReassignResponse?> {
         return withContext(dispatcher) {
-            datasource.checkDriverReassign()
+            datasource.checkDriverReassign(orderId)
         }
     }
 

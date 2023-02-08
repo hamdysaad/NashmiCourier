@@ -208,7 +208,7 @@ interface ApiServices {
     suspend fun getDriverReassignReasons(): DriverGeneralReasonsResponse
 
     @GET(ApiUrlsConstants.CHECK_REASSIGN_DRIVER)
-    suspend fun checkReAssignDriver(): CheckReassignResponse
+    suspend fun checkReAssignDriver(@Query(ApiUrlsConstants.ORDER_ID) orderId: String? = null): CheckReassignResponse
 
     @POST(ApiUrlsConstants.CREATE_REASSIGN_REQUEST)
     suspend fun createReassignRequest(@Body reassignBody: ReassignBody): CreateReassignResponse

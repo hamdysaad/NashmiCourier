@@ -19,11 +19,9 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHa
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.ReassignStatus
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.beforesubmit.BeforeSubmitReassignRequestDialogFragment
-import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist.ReassignReasonsFragment
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist.ReassignReasonsViewModel
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.underproccessing.RequestRejectedDialogFragment
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.underproccessing.RequestUnderProcessingDialogFragment
-import com.mnasat.nashmi.courier.data.reassign.ReassignReasonsDI
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.gone
@@ -533,7 +531,7 @@ open class NewOrderProcessActivity :
     fun reassign() = ClickUtills.canClick {
 
         showDialogLoading()
-        reassignReasonsViewModel.checkReassignDriver { it ->
+        reassignReasonsViewModel.checkReassignDriver(orderModel?.id) {
             hideDialogLoading()
 
             when (it?.requestStatus) {

@@ -22,10 +22,10 @@ internal class ReassignDataSourceImpl(
         }
     }
 
-    override suspend fun checkDriverReassign(): NetworkResource<CheckReassignResponse?> {
+    override suspend fun checkDriverReassign(orderId: String?): NetworkResource<CheckReassignResponse?> {
         return withContext(dispatcher) {
             remoteDataLayerOf {
-                apiServices.checkReAssignDriver()
+                apiServices.checkReAssignDriver(orderId)
             }.run()
         }
     }

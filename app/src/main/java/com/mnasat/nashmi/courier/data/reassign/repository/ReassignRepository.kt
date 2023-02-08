@@ -10,7 +10,7 @@ interface ReassignRepository {
 
     suspend fun getReassignGeneralReasons(): NetworkResource<List<DriverGeneralReasonsResponse.Reason>>
 
-    suspend fun checkDriverReassign(): NetworkResource<CheckReassignResponse?>
+    suspend fun checkDriverReassign(orderId: String?): NetworkResource<CheckReassignResponse?>
 
     suspend fun createReassignRequest(reassignBody: ReassignBody): NetworkResource<CreateReassignResponse?>
 }
