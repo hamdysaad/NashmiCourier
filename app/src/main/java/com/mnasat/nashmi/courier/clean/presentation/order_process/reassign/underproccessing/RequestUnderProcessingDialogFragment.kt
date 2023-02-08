@@ -9,9 +9,9 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.mnasat.nashmi.courier.databinding.FragmentRequestUnderProccessingDialogBinding
 import com.shgardi.basecore.utils.setSafeOnClickListener
 
-class RequestUnderProcessingDialogFragment : BottomSheetDialogFragment() {
+open class RequestUnderProcessingDialogFragment : BottomSheetDialogFragment() {
 
-    private lateinit var binding: FragmentRequestUnderProccessingDialogBinding
+    lateinit var binding: FragmentRequestUnderProccessingDialogBinding
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?

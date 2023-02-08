@@ -628,6 +628,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="history_order_status_incomplete">Incomplete</string>
     <string name="reassign_dialog_title">Why do you want to reassign the order to another Shgardi captain?</string>
     <string name="title_request_been_processed">Your request has Been Processed</string>
+    <string name="title_request_been_rejected">We’re sorry your request has been rejected!</string>
     <string name="title_are_you_sure_reassigning">Are you sure you don\'t want to complete this order?</string>
 
 
