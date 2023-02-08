@@ -343,6 +343,10 @@ open class OrderModel(
         return orderType in listOf(OrderType.FOOD, OrderType.NORMAL, OrderType.PACKAGE)
     }
 
+    fun canReassign(): Boolean {
+        return (orderStatus ?: 0) <= OrderStatus.PICKING_UP
+    }
+
     fun shouldShowPaid(): Boolean {
         return (orderType in listOf(
             com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type,
@@ -417,7 +421,7 @@ open class OrderModel(
         }
     }
 
-    open fun getOrderTitle(mContext: Context) : String?{
+    open fun getOrderTitle(mContext: Context): String? {
         return when (orderType) {
             OrderType.FOOD -> mContext.getText(R.string.shgardi_partner).toString().plus("-")
                 .plus(pickupLocationDetails)
@@ -463,11 +467,13 @@ open class OrderModel(
 
     open fun clientShouldConfirmPickup() = !isDelivered && paymentType != PaymentType.Cash
 
-    open fun enableCancelFromGeneralConfig() = GeneralConfigSingle.instance?.isOrderCancellation() ?: false
+    open fun enableCancelFromGeneralConfig() =
+        GeneralConfigSingle.instance?.isOrderCancellation() ?: false
 
     open fun enableComplaintFromGeneralConfig() = GeneralConfigSingle.instance?.isShowComplain()
 
-    open fun enableVideoTutorialFromGeneralConfig() = GeneralConfigSingle.instance?.isOrderCancellation() ?: false
+    open fun enableVideoTutorialFromGeneralConfig() =
+        GeneralConfigSingle.instance?.isOrderCancellation() ?: false
 
     var shouldStoreConfirm: Boolean? = false
 
@@ -557,7 +563,12 @@ open class OrderModel(
         )
     }
 
-    fun checkIfCourierInRangeInFood(activity: CourierLocationBaseActivity<*>,  distanceRange : Int , callback: (Boolean) -> Unit, ) { activity.getLocationBuilder()?.addOnSuccess {
+    fun checkIfCourierInRangeInFood(
+        activity: CourierLocationBaseActivity<*>,
+        distanceRange: Int,
+        callback: (Boolean) -> Unit,
+    ) {
+        activity.getLocationBuilder()?.addOnSuccess {
             it ?: return@addOnSuccess
             if (!isDriverInRange(
                     it.latitude,
@@ -589,7 +600,7 @@ open class OrderModel(
 
     fun isPaymentOnline(): Boolean = paymentType != PaymentType.Cash
 
-    fun getOrderId()  = id ?: ""
+    fun getOrderId() = id ?: ""
 
     fun isCash(): Boolean {
         return paymentType == PaymentType.Cash
