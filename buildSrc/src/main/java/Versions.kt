@@ -174,4 +174,7 @@ object Versions {
 
 
 
+    const val biometric_version = "1.0.1"
+
+
 }

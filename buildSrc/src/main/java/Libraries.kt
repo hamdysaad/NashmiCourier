@@ -14,6 +14,7 @@ object Libraries {
     const val circleimageview = "de.hdodenhof:circleimageview:${Versions.circleimageview}"
     const val nikartm_image = "io.github.nikartm:image-support:${Versions.nikartm_image}"
     const val ccp = "com.hbb20:ccp:${Versions.ccp}"
+    const val biometrics = "androidx.biometric:biometric:${Versions.biometric_version}"
     const val nammu = "com.github.tajchert:nammu:${Versions.nammu}"
     const val navigation_fragment =
         "androidx.navigation:navigation-fragment-ktx:${Versions.navigation_component}"
