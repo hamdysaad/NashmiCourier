@@ -54,7 +54,7 @@ object Config {
         const val google_secrets = "com.google.android.libraries.mapsplatform.secrets-gradle-plugin"
         const val maven_publish = "maven-publish"
         const val checkDependencyUpdates = "name.remal.check-dependency-updates"
-        const val artifactregistry = "com.google.cloud.artifactregistry.gradle-plugin:2.1.5"
+        const val artifactregistry = "com.google.cloud.artifactregistry.gradle-plugin"
 
     }
 

@@ -2,12 +2,11 @@ import com.android.build.gradle.internal.api.BaseVariantOutputImpl
 import java.net.URI
 
 
-repositories {
-    maven (url = "artifactregistry://us-west2-maven.pkg.dev/gmp-artifacts/transportation")
-}
+//repositories {
+//    maven (url = "artifactregistry://us-west2-maven.pkg.dev/gmp-artifacts/transportation")
+//}
 
 plugins {
-    id("com.google.cloud.artifactregistry.gradle-plugin").version("2.1.5")
     id(Config.Plugins.androidApplication)
     id(Config.Plugins.kotlinAndroid)
     id(Config.Plugins.kotlinKapt)
@@ -17,7 +16,7 @@ plugins {
     id(Config.Plugins.hilt)
     id(Config.Plugins.kotlin_parcelize)
     id(Config.Plugins.google_secrets)
-//    id(Config.Plugins.artifactregistry)
+//    id(Config.Plugins.artifactregistry).version("2.1.5")
 }
 
 android {
@@ -30,7 +29,9 @@ android {
             keyPassword = "user_debug_keystore"
         }
     }
+
     compileSdk = Config.AppConfig.compileSdkVersion
+
     defaultConfig {
         applicationId = Config.AppConfig.appId
         minSdk = Config.AppConfig.minSdkVersion
@@ -41,7 +42,6 @@ android {
         resourceConfigurations.add("en")
         resourceConfigurations.add("ar")
     }
-
 
     buildTypes {
         getByName("release") {
@@ -67,7 +67,6 @@ android {
             }
         }
     }
-
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
@@ -391,9 +390,11 @@ dependencies {
     implementation(Libraries.svg_coil)
 
     //============== odrd===============
+    implementation(files("libs/google_navigation_navmap.aar"))
+    implementation(files("libs/jetified_transportation_driver_4_3_0.jar"))
     implementation(Libraries.checker)
-    implementation(Libraries.transportation_drive)
-    implementation(Libraries.navsdk)
+//    implementation(Libraries.transportation_drive)
+//    implementation(Libraries.navsdk)
     implementation(Libraries.joda)
     implementation(Libraries.guava)
     implementation(Libraries.datatransport_api)
