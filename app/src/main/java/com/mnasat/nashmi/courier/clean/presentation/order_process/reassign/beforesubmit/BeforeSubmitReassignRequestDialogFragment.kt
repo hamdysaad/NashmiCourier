@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.FragmentManager
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist.ReassignReasonsFragment
 import com.mnasat.nashmi.courier.databinding.FragmentBeforeResubmitDialogBinding
 import com.shgardi.basecore.utils.setSafeOnClickListener
 
@@ -26,7 +27,9 @@ class BeforeSubmitReassignRequestDialogFragment : BottomSheetDialogFragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.btnYes.setSafeOnClickListener {
-            //TODO
+            ReassignReasonsFragment.show(
+                activity?.supportFragmentManager ?: return@setSafeOnClickListener
+            )
         }
 
         binding.btnNo.setSafeOnClickListener {

@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseA
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
+import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.beforesubmit.BeforeSubmitReassignRequestDialogFragment
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist.ReassignReasonsFragment
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist.ReassignReasonsViewModel
 import com.mnasat.nashmi.courier.data.reassign.ReassignReasonsDI
@@ -534,7 +535,7 @@ open class NewOrderProcessActivity :
                 return@checkReassignDriver
             }
 
-            ReassignReasonsFragment.show(supportFragmentManager)
+            BeforeSubmitReassignRequestDialogFragment.show(supportFragmentManager)
         }
     }
 
