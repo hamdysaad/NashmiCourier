@@ -64,6 +64,10 @@ import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.intro.presentation.IntroActivity
 import com.shgardi.basecore.utils.AskNotificationPermission
+import com.shgardi.intercom.initIntercomUserData
+import com.shgardi.intercom.logoutFromIntercom
+import com.shgardi.intercom.registerIntercomUser
+import com.shgardi.intercom.sendTokenToServer
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
@@ -345,13 +349,12 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun initIntercom(user: User?) {
-        //TODO("")
 
-        /*user ?: return
+        user ?: return
         lifecycleScope.launch(Dispatchers.IO) {
             logoutFromIntercom()
-            intercom.registerIntercomUser("${USER_TYPE}_${user?.phoneNumber}_2")
-            intercom.initIntercomUserData(
+            registerIntercomUser("${USER_TYPE}_${user?.phoneNumber}_2")
+            initIntercomUserData(
                 userId = user.id.orEmpty(),
                 name = user.name,
                 email = user.email,
@@ -367,7 +370,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                     else it
                 )
             }
-        }*/
+        }
     }
 
 
