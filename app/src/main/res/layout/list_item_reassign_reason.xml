@@ -7,7 +7,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="8dp"
-        android:buttonTint="@color/rb_option_color"
+        android:buttonTint="@color/yellow_orange"
         android:fontFamily="@font/lato"
         android:paddingHorizontal="16dp"
         android:textAlignment="viewStart"

@@ -5,7 +5,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@drawable/top_white_corner_bg"
         android:padding="24dp">
 
         <androidx.appcompat.widget.AppCompatImageView
@@ -34,7 +34,10 @@
             android:id="@+id/btnYes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="32dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="30dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/stroke_orange_10"
             android:backgroundTint="@color/grain_yellow"
             android:fontFamily="@font/lato_bold"
@@ -49,7 +52,10 @@
             android:id="@+id/btnNo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="32dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/rounded_bg_done_selector"
             android:fontFamily="@font/lato_bold"
             android:text="@string/no"
