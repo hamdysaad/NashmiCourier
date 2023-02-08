@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mnasat.nashmi.courier.presentation.odrd.provider.response.FleetTokenResponse
 import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.TokenResponse
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.VehicleResponse
@@ -54,7 +55,7 @@ class OdrdViewModel @Inject constructor(
         }
     }
 
-    fun getToken(vehicleId: String, callback: (TokenResponse?) -> Unit) {
+    fun getToken(vehicleId: String, callback: (FleetTokenResponse?) -> Unit) {
         OdrdLog.i("fetching Token : ", vehicleId)
         viewModelScope.launch {
             val res = useCase.getToken(vehicleId)
