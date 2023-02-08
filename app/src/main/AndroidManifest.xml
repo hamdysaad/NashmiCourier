@@ -125,7 +125,7 @@
         <activity
             android:name=".presentation.assigning.AssigningActivity"
             android:exported="false"
-            android:launchMode="singleInstance" />
+            android:launchMode="singleTask" />
         <activity
             android:name=".presentation.premiumProgram.activity.AllShiftsPremiumActivity"
             android:exported="false"
