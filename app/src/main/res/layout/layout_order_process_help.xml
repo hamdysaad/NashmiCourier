@@ -104,6 +104,7 @@
                 android:clickable="@{!viewModel.orderModelLD.hideCancelOrder()}"
                 android:focusable="@{!viewModel.orderModelLD.hideCancelOrder()}"
                 android:onClick="@{() ->activity.cancelOrder() }"
+                android:alpha="@{viewModel.orderModelLD.hideCancelOrder()? 0.4f : 1f}"
                 android:visibility="@{viewModel.orderModelLD.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE}"
                 app:icon="@{@drawable/ic_close_red_circle}"
                 app:layout_constraintEnd_toEndOf="parent"
