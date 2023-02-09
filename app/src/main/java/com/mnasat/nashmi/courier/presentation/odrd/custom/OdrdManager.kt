@@ -77,9 +77,7 @@ class OdrdManager @Inject constructor(
 
     private fun initializeSDK() {
         if (!NavigationApi.areTermsAccepted(application)) {
-            NavigationApi.showTermsAndConditionsDialog(activity, "") {
-                showTermsAndConditionsDialog()
-            }
+            showTermsAndConditionsDialog()
             return
         }
 
@@ -114,7 +112,6 @@ class OdrdManager @Inject constructor(
     fun clear() {
         vehicleReporter.setVehicleStatus(false)
     }
-
 
 
 }
