@@ -676,6 +676,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         }
         job?.cancel()
         MyPrefs.setMainState(0)
+        odrdManager.clear()
     }
 
     private fun saveLocale(it: ProfileResponse) {
