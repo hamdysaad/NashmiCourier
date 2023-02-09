@@ -77,4 +77,8 @@ class VehicleReporter @Inject constructor(
         else
             setVehicleOffline()
     }
+
+    fun clear() {
+        vehicleReporter = null
+    }
 }
