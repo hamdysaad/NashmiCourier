@@ -15,4 +15,4 @@
 package com.mnasat.nashmi.courier.presentation.odrd.provider.request
 
 /** Body object for a vehicle creation request. */
-class CreateVehicleBody(val vehicleId: String? = null, val backToBackEnabled: Boolean? = true)
+    class CreateVehicleBody(val vehicleId: String? = null, val isDedicatedCourier: Boolean? = false)

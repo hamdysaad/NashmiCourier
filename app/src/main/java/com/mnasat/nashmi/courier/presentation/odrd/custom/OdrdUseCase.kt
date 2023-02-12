@@ -18,8 +18,7 @@ class OdrdUseCase @Inject constructor(private val odrdRepo: OdrdRepo) {
         return odrdRepo.getToken(vehicleId)
     }
 
-    suspend fun createVehicle(vehicleId: String): NetworkResource<VehicleResponse> {
-        val body= CreateVehicleBody(vehicleId)
+    suspend fun createVehicle(body: CreateVehicleBody): NetworkResource<VehicleResponse> {
         return odrdRepo.createVehicle(body)
     }
 }
