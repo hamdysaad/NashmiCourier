@@ -1,26 +1,17 @@
 package com.mnasat.nashmi.courier.presentation.home.main
 
 
-import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.pm.PackageManager
-import android.net.Uri
-import android.os.Build
+import android.location.Location
 import android.os.Bundle
-import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.IdRes
-import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AlertDialog
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
-import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -29,32 +20,19 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.data.identity.UserType
-import base.shgardi.basestructure.data_layer.Status.ERROR
-import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
-import base.shgardi.basestructure.domain.entities.OtherSideLocation
-import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.intercom.logoutFromIntercom
-import base.shgardi.basestructure.intercom.sendTokenToServer
-import base.shgardi.basestructure.presentation.authentication.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
+import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
-import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
-import base.shgardi.basestructure.utils.PolygonUtils
-import base.shgardi.basestructure.wallet.WalletVM
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForeground
-import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
-import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.BatteryReceiver
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
-import com.mnasat.nashmi.courier.data.remote.ApiServices
-import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.databinding.CourierActivityMainBinding
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
@@ -62,14 +40,11 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentication.CourierActivatedDialog
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.TempSuspensionDialogWrapper
 import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.UpdateProfileActivity
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
-import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
+import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
-import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
@@ -82,30 +57,44 @@ import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
+import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
+import com.shgardi.basecore.data.UserType
+import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.pref.ProfilePref
+import com.shgardi.basecore.pref.User
+import com.shgardi.intro.presentation.IntroActivity
+import com.shgardi.basecore.utils.AskNotificationPermission
+import com.shgardi.intercom.initIntercomUserData
+import com.shgardi.intercom.logoutFromIntercom
+import com.shgardi.intercom.registerIntercomUser
+import com.shgardi.intercom.sendTokenToServer
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
+import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
-import kotlinx.android.synthetic.main.main_toolbar.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collectLatest
 import org.json.JSONObject
+import shgardi.lib.wallet.WalletLibraryViewModel
+import shgardi.order.chat.group.presentation.ChatOtherSideInfo
+import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
 import javax.inject.Inject
 import kotlin.coroutines.CoroutineContext
 
 
 @AndroidEntryPoint
-open class MainActivity : BaseActivity(), CoroutineScope {
+open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>(),
+    CoroutineScope {
 
     private var callUsHandler: CallHandler? = null
     var orderPanelFragment: OrderPanelFragment? = null
     val sharedViewModel by viewModels<SharedViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModels()
-    val mainFragmentModel by viewModels<MainFragmentViewModel>()
-    val walletVM by viewModels<WalletVM>()
-    val homeViewModel by viewModels<HomeViewModel>()
+    val walletViewModel by viewModels<WalletLibraryViewModel>()
     private val runningOrderVM by viewModels<RunningOrderViewModel>()
-    private val orderPanelVM by viewModels<OrderPanelViewModel>()
     lateinit var navController: NavController
 
     @Inject
@@ -113,6 +102,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
+
+    @Inject
+    lateinit var assigningSingle: AssigningSingle
+
+    @Inject
+    lateinit var generalConfigSingle: GeneralConfigSingle
+
     var user: User = User()
     private var job: Job? = null
     lateinit var navOptions: NavOptions
@@ -122,61 +118,33 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private lateinit var batteryReceiver: BatteryReceiver
-
     private var startForResult: ActivityResultLauncher<Intent>? = null
-
     private var unSuspendDialog: UnSuspendDialog? = null
     private var waitingForReviewDialog: CourierWaitingForReviewDialog? = null
-    private fun waitingForReviewDialog(): CourierWaitingForReviewDialog {
-        if (waitingForReviewDialog == null) waitingForReviewDialog =
-            CourierWaitingForReviewDialog(this)
-        return waitingForReviewDialog!!
-    }
-
     private var activeDialog: CourierActivatedDialog? = null
-    private fun activeDialog(): CourierActivatedDialog {
-        if (activeDialog == null) activeDialog = CourierActivatedDialog(this)
-        return activeDialog!!
-    }
-
     private val settingViewModel: SettingViewModel by viewModels()
 
-    private val requestPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { isGranted: Boolean ->
-        if (isGranted) {
-            // Permission is granted, thanks.
-        } else {
-            //Ohh shit
-        }
-    }
+    override val layoutRes: Int
+        get() = R.layout.courier_activity_main
 
 
-    @RequiresApi(Build.VERSION_CODES.M)
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        //unsuspended dialog
-        checkIfShouldShowAnyDialogs()
-
+    override fun initUI(savedInstanceState: Bundle?) {
+        super.initUI(savedInstanceState)
+//        checkIfShouldShowAnyDialogs()
         user = profilePref.getUserInfo()
         initIntercom(user)
-        setContentView(R.layout.courier_activity_main)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         loadInitialAPI()
-        checkIfUserActivated()
+//        checkIfUserActivated()
         //intercom
         changeLangIntercom()
-
-        updateDriverLocationSingle.requestLocationUpdate(this)
-
+        initUpdateLocation()
+        initDriverStatus()
+        handleUnTempSuspendDialogShowIng()
         instance = this
-
         job = Job()
-
         connectivityReceiver = ConnectivityReceiver()
         batteryReceiver = BatteryReceiver()
-
         remoteConfig = initFireBaseRemoteConfig()
         parseRemoteConfigStaticUrls()
         initNavOptions()
@@ -190,56 +158,162 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 }
             }
         }
-
         observeWalletValue()
-
         checkNotification()
         addObserve()
-
         checkLastUnratedOrder()
 
         startForResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 //refreshCurrentOrders()
             }
-
         initCallUs()
         callActivePremiumShifts()
-
         observeSettingsViewModelState()
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-            checkNotificationPermission()
+        initAskNotificationPermission()
     }
 
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private fun checkNotificationPermission() {
-        when {
-            ContextCompat.checkSelfPermission(
-                this, Manifest.permission.POST_NOTIFICATIONS
-            ) == PackageManager.PERMISSION_GRANTED -> {
-            }
-            ActivityCompat.shouldShowRequestPermissionRationale(
-                this, Manifest.permission.POST_NOTIFICATIONS
-            ) -> {
-                AlertDialog.Builder(this).setTitle(getString(R.string.title_enable_notifications))
-                    .setMessage(getString(R.string.message_enable_notifications))
-                    .setPositiveButton(getString(R.string.btn_settings)) { _, _ ->
-                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        val uri: Uri = Uri.fromParts("package", packageName, null)
-                        intent.data = uri
-                        startActivity(intent)
-                    }.setNegativeButton(getString(R.string.btn_not_now)) { _, _ ->
 
-                    }.show()
-            }
-            else -> {
-                requestPermissionLauncher.launch(
-                    Manifest.permission.POST_NOTIFICATIONS
-                )
+    /*Check Notification permission For Android 13*/
+    private fun initAskNotificationPermission() {
+        val askNotificationPermission = AskNotificationPermission(this)
+        val observLocation = object : Observer<NetworkResource<Location?>> {
+            override fun onChanged(it: NetworkResource<Location?>?) {
+                if (it?.data != null) {
+                    askNotificationPermission.checkAskNotificationPermission()
+                    updateDriverLocationSingle.lastLocationLD.removeObserver(this)
+                }
             }
         }
+        updateDriverLocationSingle.lastLocationLD.observeForever(observLocation)
+    }
+
+    private fun handleUnTempSuspendDialogShowIng() {
+        lifecycleScope.launchWhenResumed {
+            mainActivityViewModel.unTempSuspendDialogShowing.collect {
+                it ?: return@collect
+                showUnSuspendDialog()
+                mainActivityViewModel.unTempSuspendDialogShowing.value = null
+            }
+        }
+    }
+
+    private fun waitingForReviewDialog(): CourierWaitingForReviewDialog {
+        if (waitingForReviewDialog == null) waitingForReviewDialog =
+            CourierWaitingForReviewDialog(this)
+        return waitingForReviewDialog!!
+    }
+
+    private fun activeDialog(): CourierActivatedDialog {
+        if (activeDialog == null) activeDialog = CourierActivatedDialog(this)
+        return activeDialog!!
+    }
+
+    private fun initDriverStatus() {
+        lifecycleScope.launch {
+            mainActivityViewModel.driverStatusState.collectLatest {
+                Timber.e("driverStatusState.collectLatest $it")
+                when (it.status) {
+                    Status.LOADING -> showDriverStatusLoading()
+                    Status.SUCCESS -> {
+                        hideDriverStatusLoading()
+                        handleDriverStatus(it.data)
+                    }
+                    else -> {
+                        hideDriverStatusLoading()
+                        toast(R.string.anErrorOccured)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun hideDriverStatusLoading() {
+
+    }
+
+    private fun handleDriverStatus(driverStatus: DriverStatusUiState.DriverStatus?) {
+        driverStatus ?: return
+        val isOn = driverStatus.isOn
+        updateDriverLocationSingle.enableUpdateLocation(isOn)
+
+        /*if courier not active*/
+        if (driverStatus.isActive.not()) {
+            showWaitingForReviewDialog()
+            return
+        }
+
+        if (driverStatus.isActive && driverStatus.isWatchedIntro.not()){
+            showIntro()
+            return
+        }
+
+        /*If courier suspended*/
+        if (driverStatus.isTempSuspended) {
+            showTempSuspendDialog(driverStatus)
+
+            return
+        }
+    }
+
+    private fun showIntro() {
+        if (MyPrefs.getMainState() == 0){
+            val introActivityIntent = Intent(this , IntroActivity::class.java )
+            startActivity(introActivityIntent)
+        }
+    }
+
+    private fun showTempSuspendDialog(driverStatus: DriverStatusUiState.DriverStatus?) {
+        lifecycleScope.launchWhenResumed {
+            TempSuspensionDialogWrapper.getInstance()
+                .showDialog(context = this@MainActivity,
+                    reason = driverStatus?.reason ?: "",
+                    suspensionTime = driverStatus?.suspensionTime ?: 0L,
+                    onContactUsClicked = {
+                        NavigationHandler.navigateToCustomerSupport(
+                            this@MainActivity,
+                            generalConfigSingle.getGeneralConfigModel().isUseIntercomeChat()
+                        )
+                    },
+                    onTimerFinished = {
+                        onSuspensionTimeFinished()
+                    })
+        }
+    }
+
+    private fun onSuspensionTimeFinished() {
+        val isCourierSuspended = profilePref.getUserInfo().isSuspended ?: false
+        if (isCourierSuspended.not()) return
+
+        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+            isSuspended = false
+        })
+    }
+
+    private fun showWaitingForReviewDialog() {
+        lifecycleScope.launch(Dispatchers.Main) {
+            if (waitingForReviewDialog().dialog.isShowing) return@launch
+            dismissDialogs()
+            delay(500)
+            waitingForReviewDialog().showDialog { waitingForReviewDialog = null }
+        }
+    }
+
+    private fun showUnSuspendDialog() {
+        lifecycleScope.launchWhenResumed {
+            unSuspendDialog = UnSuspendDialog(this@MainActivity)
+            unSuspendDialog?.showDialog {
+                unSuspendDialog = null
+            }
+        }
+    }
+
+    private fun showDriverStatusLoading() {
+//        TODO("Not yet implemented")
+    }
+
+    private fun initUpdateLocation() {
+        updateDriverLocationSingle.requestLocationUpdate(this)
     }
 
     private fun observeSettingsViewModelState() {
@@ -274,13 +348,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     }
 
-
     private fun initIntercom(user: User?) {
+
         user ?: return
         lifecycleScope.launch(Dispatchers.IO) {
             logoutFromIntercom()
-            base.shgardi.basestructure.intercom.registerIntercomUser("${USER_TYPE}_${user?.phoneNumber}_2")
-            base.shgardi.basestructure.intercom.initIntercomUserData(
+            registerIntercomUser("${USER_TYPE}_${user?.phoneNumber}_2")
+            initIntercomUserData(
                 userId = user.id.orEmpty(),
                 name = user.name,
                 email = user.email,
@@ -299,52 +373,10 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
     }
 
-    private fun checkIfShouldShowAnyDialogs() {
-        val showUnsuspendedDialog = intent.getBooleanExtra(SHOW_UNSUSPENDED_DIALOG, false)
-        val showTempSuspendDialog = intent.getBooleanExtra(SHOW_TEMP_SUSPENDED_DIALOG, false)
-        val suspensionObject = intent.getParcelableExtra<Suspend>(TEMP_SUSPENSION_OBJECT)
-
-        when {
-            showTempSuspendDialog && suspensionObject != null -> {
-                if (suspensionObject.suspendedTill > 0) TempSuspensionDialogWrapper.getInstance()
-                    .showDialog(context = this,
-                        reason = suspensionObject.reason,
-                        suspensionTime = suspensionObject.suspendedTill,
-                        onContactUsClicked = {
-                            NavigationHandler.navigateToCustomerSupport(this)
-                        },
-                        onTimerFinished = {
-                            onSuspensionTimeFinished()
-                        })
-            }
-            showUnsuspendedDialog -> {
-                showUnSuspendDialog()
-            }
-            profilePref.getUserInfo().isActivated == false -> {
-                showWaitingForReviewDialog()
-            }
-        }
-    }
 
     private fun callActivePremiumShifts() {
-        AssigningSingle.initObservers()
+        assigningSingle.initObservers()
         runningShiftSingle.loadActiveShifts()
-    }
-
-    override fun onStart() {
-        super.onStart()
-
-        matchDriverConnectionStatusWithServer()
-
-        refreshCurrentOrders()
-
-        registerReceiver(userStatusReceiver, IntentFilter().apply {
-            addAction(USER_ACTIVATED_INTENT_FILTER)
-            addAction(SHOW_WAITING_FOR_REVIEW_DIALOG_FILTER)
-            addAction(SHOW_TEMP_SUSPENDED_DIALOG)
-            addAction(SHOW_UNSUSPENDED_DIALOG)
-        })
-
     }
 
     private fun initCallUs() {
@@ -357,10 +389,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         callUsHandler?.makeCall()
     }
 
-
-    //TODO to be deleted
-    @Inject
-    lateinit var apiServices: ApiServices
     private fun checkLastUnratedOrder() {
         mainActivityViewModel.checkLastUnratedOrder {
             lifecycleScope.launchWhenResumed {
@@ -375,10 +403,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     fun popStackThenNavigateToNewOrderProcess(orderId: String?) {
-        runBlocking {
-            navController.popBackStack()
-            navigateToOrderProcess(orderId)
-        }
+        navController.popBackStack()
+        navigateToOrderProcess(orderId)
     }
 
 
@@ -392,7 +418,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
 
     private fun checkNotification() {
-        Timber.e("checkNotification ${intent?.getStringExtra(orderId)} ${intent?.getStringExtra("notificationType")}")
+        Timber.e(
+            "checkNotification ${intent?.getStringExtra(orderId)} ${
+                intent?.getStringExtra(
+                    "notificationType"
+                )
+            }"
+        )
 
         val notificationType = intent?.getStringExtra("notificationType")
 
@@ -435,60 +467,17 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         Timber.e("onNewIntent")
     }
 
-    private fun matchDriverConnectionStatusWithServer() {
-        lifecycleScope.launch {
-            getCurrentLocation { location ->
-                orderPanelVM.getDriverStatus(onSuccess = {
-                    if (it.driverStatus?.canFetchOrdered() == true) {
-                        fetchOrderQueue()
-                    }
-                    orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                        isOnline = it.driverStatus?.isOn ?: false
-                        latitude = location.data?.latitude
-                        longitude = location.data?.longitude
-                    })
-                }, onError = {
-                    toast(it ?: getString(R.string.anErrorOccured))
-                })
-            }
-        }
-    }
-
-
-    private fun checkIfUserActivated() {
-        updateDriverLocationSingle.lastLocationLD.observe(this) {
-            if (it.status == ERROR || it.data == null) {
-                showErrorMsgDialog(getString(R.string.need_open_location))
-            }
-        }
-    }
 
     private fun showUpdateProfileDialog() {
         UpdateProfileDialog.showDialog(
-            this@MainActivity, GeneralConfig.instance?.forceUpdateDriverProfile
+            this@MainActivity,
+            generalConfigSingle.getGeneralConfigModel().isForceUpdateDriverProfile()
         ) {
             UpdateProfileActivity.start(this)
         }
     }
 
-
-    fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
-        Timber.e("fetchOrderQueue")
-        getCurrentLocation {
-            orderPanelVM.getOrderQueue(it.data, filter)
-        }
-    }
-
     private fun addObserve() {
-
-        mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
-            if (it == null) return@Observer
-            IdentityDialog(profilePref).showDialog(this, it.response.isActive)
-        })
-
-        mainFragmentModel.isDriveActiveError.observe(this@MainActivity, Observer {
-            doToast(this@MainActivity, getString(it))
-        })
 
         mainActivityViewModel.rateStatusCode.observe(this, Observer {
             if (it == null) return@Observer
@@ -500,28 +489,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
 
     private fun loadInitialAPI() {
-
-        //general config
-        lifecycleScope.launch {
-            homeViewModel.getGeneralConfiguration()
+        if (profilePref.oldUserNeedUpdate == true) {
+            showUpdateProfileDialog()
         }
-
-        homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
-            GeneralConfig.instance = it.response
-
-            Timber.e("loadInitialAPI: ${it.response?.compensationFeature}")
-            if (profilePref.oldUserNeedUpdate == true) {
-                showUpdateProfileDialog()
-            }
-
-        })
-        //polygon points
-        homeViewModel.getPolygonsGeometry()
-
-        homeViewModel.getPolygonsLiveData.observe(this, Observer { it ->
-            PolygonUtils.saveGeometries(it)
-        })
-
     }
 
     private fun changeLangIntercom() {
@@ -533,10 +503,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun observeWalletValue() {
-        walletVM.onWalletValueRes.observe(this, Observer {
-            Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
-            walletValue = it.data?.response?.balance?.toDouble()?.toFloat2DigitString() ?: "0.0"
-        })
+        lifecycleScope.launchWhenResumed {
+            walletViewModel.amountFlowState.collectLatest {
+                walletValue = it.data?.toDouble()?.toFloat2DigitString() ?: "0.0"
+            }
+        }
     }
 
 
@@ -544,14 +515,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         super.onResume()
 
         try {
-
-            registerRefreshOrderPanelBroadcast(true)
-            registerShowDialogRating(true)
             registerCurrentOrdersBroadcast(true)
-
             registerBroadcastUpdateWallet()
-
-            isAppInForeground = true
 
             LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketOrderReceived, IntentFilter(ORDER_DETAILS)
@@ -560,7 +525,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             LocalBroadcastManager.getInstance(this).registerReceiver(
                 mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
             )
-
 
             registerReceiver(
                 runningOrderVM.refreshUnreadMessagesCountReceiver,
@@ -572,25 +536,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
     }
 
-
-    private fun registerShowDialogRating(b: Boolean) {
-
-        try {
-
-            if (b) registerReceiver(showDialogRatingBroadcast, IntentFilter(showDialogRatingAction))
-            else unregisterReceiver(showDialogRatingBroadcast)
-
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
-
-    }
-
     override fun onStop() {
         super.onStop()
-        isAppInForeground = false
-
-        unregisterReceiver(userStatusReceiver)
     }
 
     private val mSocketLocationUpdated = object : BroadcastReceiver() {
@@ -616,96 +563,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun updateWalletValue() {
-        walletVM.updateWalletValue()
+        walletViewModel.fetchWalletValue()
     }
 
-    private val userStatusReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            when (intent.action) {
-                USER_ACTIVATED_INTENT_FILTER -> {
-                    val isActive = intent.getBooleanExtra(IS_ACTIVE_TAG, false)
-                    if (isActive) {
-                        dismissDialogs()
-                        activeDialog().showDialog { activeDialog = null }
-                    } else {
-                        showWaitingForReviewDialog()
-                    }
-
-                    getLocationBuilder()?.addOnSuccess { currentLatLng ->
-                        orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                            isOnline = isActive
-                            latitude = currentLatLng?.latitude
-                            longitude = currentLatLng?.longitude
-                        })
-                    }?.getLocation()
-                }
-                SHOW_WAITING_FOR_REVIEW_DIALOG_FILTER -> {
-                    showWaitingForReviewDialog()
-                }
-                SHOW_TEMP_SUSPENDED_DIALOG -> {
-                    val suspensionObject =
-                        intent.getParcelableExtra<Suspend>(TEMP_SUSPENSION_OBJECT)
-                    if ((suspensionObject?.suspendedTill ?: 0) > 0) {
-                        lifecycleScope.launch(Dispatchers.Main) {
-                            delay(500)
-                            TempSuspensionDialogWrapper.getInstance()
-                                .showDialog(context = this@MainActivity,
-                                    reason = suspensionObject?.reason ?: "",
-                                    suspensionTime = suspensionObject?.suspendedTill ?: 0,
-                                    onContactUsClicked = {
-                                        NavigationHandler.navigateToCustomerSupport(this@MainActivity)
-                                    },
-                                    onTimerFinished = {
-                                        onSuspensionTimeFinished()
-                                    })
-                        }
-                    }
-                }
-                ON_SUSPENSION_TIME_FINISHED -> {
-                    onSuspensionTimeFinished()
-                }
-                SHOW_UNSUSPENDED_DIALOG -> {
-                    showUnSuspendDialog()
-                }
-            }
-
-        }
-    }
-
-    @Synchronized
-    private fun onSuspensionTimeFinished() {
-        val isCourierSuspended = profilePref.getUserInfo().isSuspended ?: false
-        if (isCourierSuspended.not()) return
-
-        profilePref.setUserInfo(profilePref.getUserInfo().apply {
-            isSuspended = false
-        })
-        getLocationBuilder()?.addOnSuccess { currentLatLng ->
-            orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                isOnline = isActive
-                latitude = currentLatLng?.latitude
-                longitude = currentLatLng?.longitude
-            }) {
-                if (it.driverStatus?.isActive == true) showUnSuspendDialog()
-            }
-        }?.getLocation()
-    }
-
-    private fun showWaitingForReviewDialog() {
-        lifecycleScope.launch(Dispatchers.Main) {
-            if (waitingForReviewDialog().dialog.isShowing) return@launch
-            dismissDialogs()
-            delay(500)
-            waitingForReviewDialog().showDialog { waitingForReviewDialog = null }
-        }
-    }
-
-    private fun showUnSuspendDialog() {
-        unSuspendDialog = UnSuspendDialog(this)
-        unSuspendDialog?.showDialog {
-            unSuspendDialog = null
-        }
-    }
 
     private val mSocketOrderReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -724,7 +584,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     override fun onPause() {
         super.onPause()
-        registerRefreshOrderPanelBroadcast(false)
         registerCurrentOrdersBroadcast(false)
         registerBroadcastUpdateWallet(false)
 
@@ -735,9 +594,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         try {
             rateDialog = null
             if (mSocketOrderReceived.isOrderedBroadcast) unregisterReceiver(mSocketOrderReceived)
-            if (mSocketLocationUpdated.isOrderedBroadcast) unregisterReceiver(mSocketLocationUpdated)
+            if (mSocketLocationUpdated.isOrderedBroadcast) unregisterReceiver(
+                mSocketLocationUpdated
+            )
             if (mFCMWalletUpdated.isOrderedBroadcast) unregisterReceiver(mFCMWalletUpdated)
-            if (BatteryUtils.mBatInfoReceiver.isOrderedBroadcast) unregisterReceiver(BatteryUtils.mBatInfoReceiver)
+            if (BatteryUtils.mBatInfoReceiver.isOrderedBroadcast) unregisterReceiver(
+                BatteryUtils.mBatInfoReceiver
+            )
         } catch (e: RuntimeException) {
             e.printStackTrace()
         }
@@ -745,8 +608,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
 
     private fun initNavOptions() {
-        navOptions = NavOptions.Builder().setEnterAnim(R.anim.nothing).setExitAnim(R.anim.nothing)
-            .setPopEnterAnim(R.anim.nothing).setPopExitAnim(R.anim.nothing).build()
+        navOptions =
+            NavOptions.Builder().setEnterAnim(R.anim.nothing).setExitAnim(R.anim.nothing)
+                .setPopEnterAnim(R.anim.nothing).setPopExitAnim(R.anim.nothing).build()
     }
 
 
@@ -788,12 +652,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         runOnUiThread {
             navController.navigate(resId, bundle, navOptions)
         }
-
-    }
-
-
-    fun setDelimiterLineVisibility(isVisible: Boolean) {
-        line.isVisible = isVisible
     }
 
 
@@ -808,6 +666,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             e.printStackTrace()
         }
         job?.cancel()
+        MyPrefs.setMainState(0)
     }
 
     private fun saveLocale(it: ProfileResponse) {
@@ -874,25 +733,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         CourierChatActivity.start(this, order.id ?: "", chatOtherSideInfo)
     }
 
-    fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
-        OrderDetailsRunningActivity.start(this, id, isRunning)
-    }
-
-    fun navigateToPutPriceFragment(id: String?, startForResult: ActivityResultLauncher<Intent>?) {
-
-        //IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, id)
-    }
-
-
-    private val refreshOrderPanelBroadcast = object : BroadcastReceiver() {
-        override fun onReceive(p0: Context?, p1: Intent?) {
-            Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
-            val filter =
-                p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY) ?: OrdersFilter.NEARBY
-            fetchOrderQueue(filter)
-        }
-    }
-
     private val showDialogRatingBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
@@ -909,21 +749,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     private fun refreshCurrentOrders() {
         //Every time we will refresh the orders from main activity we need to refresh the orders count
         runningOrderVM.refreshRunningOrders(true)
-    }
-
-    private fun registerRefreshOrderPanelBroadcast(b: Boolean) {
-
-        Timber.e("registerRefreshOrderPanelBroadcast $b")
-
-        try {
-            if (b) registerReceiver(
-                refreshOrderPanelBroadcast, IntentFilter(refreshOrderPanelAction)
-            )
-            else unregisterReceiver(refreshOrderPanelBroadcast)
-
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
     }
 
     private fun registerCurrentOrdersBroadcast(b: Boolean) {
@@ -960,7 +785,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         const val ON_SUSPENSION_TIME_FINISHED = "on_suspension_time_finished"
 
         const val refreshCurrentOrdersAction = "refresh_current_orders__action"
-        const val refreshOrderPanelAction = "refresh_order_panel_action"
         const val showDialogRatingAction = "show_dialog_rating_action"
         const val orderModel = "order_model"
         const val EXTRA_ORDER_FILTER = "extra_order_filter"
@@ -972,36 +796,24 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         const val TEMP_SUSPENSION_OBJECT = "temp_suspension_object"
 
 
-        fun sendRefreshOrderPanelBoradCast(
-            context: Context?, orderFilter: Int = OrdersFilter.NEARBY
-        ) {
-            context?.sendBroadcast(Intent(refreshOrderPanelAction).apply {
-                putExtra(EXTRA_ORDER_FILTER, orderFilter)
-            })
-        }
-
-
-        fun sendRefreshCurrentOrdersBoradCast(context: Context?) {
-            context?.sendBroadcast(Intent(refreshCurrentOrdersAction).apply {})
-        }
-
         fun start(
             context: Context?,
             showTempSuspendDialog: Boolean = false,
             showUnsuspendedDialog: Boolean = false,
             tempSuspensionObject: Suspend? = null
         ) {
-            val intent = Intent(context, MainActivity::class.java)
-            intent.addFlags(
-                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            )
-            intent.putExtra(SHOW_UNSUSPENDED_DIALOG, showUnsuspendedDialog)
-            intent.putExtra(SHOW_TEMP_SUSPENDED_DIALOG, showTempSuspendDialog)
-            intent.putExtra(TEMP_SUSPENSION_OBJECT, tempSuspensionObject)
+            val intent = Intent(context, MainActivity::class.java).apply {
+                addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK
+                            or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                )
+                putExtra(SHOW_UNSUSPENDED_DIALOG, showUnsuspendedDialog)
+                putExtra(SHOW_TEMP_SUSPENDED_DIALOG, showTempSuspendDialog)
+                putExtra(TEMP_SUSPENSION_OBJECT, tempSuspensionObject)
+            }
             context?.startActivity(intent)
         }
-
-
     }
 }
 

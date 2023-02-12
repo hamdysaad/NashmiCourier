@@ -6,6 +6,10 @@
     <data>
 
         <variable
+            name="uiState"
+            type="com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelItemUiState" />
+
+        <variable
             name="orderPaymentInfo"
             type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
     </data>

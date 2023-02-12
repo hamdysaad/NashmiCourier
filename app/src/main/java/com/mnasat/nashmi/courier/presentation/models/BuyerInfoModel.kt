@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.presentation.models
 
 import android.content.Context
 import android.os.Parcelable
-import base.shgardi.basestructure.image_url.imageIdentityURL
+import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.domain.models.responses.User
 import com.mnasat.nashmi.courier.presentation.utiles.RateUtils

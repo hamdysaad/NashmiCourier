@@ -13,8 +13,8 @@
 //import androidx.lifecycle.observe
 //import androidx.recyclerview.widget.LinearLayoutManager
 //import base.shgardi.basestructure.base.authentication.ProfilePref
-//import base.shgardi.basestructure.data_layer.Resource
-//import base.shgardi.basestructure.data_layer.Status
+//import com.shgardi.network.NetworkResource
+//import com.shgardi.network.Status
 //import base.shgardi.basestructure.utils.ToastUtils
 //import com.mnasat.nashmi.courier.R
 //import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
@@ -257,13 +257,13 @@
 //        orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
 //            Timber.e("$it")
 //            it ?: return@Observer
-//            orderQueuelistItemsUtils?.updateData(Resource.success(it))
+//            orderQueuelistItemsUtils?.updateData(NetworkResource.success(it))
 //        })
 //
 //        orderPanelVM.removeOrderFromListQueueSocket.observe(viewLifecycleOwner, Observer {
 //            Timber.e("$it")
 //            it ?: return@Observer
-//            orderQueuelistItemsUtils?.updateData(Resource.success(it))
+//            orderQueuelistItemsUtils?.updateData(NetworkResource.success(it))
 //        })
 //
 //        orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner, Observer {

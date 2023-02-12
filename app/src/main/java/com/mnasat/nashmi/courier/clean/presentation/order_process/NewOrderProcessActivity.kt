@@ -15,19 +15,14 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
-import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
-import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.NewConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
@@ -35,20 +30,23 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
-import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.network.Status
+import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
+import com.shgardi.rating.presentation.rate.RateOrderListener
+import com.shgardi.shgardimap.IShgardiMap
+import com.shgardi.shgardimap.ShgardiMapFragment
+import com.shgardi.shgardimap.ShgardiOnMapReadyCallback
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.activity_final_order_process.*
-import kotlinx.android.synthetic.main.fragment_accept_order.*
-import kotlinx.android.synthetic.main.new_order_payment_info.*
-import kotlinx.android.synthetic.main.new_order_payment_info.view.*
 import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
 
 @AndroidEntryPoint
-class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>(),
+class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderProcessBinding>(),
     NewConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
+
     private var myOrderId: String? = null
     private var confirmOrderWasReadyDialogFragment: NewConfirmOrderWasReadyDialogFragment? = null
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
@@ -64,7 +62,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     val orderModel: OrderModel? get() = orderProcessViewModel.orderModelLD.value
 
     override fun initUI(savedInstanceState: Bundle?) {
-        initLocation()
+        super.initUI(savedInstanceState)
         initLayout()
         initMap()
         setUi()
@@ -75,14 +73,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     }
 
     private fun initListeners() {
-        include_final_activity_layout.diamondContainer.setOnClickListener {
+        binding.includeFinalActivityLayout.orderPaymentInfoContainer.diamondContainer.setOnClickListener {
             DialogTipsHint().showDialog(this)
         }
-    }
-
-    override fun onRestart() {
-        super.onRestart()
-        refreshApi()
     }
 
     override fun onResume() {
@@ -95,6 +88,11 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        refreshApi()
     }
 
     override fun onPause() {
@@ -116,8 +114,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     private fun setUi() {
         behavior = BottomSheetBehavior.from(
-            binding?.includeFinalActivityLayout?.root
-                ?: return
+            binding.includeFinalActivityLayout?.root ?: return
         ).apply {
             peekHeight = (getScreenHeight() * 0.3).toInt()
             state = BottomSheetBehavior.STATE_EXPANDED
@@ -127,45 +124,29 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private fun initVars() {
         startForResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                if (it.resultCode == RESULT_OK)
-                    refreshApi()
+                if (it.resultCode == RESULT_OK) refreshApi()
             }
 
         startForCancelResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                if (it.resultCode == RESULT_OK)
-                    onBackPressed()
+                if (it.resultCode == RESULT_OK) finish()
             }
     }
 
     private fun collectChannelEvents() {
 
-        lifecycleScope.launchWhenStarted {
-
+        lifecycleScope.launchWhenResumed {
             orderProcessViewModel.channel.collectLatest { event ->
-
+                Timber.e("channel $event")
                 try {
                     when (event) {
                         is NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
                             finishOrder()
                         }
 
-                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
-                            MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
-                            // doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
-                            hideDialogLoading()
-                            onBackPressed()
-                        }
-
-                        is NewOrderProcessViewModel.OrderProcessEvent.OrderReAssignedBySupport -> {
-                            MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
-                            doToast(
-                                this@NewOrderProcessActivity,
-                                getString(R.string.order_reassigned_by_support)
-                            )
-                            hideDialogLoading()
-                            onBackPressed()
-                        }
+                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> onOrderCancelled(
+                            event
+                        )
 
                         is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
                             if (event.isLoading) showDialogLoading() else hideDialogLoading()
@@ -188,6 +169,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
     }
 
+    private fun onOrderCancelled(event: NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled) {
+        showInfoMsgDialog(OrderCancellationMessage().getCancelMessage(event.orderCancellationStatus))
+        hideDialogLoading()
+        finish()
+    }
+
     private fun observeOrderDetails() {
         myOrderId = intent?.getStringExtra(EXTRA_ORDER_ID)
         val orderType: String? = intent?.getStringExtra(EXTRA_ORDER_TYPE)
@@ -202,11 +189,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             initOrderTypeInfo(it?.orderType ?: OrderType.FOOD)
 
 
-            if (checkOrderIsNull())
-                return@observe
+            if (checkOrderIsNull()) return@observe
 
-            if (map != null)
-                addMarkersAndAnimate(it)
+            if (map != null) addMarkersAndAnimate(it)
             else {
                 initMap()
                 addMarkersAndAnimate(it)
@@ -221,8 +206,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
             binding.includeFinalActivityLayout.orderPaymentInfoContainer.apply {
                 orderProcessViewModel.getOrderPaymentInfo().controlVisibilityContainers(
-                    cash_from_user_container_2, cash_to_store_container_2,
-                    estimated_cost_container_2
+                    binding.includeFinalActivityLayout.orderPaymentInfoContainer.cashFromUserContainer2,
+                    binding.includeFinalActivityLayout.orderPaymentInfoContainer.cashToStoreContainer2,
+                    binding.includeFinalActivityLayout.orderPaymentInfoContainer.estimatedCostContainer2
                 )
             }
         }
@@ -239,47 +225,58 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private fun initOrderTypeInfo(orderType: Int) {
         ////set order type info
         val orderTypeTheme = OrderTypeTheme(orderType)
-        tvOrderType.text = getString(orderTypeTheme.stringText)
-        cardview_order_type.background =
+        binding.layoutToolbar.tvOrderType.text = getString(orderTypeTheme.stringText)
+        binding.layoutToolbar.cardviewOrderType.background =
             (AppCompatResources.getDrawable(this, orderTypeTheme.normalBackGround))
-        order_type_icon.setImageResource(orderTypeTheme.drawableStart)
+        binding.layoutToolbar.orderTypeIcon.setImageResource(orderTypeTheme.drawableStart)
 
     }
 
 
     private fun finishOrder() {
         hideDialogLoading()
-        onBackPressed()
-        updateDriverLocationSingle.setOrderId(null)
         goToRateUserScreen()
+        updateDriverLocationSingle.setOrderId(null)
         this.sendBroadcast(Intent(ORDER_FINISHED))
     }
 
+    private val TAG = "NewOrderProcessActivity"
     private fun goToRateUserScreen() {
         orderModel?.run {
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
             OrderMapper.mapOrderModelToUnratedOrderModel(orderModel!!)?.let {
-                RateUserActivity.start(
-                    this@NewOrderProcessActivity,
-                    it
-                )
+                RateOrderBottomSheetFragment.show(supportFragmentManager,
+                    true,
+                    it,
+                    object : RateOrderListener {
+                        override fun onFragmentDismissed() {
+                            super.onFragmentDismissed()
+                            goToMainActivity()
+                        }
+
+                        override fun onOrderRated() {
+                            super.onOrderRated()
+                            goToMainActivity()
+                        }
+                    })
+
             }
         }
     }
 
+    private fun goToMainActivity() {
+//        MainActivity.start(this)
+        finish()
+    }
+
 
     private fun initMap() {
-        val mapFragment =
-            supportFragmentManager.findFragmentById(R.id.map) as? ShgardiMapFragment
+        val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
-
                 map = iMyMap
-
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
-
-
             }
 
         })
@@ -301,9 +298,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
 
         fun start(
-            activity: Activity,
-            startForResult: ActivityResultLauncher<Intent>?,
-            orderId: String?
+            activity: Activity, startForResult: ActivityResultLauncher<Intent>?, orderId: String?
         ) {
 
             startForResult?.launch(
@@ -318,26 +313,26 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         ClickUtills.canClick {
             showDialogLoading()
             getCurrentLocation {
-                if(it.status == Status.LOADING ){
+                if (it.status == Status.LOADING) {
                     showDialogLoading()
                     return@getCurrentLocation
                 }
 
                 hideDialogLoading()
-                if(it.status == Status.ERROR ) {
+                if (it.status == Status.ERROR) {
                     showErrorMsgDialog(R.string.cant_get_location)
                     return@getCurrentLocation
                 }
 
                 val location = it.data
-                if(it.status != Status.LOADING && location == null){
+                if (it.status != Status.LOADING && location == null) {
                     showErrorMsgDialog(R.string.cant_get_location)
                     return@getCurrentLocation
                 }
                 orderModel?.showGoogleMapPickupToDropOff(this, location)
             }
 
-            Handler(Looper.getMainLooper()).postDelayed({hideDialogLoading()} , 30*1000)
+            Handler(Looper.getMainLooper()).postDelayed({ hideDialogLoading() }, 30 * 1000)
         }
 
     }
@@ -345,43 +340,40 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     fun showCurrentToPickup() {
         ClickUtills.canClick {
 
-            getLocationBuilder()
-                ?.addOnError {
-                    finish()
-                }
-                ?.addOnSuccess {
-                    checkInternetConnection {
-                        orderModel?.showCurrentToPickup(this, it)
-                    }
-                }?.getCurrentLocation()
+            getLocationBuilder()?.addOnError {
+                finish()
+            }?.addOnSuccess {
+                checkInternetConnection(action = {
+                    orderModel?.showCurrentToPickup(this, it)
+                })
+            }?.getCurrentLocation()
         }
     }
 
     fun cancelOrder() {
-
         ClickUtills.canClick {
-            if (checkOrderIsNull())
-                return@canClick
-            checkInternetConnection {
+            if (checkOrderIsNull()) return@canClick
+            checkInternetConnection(action = {
                 CancellationOrderActivity.start(
-                    this, startForCancelResult!!, orderModel?.id, orderModel?.orderType
-                        ?: 0, orderModel?.orderStatus ?: 0
+                    this,
+                    startForCancelResult!!,
+                    orderModel?.id,
+                    orderModel?.orderType ?: 0,
+                    orderModel?.orderStatus ?: 0
                 )
-            }
+            })
         }
     }
 
     private fun checkOrderIsNull(): Boolean {
         if (orderModel == null) {
-            doToast(this@NewOrderProcessActivity, getString(R.string.something_went_wrong))
             hideDialogLoading()
-            onBackPressed()
+            finish()
             return true
         }
         if (orderModel?.orderStatus !in OrderStatus.DRIVER_ASSIGNED..OrderStatus.DELIVERING) {
-            doToast(this@NewOrderProcessActivity, getString(R.string.something_went_wrong))
             hideDialogLoading()
-            onBackPressed()
+            finish()
             return true
         }
         return false
@@ -396,9 +388,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     fun navigateToPutPriceFragment() {
         ClickUtills.canClick {
             NavigationHandler.navigateToPutPriceFragment(
-                startForResult,
-                this@NewOrderProcessActivity,
-                orderModel?.id
+                startForResult, this@NewOrderProcessActivity, orderModel?.id
             )
         }
     }
@@ -408,26 +398,21 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         ClickUtills.canClick {
             if (orderModel?.orderType == com.mnasat.nashmi.courier.presentation.utiles.OrderType.INTEGRATION.type) {
                 goToWhatsappIfNotInContacts(
-                    this@NewOrderProcessActivity,
-                    orderModel?.buyerInfo?.phoneNumber
+                    this@NewOrderProcessActivity, orderModel?.buyerInfo?.phoneNumber
                 )
-            } else
-                navigateToChat()
+            } else navigateToChat()
         }
     }
 
     fun navigateToChat() {
 
-        checkInternetConnection {
+        checkInternetConnection(action = {
             val chatOtherSideInfo =
                 orderProcessViewModel.getChatOtherSideInfo(orderModel?.getOrderTitle(this))
             NavigationHandler.navigateToChat(
-                this,
-                chatActivityResult,
-                orderModel?.id ?: "",
-                chatOtherSideInfo
+                this, chatActivityResult, orderModel?.id ?: "", chatOtherSideInfo
             )
-        }
+        })
 
     }
 
@@ -440,8 +425,11 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         ClickUtills.canClick {
             when (orderModel?.orderStatus) {
                 OrderStatus.DRIVER_ASSIGNED -> {
-                    if (orderModel?.orderType == OrderType.FOOD && GeneralConfig.instance?.foodRestriction == true) {
-                        orderModel?.checkIfCourierInRangeInFood(this@NewOrderProcessActivity) {
+                    if (orderModel?.orderType == OrderType.FOOD && isFoodRestriction()) {
+                        orderModel?.checkIfCourierInRangeInFood(
+                            this@NewOrderProcessActivity,
+                            orderProcessViewModel.getGeneralConfigModel().getDistanceRange()
+                        ) {
                             if (!it) {
                                 doToast(
                                     this@NewOrderProcessActivity,
@@ -460,9 +448,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 OrderStatus.PICKING_UP -> {
                     if (orderModel?.needInvoice() == true) {
                         NavigationHandler.navigateToPutPriceFragment(
-                            startForResult,
-                            this@NewOrderProcessActivity,
-                            orderModel?.id
+                            startForResult, this@NewOrderProcessActivity, orderModel?.id
                         )
                         return@canClick
                     }
@@ -492,29 +478,27 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                             OrderType.SYSTEM_INTEGRATION_SILENT
                         )
                     ) {
-                        getLocationBuilder()
-                            ?.addOnLoading {
-                                showDialogLoading()
-                            }?.addOnDismissLoading {
-                                hideDialogLoading()
+                        getLocationBuilder()?.addOnLoading {
+                            showDialogLoading()
+                        }?.addOnDismissLoading {
+                            hideDialogLoading()
+                        }?.addOnSuccess {
+                            it ?: return@addOnSuccess
+                            if (!isDriverInRange(
+                                    it.latitude,
+                                    it.longitude,
+                                    orderModel?.dropOffLocation?.latitude,
+                                    orderModel?.dropOffLocation?.longitude
+                                )
+                            ) {
+                                doToast(
+                                    this@NewOrderProcessActivity,
+                                    getString(R.string.change_status_customer)
+                                )
+                                return@addOnSuccess
                             }
-                            ?.addOnSuccess {
-                                it ?: return@addOnSuccess
-                                if (!isDriverInRange(
-                                        it.latitude,
-                                        it.longitude,
-                                        orderModel?.dropOffLocation?.latitude,
-                                        orderModel?.dropOffLocation?.longitude
-                                    )
-                                ) {
-                                    doToast(
-                                        this@NewOrderProcessActivity,
-                                        getString(R.string.change_status_customer)
-                                    )
-                                    return@addOnSuccess
-                                }
-                                showConfirmDialogAndInvokeUpdateOrderStatus()
-                            }?.getLocation()
+                            showConfirmDialogAndInvokeUpdateOrderStatus()
+                        }?.getLocation()
                         return@canClick
                     }
                     showConfirmDialogAndInvokeUpdateOrderStatus()
@@ -523,19 +507,17 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
 
             }
-
         }
-
-
     }
+
+    private fun isFoodRestriction(): Boolean = orderProcessViewModel.isFoodRestriction()
 
     private fun showConfirmOrderWasReadyDialog() {
         confirmOrderWasReadyDialogFragment = NewConfirmOrderWasReadyDialogFragment.start(this, this)
     }
 
     private fun showConfirmDialogAndInvokeUpdateOrderStatus() {
-        changeDriverStatusCustomDialog.showDialog(
-            this@NewOrderProcessActivity,
+        changeDriverStatusCustomDialog.showDialog(this@NewOrderProcessActivity,
             object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
                 override fun changeStatus(id: Int) {
                     val status = orderProcessViewModel.orderModelLD.value?.getNextOrderStep(
@@ -543,8 +525,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     )
                     if (status == OrderStatus.DELIVERED && orderProcessViewModel.orderModelLD.value?.orderType == OrderType.FOOD) {
                         showConfirmOrderWasReadyDialog()
-                    } else
-                        orderProcessViewModel.invokeOrderUpdateStatus()
+                    } else orderProcessViewModel.invokeOrderUpdateStatus()
                 }
             })
     }
@@ -552,34 +533,36 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private fun refreshApi() = orderProcessViewModel.getOrderDetails(orderModel?.id)
 
     fun navigateToVideoTutorial() = ClickUtills.canClick {
-        NavigationHandler.navigateToVideTutorial(this@NewOrderProcessActivity)
+        NavigationHandler.navigateToVideTutorial(
+            this@NewOrderProcessActivity, getVideoTutorialUrl()
+        )
+    }
+
+    private fun getVideoTutorialUrl(): String? {
+        return orderProcessViewModel.getVideoTutorialUrl()
     }
 
     fun navigateToCustomerSupport() = ClickUtills.canClick {
-        NavigationHandler.navigateToCustomerSupport(this@NewOrderProcessActivity)
+        NavigationHandler.navigateToCustomerSupport(
+            this@NewOrderProcessActivity, isUseIntercomeChat()
+        )
+    }
+
+    private fun isUseIntercomeChat(): Boolean {
+        return orderProcessViewModel.isUseIntercomeChat() ?: true
     }
 
     fun navigateToComplaint() = NavigationHandler.navigateToComplaintRunningOrder(
         this@NewOrderProcessActivity, orderModel?.id, orderModel?.orderType, orderModel?.orderNumber
     )
 
-    fun callUser() =
+    private fun callUser() =
         DialogHandler.showCallUserDialog(orderModel?.buyerInfo, this@NewOrderProcessActivity)
 
     fun navigateToCustomerProfileActivity() = NavigationHandler.navigateToCustomerProfileActivity(
-        this@NewOrderProcessActivity,
-        orderModel?.id
+        this@NewOrderProcessActivity, orderModel?.id
     )
 
-
-    override fun onBackPressed() {
-        try {
-            super.onBackPressed()
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-            finish()
-        }
-    }
 
     // implement ConfirmOrderWasReadyInterface
     override fun onSubmitClicked(reasondId: String) {

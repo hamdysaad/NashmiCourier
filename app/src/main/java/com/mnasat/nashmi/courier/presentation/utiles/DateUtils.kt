@@ -5,9 +5,9 @@ import android.content.Context
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
-import base.shgardi.basestructure.app_base.LocalizationUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
+import com.shgardi.basecore.data.utils.localization.LocalizationUtils
 import java.text.DateFormat
 import java.text.DateFormatSymbols
 import java.text.ParseException

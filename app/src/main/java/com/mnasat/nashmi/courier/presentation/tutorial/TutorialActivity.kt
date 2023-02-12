@@ -3,15 +3,14 @@ package com.mnasat.nashmi.courier.presentation.tutorial
 import android.os.Bundle
 import androidx.core.view.isVisible
 import androidx.viewpager2.widget.ViewPager2
-import base.shgardi.basestructure.base.BaseActivity
-import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityTutorialBinding
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_SETTING_TUTORIAL
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs.setTutorialState
-import com.mnasat.nashmi.courier.presentation.utiles.enableFullScreen
 import com.mnasat.nashmi.courier.presentation.utiles.TUTORIALS_BUNDLE
+import com.mnasat.nashmi.courier.presentation.utiles.enableFullScreen
+import com.shgardi.basecore.presentation.bases.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

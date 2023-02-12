@@ -7,8 +7,8 @@ import base.shgardi.basestructure.BR
 import base.shgardi.basestructure.R
 import base.shgardi.basestructure.app_base.COUNTRY_CODE_EGYPT
 import base.shgardi.basestructure.app_base.COUNTRY_CODE_SAUDI
-import base.shgardi.basestructure.presentation.BaseUiState
-import base.shgardi.basestructure.presentation.authentication.AuthenticationValidator
+import com.shgardi.auth.AuthenticationValidator
+import com.shgardi.basecore.presentation.bases.BaseUiState
 
 class PhoneDialogUiState : BaseUiState() {
     var phoneNumber: String? = null

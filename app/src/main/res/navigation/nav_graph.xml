@@ -38,7 +38,7 @@
     <fragment
         android:id="@+id/bankAccountsFragment"
         android:name="com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.BankAccountsFragment"
-        tools:layout="@layout/fragment_bank_accounts" />
+        tools:layout="@layout/activity_bank_accounts" />
 
     <fragment
         android:id="@+id/acceptOrder"

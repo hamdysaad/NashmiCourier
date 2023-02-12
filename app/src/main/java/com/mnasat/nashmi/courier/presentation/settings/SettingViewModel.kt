@@ -3,11 +3,12 @@ package com.mnasat.nashmi.courier.presentation.settings
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.app_base.LocalizationUtils
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.domain.usecaes.authentication.ChangeLanguageUseCase
-import base.shgardi.basestructure.presentation.BaseUiState
-import base.shgardi.basestructure.presentation.BaseViewModel2
+import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import com.shgardi.auth.domain.ChangeLanguageUseCase
+import com.shgardi.basecore.data.utils.localization.LocalizationUtils
+import com.shgardi.basecore.presentation.bases.BaseUiState
+import com.shgardi.basecore.presentation.bases.BaseViewModel2
+import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
@@ -20,10 +21,10 @@ class SettingViewModel @Inject constructor(
     private val changeLanguageUseCase: ChangeLanguageUseCase
 ) : BaseViewModel2<BaseUiState, SettingsEvent>() {
 
-    fun changeServerLanguage(context: Context, lang: String) {
+    fun changeServerLanguage(context: Context) {
         viewModelScope.launch {
             LocalizationUtils.changeAppLang(context)
-            changeLanguageUseCase.invoke(lang).collectLatest {
+            changeLanguageUseCase.invoke(getAppLanguage()).collectLatest {
                 when (it.status) {
                     Status.LOADING -> triggerLoadingState()
                     Status.SUCCESS -> {

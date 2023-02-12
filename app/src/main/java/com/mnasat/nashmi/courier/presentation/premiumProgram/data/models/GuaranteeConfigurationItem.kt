@@ -4,7 +4,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
-import base.shgardi.basestructure.image_url.imageLogisticsUrl
+import com.shgardi.basecore.data.utils.imageLogisticsUrl
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.GuaranteeConfigurationType

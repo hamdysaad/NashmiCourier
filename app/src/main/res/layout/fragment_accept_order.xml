@@ -18,7 +18,7 @@
 
         <fragment
             android:id="@+id/fragmentMapHomeFragment"
-            android:name="base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment"
+            android:name="com.shgardi.shgardimap.ShgardiMapFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             tools:ignore="FragmentTagUsage"

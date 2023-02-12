@@ -5,6 +5,7 @@ import android.graphics.drawable.Drawable
 import android.os.Parcelable
 import android.view.View
 import android.widget.LinearLayout
+import androidx.annotation.Keep
 import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
@@ -13,7 +14,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges
 import kotlinx.android.parcel.Parcelize
 
-
+@Keep
 @Parcelize
 class OrderPaymentInfo(
     var paymentMethod: Int?,

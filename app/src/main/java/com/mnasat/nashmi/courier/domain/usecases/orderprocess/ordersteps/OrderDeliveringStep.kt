@@ -1,12 +1,12 @@
 package com.mnasat.nashmi.courier.domain.usecases.orderprocess.ordersteps
 
-import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.AbstractOrderStep
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 
 
-class OrderDeliveringStep(orderModel: OrderModel?, orderRepo: OrderRepo) :
+class OrderDeliveringStep(orderModel: OrderModel?, orderRepo: OrdersRepository) :
     AbstractOrderStep(orderModel, orderRepo) {
 
 

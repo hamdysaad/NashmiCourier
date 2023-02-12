@@ -2,8 +2,10 @@ package com.mnasat.nashmi.courier.presentation.authentication.verifyemail
 
 import android.content.Context
 import android.os.Bundle
-import base.shgardi.basestructure.presentation.authentication.emailverification.VerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.utiles.USER_TYPE
+import com.shgardi.authentication.presentation.VerifyEmailActivity
+import com.shgardi.basecore.data.UserType
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -23,6 +25,8 @@ class CourierVerifyEmailActivity : VerifyEmailActivity() {
 
         finish()
     }
+
+    override fun getUserType(): Int = UserType.DRIVER.typeId
 
 
     companion object {

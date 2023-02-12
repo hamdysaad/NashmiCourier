@@ -9,10 +9,8 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
-import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.utils.getVersionName
-import base.shgardi.basestructure.utils.setSafeClickListener
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.AppStoreUtils
 import com.mnasat.nashmi.courier.R
@@ -26,8 +24,9 @@ import com.mnasat.nashmi.courier.presentation.notifications.TestNotificationActi
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.basecore.presentation.utils.setSafeClickListener
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_settings.*
 import org.json.JSONObject
 import timber.log.Timber
 import java.util.*
@@ -53,7 +52,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        root.layoutDirection = setAppViewDirection()
+        binding.root.layoutDirection = setAppViewDirection()
         parseRemoteConfigStaticUrls()
         logoutDialog.initialize(requireActivity(), object : LogoutDialog.LogoutDialogListener {
             override fun onLogout() {
@@ -70,8 +69,10 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         binding.tutorialContainer.setSafeClickListener {
             if (isAdded) {
                 requireActivity().startActivity(
-                    Intent(requireActivity(), TutorialActivity::class.java)
-                        .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL)
+                    Intent(requireActivity(), TutorialActivity::class.java).putExtra(
+                            TUTORIALS_BUNDLE,
+                            ARG_SETTING_TUTORIAL
+                        )
                 )
             }
         }
@@ -84,27 +85,22 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         }
 
         binding.rateContainer.setSafeClickListener {
-            if (!checkInternet(requireContext()))
-                return@setSafeClickListener
-            if (isAdded)
-                AppStoreUtils.handleRateApp(requireActivity())
+            if (!checkInternet(requireContext())) return@setSafeClickListener
+            if (isAdded) AppStoreUtils.handleRateApp(requireActivity())
 
         }
 
         binding.tvSuggestAndComplain.setSafeClickListener {
             requireContext().startActivity(
                 Intent(
-                    requireContext(),
-                    SuggestAndComplainActivity::class.java
+                    requireContext(), SuggestAndComplainActivity::class.java
                 )
             )
         }
 
         binding.shareContainer.setSafeClickListener {
-            if (!checkInternet(requireContext()))
-                return@setSafeClickListener
-            if (isAdded)
-                AppStoreUtils.handleShareApp(requireActivity())
+            if (!checkInternet(requireContext())) return@setSafeClickListener
+            if (isAdded) AppStoreUtils.handleShareApp(requireActivity())
         }
 
         binding.questionsAndAnswersContainer.setSafeClickListener {
@@ -116,9 +112,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
             Timber.e("driverAbout url : $driverAbout")
             driverAbout?.let { it1 ->
                 openWebViewActivity(
-                    it1,
-                    getString(R.string.about_us),
-                    requireActivity()
+                    it1, getString(R.string.about_us), requireActivity()
                 )
             }
             cacheExpiration?.let { it1 -> remoteConfig?.fetch(it1) }
@@ -133,7 +127,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
             if (activity != null) {
                 if (NetworkingUtils.isNetworkConnected) {
                     changeLanguageDialog.showDialog(requireActivity()) {
-                        settingViewModel.changeServerLanguage(requireContext(), it)
+                        settingViewModel.changeServerLanguage(requireContext())
                     }
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT)
@@ -159,25 +153,21 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner) {
             hideDialogLoading()
             it ?: return@observe
-            if (it.status != Status.LOADING)
-                runningOrderViewModel.runningOrdersLiveData.value = null
+            if (it.status != Status.LOADING) runningOrderViewModel.runningOrdersLiveData.value =
+                null
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
                     if (it.data?.isEmpty() == true) {
                         logoutDialog.showDialog()
 
-                    } else
-                        Toast.makeText(
-                            activity,
-                            getString(R.string.you_must_complete_order),
-                            Toast.LENGTH_SHORT
-                        ).show()
+                    } else Toast.makeText(
+                        activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT
+                    ).show()
                 }
 
                 else -> ToastUtils.showErrorToast(
-                    requireActivity(), it.message
-                        ?: getString(R.string.anErrorOccured)
+                    requireActivity(), it.message ?: getString(R.string.anErrorOccured)
                 )
             }
         }

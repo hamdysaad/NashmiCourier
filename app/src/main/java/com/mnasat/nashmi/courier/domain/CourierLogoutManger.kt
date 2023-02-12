@@ -2,14 +2,15 @@ package com.mnasat.nashmi.courier.domain
 
 import android.content.Context
 import base.shgardi.basestructure.domain.BaseLogoutManger
-import base.shgardi.basestructure.domain.usecaes.authentication.LogoutUseCase
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
+import com.shgardi.auth.domain.DeleteFcmTokenUseCase
+import com.shgardi.auth.domain.LogoutUseCase
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class CourierLogoutManger @Inject constructor(logoutUseCase: LogoutUseCase) :
-    BaseLogoutManger(logoutUseCase) {
+class CourierLogoutManger @Inject constructor(logoutUseCase: LogoutUseCase, deleteFcmTokenUseCase: DeleteFcmTokenUseCase) :
+    BaseLogoutManger(logoutUseCase,deleteFcmTokenUseCase) {
 
     @Synchronized
     override fun logout(context: Context, triggerLogoutAPI: Boolean) {

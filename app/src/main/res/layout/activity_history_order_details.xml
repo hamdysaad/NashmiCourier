@@ -256,9 +256,11 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/lato"
                             android:gravity="center"
+                            android:maxLines="1"
                             android:textColor="@color/taupe"
                             android:textSize="@dimen/_13ssp"
                             app:autoSizeTextType="uniform"
+                            app:autoSizeMinTextSize="10sp"
                             app:stringResId="@{order.status}"
                             tools:text="@string/order_cancelled_by_system" />
 
@@ -299,7 +301,7 @@
                             android:textSize="@dimen/_11ssp" />
 
                         <androidx.appcompat.widget.AppCompatTextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/lato"
                             android:gravity="center"
@@ -307,8 +309,9 @@
                             android:textColor="@color/taupe"
                             android:textSize="@dimen/_13ssp"
                             app:autoSizeTextType="uniform"
+                            app:autoSizeMinTextSize="10sp"
                             app:stringResId="@{order.payment}"
-                            tools:text="Online" />
+                            tools:text="Electronic wallet" />
 
                     </androidx.appcompat.widget.LinearLayoutCompat>
 

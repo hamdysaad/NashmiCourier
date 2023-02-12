@@ -5,7 +5,7 @@
 
     <data>
 
-        <import type="base.shgardi.basestructure.localization.LocaleHelper" />
+        <import type="com.shgardi.basecore.data.utils.localization.LocaleHelper" />
 
     </data>
 

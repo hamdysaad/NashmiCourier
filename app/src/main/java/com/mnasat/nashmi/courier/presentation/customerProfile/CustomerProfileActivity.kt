@@ -25,7 +25,6 @@ class CustomerProfileActivity : CourierAppBaseActivity<ActivityCustomerProfileBi
 
     private var buyerInfoModel: BuyerInfoModel? = null
 
-    private val mainActivityVM: MainActivityViewModel by viewModels()
     private val rateViewModel: RateViewModel by viewModels()
     private var reviewsAdapter: UserReviewPagedAdapter? = null
 
@@ -49,13 +48,13 @@ class CustomerProfileActivity : CourierAppBaseActivity<ActivityCustomerProfileBi
     }
 
     private fun addObservers() {
-        mainActivityVM.mLDDriverStateResponse.observe(this, { response ->
+        rateViewModel.orderDetailsLivedata.observe(this) { response ->
             hideDialogLoading()
-            response?.driverOrderResponse?.driverStatuesOrder?.buyerInfo?.let { user ->
-                buyerInfoModel = BuyerInfoModel.copy(user)
+            response.data?.buyerInfo?.let { user ->
+                buyerInfoModel = user
                 updateUI()
             }
-        })
+        }
     }
 
     private fun updateUI() {
@@ -80,7 +79,7 @@ class CustomerProfileActivity : CourierAppBaseActivity<ActivityCustomerProfileBi
         }
 
         intent.getStringExtra(ARG_ORDER_ID)?.let { orderId ->
-            mainActivityVM.getDriverStates(orderId)
+            rateViewModel.getOrderDetails(orderId)
             showDialogLoading()
         }
 

@@ -2,15 +2,15 @@ package com.mnasat.nashmi.courier.presentation.suggestcomplain
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import base.shgardi.basestructure.data_layer.DataLayerFactory
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.data.repositories.repositries.SuggestAndComplainRepo
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetComplainsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersIdResponse
 import com.mnasat.nashmi.courier.presentation.home.main.ResponseListener
+import com.shgardi.network.DataLayerFactory
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -104,7 +104,7 @@ class SuggestAndComplainViewModel @Inject constructor(
                     suggestStatusCode.postValue(response.code())
                     ordersIdsResponse = response.body() as GetOrdersIdResponse
                     if (response.code() != 401) {
-                        observeResponseMessage.postValue(ordersIdsResponse!!.message)
+                        observeResponseMessage.postValue(ordersIdsResponse!!.message!!)
                     }
                 }
 
@@ -118,24 +118,24 @@ class SuggestAndComplainViewModel @Inject constructor(
     }
 
 
-    var getComplainReasonsLiveData = MutableLiveData<Resource<List<ComplainReasonsResponse>?>>()
+    var getComplainReasonsLiveData =
+        MutableLiveData<NetworkResource<List<ComplainReasonsResponse>?>>()
+
     fun getComplainReasonsList(orderType: Int) {
 
-        getComplainReasonsLiveData.postValue(Resource.loading(null))
+        getComplainReasonsLiveData.postValue(NetworkResource.loading(null))
         DataLayerFactory.withDeferred {
             helpRepo.getComplainReasonsListAsync(orderType)
         }.addOnSuccess {
             getComplainReasonsLiveData.postValue(
-                Resource(
-                    status = Status.SUCCESS,
-                    data = it?.response
+                NetworkResource(
+                    status = Status.SUCCESS, data = it?.response
                 )
             )
         }.addOnError {
             getComplainReasonsLiveData.postValue(
-                Resource(
-                    status = Status.ERROR,
-                    message = it.toString()
+                NetworkResource(
+                    status = Status.ERROR, message = it.toString()
                 )
             )
         }.run()

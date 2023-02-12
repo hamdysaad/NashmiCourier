@@ -7,7 +7,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import base.shgardi.basestructure.utils.navigateSafe
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentRedeemPointsBinding
@@ -46,7 +46,8 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
         lifecycleScope.launchWhenResumed {
             viewModel.redeemFlowState.collect {
                 when (it.status) {
-                    Status.LOADING -> binding.contentLoading.shimmerFrameLayout.visibility = View.VISIBLE
+                    Status.LOADING -> binding.contentLoading.shimmerFrameLayout.visibility =
+                        View.VISIBLE
                     Status.SUCCESS -> {
                         binding.contentLoading.shimmerFrameLayout.visibility = View.GONE
                         myPointsViewModel.needToRefreshPoint = true
@@ -103,11 +104,11 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
     override fun openRedeemSuccessDialog() {
         navigateSafe(
             RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
-                type = Status.SUCCESS.ordinal,
-                icon = R.drawable.ic_success_redeem,
-                title = getString(R.string.successfully),
-                body = getString(R.string.redeemed_point_success),
-                titleColor = R.color.green
+                Status.SUCCESS.ordinal,
+                R.drawable.ic_success_redeem,
+                getString(R.string.successfully),
+                getString(R.string.redeemed_point_success),
+                R.color.green
             )
         )
     }
@@ -115,11 +116,11 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
     override fun openRedeemFailureDialog(msg: String) {
         navigateSafe(
             RedeemPointsFragmentDirections.actionRedeemPointsFragmentToRedeemDialog(
-                type = Status.ERROR.ordinal,
-                icon = R.drawable.ic_error_redeem,
-                title = getString(R.string.error),
-                body = msg,
-                titleColor = R.color.red
+                Status.ERROR.ordinal,
+                R.drawable.ic_error_redeem,
+                getString(R.string.error),
+                msg,
+                R.color.red
             )
         )
     }

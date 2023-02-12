@@ -1,10 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.rate
 
-import base.shgardi.basestructure.data.identity.UserType
-import base.shgardi.basestructure.presentation.rate.OrderType
-import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
+import com.shgardi.basecore.data.UserType
 import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.OrderUiState
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.shgardi.basecore.data.OrderType
+import com.shgardi.rating.presentation.rate.UnratedOrderModel
 
 
 object OrderMapper {

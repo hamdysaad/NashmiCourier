@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.splash
 
-import base.shgardi.basestructure.presentation.BaseEvent
+import com.shgardi.basecore.presentation.bases.BaseEvent
 
 sealed class SplashEvents : BaseEvent() {
 

@@ -2,15 +2,14 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto
 
 
 import com.google.gson.annotations.SerializedName
-import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.DayUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Name
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ShiftDetailsUiState
+import com.shgardi.network.AppBaseResponse
 
 data class ShiftDetailsResponse(
     @SerializedName("response")
     val response: Response?,
-
     ) : AppBaseResponse()
 
 data class Response(

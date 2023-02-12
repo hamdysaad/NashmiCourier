@@ -9,7 +9,6 @@ import com.mnasat.nashmi.courier.presentation.models.ChatTypes
 import com.mnasat.nashmi.courier.presentation.models.Message
 import com.mnasat.nashmi.courier.presentation.models.SenderType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTime
-import com.mnasat.nashmi.courier.presentation.utiles.SUCCESS
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.*
@@ -22,7 +21,7 @@ import javax.net.ssl.SSLHandshakeException
 @HiltViewModel
 class SupportChatFragmentViewModel @Inject constructor(
     private val apiServices: ApiServices
-): ViewModel() {
+) : ViewModel() {
 
     val TAG = SupportChatFragmentViewModel::class.java.simpleName
     val getAllMessages = MutableLiveData<MutableList<Message>>()
@@ -41,7 +40,7 @@ class SupportChatFragmentViewModel @Inject constructor(
                 }
 
 
-                if (response.code() != SUCCESS) {
+                if (response.code() != 200) {
                     errorMessage.postValue(response.message().plus(response.code()))
                     return@launch
                 }

@@ -1,10 +1,10 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-import java.io.Serializable
 import com.google.gson.annotations.Expose
-import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
+import com.shgardi.network.AppBaseResponse
+import java.io.Serializable
 
-class GetCheckPhoneNumberWithPasswordResponse : AppBaseResponse() ,Serializable {
+class GetCheckPhoneNumberWithPasswordResponse : AppBaseResponse(), Serializable {
 
     @Expose
     var checkPhoneNumberWithPasswordResponse: CheckPhoneNumberWithPasswordResponse? = null

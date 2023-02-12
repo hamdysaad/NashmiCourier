@@ -315,6 +315,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="order_on_way">Extra Order</string>
     <string name="paid_with_cash2">Cash</string>
     <string name="paid_with_wallet2">Wallet</string>
+    <string name="paid_with_elctronic_wallet">Electronic wallet</string>
     <string name="paid_with_bank2">Online Payment</string>
     <string name="nearest_pharmacy">Nearest Pharmacy</string>
 
@@ -380,6 +381,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="you_cant_receive_orders">You can\'t receive orders</string>
     <string name="order_number__">Order No.#</string>
     <string name="paid_electronic">Paid electronic</string>
+    <string name="paid_electronic_description">The customer has paid electronically, the full amount will be added to your wallet upon user confirmation.</string>
     <string name="ask_store_confirm_order">Ask the store to confirm receiving the order</string>
     <string name="attach_invoice_photo">Upload invoice image</string>
     <string name="enter_invoice_price">Enter invoice price</string>
@@ -409,7 +411,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="nearest_supermarket"> Nearest Supermarket </string>
     <string name="serve_you"> Serve you</string>
     <string name="send_package">Send package</string>
-    <string name="anything">Anything</string>
     <string name="cant_accept_for_wallet"> you can not accept orders, your wallet less than -100 SAR </string>
     <string name="cancelation_order">Cancelation Order</string>
     <string name="about_your_complaint">Tell us more about your complaint</string>
@@ -577,9 +578,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="anErrorOccured_try_again">An Error Occured, Please try again</string>
 
 
-    <item name="tab_id_one" type="id"/>
-    <item name="tab_id_two" type="id"/>
-    <item name="tab_id_three" type="id"/>
+    <item name="tab_id_one" type="id" />
+    <item name="tab_id_two" type="id" />
+    <item name="tab_id_three" type="id" />
 
     <string name="confirm_order_was_ready">The order was ready when you arrive at the store?</string>
     <string name="title_enable_notifications">Enable notifications</string>
@@ -611,17 +612,19 @@ Ask the customer to confirm receiving the order</string>
     <string name="redeem_point">Redeem Points</string>
     <string name="cash">Cash</string>
     <string name="redeem_with_cash">You can redeem available points with cash into your wallet .</string>
-    <string name="redeem_with_cash_back">You can redeem available points with a cashback voucher.</string>
     <string name="points">Points</string>
     <string name="emptyAvailablePointsTitle">You don\'t have Earned points</string>
     <string name="emptyUsedPointsTitle">You dont have any points Used yet.</string>
     <string name="emptyExpiredPointsTitle">You dont have any points expired yet.</string>
     <string name="redeemed_point_success_cashback">The voucher is transferred successfully to the user account</string>
-    <string name="redeemed_point_failure_cashback">Failed to transfer the voucher to the user account , Please Try again</string>
     <string name="error">Error</string>
     <string name="successfully">Successfully</string>
-    <string name="was_ready_description">How long have you been waiting to order at the restaurant?</string>
+    <string name="order_pickup_location_not_found">The order pickup location not valid</string>
+    <string name="was_ready_description">How long have you been waiting at the restaurant?</string>
     <string name="cancelled_by_shgardi">Cancelled by Shgardi</string>
 
+    <string name="history_order_status_suscessfull">Successful</string>
+    <string name="history_order_status_failed">Failed</string>
+    <string name="history_order_status_incomplete">Incomplete</string>
 </resources>
 

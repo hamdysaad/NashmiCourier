@@ -7,16 +7,13 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
-import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.DialogTipsHintBinding
 import com.mnasat.nashmi.courier.databinding.ItemRunningOderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
@@ -24,20 +21,20 @@ import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileAct
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.shuhart.stepview.StepView
-import kotlinx.android.synthetic.main.item_running_oder.view.*
-import kotlinx.android.synthetic.main.new_order_payment_info.view.*
-import kotlinx.android.synthetic.main.order_user_info.view.*
 
 class RunningOrdersAdapter(
-    private var mContext: Context,
-    private var mListener: RunningOrderClickListener
+    private var mContext: Context, private var mListener: RunningOrderClickListener
 ) : ListAdapter<RunningOrdersResponse, RunningOrdersAdapter.ViewHolder>(DiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_running_oder, parent, false)
-        return ViewHolder(v)
+        return ViewHolder(
+            ItemRunningOderBinding.inflate(
+                LayoutInflater.from(parent.context),
+                parent, false
+            )
+        )
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
@@ -45,15 +42,14 @@ class RunningOrdersAdapter(
         holder.apply {
             getItem(position)
             getItem(position)?.orderPaymentInfo?.controlVisibilityContainers(
-                holder.itemView.cash_from_user_container_2,
-                holder.itemView.cash_to_store_container_2,
-                holder.itemView.estimated_cost_container_2
+                holder.binding.orderPaymentInfoContainer.cashFromUserContainer2,
+                holder.binding.orderPaymentInfoContainer.cashToStoreContainer2,
+                holder.binding.orderPaymentInfoContainer.estimatedCostContainer2
             )
 
 
             tvStoreName.text = getOrderTitle(
-                getItem(position).pickup_Details,
-                getItem(position).orderType ?: 0
+                getItem(position).pickup_Details, getItem(position).orderType ?: 0
             ) ?: getItem(position).pickup_Details
 
             var statusIndex = 0
@@ -64,10 +60,9 @@ class RunningOrdersAdapter(
             if (getItem(position).orderType == OrderType.SERVE) {
                 stepView.setStepsNumber(3)
 
-                if (getItem(position).orderStatus!! >= OrderStatus.DELIVERING)
-                    statusIndex = getItem(position).orderStatus!! - 3
-                else
-                    statusIndex = getItem(position).orderStatus!! - 2
+                if (getItem(position).orderStatus!! >= OrderStatus.DELIVERING) statusIndex =
+                    getItem(position).orderStatus!! - 3
+                else statusIndex = getItem(position).orderStatus!! - 2
             } else {
                 stepView.setStepsNumber(4)
                 statusIndex = getItem(position).orderStatus!! - 2
@@ -78,29 +73,23 @@ class RunningOrdersAdapter(
 
             val arr =
                 if (getItem(position).orderType == OrderType.SERVE) R.array.arr_order_service_steps else R.array.arr_order_steps
-            tvOrderState.text =
-                mContext.resources.getStringArray(arr)[statusIndex - 1].toString()
+            tvOrderState.text = mContext.resources.getStringArray(arr)[statusIndex - 1].toString()
 
 
-            val options = RequestOptions()
-                .override(100, 100)
-                .placeholder(R.drawable.ic_avatar_person)
-            Glide
-                .with(mContext)
-                .load(imageIdentityURL + getItem(position).profileImageURL)
-                .apply(options)
-                .into(tvClientImage)
+            val options =
+                RequestOptions().override(100, 100).placeholder(R.drawable.ic_avatar_person)
+            Glide.with(mContext).load(imageIdentityURL + getItem(position).profileImageURL)
+                .apply(options).into(tvClientImage)
 
             ibChatRunningOrder.visibility = if (getItem(position).orderType in listOf(
-                    OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
-                    OrderType.SYSTEM_INTEGRATION_SILENT
+                    OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT
                 )
             ) View.GONE else View.VISIBLE
 
-            if (getItem(position).orderType == OrderType.INTEGRATION)
-                ibChatRunningOrder.setImageResource(R.drawable.new_iv_whatsapp)
-            else
-                ibChatRunningOrder.setImageResource(R.drawable.user_chat)
+            if (getItem(position).orderType == OrderType.INTEGRATION) ibChatRunningOrder.setImageResource(
+                R.drawable.new_iv_whatsapp
+            )
+            else ibChatRunningOrder.setImageResource(R.drawable.user_chat)
 
             val binding = DataBindingUtil.bind<ItemRunningOderBinding>(holder.itemView)
             binding?.orderPaymentInfo = getItem(position).orderPaymentInfo.apply {
@@ -114,14 +103,14 @@ class RunningOrdersAdapter(
                 AppCompatResources.getDrawable(mContext, orderTypeTheme.backGround)
             binding?.tvOrderType?.setCompoundDrawablesRelativeWithIntrinsicBounds(
                 AppCompatResources.getDrawable(
-                    mContext,
-                    orderTypeTheme.drawableStart
+                    mContext, orderTypeTheme.drawableStart
                 ), null, null, null
             )
 
             binding?.frameDriverInfoOrderProcess?.onChatClickListener = View.OnClickListener {
-                if (getItem(position).orderType == OrderType.INTEGRATION)
-                    mListener.onClickWhatsApp(position)
+                if (getItem(position).orderType == OrderType.INTEGRATION) mListener.onClickWhatsApp(
+                    position
+                )
                 else {
                     mListener.onClickChat(position)
                 }
@@ -133,21 +122,21 @@ class RunningOrdersAdapter(
         }
 
         //add listeners
-        holder.itemView.apply {
+        holder.binding.apply {
 
-            ivClientImageRunningOrder.setOnClickListener {
-                CustomerProfileActivity.start(context, getItem(position).id ?: "0")
+            frameDriverInfoOrderProcess.ivClientImageRunningOrder.setOnClickListener {
+                CustomerProfileActivity.start(root.context, getItem(position).id ?: "0")
             }
 
-            tvUserProfile.setOnClickListener {
-                CustomerProfileActivity.start(context, getItem(position).id ?: "0")
+            frameDriverInfoOrderProcess.tvUserProfile.setOnClickListener {
+                CustomerProfileActivity.start(root.context, getItem(position).id ?: "0")
             }
-            tvUserProfile.setOnClickListener {
-                CustomerProfileActivity.start(context, getItem(position).id ?: "0")
+            frameDriverInfoOrderProcess.tvUserProfile.setOnClickListener {
+                CustomerProfileActivity.start(root.context, getItem(position).id ?: "0")
             }
 
-            order_payment_info_container.diamondContainer.setOnClickListener {
-                DialogTipsHint().showDialog(context)
+            orderPaymentInfoContainer.diamondContainer.setOnClickListener {
+                DialogTipsHint().showDialog(root.context)
             }
         }
 
@@ -162,30 +151,29 @@ class RunningOrdersAdapter(
     }
 
 
-    inner class ViewHolder(itemView: View) :
-        androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(val binding: ItemRunningOderBinding) :
+        androidx.recyclerview.widget.RecyclerView.ViewHolder(binding.root) {
 
-        internal var tvStoreName: TextView = itemView.findViewById(R.id.tvStoreNameRunningOrder)
-        internal var tvOrderState: TextView = itemView.findViewById(R.id.tvOrderStateRunningOrder)
-        internal var ibChatRunningOrder: ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
+        internal var tvStoreName: TextView = binding.tvStoreNameRunningOrder
+        internal var tvOrderState: TextView = binding.tvOrderStateRunningOrder
+        internal var ibChatRunningOrder: ImageView =
+            binding.frameDriverInfoOrderProcess.ibChatRunningOrder
         internal var tvClientImage: ImageView =
-            itemView.findViewById(R.id.ivClientImageRunningOrder)
-        internal var stepView: StepView = itemView.findViewById(R.id.stepViewRunningOrder)
+            binding.frameDriverInfoOrderProcess.ivClientImageRunningOrder
+        internal var stepView: StepView = binding.stepViewRunningOrder
         internal var chatBadgeTV: TextView =
-            itemView.findViewById(R.id.tv_number_of_messages_chat_order_process)
+            binding.frameDriverInfoOrderProcess.tvNumberOfMessagesChatOrderProcess
     }
 
     private class DiffCallback : DiffUtil.ItemCallback<RunningOrdersResponse>() {
         override fun areItemsTheSame(
-            oldItem: RunningOrdersResponse,
-            newItem: RunningOrdersResponse
+            oldItem: RunningOrdersResponse, newItem: RunningOrdersResponse
         ): Boolean {
             return oldItem.id == newItem.id
         }
 
         override fun areContentsTheSame(
-            oldItem: RunningOrdersResponse,
-            newItem: RunningOrdersResponse
+            oldItem: RunningOrdersResponse, newItem: RunningOrdersResponse
         ): Boolean {
             return oldItem == newItem
         }

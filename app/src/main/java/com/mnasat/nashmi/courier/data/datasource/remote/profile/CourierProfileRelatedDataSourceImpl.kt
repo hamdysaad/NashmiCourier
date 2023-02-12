@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.data.datasource.remote.profile
 
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.remoteDataLayerOf
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.remoteDataLayerOf
 import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.PermitService
@@ -10,20 +10,21 @@ import com.mnasat.nashmi.courier.domain.models.responses.CitcDriverResponse
 import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
-class CourierProfileRelatedDataSourceImpl(
+class CourierProfileRelatedDataSourceImpl @Inject constructor(
     private val api: ApiServices,
     private val permitService: PermitService,
     private val dispatcher: CoroutineDispatcher
 ) : CourierProfileRelatedDataSource {
 
-    override suspend fun getCourierCityArea(): Resource<DriverAreaCityResponse?> {
+    override suspend fun getCourierCityArea(): NetworkResource<DriverAreaCityResponse?> {
         return withContext(dispatcher) {
             remoteDataLayerOf { api.getDriverAreaCity() }.run()
         }
     }
 
-    override suspend fun getDriverStatus(): Resource<DriverStatusResponse?> {
+    override suspend fun getDriverStatus(): NetworkResource<DriverStatusResponse?> {
         return withContext(dispatcher) {
             remoteDataLayerOf {
                 api.getDriverStatus()
@@ -31,7 +32,7 @@ class CourierProfileRelatedDataSourceImpl(
         }
     }
 
-    override suspend fun setDriverStatus(status: ChangeDriverStatusModel): Resource<DriverStatusResponse?> {
+    override suspend fun setDriverStatus(status: ChangeDriverStatusModel): NetworkResource<DriverStatusResponse?> {
         return withContext(dispatcher){
             remoteDataLayerOf {
                 api.setDriverStatus(status)
@@ -39,7 +40,7 @@ class CourierProfileRelatedDataSourceImpl(
         }
     }
 
-    override suspend fun getMCITCDriverStatus(): Resource<CitcDriverResponse?> {
+    override suspend fun getMCITCDriverStatus(): NetworkResource<CitcDriverResponse?> {
         return withContext(dispatcher) {
             remoteDataLayerOf {
                 permitService.getMCITCDriverStatus()

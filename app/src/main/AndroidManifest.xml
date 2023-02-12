@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.mnasat.nashmi.courier">
 
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="com.huawei.permission.SECURITY_DIAGNOSE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -12,7 +13,6 @@
         tools:ignore="ScopedStorage"
         tools:node="replace" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
@@ -36,6 +36,9 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="true" />
 
     <queries>
         <!-- Gallery -->
@@ -69,7 +72,7 @@
         android:required="true" />
 
     <application
-        android:name=".base.NashmiApplication"
+        android:name=".clean.domain.useCases.base.NashmiApplication"
         android:allowBackup="false"
         android:hardwareAccelerated="false"
         android:icon="@mipmap/ic_launcher"
@@ -122,7 +125,7 @@
         <activity
             android:name=".presentation.assigning.AssigningActivity"
             android:exported="false"
-            android:launchMode="singleInstance" />
+            android:launchMode="singleTask" />
         <activity
             android:name=".presentation.premiumProgram.activity.AllShiftsPremiumActivity"
             android:exported="false"
@@ -192,13 +195,11 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
 
-        <activity android:name=".presentation.addbankaccount.CreateBankAccountActivity"
-            android:windowSoftInputMode="adjustResize"
-            >
-        </activity>
+        <activity
+            android:name=".presentation.addbankaccount.CreateBankAccountActivity"
+            android:windowSoftInputMode="adjustResize"></activity>
         <activity android:name=".presentation.photoviewer.PhotoViewActivity" />
         <activity android:name=".presentation.suggestcomplain.SuggestAndComplainActivity" />
-        <activity android:name=".presentation.locationpermission.LocationPermissionActivity" />
         <activity android:name=".presentation.notifications.TestNotificationActivity" />
 
         <uses-library
@@ -214,7 +215,7 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <intent-filter>
+            <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
@@ -226,6 +227,10 @@
                 <data
                     android:host="nashmi.page.link"
                     android:scheme="http" />
+
+                <data
+                    android:host="shgardi.app"
+                    android:scheme="https" />
             </intent-filter>
         </activity>
         <activity
@@ -247,6 +252,7 @@
             android:name=".presentation.home.main.MainActivity"
             android:hardwareAccelerated="true"
             android:label=""
+            android:launchMode="singleTask"
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustPan" />
         <activity android:name=".presentation.nointernetconnection.NoInternetConnection" />
@@ -257,8 +263,6 @@
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="@string/google_maps_key" />
-
-        <activity android:name=".presentation.base.BaseActivity" />
 
         <meta-data
             android:name="io.fabric.ApiKey"
@@ -288,7 +292,6 @@
             android:screenOrientation="portrait"
             android:theme="@style/FinanceTheme"
             android:windowSoftInputMode="adjustResize|stateHidden" />
-
         <activity
             android:name=".presentation.tutorial.TutorialActivity"
             android:screenOrientation="portrait"
@@ -299,7 +302,6 @@
         <activity
             android:name=".presentation.supportchat.SupportChatActivity"
             android:exported="true" />
-
         <activity
             android:name=".clean.presentation.order_process.CancellationOrderActivity"
             android:exported="true" />
@@ -308,6 +310,9 @@
             android:exported="true" />
         <activity
             android:name=".clean.presentation.complaint.ComplaintActivity"
+            android:exported="true" />
+        <activity
+            android:name="com.shgardi.intro.presentation.IntroActivity"
             android:exported="true" />
         <activity
             android:name=".presentation.notifications.NotificationsActivity"
@@ -327,7 +332,7 @@
         <activity android:name=".presentation.authentication.changepassword.CourierChangePasswordActivity" />
 
         <receiver
-            android:name=".base.socket.recievers.BatteryReceiver"
+            android:name=".clean.domain.useCases.base.socket.recievers.BatteryReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BATTERY_LOW" />
@@ -342,12 +347,28 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
         <activity
             android:name=".presentation.finance.loyalty.LoyaltyActivity"
             android:exported="false"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"/>
+        <activity
+            android:name="com.shgardi.payment.presentation.PaymentActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Transparent"
+            android:windowSoftInputMode="adjustResize">
 
+            <intent-filter>
+                <data android:scheme="@string/shgardi_courier_payment_schema" />
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+            </intent-filter>
+
+        </activity>
     </application>
 
 </manifest>

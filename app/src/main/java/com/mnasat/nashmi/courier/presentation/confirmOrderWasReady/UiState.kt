@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.confirmOrderWasReady
 
-import base.shgardi.basestructure.app_base.LocalizationUtils
 import com.mnasat.nashmi.courier.data.models.responses.Response
+import com.shgardi.basecore.data.utils.localization.LocalizationUtils
 
 class UiState(private val response: Response?) {
 

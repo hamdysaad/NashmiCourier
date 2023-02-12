@@ -3,9 +3,9 @@ package com.mnasat.nashmi.courier.domain.usecases.orderprocess
 import android.util.Log
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.asLiveData
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
@@ -16,70 +16,24 @@ import javax.inject.Singleton
 
 @Singleton
 class OrderProcess @Inject constructor(
-    val orderRepo: OrderRepo,
+    val orderRepo: OrdersRepository,
     val courierSignalRService: CourierSocket
 ) {
-
-
     val orderRefreshLivedata = SingleLiveEvent<AbstractOrderStep?>()
-
     private var currentStep: AbstractOrderStep? = null
-
-    //r E/testSocket: USER_ORDER__PAID_CONFIRMATION listener={"orderId":"cd862bda-ff76-445e-9570-f8d73e965ee6","isPaid":null}
-
-    val orderPaidConfirmation = MediatorLiveData<AbstractOrderStep?>()
-    val orderDeliveredConfirmation = MediatorLiveData<AbstractOrderStep?>()
-
-    init {
-
-        val isPaidConfirmation = courierSignalRService.userOrderPaidConfirmation.asLiveData()
-
-        orderPaidConfirmation.addSource(isPaidConfirmation) {
-
-            val isPaid = it
-                .equals(currentStep?.orderModel?.id)
-
-            if (isPaid) {
-                currentStep?.orderModel?.isPaid = true
-            }
-
-            orderPaidConfirmation.postValue(currentStep)
-
-        }
-
-        orderPaidConfirmation.addSource(courierSignalRService.userOrderPaymentTypeUpdated.asLiveData()) {
-
-            orderPaidConfirmation.postValue(currentStep)
-
-        }
-
-        val isUserOrderRecieveConfirmation = courierSignalRService.userOrderDeliveredConfirmation
-
-        orderDeliveredConfirmation.addSource(isUserOrderRecieveConfirmation.asLiveData()) {
-
-            val isDelivered = it?.equals(currentStep?.orderModel?.id) ?: false
-
-            if (isDelivered) {
-                currentStep?.orderModel?.isDelivered = true
-            }
-
-            orderDeliveredConfirmation.postValue(currentStep)
-        }
-    }
-
-    fun getCurrenctStep(): AbstractOrderStep? {
+    private fun getCurrenctStep(): AbstractOrderStep? {
         return currentStep
     }
 
-    fun changeOrderState(orderModel: OrderModel?): MediatorLiveData<Resource<AbstractOrderStep?>> {
+    private fun changeOrderState(orderModel: OrderModel?): MediatorLiveData<NetworkResource<AbstractOrderStep?>> {
 
-        val liveData = MediatorLiveData<Resource<AbstractOrderStep?>>()
+        val liveData = MediatorLiveData<NetworkResource<AbstractOrderStep?>>()
 
         val nextStep = getCurrenctStep()?.getNextStep(orderModel)
 
 
         if (nextStep == null) {
-            liveData.value = Resource.error<AbstractOrderStep>("Order Finished", null)
+            liveData.value = NetworkResource.error<AbstractOrderStep>("Order Finished", null)
             return liveData
         }
 
@@ -91,22 +45,22 @@ class OrderProcess @Inject constructor(
                 currentStep = nextStep
                 orderModel?.orderStatus = currentStep?.getOrderStateEnum()?.status
                 currentStep?.orderType = orderModel?.getOrderTypeEnum() ?: OrderType.NORMAL
-                liveData.value = Resource.success(currentStep)
+                liveData.value = NetworkResource.success(currentStep)
             } else {
-                liveData.value = Resource(it.status, null, it.message)
+                liveData.value = NetworkResource(it.status, null, it.message)
             }
         }
 
         return liveData
     }
 
-    fun sendIssueInvoice(issueInvoiceModel: IssueInvoiceModel): MediatorLiveData<Resource<AbstractOrderStep?>> {
-        val liveData = MediatorLiveData<Resource<AbstractOrderStep?>>()
+    fun sendIssueInvoice(issueInvoiceModel: IssueInvoiceModel): MediatorLiveData<NetworkResource<AbstractOrderStep?>> {
+        val liveData = MediatorLiveData<NetworkResource<AbstractOrderStep?>>()
 
         val orderModel = currentStep?.orderModel
 
         if (issueInvoiceModel.orderId == null) {
-            liveData.value = Resource.error<AbstractOrderStep>("empty order id", null)
+            liveData.value = NetworkResource.error<AbstractOrderStep>("empty order id", null)
             return liveData
         }
 
@@ -125,19 +79,19 @@ class OrderProcess @Inject constructor(
                 if (orderModel?.shouldUpdateOrderToPickingUp() == true)
                     liveData.addSource(changeOrderState(orderModel)) {
                         if (it.status == Status.SUCCESS) {
-                            liveData.value = Resource.success(currentStep)
+                            liveData.value = NetworkResource.success(currentStep)
                             orderRefreshLivedata.value = currentStep
                         } else
-                            liveData.value = Resource(it.status, null, it.message)
+                            liveData.value = NetworkResource(it.status, null, it.message)
                     }
                 else {
-                    liveData.value = Resource.success(currentStep)
+                    liveData.value = NetworkResource.success(currentStep)
                     orderRefreshLivedata.value = currentStep
                 }
 
 
             } else {
-                liveData.value = Resource(it.status, null, it.message)
+                liveData.value = NetworkResource(it.status, null, it.message)
             }
         }
 

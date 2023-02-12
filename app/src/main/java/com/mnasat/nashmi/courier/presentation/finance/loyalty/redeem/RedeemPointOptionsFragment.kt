@@ -4,8 +4,8 @@ import android.os.Bundle
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
-import base.shgardi.basestructure.base.BaseFragment
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.basecore.presentation.bases.BaseFragment
+import com.shgardi.network.Status
 import base.shgardi.basestructure.utils.navigateSafe
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentRedeemPointOptionsBinding

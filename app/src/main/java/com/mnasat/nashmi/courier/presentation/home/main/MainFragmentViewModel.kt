@@ -1,32 +1,49 @@
 package com.mnasat.nashmi.courier.presentation.home.main
 
 
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
-import com.mnasat.nashmi.courier.domain.models.responses.GetIsActiveResponse
-import com.mnasat.nashmi.courier.presentation.models.SelectedTabModel
-import com.mnasat.nashmi.courier.socket.CourierSocket
+import androidx.lifecycle.viewModelScope
+import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
+import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
 class MainFragmentViewModel @Inject constructor(
-    val socket: CourierSocket,
-    val repo: MainFragmentRepo
+    private val ordersQueue: OrdersQueue,
+    private val runningOrders: RunningOrders
 ) : ViewModel() {
 
-    val selectedTab = MutableLiveData<SelectedTabModel>()
 
-    val isDriverActiveLiveData = MutableLiveData<GetIsActiveResponse>()
-    val isDriveActiveError = MutableLiveData<Int>()
+    private val _startTabPos = MutableStateFlow(0)
+    val startTabPos = _startTabPos.asStateFlow()
 
-    val errorMessage = MutableLiveData<String>()
-
-    fun listenSocketMethods() {
+    init {
+        initOrderQueue()
     }
 
-    fun refresh() {
-        selectedTab.value = SelectedTabModel(selectedTab.value?.tab ?: 0)
+    private fun initOrderQueue(){
+        viewModelScope.launch {
+            val orderQueueList = ordersQueue.getOrderQueue()
+            Timber.e("initOrderQueue , orderQueueList =  $orderQueueList")
+            if(orderQueueList.isEmpty()){
+                val runningOrdersList = runningOrders.getRunningOrders().data ?: emptyList()
+                Timber.e("initOrderQueue , runningOrdersList = $runningOrdersList")
+                if(runningOrdersList.isNotEmpty())
+                    setSelectedPosition(1)
+            }
+        }
     }
+
+    fun setSelectedPosition(pos: Int) {
+        viewModelScope.launch {
+            _startTabPos.value = pos
+        }
+    }
+
 }

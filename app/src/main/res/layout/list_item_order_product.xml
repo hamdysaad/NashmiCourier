@@ -113,6 +113,7 @@
                 android:textColor="@color/taupe"
                 android:textSize="19sp"
                 android:textStyle="bold"
+                android:visibility="@{model.priceVisibility}"
                 app:layout_constraintBottom_toBottomOf="@id/photo"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@id/photo"

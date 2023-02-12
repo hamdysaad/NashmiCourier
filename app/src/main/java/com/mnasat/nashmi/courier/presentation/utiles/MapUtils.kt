@@ -174,8 +174,7 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
     return distance[0] <= 500 //* 100
 }
 
-fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
-                    dropoffLocationLat: Double?, dropoffLocationLng: Double?, distanceRestriction:Int): Boolean {
+fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?, dropoffLocationLat: Double?, dropoffLocationLng: Double?, distanceRestriction:Int): Boolean {
 
     val distance = FloatArray(2)
     Location.distanceBetween(pickupLocationLat ?: 0.0, pickupLocationLng ?: 0.0,

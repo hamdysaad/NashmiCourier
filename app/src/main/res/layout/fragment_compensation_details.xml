@@ -1,152 +1,160 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!--header-->
-    <include
-        layout="@layout/layout_header_compensation"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+    <data>
 
+    </data>
 
-    <!--body-->
-    <ScrollView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fillViewport="true"
-        android:scrollbars="none">
+        android:orientation="vertical">
 
-        <LinearLayout
+        <!--header-->
+        <include
+            android:id="@+id/header_layout"
+            layout="@layout/layout_header_compensation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+
+        <!--body-->
+        <ScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:animateLayoutChanges="true"
-            android:orientation="vertical">
+            android:fillViewport="true"
+            android:scrollbars="none">
 
-            <!--info-->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:gravity="center"
+                android:animateLayoutChanges="true"
                 android:orientation="vertical">
 
-                <TextView
+                <!--info-->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_margin="10dp"
                     android:gravity="center"
-                    android:text="@string/the_amount_of_request_compensation"
-                    android:textColor="@color/yellow_orange"
-                    android:textSize="18sp"
-                    tools:ignore="HardcodedText" />
+                    android:orientation="vertical">
 
-                <View
-                    android:layout_width="200dp"
-                    android:layout_height="1dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginEnd="20dp"
-                    android:background="@color/platinum" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:text="@string/the_amount_of_request_compensation"
+                        android:textColor="@color/yellow_orange"
+                        android:textSize="18sp"
+                        tools:ignore="HardcodedText" />
 
-                <TextView
-                    android:id="@+id/tvNumberCompensationDetails"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:gravity="center"
-                    android:text="@string/request_of_compensation_no"
-                    android:textColor="@color/battleship_grey"
-                    android:textSize="14sp"
-                    tools:ignore="HardcodedText" />
+                    <View
+                        android:layout_width="200dp"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginEnd="20dp"
+                        android:background="@color/platinum" />
 
-                <TextView
-                    android:id="@+id/tvOrderNumberCompensationDetails"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:gravity="center"
-                    android:text="Order number 2524"
-                    android:textColor="@color/battleship_grey"
-                    android:textSize="14sp"
-                    tools:ignore="HardcodedText" />
+                    <TextView
+                        android:id="@+id/tvNumberCompensationDetails"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:text="@string/request_of_compensation_no"
+                        android:textColor="@color/battleship_grey"
+                        android:textSize="14sp"
+                        tools:ignore="HardcodedText" />
 
-                <TextView
-                    android:id="@+id/tvDateCompensationDetails"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:gravity="center"
-                    android:text="21/1/2020 ,12;30"
-                    android:textColor="@color/battleship_grey"
-                    android:textSize="14sp"
-                    tools:ignore="HardcodedText" />
+                    <TextView
+                        android:id="@+id/tvOrderNumberCompensationDetails"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:gravity="center"
+                        android:text="Order number 2524"
+                        android:textColor="@color/battleship_grey"
+                        android:textSize="14sp"
+                        tools:ignore="HardcodedText" />
 
-                <TextView
-                    android:id="@+id/tvStatusCompensationDetails"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginBottom="15dp"
-                    android:background="@drawable/curved_yellow_bg"
-                    android:gravity="center"
-                    android:paddingStart="50dp"
-                    android:paddingEnd="50dp"
-                    android:paddingBottom="5dp"
-                    android:text="@string/pending"
-                    android:textColor="@color/white"
-                    android:textSize="18sp"
-                    tools:ignore="HardcodedText" />
+                    <TextView
+                        android:id="@+id/tvDateCompensationDetails"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:gravity="center"
+                        android:text="21/1/2020 ,12;30"
+                        android:textColor="@color/battleship_grey"
+                        android:textSize="14sp"
+                        tools:ignore="HardcodedText" />
+
+                    <TextView
+                        android:id="@+id/tvStatusCompensationDetails"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="15dp"
+                        android:background="@drawable/curved_yellow_bg"
+                        android:gravity="center"
+                        android:paddingStart="50dp"
+                        android:paddingEnd="50dp"
+                        android:paddingBottom="5dp"
+                        android:text="@string/pending"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        tools:ignore="HardcodedText" />
 
 
-                <TextView
-                    android:id="@+id/tvCompensationStatusNoteDetails"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:gravity="center"
-                    android:text="@string/the_compensation_amount_is"
-                    android:textColor="@color/kelly_green"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
+                    <TextView
+                        android:id="@+id/tvCompensationStatusNoteDetails"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:gravity="center"
+                        android:text="@string/the_compensation_amount_is"
+                        android:textColor="@color/kelly_green"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        tools:ignore="HardcodedText" />
+
+
+                </LinearLayout>
+
+                <!--questions-->
+                <include
+                    android:id="@+id/includeQuestionsDetails"
+                    layout="@layout/layout_compensation_questions"
+                    android:visibility="gone" />
+
+                <!--select image-->
+                <include
+                    android:id="@+id/includeSelectedImagesDetails"
+                    layout="@layout/layout_compensation_select_image"
+                    android:visibility="gone" />
+
+                <!--other images-->
+                <include
+                    android:id="@+id/include_compensation_attached_image"
+                    layout="@layout/layout_compensation_attached_images"
                     android:visibility="gone"
-                    tools:ignore="HardcodedText" />
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
+                <!--attached notes-->
+                <include
+                    android:id="@+id/include_compensation_attached_notes"
+                    layout="@layout/layout_compensation_attached_notes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
 
             </LinearLayout>
 
-            <!--questions-->
-            <include
-                android:id="@+id/includeQuestionsDetails"
-                layout="@layout/layout_compensation_questions"
-                android:visibility="gone" />
+        </ScrollView>
 
-            <!--select image-->
-            <include
-                android:id="@+id/includeSelectedImagesDetails"
-                layout="@layout/layout_compensation_select_image"
-                android:visibility="gone" />
-
-            <!--other images-->
-            <include
-                android:id="@+id/include_compensation_attached_image"
-                layout="@layout/layout_compensation_attached_images"
-                android:visibility="gone"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <!--attached notes-->
-            <include
-                android:id="@+id/include_compensation_attached_notes"
-                layout="@layout/layout_compensation_attached_notes"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone" />
-
-        </LinearLayout>
-
-    </ScrollView>
-
-</LinearLayout>
+    </LinearLayout>
+</layout>

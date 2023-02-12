@@ -331,6 +331,7 @@
     <string name="order_on_way">طلب في الطريق</string>
     <string name="paid_with_cash2">نقدا</string>
     <string name="paid_with_wallet2">محفظه</string>
+    <string name="paid_with_elctronic_wallet">محفظة إلكترونية</string>
     <string name="paid_with_bank2">حساب بنكي</string>
     <string name="nearest_pharmacy">أقرب صيدلية</string>
 
@@ -422,6 +423,7 @@
     <string name="you_cant_receive_orders">لا يمكنك استقبال الطلبات</string>
     <string name="order_number__">رقم الطلب.#</string>
     <string name="paid_electronic">قام العميل بالدفع اليكترونينا</string>
+    <string name="paid_electronic_description">قام العميل بالدفع اليكترونيا سيتم أضافة كامل المبلغ الى محفظتك بعد تاكيد اللإستلام.</string>
     <string name="ask_store_confirm_order">اطلب من المتجر تأكيد استلام الطلب</string>
     <string name="attach_invoice_photo">رفع صورة الفاتورة</string>
     <string name="enter_invoice_price">أدخل سعر الفاتورة</string>
@@ -434,7 +436,6 @@
     <string name="nearest_supermarket">أقرب سوبر ماركت</string>
     <string name="serve_you">" خدمة"</string>
     <string name="send_package">أرسل غرض</string>
-    <string name="anything">أى غرض</string>
     <string name="new_picking_up">وصلت للمتجر</string>
     <string name="cant_accept_for_wallet">" لا يمكنك قبول طلبات . محفظتك اقل من -100 ريال "</string>
     <string name="customer_name">"اسم العميل "</string>
@@ -630,7 +631,6 @@
     <string name="emptyUsedPointsTitle">ليس لديك أي نقاط مستخدمة حتى الآن.</string>
     <string name="emptyExpiredPointsTitle">ليس لديك أي نقاط منتهية الصلاحية حتى الآن.</string>
     <string name="redeemed_point_success_cashback">تم ارسال القسيمة بنحاح للمستخدم</string>
-    <string name="redeemed_point_failure_cashback">فشل في تحويل القسيمة للمستخدم , حاول مرة اخري</string>
     <string name="error">خطأ</string>
     <string name="successfully">عملية ناجحه</string>
 
@@ -638,10 +638,15 @@
     <string name="message_enable_notifications">يرجى تفعيل الإشعارات يود شقردي أن يرسل لك إشعارات.</string>
     <string name="btn_settings">الإعدادات</string>
     <string name="btn_not_now">ليس الان</string>
+    <string name="order_pickup_location_not_found">The order pickup location not valid</string>
+    <string name="cash">Cash</string>
+    <string name="redeem_with_cash">You can redeem available points with cash into your wallet .</string>
     <string name="was_ready_description">ما المدة التي قضيتها بانتظار الطلب بالمطعم؟</string>
     <string name="submit_2">تأكيد</string>
     <string name="cancelled_by_shgardi">تم الالغاء بواسطة المندوب</string>
 
-
+    <string name="history_order_status_suscessfull">ناجح</string>
+    <string name="history_order_status_failed">فاشل</string>
+    <string name="history_order_status_incomplete">متعثر</string>
 
 </resources>

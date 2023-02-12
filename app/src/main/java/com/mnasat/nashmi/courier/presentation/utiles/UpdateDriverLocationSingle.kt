@@ -3,25 +3,29 @@ package com.mnasat.nashmi.courier.presentation.utiles
 import android.content.Context
 import android.location.Location
 import androidx.lifecycle.MutableLiveData
-import base.shgardi.basestructure.app_base.AppBaseActivity
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
-import base.shgardi.basestructure.base.BasePreferenceStorage
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
-import base.shgardi.basestructure.socket.SocketService
+import androidx.lifecycle.Observer
+import androidx.lifecycle.asLiveData
+import app.shgardi.generalconfig.GeneralConfigSingle
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.shgardi.basecore.data.BasePreferenceStorage
+import com.shgardi.basecore.pref.ShgardiAuthenticate
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
+import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
+import com.shgardi.socket.SocketService
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.*
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
 import kotlin.math.absoluteValue
 
 @Singleton
@@ -32,13 +36,15 @@ class UpdateDriverLocationSingle @Inject constructor(
     private val outOfZoneNotification: OutOfZoneNotification,
     private val runningShiftSingle: RunningShiftSingle,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
-    @ApplicationContext context: Context
+    @ApplicationContext context: Context,
+    private val checkIsInPolygonAreaUseCase: CheckIsInPolygonAreaUseCase,
+    private val generalConfigSingle: GeneralConfigSingle
 ) : BasePreferenceStorage(context) {
 
     private var refreshLocationJop: Job? = null
-    private var getCurrentLocationResource: Resource<Location?>? = null
+    private var getCurrentLocationResource: NetworkResource<Location?>? = null
     private var getCurrentLocationResourceJob: Job? = null
-    private var activity: AppBaseActivity<*>? = null
+    private var activity: CourierLocationBaseActivity<*>? = null
     private var updateLocationJob: Job? = null
     private val updateLocationDelayDefault = 15 * 1000L
     private var updateLcationDelay = updateLocationDelayDefault
@@ -51,12 +57,13 @@ class UpdateDriverLocationSingle @Inject constructor(
     private val rangeWithoutOrder = 500 //M
     private var canUpdateLocation = true
 
-    var lastLocationLD = MutableLiveData<Resource<Location?>>()
+    var lastLocationLD = MutableLiveData<NetworkResource<Location?>>()
 
     init {
 
+        initUpdateLocation()
         lastLocationPref.getLastLocation()?.let {
-            lastLocationLD.postValue(Resource.success(Location("").apply {
+            lastLocationLD.postValue(NetworkResource.success(Location("").apply {
                 latitude = it.latitude
                 longitude = it.longitude
             }))
@@ -65,11 +72,20 @@ class UpdateDriverLocationSingle @Inject constructor(
         CoroutineScope(Dispatchers.Main).launch {
             observerRunningShift()
             auth.getOnAuthenticatedAbservable().observeForever {
-                if (it.accessToken.isNullOrEmpty().not())
-                    updateLocation()
-                else
-                    stopUpdateLocation()
+                if (it.accessToken.isNullOrEmpty().not()) updateLocation()
+                else stopUpdateLocation()
             }
+        }
+    }
+
+    private fun initUpdateLocation() {
+        getDriverStatusUseCase.driverStatusState.asLiveData().observeForever {
+            val status = it.data ?: return@observeForever
+            val isActive = status.isActive
+            val isSuspended = status.isSuspended
+            val isOn = status.isOn
+            val enableUpdateLocation = isActive && !isSuspended && isOn
+            enableUpdateLocation(enableUpdateLocation)
         }
     }
 
@@ -82,7 +98,7 @@ class UpdateDriverLocationSingle @Inject constructor(
         refreshGetCurrentLocation()
     }
 
-    fun requestLocationUpdate(activity: AppBaseActivity<*>) {
+    fun requestLocationUpdate(activity: CourierLocationBaseActivity<*>) {
         Timber.e("requestLocationUpdate")
         this.activity = activity
         updateLcationDelay = updateLocationDelayDefault
@@ -92,31 +108,30 @@ class UpdateDriverLocationSingle @Inject constructor(
     private fun updateLocation(count: Int = 1) {
         val activity = activity ?: return
         if (count > 5) {
-            setCurrentLocationResource(Resource.Companion.error(null))
+            setCurrentLocationResource(NetworkResource.Companion.error(null))
             return
         }
-        activity.getLocationBuilder()
-            ?.addOnLoading {
-                setCurrentLocationResource(Resource.loading())
-            }?.addOnSuccess {
-                if (it == null) {
-                    updateLocationJob?.cancel()
-                    refreshLocationJop?.cancel()
-                    updateLocation(count + 1)
-                }
-                onLocationSuccess(it)
+        activity.getLocationBuilder()?.addOnLoading {
+            setCurrentLocationResource(NetworkResource.loading())
+        }?.addOnSuccess {
+            if (it == null) {
                 updateLocationJob?.cancel()
                 refreshLocationJop?.cancel()
-                updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
-                    delay(updateLcationDelay)
-                    updateLocation()
-                }
-            }?.addOnError {
-                lastLocationLD.postValue(Resource.error(null))
-                setCurrentLocationResource(lastLocationLD.value)
-            }?.addOnPermissionDeny {
-                lastLocationLD.postValue(Resource.error(null))
-            }?.getCurrentLocation()
+                updateLocation(count + 1)
+            }
+            onLocationSuccess(it)
+            updateLocationJob?.cancel()
+            refreshLocationJop?.cancel()
+            updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
+                delay(updateLcationDelay)
+                updateLocation()
+            }
+        }?.addOnError {
+            lastLocationLD.postValue(NetworkResource.error(null))
+            setCurrentLocationResource(lastLocationLD.value)
+        }?.addOnPermissionDeny {
+            lastLocationLD.postValue(NetworkResource.error(null))
+        }?.getCurrentLocation()
 
         refreshLocationJop?.cancel()
         refreshLocationJop = CoroutineScope(Dispatchers.IO).launch {
@@ -126,18 +141,18 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     private fun onLocationSuccess(it: Location?) {
-        lastLocationLD.postValue(Resource.success(it))
+        lastLocationLD.postValue(NetworkResource.success(it))
         invokeUpdateLocation(it)
         setCurrentLocationResource(lastLocationLD.value)
     }
 
-    private fun setCurrentLocationResource(resource: Resource<Location?>?) {
+    private fun setCurrentLocationResource(resource: NetworkResource<Location?>?) {
         getCurrentLocationResource = resource
         getCurrentLocationResourceJob?.cancel()
         if (resource?.status == Status.LOADING) {
             getCurrentLocationResourceJob = CoroutineScope(Dispatchers.IO).launch {
                 delay(30 * 1000L)
-                getCurrentLocationResource = Resource.error(null)
+                getCurrentLocationResource = NetworkResource.error(null)
             }
         }
     }
@@ -159,7 +174,7 @@ class UpdateDriverLocationSingle @Inject constructor(
         Timber.e("blockForceAssign")
         requestParam.hasAssigningOrder = true
         invokeUpdateLocation()
-        releaseForceAssign(GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0)
+        releaseForceAssign(generalConfigSingle.getGeneralConfigModel().getOneToOneTimerAcceptance())
     }
 
     private fun releaseForceAssign(timer: Int = 0) {
@@ -177,16 +192,16 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     private fun invokeUpdateLocation(location: Location? = lastLocation) {
         lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
-        if (!canUpdateLocation)
-            return
+        if (!canUpdateLocation) return
         CoroutineScope(Dispatchers.IO).launch {
             requestParam.orderId = getOrderId()
             location ?: return@launch
             requestParam.location = LocationLatLng(location.latitude, location.longitude)
             runningShiftSingle.polygonLD.value?.let { polygon ->
                 location.toShgardiLatLng().let { currentLocation ->
-                    requestParam.isInBoundingGeofencing = PolygonFactory.getPolygonInstance(context)
-                        .containsLocation(currentLocation, polygon.getPoints(), false)
+                    requestParam.isInBoundingGeofencing = checkIsInPolygonAreaUseCase.invoke(
+                        currentLocation.latitude, currentLocation.longitude
+                    )
                 }
             }
             outOfZoneNotification.check(requestParam)
@@ -232,4 +247,22 @@ class UpdateDriverLocationSingle @Inject constructor(
     fun setIsDedicated(isDedicatedCourier: Boolean) {
         requestParam.isDedicatedCourier = if (isDedicatedCourier) true else null
     }
+
+    suspend fun getCurrentLocation() = suspendCoroutine { continuation ->
+        val lastLocation = getLastLocation()
+        if (lastLocation != null) {
+            continuation.resume(lastLocation)
+            return@suspendCoroutine
+        }
+        var observer: Observer<NetworkResource<Location?>>? = null
+        observer = Observer<NetworkResource<Location?>> {
+            if (it.status != Status.LOADING) {
+                observer?.let { it1 -> lastLocationLD.removeObserver(it1) }
+                continuation.resume(it?.data?.toShgardiLatLng())
+            }
+        }
+        CoroutineScope(Dispatchers.Main).launch { lastLocationLD.observeForever(observer) }
+
+    }
+
 }
