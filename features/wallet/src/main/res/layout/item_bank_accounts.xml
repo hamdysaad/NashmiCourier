@@ -112,7 +112,7 @@
                 android:layout_marginEnd="@dimen/_12sdp"
                 android:onClick="@{()-> uiState.deleteBankAccount()}"
                 android:src="@drawable/delete_bank_account"
-                android:visibility="@{uiState.deleteVisibility}"
+                android:visibility="visible"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

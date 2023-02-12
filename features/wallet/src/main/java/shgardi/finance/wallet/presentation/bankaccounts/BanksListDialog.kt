@@ -14,13 +14,13 @@ import shgardi.finance.wallet.domain.models.ActiveBankItem
 
 class BanksListDialog : BanksListAdapter.OnBankListAdapterItemClick {
 
-    override fun onBankListItemClick(bankName: String?, bankId: String?) {
-        myListener!!.onBankListInteraction(bankName, bankId)
+    override fun onBankListItemClick(bankName: ActiveBankItem?) {
+        myListener!!.onBankListInteraction(bankName)
         dialog?.dismiss()
     }
 
     interface OnBanksListInteractListener {
-        fun onBankListInteraction(bankName: String?, bankId: String?)
+        fun onBankListInteraction(bankName: ActiveBankItem?)
     }
 
     var dialog: Dialog? = null
