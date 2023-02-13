@@ -245,6 +245,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
         if (driverStatus.isActive && driverStatus.isWatchedIntro.not()){
             showIntro()
+            driverStatus.isWatchedIntro = true
             return
         }
 
