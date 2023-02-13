@@ -82,7 +82,7 @@ class ReassignReasonsFragment : BottomSheetDialogFragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.state().collectLatest {
-                adapter = ReassignAdapter(it.list) {
+                adapter = ReassignAdapter(requireContext(),it.list) {
                     binding.btnConfirm.isEnabled = true
                 }
                 binding.recyclerView.adapter = adapter

@@ -1,13 +1,18 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ListItemReassignReasonBinding
 import com.shgardi.basecore.utils.setSafeOnClickListener
 
 class ReassignAdapter(
+    private val mContext: Context,
     private var list: List<ReassignReasonUiState.Reason>,
     private val whenItemSelected: () -> Unit
 ) : RecyclerView.Adapter<ReassignAdapter.Holder>() {
@@ -21,6 +26,8 @@ class ReassignAdapter(
             binding.rb.apply {
                 text = reason.name
                 isChecked = reason.selected
+                val colorRes = if (isChecked) R.color.yellow_orange else R.color.taupe
+                buttonTintList=ContextCompat.getColorStateList(mContext, colorRes)
                 setSafeOnClickListener {
                     selectReason(position)
                 }
