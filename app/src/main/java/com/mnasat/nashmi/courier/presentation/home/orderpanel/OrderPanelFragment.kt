@@ -63,7 +63,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 orderPanelVM.driverStatusStatus.collect {
-                    delay(300)
+                    delay(200)
                     Timber.e("driverStatusStatus.collectLatest $it")
                     when (it.status) {
                         Status.LOADING -> onDriverStatusLoading()
