@@ -43,7 +43,7 @@ class GetDriverStatusUseCase @Inject constructor(
         initRunningOrders()
     }
 
-
+    @Synchronized
     private fun initRunningOrders() {
         runningOrders.currentOrdersState.asLiveData().observeForever {
             if (it.status != Status.LOADING) {
