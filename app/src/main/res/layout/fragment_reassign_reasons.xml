@@ -20,7 +20,7 @@
             android:id="@+id/titleTV"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="21dp"
+            android:layout_marginTop="15dp"
             android:fontFamily="@font/lato_bold"
             android:gravity="center"
             android:text="@string/reassign_dialog_title"
@@ -30,19 +30,28 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/startIcon" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:orientation="vertical"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="310dp"
             app:layout_constraintBottom_toTopOf="@id/btnConfirm"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/titleTV"
-            tools:itemCount="4"
-            tools:listitem="@layout/list_item_reassign_reason" />
+            app:layout_constraintTop_toBottomOf="@+id/titleTV">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="24dp"
+                android:maxHeight="350dp"
+                android:scrollbars="vertical"
+                android:orientation="vertical"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="4"
+                tools:listitem="@layout/list_item_reassign_reason" />
+        </FrameLayout>
+
 
         <Button
             android:id="@+id/btnConfirm"
