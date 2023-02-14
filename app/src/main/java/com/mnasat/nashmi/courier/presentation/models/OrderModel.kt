@@ -344,6 +344,8 @@ open class OrderModel(
     }
 
     fun canReassign(): Boolean {
+        if (isInvoiceIssued())
+            return false
         return (orderStatus ?: 0) <= OrderStatus.PICKING_UP
     }
 
