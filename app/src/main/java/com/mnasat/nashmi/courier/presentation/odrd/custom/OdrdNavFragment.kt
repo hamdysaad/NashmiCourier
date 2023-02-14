@@ -143,7 +143,7 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
 
                     if (BuildConfig.DEBUG) {
                         mNavigator()?.simulator?.simulateLocationsAlongExistingRoute(
-                            SimulationOptions().speedMultiplier(6f)
+                            SimulationOptions().speedMultiplier(3f)
                         )
                     }
 
