@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.Navig
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.ReassignStatus
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.beforesubmit.BeforeSubmitReassignRequestDialogFragment
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist.ReassignReasonsViewModel
+import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.underproccessing.RequestApprovedDialogFragment
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.underproccessing.RequestRejectedDialogFragment
 import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.underproccessing.RequestUnderProcessingDialogFragment
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
@@ -540,6 +541,9 @@ open class NewOrderProcessActivity :
                 }
                 ReassignStatus.NEW.value -> {
                     RequestUnderProcessingDialogFragment.show(supportFragmentManager)
+                }
+                ReassignStatus.Approved.value -> {
+                    RequestApprovedDialogFragment.show(supportFragmentManager)
                 }
                 ReassignStatus.REJECTED.value -> {
                     RequestRejectedDialogFragment.show(supportFragmentManager)

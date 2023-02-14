@@ -20,7 +20,7 @@ class RequestRejectedDialogFragment : RequestUnderProcessingDialogFragment() {
 
     companion object {
 
-        private const val TAG = "RequestUnderProcessingD"
+        private const val TAG = "RequestRejectedDialogFragment"
 
         fun show(fragmentManager: FragmentManager) {
             RequestRejectedDialogFragment().show(fragmentManager, TAG)
