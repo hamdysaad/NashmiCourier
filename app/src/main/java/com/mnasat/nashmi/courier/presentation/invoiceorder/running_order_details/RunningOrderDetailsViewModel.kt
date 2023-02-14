@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details
 
+import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.domain.usecases.orders.running_order_details.GetOrderDetailsUseCase
 import com.shgardi.basecore.presentation.bases.BaseEvent
 import com.shgardi.basecore.presentation.bases.BaseViewModel2
@@ -12,7 +13,9 @@ import javax.inject.Inject
 
 @HiltViewModel
 class RunningOrderDetailsViewModel @Inject constructor(
-    private val getOrderDetailsUseCase: GetOrderDetailsUseCase
+    private val getOrderDetailsUseCase: GetOrderDetailsUseCase,
+    val runningOrders: RunningOrders
+
 ) : BaseViewModel2<RunningOrderDetailsUiState, BaseEvent>() {
 
 
