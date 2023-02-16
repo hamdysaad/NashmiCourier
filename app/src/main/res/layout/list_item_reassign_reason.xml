@@ -14,7 +14,7 @@
         android:layout_margin="8dp"
         android:fontFamily="@font/lato"
         android:paddingHorizontal="16dp"
-        android:textAlignment="viewStart"
+        android:textAlignment="viewEnd"
         android:paddingVertical="10dp"
         android:textColor="@color/taupe"
         android:textSize="14sp"
