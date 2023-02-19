@@ -241,7 +241,19 @@ class MyCustomNotificationHandler @Inject constructor(
                 playOrderIsCancelledSound()
                 doHandlerToast(context, context.getString(R.string.order_canceled))
                 orderCancelledBySystem(remoteMessage)
-                sendNotification(context, remoteMessage)
+                val data = remoteMessage.data
+                val title = data["Title"] ?: ""
+                val body = data["Text"] ?: ""
+                val sound = data["Sound"] ?: ""
+                remoteMessage = ShgardiRemoteMessages(
+                    title = title,
+                    sound = sound,
+                    body = body,
+                    data = remoteMessage.data,
+                    isHasNotification = true,
+                    image = remoteMessage.image
+                )
+                sendNotification(context , remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
