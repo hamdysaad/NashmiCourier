@@ -33,6 +33,7 @@ android {
     compileSdk = Config.AppConfig.compileSdkVersion
 
     defaultConfig {
+        multiDexEnabled = true
         applicationId = Config.AppConfig.appId
         minSdk = Config.AppConfig.minSdkVersion
         targetSdk = Config.AppConfig.compileSdkVersion
@@ -337,6 +338,8 @@ dependencies {
 
     //=====================multidex=====================
     implementation(Libraries.multidex)
+    implementation(Libraries.multidex_support)
+
 
     //=================google guava=================
     implementation(Libraries.google_guava)
@@ -390,19 +393,25 @@ dependencies {
     implementation(Libraries.svg_coil)
 
     //============== odrd===============
-    implementation(files("libs/google_navigation_navmap.aar"))
-    implementation(files("libs/jetified_transportation_driver_4_3_0.jar"))
-    implementation(Libraries.checker)
+    implementation(files("libs/jetified-cronet-fallback-69.3497.100.jar"))
+    implementation(files("libs/jetified-cronet-common-69.3497.100.jar"))
+    implementation(files("libs/jetified-cronet-api-72.3626.96.jar"))
+    implementation(files("libs/mediarouter-1.0.0.aar"))
+    implementation(files("libs/jetified-navsdk-4.1.3.aar"))
+    implementation(files("libs/jetified-transportation-driver-4.3.0.aar"))
+
 //    implementation(Libraries.transportation_drive)
 //    implementation(Libraries.navsdk)
+
+    implementation(Libraries.checker)
     implementation(Libraries.joda)
+    implementation ("com.google.guava:guava:31.0.1-android")
+    implementation("com.google.guava:guava:31.1-jre")
     implementation(Libraries.guava)
     implementation(Libraries.datatransport_api)
     implementation(Libraries.datatransport_back_cct)
     implementation(Libraries.datatransport_run_time)
     implementation(Libraries.places)
-
-
 }
 
 
