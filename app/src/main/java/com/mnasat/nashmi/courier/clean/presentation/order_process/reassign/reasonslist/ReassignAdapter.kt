@@ -24,13 +24,16 @@ class ReassignAdapter(
         fun bind(position: Int) {
             val reason = list[position]
             binding.rb.apply {
-                text = reason.name
                 isChecked = reason.selected
                 val colorRes = if (isChecked) R.color.yellow_orange else R.color.taupe
-                buttonTintList=ContextCompat.getColorStateList(mContext, colorRes)
-                setSafeOnClickListener {
-                    selectReason(position)
-                }
+                buttonTintList = ContextCompat.getColorStateList(mContext, colorRes)
+
+            }
+
+            binding.title.text = reason.name
+
+            binding.root.setSafeOnClickListener {
+                selectReason(position)
             }
         }
     }

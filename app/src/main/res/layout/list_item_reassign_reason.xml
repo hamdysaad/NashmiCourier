@@ -1,26 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
 
     </data>
 
-    <RadioButton xmlns:android="http://schemas.android.com/apk/res/android"
-        android:id="@+id/rb"
-        xmlns:tools="http://schemas.android.com/tools"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="8dp"
-        android:fontFamily="@font/lato"
-        android:paddingHorizontal="16dp"
-        android:textAlignment="viewEnd"
-        android:paddingVertical="10dp"
-        android:textColor="@color/taupe"
-        android:textSize="14sp"
-        tools:checked="true"
-        tools:text="Reason 1">
+        android:paddingStart="30dp"
+        android:paddingTop="7dp"
+        android:paddingEnd="30dp"
+        android:paddingBottom="7dp">
 
-    </RadioButton>
+        <RadioButton
+            android:id="@+id/rb"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/lato"
+            android:textAlignment="viewEnd"
+            android:textColor="@color/taupe"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:checked="true">
+
+        </RadioButton>
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="start"
+            android:text="@string/add"
+            android:textColor="@color/taupe"
+            android:textSize="17sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
 </layout>
 
