@@ -246,7 +246,7 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
             OrderMapper.mapOrderModelToUnratedOrderModel(orderModel!!)?.let {
                 RateOrderBottomSheetFragment.show(supportFragmentManager,
-                    true,
+                    false,
                     it,
                     object : RateOrderListener {
                         override fun onFragmentDismissed() {
@@ -265,7 +265,7 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
     }
 
     private fun goToMainActivity() {
-        MainActivity.start(this)
+//        MainActivity.start(this)
         finish()
     }
 
@@ -367,13 +367,11 @@ class NewOrderProcessActivity : CourierLocationBaseActivity<ActivityFinalOrderPr
 
     private fun checkOrderIsNull(): Boolean {
         if (orderModel == null) {
-            doToast(this@NewOrderProcessActivity, getString(R.string.something_went_wrong))
             hideDialogLoading()
             finish()
             return true
         }
         if (orderModel?.orderStatus !in OrderStatus.DRIVER_ASSIGNED..OrderStatus.DELIVERING) {
-            doToast(this@NewOrderProcessActivity, getString(R.string.something_went_wrong))
             hideDialogLoading()
             finish()
             return true

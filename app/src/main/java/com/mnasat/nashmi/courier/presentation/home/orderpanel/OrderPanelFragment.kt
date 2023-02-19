@@ -4,7 +4,6 @@ package com.mnasat.nashmi.courier.presentation.home.orderpanel
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
-import android.location.Location
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.View
@@ -31,7 +30,8 @@ import timber.log.Timber
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding>(), OrderPanelListener {
+class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding>(),
+    OrderPanelListener {
 
     private var orderPanelAdapter: OrderPanelAdapter? = null
     private val orderPanelVM by activityViewModels<OrderPanelViewModel>()
@@ -59,7 +59,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         lifecycleScope.launchWhenResumed {
             orderPanelVM.driverStatusStatus.collectLatest {
                 Timber.e("driverStatusStatus.collectLatest $it")
-                when(it.status){
+                when (it.status) {
                     Status.LOADING -> onDriverStatusLoading()
                     Status.SUCCESS -> {
                         hideDriverStatusLoading()
@@ -75,7 +75,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     }
 
     private fun hideDriverStatusLoading() {
-       hideSwipeToRefresh()
+        hideSwipeToRefresh()
     }
 
     private fun initUiState() {
@@ -104,10 +104,9 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         val isOn = driverStatus.isOn
         enableOfflineToggle(driverStatus.enabled)
         setOfflineToggle(isOn)
-        updateNotConnectedText(isOn , driverStatus.enabled)
+        updateNotConnectedText(isOn, driverStatus.enabled)
         stopTimer()
-        if (driverStatus.isTempSuspended)
-            prepareTimer(driverStatus.suspensionTime)
+        if (driverStatus.isTempSuspended) prepareTimer(driverStatus.suspensionTime)
     }
 
     private fun setOfflineToggle(isOn: Boolean) {
@@ -155,7 +154,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     }
 
     private fun initOfflineToggle() {
-        binding.toggleSwitch.setOnToggledListener {  _ , b->
+        binding.toggleSwitch.setOnToggledListener { _, b ->
             onOfflineToggled(b)
         }
     }
@@ -163,7 +162,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     private fun onOfflineToggled(b: Boolean) {
         lifecycleScope.launchWhenResumed {
             orderPanelVM.changeDriverStatus(b).collectLatest {
-                when(it.status){
+                when (it.status) {
                     Status.LOADING -> {
                         showDialogLoading()
                     }
@@ -186,9 +185,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
 
     private fun addProgressBarContainerFragment() {
         ProgressContainerFragment.startFragment(
-            childFragmentManager,
-            R.id.order_panel_progress_container,
-            javaClass.simpleName
+            childFragmentManager, R.id.order_panel_progress_container, javaClass.simpleName
         )
     }
 
@@ -198,8 +195,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
 
     private fun prepareTimer(time: Long) {
         binding.tvTimer.isVisible = true
-        if (time > 0)
-            startTimer(time)
+        if (time > 0) startTimer(time)
     }
 
     private fun stopTimer() {
@@ -230,16 +226,13 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
 
                 val str = StringBuilder()
 
-                if (days < 10)
-                    str.append("0")
+                if (days < 10) str.append("0")
                 str.append(days.toString()).append(getString(R.string.day)).append(":")
 
-                if (hours < 10)
-                    str.append("0")
+                if (hours < 10) str.append("0")
                 str.append(hours.toString()).append(getString(R.string.hour)).append(":")
 
-                if (minutes < 10)
-                    str.append("0")
+                if (minutes < 10) str.append("0")
                 str.append(minutes.toString()).append(getString(R.string.minute))
 
                 binding.tvTimer.text = str.toString()
@@ -264,8 +257,8 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
 
 
     @Synchronized
-    private fun updateNotConnectedText(isOnline : Boolean , enabled: Boolean) {
-        val textRes = when{
+    private fun updateNotConnectedText(isOnline: Boolean, enabled: Boolean) {
+        val textRes = when {
             isOnline && enabled.not() -> R.string.you_cant_do_that
             isOnline -> R.string.ready_for_receive_orders
             else -> R.string.you_cant_receive_orders
@@ -292,51 +285,50 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
             requireActivity().moveTaskToBack(true)
         })
 
+        setFilterType(filterType)
 
         binding.tvNearby.setOnClickListener {
-            if (filterType != NEARBY) {
-                filterType = NEARBY
-                setActiveAndDimmedViewBackgroundDrawable(
-                    binding.tvNearby,
-                    binding.tvHighestPrice,
-                    NEARBY,
-                    requireActivity()
-                )
-               onFilterClick(filterType)
-            }
+            setFilterType(NEARBY)
         }
 
         binding.tvHighestPrice.setOnClickListener {
-            if (filterType != HIGHEST_PRICE) {
-                filterType = HIGHEST_PRICE
-                setActiveAndDimmedViewBackgroundDrawable(
-                    binding.tvHighestPrice,
-                    binding.tvNearby,
-                    NEARBY,
-                    requireActivity()
-                )
-                onFilterClick(filterType)
-            }
+            setFilterType(HIGHEST_PRICE)
         }
+
+    }
+
+    private fun setFilterType(newFilterType: Int) {
+        if (filterType != newFilterType) {
+            filterType = newFilterType
+            onFilterClick(filterType)
+        }
+        updateFiltersBackGround()
+    }
+
+    private fun updateFiltersBackGround() {
+        if (filterType == NEARBY) setActiveAndDimmedViewBackgroundDrawable(
+            binding.tvNearby, binding.tvHighestPrice, NEARBY, requireActivity()
+        )
+        else setActiveAndDimmedViewBackgroundDrawable(
+            binding.tvHighestPrice, binding.tvNearby, NEARBY, requireActivity()
+        )
     }
 
     private fun onFilterClick(filterType: Int) {
-        orderPanelVM.onFilterChange( filterType)
+        orderPanelVM.onFilterChange(filterType)
     }
 
     private fun navigateToMapOrderDetails(orderId: String, integrationDeliveryFee: Double?) {
         if (activity is MainActivity) {
             (activity as MainActivity).navigateToMapOrderDetailsFragment(
-                orderId,
-                integrationDeliveryFee
+                orderId, integrationDeliveryFee
             )
         }
     }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        if (context is MainActivity)
-            context.orderPanelFragment = this
+        if (context is MainActivity) context.orderPanelFragment = this
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
@@ -348,7 +340,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         val orderId = item.getModel().id
         val deliveryFee = item.getModel().deliveryFee
 
-        if(orderId.isNullOrEmpty()) {
+        if (orderId.isNullOrEmpty()) {
             toast(getString(R.string.orderNotFound))
             return
         }

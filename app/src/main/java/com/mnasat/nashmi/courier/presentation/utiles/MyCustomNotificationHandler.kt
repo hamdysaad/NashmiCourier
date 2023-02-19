@@ -26,11 +26,13 @@ import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderPaidSocketListener
+import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderPaymentTypeUpdatedSocketListener
 import com.mnasat.nashmi.courier.getNotificationType
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
+import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -39,6 +41,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils.playOrderIsCancelledSound
+import com.shgardi.basecore.App
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.intercom.handlePush
@@ -60,7 +63,9 @@ class MyCustomNotificationHandler @Inject constructor(
     private val orderCancellation: OrderCancellation,
     private val ordersQueue: OrdersQueue,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
-    private val orderPaidListenerUseCase: OrderPaidSocketListener
+    private val orderPaidListenerUseCase: OrderPaidSocketListener,
+    private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
+    private val app: App
 ) {
 
     private var mNotificationId = 0
@@ -205,7 +210,9 @@ class MyCustomNotificationHandler @Inject constructor(
 
         //silent notification
         if (remoteMessage.data["Action"] == "logout") {
-            doHandlerToast(context, context.getString(R.string.signed_in_from_another_device))
+            val currActivity = (app as LifecycleApp).mCurrentActivity
+            currActivity?.getString(R.string.signed_in_from_another_device)
+                ?.let { doHandlerToast(context, it) }
             logoutUtils.logout(context)
             return
         }
@@ -231,7 +238,19 @@ class MyCustomNotificationHandler @Inject constructor(
                 playOrderIsCancelledSound()
                 doHandlerToast(context, context.getString(R.string.order_canceled))
                 orderCancelledBySystem(remoteMessage)
-                sendNotification(context, remoteMessage)
+                val data = remoteMessage.data
+                val title = data["Title"] ?: ""
+                val body = data["Text"] ?: ""
+                val sound = data["Sound"] ?: ""
+                remoteMessage = ShgardiRemoteMessages(
+                    title = title,
+                    sound = sound,
+                    body = body,
+                    data = remoteMessage.data,
+                    isHasNotification = true,
+                    image = remoteMessage.image
+                )
+                sendNotification(context , remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -308,7 +327,8 @@ class MyCustomNotificationHandler @Inject constructor(
         /*USER ORDER PAID METHOS */
         if (remoteMessage.data["notificationType"] == NotificationType.ORDER_PAYMENT_METHOD) {
             try {
-                onUserOrderPaid(remoteMessage.data["orderId"])
+                val orderId = remoteMessage.data["orderId"]
+                onOrderPaymentTypeUpdated(orderId)
                 sendNotification(context, remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -414,11 +434,8 @@ class MyCustomNotificationHandler @Inject constructor(
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
     }
 
-    private fun onUserOrderPaid(orderId: String?) {
-//        val intent = Intent(USER_ORDER__PAID_CONFIRMATION)
-//        courierSignalRService.userOrderPaidConfirmation.tryEmit(orderId)
-//        intent.putExtra(OrderContants.EXTRA_ORDER_ID , orderId)
-//        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
+    private fun onOrderPaymentTypeUpdated(orderId: String?) {
+        orderPaymentTypeUpdatedSocketListener.notify(orderId)
     }
 
 

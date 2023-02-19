@@ -80,7 +80,9 @@ object Config {
         const val baseFeature_orderChatGroup = ":BaseModules:baseFeatures:OrderChatGroup"
         const val baseFeature_authentication = ":BaseModules:baseFeatures:Authentication"
         const val baseFeature_notifications = ":BaseModules:baseFeatures:notifications"
+        const val baseFeature_donation = ":BaseModules:baseFeatures:donation"
         const val baseFeature_rating = ":BaseModules:baseFeatures:Rating"
+        const val baseFeature_compalint = ":BaseModules:baseFeatures:complaint"
 
         object FinanceModule {
             const val wallet = ":features:wallet"
@@ -94,6 +96,8 @@ object Config {
             const val chargeWallet = ":BaseModules:baseFeatures:wallet:ChargeWallet"
 
         }
+        const val intro = ":features:Intro"
+
     }
 
 }

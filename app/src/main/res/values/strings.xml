@@ -315,6 +315,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="order_on_way">Extra Order</string>
     <string name="paid_with_cash2">Cash</string>
     <string name="paid_with_wallet2">Wallet</string>
+    <string name="paid_with_elctronic_wallet">Electronic wallet</string>
     <string name="paid_with_bank2">Online Payment</string>
     <string name="nearest_pharmacy">Nearest Pharmacy</string>
 
@@ -577,9 +578,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="anErrorOccured_try_again">An Error Occured, Please try again</string>
 
 
-    <item name="tab_id_one" type="id"/>
-    <item name="tab_id_two" type="id"/>
-    <item name="tab_id_three" type="id"/>
+    <item name="tab_id_one" type="id" />
+    <item name="tab_id_two" type="id" />
+    <item name="tab_id_three" type="id" />
 
     <string name="confirm_order_was_ready">The order was ready when you arrive at the store?</string>
     <string name="title_enable_notifications">Enable notifications</string>
@@ -619,7 +620,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="error">Error</string>
     <string name="successfully">Successfully</string>
     <string name="order_pickup_location_not_found">The order pickup location not valid</string>
-    <string name="was_ready_description">How long have you been waiting to order at the restaurant?</string>
+    <string name="was_ready_description">How long have you been waiting at the restaurant?</string>
     <string name="cancelled_by_shgardi">Cancelled by Shgardi</string>
 
     <string name="history_order_status_suscessfull">Successful</string>

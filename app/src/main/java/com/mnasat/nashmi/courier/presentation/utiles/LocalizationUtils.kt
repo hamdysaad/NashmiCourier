@@ -1,17 +1,12 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
-import java.util.*
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
+import com.shgardi.basecore.data.utils.localization.LocaleHelper
 
 fun getAppLanguage(): String {
-    return when (Locale.getDefault().language) {
+    val mCurrentActivity = (NashmiApplication.context as? NashmiApplication)?.mCurrentActivity
+    return when (LocaleHelper.getLanguage(mCurrentActivity)) {
         "en" -> "en-US"
-        else -> "ar-SA"
-    }
-}
-
-fun getFlippedAppLanguage(): String{
-    return when (Locale.getDefault().language) {
-        "ar" -> "en-US"
         else -> "ar-SA"
     }
 }

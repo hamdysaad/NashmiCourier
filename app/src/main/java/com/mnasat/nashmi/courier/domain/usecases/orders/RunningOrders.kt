@@ -1,6 +1,10 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
+import com.mnasat.nashmi.courier.domain.order_paid.OrderPaid
+import com.mnasat.nashmi.courier.domain.order_paid.OrderPaidListener
+import com.mnasat.nashmi.courier.domain.order_payment_type_update.OnOrderPaymentTypeUpdatedListener
+import com.mnasat.nashmi.courier.domain.order_payment_type_update.OrderPaymentTypeUpdated
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.DriverAcceptedOrderSocketListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderDriverChangedSocketListener
@@ -27,8 +31,10 @@ class RunningOrders @Inject constructor(
     private val getRunningOrdersUseCase : GetRunningOrdersUseCase,
     private val driverAcceptedOrderSocketListener : DriverAcceptedOrderSocketListener,
     private val driverChangedSocketListener: OrderDriverChangedSocketListener,
-    private val orderStatusUpdatedSocketListener: OrderStatusUpdatedSocketListener
-) {
+    private val orderStatusUpdatedSocketListener: OrderStatusUpdatedSocketListener,
+    private val orderPaid: OrderPaid,
+    private val orderPaymentTypeUpdated: OrderPaymentTypeUpdated
+) : OnOrderPaymentTypeUpdatedListener, OrderPaidListener {
     private val mutex = Mutex()
 
     private val _currentOrdersState = MutableStateFlow<NetworkResource<List<RunningOrdersResponse>>>(NetworkResource.loading())
@@ -40,6 +46,16 @@ class RunningOrders @Inject constructor(
         initOnOrderCancelled()
         initOnOrderAcceptedFromSocketListener()
         initDriverChangedSocketListener()
+        initOnOrderPaid()
+        initOrderPaymentTypeUpdated()
+    }
+
+    private fun initOrderPaymentTypeUpdated() {
+       orderPaymentTypeUpdated.onOrderPaymentTypeUpdatedListener(this)
+    }
+
+    private fun initOnOrderPaid() {
+        orderPaid.onOrderPaidListener(this)
     }
 
     private fun initDriverChangedSocketListener() {
@@ -105,5 +121,13 @@ class RunningOrders @Inject constructor(
             runningOrdersResource = _currentOrdersState.value
             return@withLock runningOrdersResource
         }
+    }
+
+    override fun onOrderPaymentTypeUpdated(orderId: String?) {
+        refresh()
+    }
+
+    override fun onOrderPaid(orderId: String?) {
+        refresh()
     }
 }

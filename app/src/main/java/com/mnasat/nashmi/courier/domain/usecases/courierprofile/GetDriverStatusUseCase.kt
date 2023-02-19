@@ -43,7 +43,6 @@ class GetDriverStatusUseCase @Inject constructor(
         initRunningOrders()
     }
 
-
     private fun initRunningOrders() {
         runningOrders.currentOrdersState.asLiveData().observeForever {
             if (it.status != Status.LOADING) {
@@ -51,7 +50,9 @@ class GetDriverStatusUseCase @Inject constructor(
                 val currentState = currentStateResource.data
                 currentState?.enabled = isEnabled(it.data, currentState?.isOn)
                 _driverStatusState.value = currentStateResource.copy(data = currentState)
+                return@observeForever
             }
+            _driverStatusState.value = NetworkResource.loading()
         }
     }
 
@@ -89,6 +90,7 @@ class GetDriverStatusUseCase @Inject constructor(
                     isActive = userStatus.data?.isActivated ?: false,
                     isSuspended = userStatus.data?.isSuspended ?: false,
                     isTempSuspended = userStatus.data?.suspend?.isTempSuspenden ?: false,
+                    isWatchedIntro = userStatus.data?.isWatchedIntro ?: false,
                     suspensionTime = userStatus.data?.suspend?.suspendedTill ?: 0L,
                     reason = userStatus.data?.suspend?.reason ?: "",
                     enabled = isEnabled(runningOrders.data, driverStatus.data?.isOnline)

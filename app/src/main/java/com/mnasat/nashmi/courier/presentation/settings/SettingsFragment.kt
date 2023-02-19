@@ -127,7 +127,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
             if (activity != null) {
                 if (NetworkingUtils.isNetworkConnected) {
                     changeLanguageDialog.showDialog(requireActivity()) {
-                        settingViewModel.changeServerLanguage(requireContext(), it)
+                        settingViewModel.changeServerLanguage(requireContext())
                     }
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT)

@@ -101,7 +101,7 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
                     Status.SUCCESS -> {
                         hideDialogLoading()
                         binding.walletAmountProgress.visibility = View.GONE
-                        binding.tvWalletAmount.text = it.data
+                        binding.tvWalletAmount.text = it.data?.toDouble()?.to2DigitString().toString()
                     }
                     Status.LOADING-> showDialogLoading()
                     else -> {}
