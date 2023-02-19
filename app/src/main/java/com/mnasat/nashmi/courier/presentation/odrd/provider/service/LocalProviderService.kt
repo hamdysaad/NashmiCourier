@@ -133,9 +133,7 @@ class LocalProviderService(
                 override fun onFailure(t: Throwable) {
                     OdrdLog.e("vehicle fetching failed  ",t)
                     val body=CreateVehicleBody(
-                        vehicleId = vehicleId,
-                        backToBackEnabled = true
-                    )
+                        vehicleId = vehicleId)
 
                     OdrdLog.i("CreatingVehicle ",body.vehicleId)
                     resultFuture.setFuture(

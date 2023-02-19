@@ -55,6 +55,7 @@ class NewOrderProcessViewModel @Inject constructor(
     private val storePickNoSocketListener: StorePickupNotConfirmationSocketListener,
     private val orderDropOffUpdatedSocketListener: OrderDropOffUpdatedSocketListener,
     private val orderPaidSocketListener: OrderPaidSocketListener,
+    private val approveDriverReassignListener: ApproveDriverReassignListener,
     private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
     private val orderDeliveredConfirmationSocketListener: OrderDeliveredConfirmationSocketListener,
     private val createOrderCourierWaitingTimeUseCase: CreateOrderCourierWaitingTimeUseCase,
@@ -163,6 +164,7 @@ class NewOrderProcessViewModel @Inject constructor(
     init {
         storePickupConfirmationUseCase.subscribe(storePickupConfirmationObserver)
         orderPaidSocketListener.subscribe(updateOrderStatusObserver)
+        approveDriverReassignListener.subscribe(updateOrderStatusObserver)
         orderPaymentTypeUpdatedSocketListener.subscribe(updateOrderStatusObserver)
         orderDeliveredConfirmationSocketListener.subscribe(updateOrderStatusObserver)
         orderStatusUpdatedSocketListener.subscribe(orderStatusUpdateObserver)
@@ -177,6 +179,7 @@ class NewOrderProcessViewModel @Inject constructor(
         orderStatusUpdatedSocketListener.unsubscribe(orderStatusUpdateObserver)
         storePickupConfirmationUseCase.unsubscribe(storePickupConfirmationObserver)
         orderPaidSocketListener.unsubscribe(updateOrderStatusObserver)
+        approveDriverReassignListener.unsubscribe(updateOrderStatusObserver)
         orderPaymentTypeUpdatedSocketListener.unsubscribe(updateOrderStatusObserver)
         orderDeliveredConfirmationSocketListener.unsubscribe(updateOrderStatusObserver)
         storePickNoSocketListener.unsubscribe(storeNotConfirmedObserver)

@@ -23,11 +23,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import com.shgardi.basecore.data.utils.imageOrderingURL
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 @AndroidEntryPoint
 class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBinding>() {
@@ -81,10 +78,21 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
 
         lifecycleScope.launch {
             viewModel.state().collectLatest {
+                if (it.order?.orderStatus!! < OrderStatus.DRIVER_ASSIGNED) {
+                    finish()
+                    return@collectLatest
+                }
+
                 order = it.order
                 binding.orderDetails = it
                 binding.activity = this@OrderDetailsRunningActivity
                 setUi()
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.runningOrders.currentOrdersState.collectLatest {
+                viewModel.loadOrderDetails(order?.id ?: return@collectLatest)
             }
         }
     }

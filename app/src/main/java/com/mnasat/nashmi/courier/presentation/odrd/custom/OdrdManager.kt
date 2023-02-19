@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import android.app.Application
 import app.shgardi.generalconfig.GeneralConfigSingle
+import com.google.android.libraries.mapsplatform.transportation.driver.api.ridesharing.RidesharingDriverApi
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
@@ -77,9 +78,7 @@ class OdrdManager @Inject constructor(
 
     private fun initializeSDK() {
         if (!NavigationApi.areTermsAccepted(application)) {
-            NavigationApi.showTermsAndConditionsDialog(activity, "") {
-                showTermsAndConditionsDialog()
-            }
+            showTermsAndConditionsDialog()
             return
         }
 
@@ -102,19 +101,24 @@ class OdrdManager @Inject constructor(
     }
 
     fun isOdrdEnabled(): Boolean {
-        if (!gmsHmsModule.isGmsAvailable())
-            return false
+//        if (!gmsHmsModule.isGmsAvailable()) {
+//            OdrdLog.i("isGmsAvailable Not available")
+//            return false
+//        }
 
-        if (!generalConfigSingle.getGeneralConfigModel().isGoogleOdrdFeature())
+        if (!generalConfigSingle.getGeneralConfigModel().isGoogleOdrdFeature()) {
+            OdrdLog.i("isGoogleOdrdFeature not enabled")
             return false
+        }
 
         return true
     }
 
     fun clear() {
         vehicleReporter.setVehicleStatus(false)
+        RidesharingDriverApi.clearInstance()
+        vehicleReporter.clear()
     }
-
 
 
 }

@@ -6,6 +6,7 @@ import com.mnasat.nashmi.courier.domain.order_paid.OrderPaidListener
 import com.mnasat.nashmi.courier.domain.order_payment_type_update.OnOrderPaymentTypeUpdatedListener
 import com.mnasat.nashmi.courier.domain.order_payment_type_update.OrderPaymentTypeUpdated
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
+import com.mnasat.nashmi.courier.domain.usecases.orders.socket.ApproveDriverReassignListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.DriverAcceptedOrderSocketListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderDriverChangedSocketListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderStatusUpdatedSocketListener
@@ -28,17 +29,20 @@ class RunningOrders @Inject constructor(
     private val authenticate: ShgardiAuthenticate,
     private val socket: CourierSocket,
     private val orderCancellation: OrderCancellation,
-    private val getRunningOrdersUseCase : GetRunningOrdersUseCase,
-    private val driverAcceptedOrderSocketListener : DriverAcceptedOrderSocketListener,
+    private val getRunningOrdersUseCase: GetRunningOrdersUseCase,
+    private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
     private val driverChangedSocketListener: OrderDriverChangedSocketListener,
     private val orderStatusUpdatedSocketListener: OrderStatusUpdatedSocketListener,
+    private val approveDriverReassignListener: ApproveDriverReassignListener,
     private val orderPaid: OrderPaid,
     private val orderPaymentTypeUpdated: OrderPaymentTypeUpdated
 ) : OnOrderPaymentTypeUpdatedListener, OrderPaidListener {
     private val mutex = Mutex()
 
-    private val _currentOrdersState = MutableStateFlow<NetworkResource<List<RunningOrdersResponse>>>(NetworkResource.loading())
-    val currentOrdersState: StateFlow<NetworkResource<List<RunningOrdersResponse>>> = _currentOrdersState
+    private val _currentOrdersState =
+        MutableStateFlow<NetworkResource<List<RunningOrdersResponse>>>(NetworkResource.loading())
+    val currentOrdersState: StateFlow<NetworkResource<List<RunningOrdersResponse>>> =
+        _currentOrdersState
 
     init {
         initRunningOrders()
@@ -51,7 +55,7 @@ class RunningOrders @Inject constructor(
     }
 
     private fun initOrderPaymentTypeUpdated() {
-       orderPaymentTypeUpdated.onOrderPaymentTypeUpdatedListener(this)
+        orderPaymentTypeUpdated.onOrderPaymentTypeUpdatedListener(this)
     }
 
     private fun initOnOrderPaid() {
@@ -59,7 +63,7 @@ class RunningOrders @Inject constructor(
     }
 
     private fun initDriverChangedSocketListener() {
-        driverChangedSocketListener.subscribe{
+        driverChangedSocketListener.subscribe {
             Timber.e("OnCancelledOrderUseCase driverChangedSocketListener $it")
             loadRunningOrders()
         }
@@ -67,7 +71,7 @@ class RunningOrders @Inject constructor(
 
     private fun initOnOrderAcceptedFromSocketListener() {
         driverAcceptedOrderSocketListener.subscribe {
-           loadRunningOrders()
+            loadRunningOrders()
         }
     }
 
@@ -79,7 +83,11 @@ class RunningOrders @Inject constructor(
     }
 
     private fun initOnOrderStatusUpdated() {
-        orderStatusUpdatedSocketListener.subscribe{
+        orderStatusUpdatedSocketListener.subscribe {
+            loadRunningOrders()
+        }
+
+        approveDriverReassignListener.subscribe {
             loadRunningOrders()
         }
     }
@@ -103,25 +111,26 @@ class RunningOrders @Inject constructor(
 
     fun refresh() = loadRunningOrders()
 
-   suspend fun refreshAwait(): NetworkResource<List<RunningOrdersResponse>> {
-       Timber.e("refreshAwait")
-       _currentOrdersState.value = NetworkResource.loading()
-      return getRunningOrders()
-   }
-
-    suspend fun getRunningOrders(coroutineContext: CoroutineContext = Dispatchers.Default) = withContext(coroutineContext){
-        Timber.e("getRunningOrders _currentOrdersState.value : ${_currentOrdersState.value}")
-        mutex.withLock {
-            Timber.e("getRunningOrders withLock _currentOrdersState.value : ${_currentOrdersState.value}")
-            var runningOrdersResource = _currentOrdersState.value
-            if (runningOrdersResource.status == Status.SUCCESS && runningOrdersResource.data != null)
-                return@withLock runningOrdersResource
-            _currentOrdersState.value = NetworkResource.loading()
-            _currentOrdersState.value = getRunningOrdersUseCase.invoke(coroutineContext)
-            runningOrdersResource = _currentOrdersState.value
-            return@withLock runningOrdersResource
-        }
+    suspend fun refreshAwait(): NetworkResource<List<RunningOrdersResponse>> {
+        Timber.e("refreshAwait")
+        _currentOrdersState.value = NetworkResource.loading()
+        return getRunningOrders()
     }
+
+    suspend fun getRunningOrders(coroutineContext: CoroutineContext = Dispatchers.Default) =
+        withContext(coroutineContext) {
+            Timber.e("getRunningOrders _currentOrdersState.value : ${_currentOrdersState.value}")
+            mutex.withLock {
+                Timber.e("getRunningOrders withLock _currentOrdersState.value : ${_currentOrdersState.value}")
+                var runningOrdersResource = _currentOrdersState.value
+                if (runningOrdersResource.status == Status.SUCCESS && runningOrdersResource.data != null)
+                    return@withLock runningOrdersResource
+                _currentOrdersState.value = NetworkResource.loading()
+                _currentOrdersState.value = getRunningOrdersUseCase.invoke(coroutineContext)
+                runningOrdersResource = _currentOrdersState.value
+                return@withLock runningOrdersResource
+            }
+        }
 
     override fun onOrderPaymentTypeUpdated(orderId: String?) {
         refresh()

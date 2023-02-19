@@ -17,13 +17,18 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseA
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
+import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.ReassignStatus
+import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.beforesubmit.BeforeSubmitReassignRequestDialogFragment
+import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.reasonslist.ReassignReasonsViewModel
+import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.underproccessing.RequestApprovedDialogFragment
+import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.underproccessing.RequestRejectedDialogFragment
+import com.mnasat.nashmi.courier.clean.presentation.order_process.reassign.underproccessing.RequestUnderProcessingDialogFragment
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.NewConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
@@ -52,6 +57,7 @@ open class NewOrderProcessActivity :
     private var map: IShgardiMap? = null
     private var behavior: BottomSheetBehavior<*>? = null
     private val orderProcessViewModel by viewModels<NewOrderProcessViewModel>()
+    private val reassignReasonsViewModel by viewModels<ReassignReasonsViewModel>()
     private var startForResult: ActivityResultLauncher<Intent>? = null
     private var startForCancelResult: ActivityResultLauncher<Intent>? = null
     private val chatActivityResult =
@@ -521,6 +527,32 @@ open class NewOrderProcessActivity :
             isUseIntercomeChat()
         )
     }
+
+    fun reassign() = ClickUtills.canClick {
+
+        showDialogLoading()
+        reassignReasonsViewModel.checkReassignDriver(orderModel?.id) {
+            hideDialogLoading()
+
+            when (it?.requestStatus) {
+                ReassignStatus.NONE.value -> {
+                    BeforeSubmitReassignRequestDialogFragment.show(supportFragmentManager)
+                }
+                ReassignStatus.NEW.value -> {
+                    RequestUnderProcessingDialogFragment.show(supportFragmentManager)
+                }
+                ReassignStatus.Approved.value -> {
+                    RequestApprovedDialogFragment.show(supportFragmentManager)
+                }
+                ReassignStatus.REJECTED.value -> {
+                    RequestRejectedDialogFragment.show(supportFragmentManager)
+                }
+                else -> {}
+            }
+
+        }
+    }
+
 
     private fun isUseIntercomeChat(): Boolean {
         return orderProcessViewModel.isUseIntercomeChat() ?: true

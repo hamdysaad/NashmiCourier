@@ -81,7 +81,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="36dp"
                 android:layout_marginBottom="25dp"
-                android:background="@drawable/bg_yellow"
+                android:background="@drawable/rounded_bg_done"
                 android:elevation="10dp"
                 android:text="@string/okay_2"
                 android:textAllCaps="false"

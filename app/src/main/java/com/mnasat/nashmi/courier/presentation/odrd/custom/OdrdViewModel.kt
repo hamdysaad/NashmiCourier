@@ -2,16 +2,21 @@ package com.mnasat.nashmi.courier.presentation.odrd.custom
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mnasat.nashmi.courier.presentation.odrd.provider.request.CreateVehicleBody
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.FleetTokenResponse
 import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.TokenResponse
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.VehicleResponse
+import com.shgardi.auth.domain.GetUserStatusUseCase
+import com.shgardi.basecore.pref.ProfilePref
 import kotlinx.coroutines.launch
+import retrofit2.http.Body
 import javax.inject.Inject
 
 
 class OdrdViewModel @Inject constructor(
     private val useCase: OdrdUseCase,
+    private val profilePref: ProfilePref,
 
     ) : ViewModel() {
 
@@ -26,7 +31,7 @@ class OdrdViewModel @Inject constructor(
                 }
                 Status.ERROR -> {
                     OdrdLog.e("vehicle fetching  failed : ", res.data)
-                    createVehicle(vehicleId){
+                    createVehicle(vehicleId) {
                         callback.invoke(res.data)
                     }
                 }
@@ -36,10 +41,12 @@ class OdrdViewModel @Inject constructor(
         }
     }
 
-    private fun createVehicle(vehicleId: String, callback: (VehicleResponse?) -> Unit) {
-        OdrdLog.i("creating vehicle : ", vehicleId)
+    fun createVehicle(vehicleId: String, callback: (VehicleResponse?) -> Unit) {
+        val body =
+            CreateVehicleBody(vehicleId, profilePref.getUserInfo().isDedicatedCourier)
+        OdrdLog.i("creating vehicle : ", body)
         viewModelScope.launch {
-            val res = useCase.createVehicle(vehicleId)
+            val res = useCase.createVehicle(body)
             when (res.status) {
                 Status.SUCCESS -> {
                     OdrdLog.d("vehicle created success : ", res.data)
@@ -68,7 +75,7 @@ class OdrdViewModel @Inject constructor(
                     OdrdLog.e("fetching token  failed : ", res.data)
                     callback.invoke(res.data)
                 }
-                 Status.LOADING, Status.EMPTY -> {
+                Status.LOADING, Status.EMPTY -> {
                     callback.invoke(null)
                 }
             }

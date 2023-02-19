@@ -30,6 +30,7 @@ enum class SocketMethodListener(var method: String) {
     USER_ORDER_DELIVERED_CONFIRMATION("UserOrderDeliveredConfirmation"),
     USER_ORDER_PAYMENT_TYPE_UPDATED("UserOrderPaymentTypeUpdated"),
     USER_ORDER__PAID_CONFIRMATION("UserOrderPaidConfirmation"),
+    APPROVE_DRIVER_REASSIGN_REQUEST("ApproveDriverReassignRequest"),
     ORDER_DROP_OFF_UPDATED("OrderUpdated"),
     IS_SUSPENDED("CourierSuspend"),
     OrderCanceledByDriver("OrderCanceledByDriver"),

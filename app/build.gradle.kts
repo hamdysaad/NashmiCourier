@@ -168,7 +168,7 @@ dependencies {
     implementation(project("path" to Config.LocalModules.FinanceModule.wallet))
     implementation(project("path" to Config.LocalModules.FinanceModule.walletLibrary))
     implementation(project("path" to Config.LocalModules.intro))
-    implementation( project("path" to Config.LocalModules.payment))
+    implementation(project("path" to Config.LocalModules.payment))
     implementation(project(path = Config.LocalModules.generalConfig))
     implementation(project(path = Config.LocalModules.baseFeature_donation))
 

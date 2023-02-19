@@ -74,6 +74,10 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="3dp"
                 app:icon="@{@drawable/refresh_2}"
+                android:clickable="@{viewModel.orderModelLD.canReassign()}"
+                android:focusable="@{viewModel.orderModelLD.canReassign()}"
+                android:alpha="@{viewModel.orderModelLD.canReassign()? 1f : 0.4f}"
+                android:onClick="@{()->activity.reassign()}"
                 app:layout_constraintEnd_toStartOf="@+id/four"
                 app:layout_constraintStart_toEndOf="@id/two"
                 app:title="@{@string/rassign_order}" />
@@ -100,6 +104,7 @@
                 android:clickable="@{!viewModel.orderModelLD.hideCancelOrder()}"
                 android:focusable="@{!viewModel.orderModelLD.hideCancelOrder()}"
                 android:onClick="@{() ->activity.cancelOrder() }"
+                android:alpha="@{viewModel.orderModelLD.hideCancelOrder()? 0.4f : 1f}"
                 android:visibility="@{viewModel.orderModelLD.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE}"
                 app:icon="@{@drawable/ic_close_red_circle}"
                 app:layout_constraintEnd_toEndOf="parent"
