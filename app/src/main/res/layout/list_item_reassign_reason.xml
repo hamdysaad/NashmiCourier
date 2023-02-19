@@ -11,9 +11,9 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="30dp"
+        android:paddingStart="15dp"
         android:paddingTop="7dp"
-        android:paddingEnd="30dp"
+        android:paddingEnd="15dp"
         android:paddingBottom="7dp">
 
         <RadioButton
