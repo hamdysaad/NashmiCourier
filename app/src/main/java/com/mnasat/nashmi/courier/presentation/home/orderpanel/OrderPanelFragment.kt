@@ -57,7 +57,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
 
     private fun initDriverStatusState() {
         lifecycleScope.launchWhenResumed {
-            orderPanelVM.driverStatusStatus.collect {
+            orderPanelVM.driverStatusStatus.collectLatest {
                 Timber.e("driverStatusStatus.collectLatest $it")
                 when (it.status) {
                     Status.LOADING -> onDriverStatusLoading()
