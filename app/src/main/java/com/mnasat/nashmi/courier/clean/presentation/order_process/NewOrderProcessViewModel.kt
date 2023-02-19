@@ -330,7 +330,7 @@ class NewOrderProcessViewModel @Inject constructor(
                 cancellationReasonId = "" + reason.id
                 orderId = orderid
             }, coroutineContext)
-            delay(5 * 1000)
+            delay(1 * 1000)
             handleLoading(false)
             orderCancellationSubscription.notifyOrderCancelled(
                 OrderCancellationStatus.OrderCancelled(
