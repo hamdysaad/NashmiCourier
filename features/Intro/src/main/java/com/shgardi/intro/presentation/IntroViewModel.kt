@@ -61,9 +61,7 @@ class IntroViewModel @Inject constructor(
     }
     fun setIsWatchedIntro(){
         viewModelScope.launch {
-            isWatchedIntroUseCase.invoke().collectLatest {
-
-            }
+            isWatchedIntroUseCase.invoke().collect()
         }
     }
 

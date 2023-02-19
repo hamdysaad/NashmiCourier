@@ -47,12 +47,12 @@ class BanksListAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.tvBankName.text = activeBankItem[position].name
         holder.itemView.setOnClickListener {
-            myListener.onBankListItemClick(activeBankItem[position].name, activeBankItem[position].id)
+            myListener.onBankListItemClick(activeBankItem[position])
         }
     }
 
     interface OnBankListAdapterItemClick {
-        fun onBankListItemClick(bankName: String?, bankId: String?)
+        fun onBankListItemClick(bankName: ActiveBankItem?)
     }
 
     inner class ViewHolder(binding: BanksListItemBinding) : RecyclerView.ViewHolder(binding.root) {

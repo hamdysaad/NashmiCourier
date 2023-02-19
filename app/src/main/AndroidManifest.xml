@@ -203,7 +203,7 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <intent-filter>
+            <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
@@ -215,6 +215,10 @@
                 <data
                     android:host="nashmi.page.link"
                     android:scheme="http" />
+
+                <data
+                    android:host="shgardi.app"
+                    android:scheme="https" />
             </intent-filter>
         </activity>
         <activity

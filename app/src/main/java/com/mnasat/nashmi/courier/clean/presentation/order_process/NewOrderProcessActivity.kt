@@ -256,9 +256,8 @@ open class NewOrderProcessActivity :
         orderModel?.run {
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
             OrderMapper.mapOrderModelToUnratedOrderModel(orderModel!!)?.let {
-                RateOrderBottomSheetFragment.show(
-                    supportFragmentManager,
-                    true,
+                RateOrderBottomSheetFragment.show(supportFragmentManager,
+                    false,
                     it,
                     object : RateOrderListener {
                         override fun onFragmentDismissed() {

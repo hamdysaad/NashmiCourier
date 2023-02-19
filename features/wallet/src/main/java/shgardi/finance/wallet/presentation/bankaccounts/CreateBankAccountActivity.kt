@@ -26,10 +26,10 @@ class CreateBankAccountActivity : BaseActivity<ActivityCreateBankAccountBinding>
     private val dialogBankList = BanksListDialog()
     private val dialogCurrency = SelectCurrencyDialog()
 
-    override fun onBankListInteraction(bankName: String?, bankId: String?) {
-        binding.etBankName.setText(bankName)
+    override fun onBankListInteraction(bankName: ActiveBankItem?) {
+        binding.etBankName.setText(bankName?.name)
         binding.etBankName.error = null
-        this.bankId = bankId.toString()
+        this.bankId = bankName?.id.toString()
     }
 
     private val bankAccountViewModel: BankAccountViewModel by viewModels()
@@ -57,6 +57,15 @@ class CreateBankAccountActivity : BaseActivity<ActivityCreateBankAccountBinding>
 
 
     private fun showCurrenciesDialog(currencies: List<CurrenciesResponse>?) {
+        if (currencies.isNullOrEmpty()) {
+            showErrorMsgDialog(getString(R.string.currencies_not_available))
+            return
+        }
+
+        if (currencies.size == 1) {
+            setCurrency(currencies[0])
+            return
+        }
         if (dialogCurrency.dialog?.isShowing != true) dialogCurrency.showDialog(
             this,
             currencies as ArrayList<CurrenciesResponse>,
@@ -68,14 +77,18 @@ class CreateBankAccountActivity : BaseActivity<ActivityCreateBankAccountBinding>
                         )
                         return
                     }
-                    selectedItemInAdapter = currency.id
-                    binding.etBanCurrency.setText(currency.name)
-                    selectedCurrencyItem = currency.id
-                    binding.etBanCurrency.error = null
+                    setCurrency(currency)
                 }
             },
             selectedItemInAdapter
         )
+    }
+
+    private fun setCurrency(currency: CurrenciesResponse){
+        selectedItemInAdapter = currency.id
+        binding.etBanCurrency.setText(currency.name)
+        selectedCurrencyItem = currency.id
+        binding.etBanCurrency.error = null
     }
 
 
@@ -92,6 +105,15 @@ class CreateBankAccountActivity : BaseActivity<ActivityCreateBankAccountBinding>
             }
 
             binding.etBankName -> {
+                if (activeBankItems?.isNullOrEmpty() == true){
+                    showErrorMsgDialog(getString(R.string.no_banks_found))
+                    return
+                }
+
+                if (activeBankItems.size == 1 ){
+                    onBankListInteraction(activeBankItems[0])
+                    return
+                }
                 if (dialogBankList.dialog?.isShowing != true) dialogBankList.showBanksDialog(
                     activeBankItems, this, this
                 )
@@ -205,30 +227,16 @@ class CreateBankAccountActivity : BaseActivity<ActivityCreateBankAccountBinding>
             return false
         }
 
-        if (binding.etIBAN.text.toString().trim().length < 10) {
-            binding.etIBAN.error = getString(R.string.min_10)
+        if (binding.etAccountNumber.text.toString().trim().length != 14) {
+            binding.etAccountNumber.error =  getString(R.string.account_num_must_be_14)
             return false
         }
 
-        if (!checkIsLetterOrDigit(binding.etIBAN.text)) {
-            binding.etIBAN.error = getString(R.string.i_ban_must_be_letters_or_numbers)
+        if (binding.etIBAN.text?.length != 24 || (binding.etIBAN.text?.startsWith("SA",false) == false)) {
+            binding.etIBAN.error = getString(R.string.i_ban_must_be_in_24_with_SA)
             return false
         }
 
-        if (binding.etIBAN.text?.length !in 10 ..36) {
-            binding.etIBAN.error = getString(R.string.i_ban_must_be_in_range)
-            return false
-        }
-
-        if (binding.etAccountNumber.text.toString().trim().length < 10) {
-            binding.etAccountNumber.error = getString(R.string.min_10)
-            return false
-        }
-
-        if (binding.etAccountNumber.text.toString().trim().length > 60) {
-            binding.etAccountNumber.error = getString(R.string.max_60)
-            return false
-        }
 
         if (selectedCurrencyItem.isEmpty()) {
             binding.etBanCurrency.requestFocus()

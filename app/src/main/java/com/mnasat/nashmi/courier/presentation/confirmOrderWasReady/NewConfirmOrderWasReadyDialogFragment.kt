@@ -51,9 +51,14 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
                 Timber.d("TimesPeriod/Response: ${it.data.toString()}")
                 when (it.status) {
                     Status.SUCCESS -> {
+                        binding.newConfirmOrderWasReadyShimmer.root.visibility = View.GONE
+                        binding.rv.visibility = View.VISIBLE
                         initAdapter(it.data)
                     }
-                    else -> {}
+                    else -> {
+                        binding.newConfirmOrderWasReadyShimmer.root.visibility = View.VISIBLE
+                        binding.rv.visibility = View.GONE
+                    }
                 }
             }
         }
