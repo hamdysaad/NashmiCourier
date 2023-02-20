@@ -74,7 +74,7 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
 
     override fun onDestroy() {
         super.onDestroy()
-        if (mNavigator() != null && BuildConfig.DEBUG) {
+        if (mNavigator() != null && OdrdConfig.USE_SIMULATOR) {
             mNavigator()?.simulator?.unsetUserLocation()
         }
         mNavigator()?.stopGuidance()
@@ -141,7 +141,7 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
                     navAudioGuidance.enableAudioGuidance()
                     bindUI()
 
-                    if (BuildConfig.DEBUG) {
+                    if (OdrdConfig.USE_SIMULATOR) {
                         mNavigator()?.simulator?.simulateLocationsAlongExistingRoute(
                             SimulationOptions().speedMultiplier(3f)
                         )
