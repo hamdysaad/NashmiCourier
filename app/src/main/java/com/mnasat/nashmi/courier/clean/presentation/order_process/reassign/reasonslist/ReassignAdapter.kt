@@ -27,7 +27,9 @@ class ReassignAdapter(
                 isChecked = reason.selected
                 val colorRes = if (isChecked) R.color.yellow_orange else R.color.taupe
                 buttonTintList = ContextCompat.getColorStateList(mContext, colorRes)
-
+                setSafeOnClickListener {
+                    selectReason(position)
+                }
             }
 
             binding.title.text = reason.name
