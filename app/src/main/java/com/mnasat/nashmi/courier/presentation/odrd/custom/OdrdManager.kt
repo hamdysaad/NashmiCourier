@@ -109,9 +109,13 @@ class OdrdManager @Inject constructor(
     }
 
     fun clear() {
-        vehicleReporter.setVehicleStatus(false)
         RidesharingDriverApi.clearInstance()
         vehicleReporter.clear()
+    }
+
+    fun logout() {
+        vehicleReporter.setVehicleStatus(false)
+        clear()
     }
 
 
