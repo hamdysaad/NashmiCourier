@@ -14,22 +14,28 @@ class NavAudioGuidance @Inject constructor(
     private val odrdManager: OdrdManager,
 ) {
 
-    private var isEnabled = true
+    private var isActive = true
 
     fun enableAudioGuidance() {
-        this.isEnabled = true
+        this.isActive = true
         odrdManager.mNavigator?.setAudioGuidance(Navigator.AudioGuidance.VOICE_ALERTS_AND_GUIDANCE)
 
     }
 
+    fun enableIfActive() {
+        if (!isActive)
+            return
+        enableAudioGuidance()
+    }
+
     fun disableAudioGuidance() {
-        this.isEnabled = false
+        this.isActive = false
         odrdManager.mNavigator?.setAudioGuidance(Navigator.AudioGuidance.SILENT)
     }
 
 
     fun flip() {
-        if (isEnabled)
+        if (isActive)
             disableAudioGuidance()
         else
             enableAudioGuidance()
@@ -37,7 +43,7 @@ class NavAudioGuidance @Inject constructor(
 
     fun getIcon(context: Context): Drawable? {
 
-        val res = if (isEnabled)
+        val res = if (isActive)
             R.drawable.ic_navigation_sound_black
         else
             R.drawable.ic_navigation_muted
