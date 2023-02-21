@@ -22,7 +22,6 @@ class OdrdManager @Inject constructor(
     private val tokenFactory: TokenFactory,
     private val statusUseCase: GetDriverStatusUseCase,
     private val generalConfigSingle: GeneralConfigSingle,
-    private val gmsHmsModule: GmsHmsModule,
     private val odrdPref: OdrdPref
 ) {
     private lateinit var activity: MainActivity
@@ -101,11 +100,6 @@ class OdrdManager @Inject constructor(
     }
 
     fun isOdrdEnabled(): Boolean {
-//        if (!gmsHmsModule.isGmsAvailable()) {
-//            OdrdLog.i("isGmsAvailable Not available")
-//            return false
-//        }
-
         if (!generalConfigSingle.getGeneralConfigModel().isGoogleOdrdFeature()) {
             OdrdLog.i("isGoogleOdrdFeature not enabled")
             return false
@@ -115,9 +109,13 @@ class OdrdManager @Inject constructor(
     }
 
     fun clear() {
-        vehicleReporter.setVehicleStatus(false)
         RidesharingDriverApi.clearInstance()
         vehicleReporter.clear()
+    }
+
+    fun logout() {
+        vehicleReporter.setVehicleStatus(false)
+        clear()
     }
 
 

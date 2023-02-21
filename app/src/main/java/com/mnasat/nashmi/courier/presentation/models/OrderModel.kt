@@ -475,7 +475,7 @@ open class OrderModel(
     open fun enableComplaintFromGeneralConfig() = GeneralConfigSingle.instance?.isShowComplain()
 
     open fun enableVideoTutorialFromGeneralConfig() =
-        GeneralConfigSingle.instance?.isOrderCancellation() ?: false
+        GeneralConfigSingle.instance?.videoTutorial() ?: false
 
     var shouldStoreConfirm: Boolean? = false
 
