@@ -30,6 +30,7 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.Bat
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
+import com.mnasat.nashmi.courier.clean.presentation.order_process.OrderProcessLauncher
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.databinding.CourierActivityMainBinding
@@ -48,6 +49,7 @@ import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderVie
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
+import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
@@ -99,15 +101,17 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     @Inject
     lateinit var profilePref: ProfilePref
-
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
-
     @Inject
     lateinit var assigningSingle: AssigningSingle
-
     @Inject
     lateinit var generalConfigSingle: GeneralConfigSingle
+    @Inject
+    lateinit var odrdManager: OdrdManager
+
+    @Inject
+    lateinit var orderProcessLauncher: OrderProcessLauncher
 
     var user: User = User()
     private var job: Job? = null
@@ -171,6 +175,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         callActivePremiumShifts()
         observeSettingsViewModelState()
         initAskNotificationPermission()
+        initOdrd()
     }
 
 
@@ -196,6 +201,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                 mainActivityViewModel.unTempSuspendDialogShowing.value = null
             }
         }
+    }
+
+    private fun initOdrd() {
+        odrdManager.with(this).initialize()
     }
 
     private fun waitingForReviewDialog(): CourierWaitingForReviewDialog {
@@ -410,7 +419,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
 
     fun navigateToOrderProcess(id: String?) {
-        NewOrderProcessActivity.start(this@MainActivity, startForResult, id)
+        orderProcessLauncher.from(this)
+            .orderId(id)
+            .result(startForResult)
+            .start()
     }
 
     private var walletValue: String = "0.0"
@@ -668,6 +680,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         }
         job?.cancel()
         MyPrefs.setMainState(0)
+        odrdManager.clear()
     }
 
     private fun saveLocale(it: ProfileResponse) {
@@ -688,9 +701,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         })
     }
 
-    fun navigateToOrderProcessFragment(orderId: String?) {
-        NewOrderProcessActivity.start(this@MainActivity, startForResult, orderId)
-    }
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
         if (this::navController.isInitialized) {

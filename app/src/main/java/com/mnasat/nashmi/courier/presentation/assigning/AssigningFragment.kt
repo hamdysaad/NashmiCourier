@@ -5,9 +5,10 @@ import android.view.View
 import androidx.activity.addCallback
 import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
+import com.mnasat.nashmi.courier.clean.presentation.order_process.OrderProcessLauncher
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment
-import com.mnasat.nashmi.courier.presentation.utiles.restartApp
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.visible
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -17,8 +18,14 @@ class AssigningFragment : AcceptOrderFragment() {
 
     private var oneToOneCount: Int = 0
 
-    @Inject lateinit var assigningSingle: AssigningSingle
-    @Inject lateinit var generalConfigSingle: GeneralConfigSingle
+    @Inject
+    lateinit var assigningSingle: AssigningSingle
+
+    @Inject
+    lateinit var generalConfigSingle: GeneralConfigSingle
+
+    @Inject
+    lateinit var orderProcessLauncher: OrderProcessLauncher
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -35,7 +42,9 @@ class AssigningFragment : AcceptOrderFragment() {
     override fun navigateToOrderProcess(orderId: String?) {
         super.navigateToOrderProcess(orderId)
         requireActivity().finish()
-        NewOrderProcessActivity.start(requireContext(), orderId)
+        orderProcessLauncher.from(requireContext())
+            .orderId(orderId)
+            .start()
     }
 
     override fun acceptOrder() {
@@ -69,7 +78,7 @@ class AssigningFragment : AcceptOrderFragment() {
             ) { acceptCount ->
                 if (acceptCount == 0) {
                     runningShiftSingle.refreshActiveShifts()
-                    restartApp(requireActivity())
+                    requireActivity().finish()
                     return@observe
                 }
 

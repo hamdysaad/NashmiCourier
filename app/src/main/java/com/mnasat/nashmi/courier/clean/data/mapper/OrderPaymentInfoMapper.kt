@@ -17,8 +17,7 @@ object OrderPaymentInfoMapper {
             cashFromCustomer = type?.cashFromCustomer,
             cashToStore = type?.cashToStore,
             estimatingOrderPrice = type?.estimatingOrderPrice,
-            isOrderRunning = type?.orderStatus != OrderStatus.SUBMITTED,
-            orderStatus = type?.orderStatus
+            isOrderRunning = type?.orderStatus != OrderStatus.SUBMITTED
         )
     }
 }

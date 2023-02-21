@@ -9,7 +9,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ConfirmOrderWasReadyDialogFragmentBinding
 import dagger.hilt.android.AndroidEntryPoint
 
-@Deprecated("New Dialog with Period Time Selection Is Added")
 @AndroidEntryPoint
 class ConfirmOrderWasReadyDialogFragment : DialogFragment() {
     private lateinit var binding: ConfirmOrderWasReadyDialogFragmentBinding
@@ -20,7 +19,7 @@ class ConfirmOrderWasReadyDialogFragment : DialogFragment() {
         val builder = AlertDialog.Builder(context)
             .setView(binding.root)
         val dialog = builder.create()
-        dialog.window?.decorView?.setBackgroundResource(R.drawable.white_border_cornered_bg)
+        dialog.window?.decorView?.setBackgroundResource(R.drawable.gray_border_cornered_bg)
         binding.tvSkipClicked.setOnClickListener {
             mListener.skip()
         }

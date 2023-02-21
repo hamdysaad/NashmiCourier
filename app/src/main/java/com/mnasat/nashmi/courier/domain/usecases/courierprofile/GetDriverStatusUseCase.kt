@@ -45,6 +45,7 @@ class GetDriverStatusUseCase @Inject constructor(
 
     private fun initRunningOrders() {
         runningOrders.currentOrdersState.asLiveData().observeForever {
+            Timber.e("initRunningOrders currentOrdersState $it")
             if (it.status != Status.LOADING) {
                 val currentStateResource = getCurrentDriverState()
                 val currentState = currentStateResource.data

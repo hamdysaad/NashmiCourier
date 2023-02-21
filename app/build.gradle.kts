@@ -1,4 +1,10 @@
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
+import java.net.URI
+
+
+//repositories {
+//    maven (url = "artifactregistry://us-west2-maven.pkg.dev/gmp-artifacts/transportation")
+//}
 
 plugins {
     id(Config.Plugins.androidApplication)
@@ -9,6 +15,8 @@ plugins {
     id(Config.Plugins.navigationSafeArgs)
     id(Config.Plugins.hilt)
     id(Config.Plugins.kotlin_parcelize)
+    id(Config.Plugins.google_secrets)
+//    id(Config.Plugins.artifactregistry).version("2.1.5")
 }
 
 android {
@@ -21,8 +29,11 @@ android {
             keyPassword = "user_debug_keystore"
         }
     }
+
     compileSdk = Config.AppConfig.compileSdkVersion
+
     defaultConfig {
+        multiDexEnabled = true
         applicationId = Config.AppConfig.appId
         minSdk = Config.AppConfig.minSdkVersion
         targetSdk = Config.AppConfig.compileSdkVersion
@@ -32,7 +43,6 @@ android {
         resourceConfigurations.add("en")
         resourceConfigurations.add("ar")
     }
-
 
     buildTypes {
         getByName("release") {
@@ -58,7 +68,6 @@ android {
             }
         }
     }
-
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
@@ -148,7 +157,7 @@ dependencies {
     /*orderChat*/
     implementation(project("path" to Config.LocalModules.baseFeature_orderChatGroup))
     /*notifications*/
-    implementation(  project("path" to Config.LocalModules.baseFeature_notifications))
+    implementation(project("path" to Config.LocalModules.baseFeature_notifications))
 
     implementation(project("path" to Config.LocalModules.baseAuth))
     implementation(project("path" to Config.LocalModules.baseFeature_authentication))
@@ -159,7 +168,7 @@ dependencies {
     implementation(project("path" to Config.LocalModules.FinanceModule.wallet))
     implementation(project("path" to Config.LocalModules.FinanceModule.walletLibrary))
     implementation(project("path" to Config.LocalModules.intro))
-    implementation( project("path" to Config.LocalModules.payment))
+    implementation(project("path" to Config.LocalModules.payment))
     implementation(project(path = Config.LocalModules.generalConfig))
     implementation(project(path = Config.LocalModules.baseFeature_donation))
 
@@ -329,6 +338,8 @@ dependencies {
 
     //=====================multidex=====================
     implementation(Libraries.multidex)
+    implementation(Libraries.multidex_support)
+
 
     //=================google guava=================
     implementation(Libraries.google_guava)
@@ -381,10 +392,35 @@ dependencies {
     implementation(Libraries.kt_coil)
     implementation(Libraries.svg_coil)
 
+    //============== odrd===============
+    implementation(files("libs/jetified-cronet-fallback-69.3497.100.jar"))
+    implementation(files("libs/jetified-cronet-common-69.3497.100.jar"))
+    implementation(files("libs/jetified-cronet-api-72.3626.96.jar"))
+    implementation(files("libs/mediarouter-1.0.0.aar"))
+    implementation(files("libs/jetified-navsdk-4.1.3.aar"))
+    implementation(files("libs/jetified-transportation-driver-4.3.0.aar"))
 
+//    implementation(Libraries.transportation_drive)
+//    implementation(Libraries.navsdk)
+
+    implementation(Libraries.checker)
+    implementation(Libraries.joda)
+    implementation ("com.google.guava:guava:31.0.1-android")
+    implementation("com.google.guava:guava:31.1-jre")
+    implementation(Libraries.guava)
+    implementation(Libraries.datatransport_api)
+    implementation(Libraries.datatransport_back_cct)
+    implementation(Libraries.datatransport_run_time)
+    implementation(Libraries.places)
 }
 
 
 repositories {
     mavenCentral()
+
+    configurations {
+        all {
+            exclude(group = "com.google.android.gms", module = "play-services-maps")
+        }
+    }
 }

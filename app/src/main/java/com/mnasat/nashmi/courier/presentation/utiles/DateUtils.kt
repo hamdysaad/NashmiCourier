@@ -53,6 +53,10 @@ object DateUtils {
         return month
     }
 
+    fun currentTimeMillis(): Long {
+        return System.currentTimeMillis().toString().dropLast(3).toLong()
+    }
+
     @SuppressLint("SimpleDateFormat")
     fun convertDateToMonthNum(currentDate: String): String {
         val validDate = extractDate(currentDate)
@@ -129,19 +133,19 @@ object DateUtils {
 
     fun convertDateWithDayName(currentDate: String): String {
         var date = currentDate
-        var spf =
-            SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale(LocalizationUtils.getAppLanguage()))
+        var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale("en"))
         spf.timeZone = TimeZone.getTimeZone("UTC")
         val newDate = spf.parse(date)
-        spf = SimpleDateFormat("dd MMM , yyyy hh:mm aa", Locale(LocalizationUtils.getAppLanguage()))
+        spf = SimpleDateFormat("MMM dd , yyyy hh:mm aa", Locale("en"))
         spf.timeZone = TimeZone.getDefault()
-        date = newDate?.let { spf.format(it) } ?: " "
+        date = spf.format(newDate)
         return date
     }
 
     fun convertDateWithDayMonth(currentDate: String): String {
         var date = currentDate
-        var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale("en"))
+        var spf =
+            SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale("en"))
         spf.timeZone = TimeZone.getTimeZone("UTC")
         val newDate = spf.parse(date)
         spf = SimpleDateFormat("dd MMM", Locale(getAppLanguage().substring(0, 2)))
@@ -193,7 +197,8 @@ object DateUtils {
     /** Converting from String to Date **/
     fun String.getDateWithServerTimeStamp(): Date? {
         val dateFormat = SimpleDateFormat(
-            "yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault()
+            "yyyy-MM-dd'T'HH:mm:ss.SSS",
+            Locale.getDefault()
         )
         dateFormat.timeZone = TimeZone.getDefault()  // IMP !!!
         return try {
@@ -206,7 +211,8 @@ object DateUtils {
     /** Converting from Date to String**/
     fun Date.getStringTimeStampWithDate(): String {
         val dateFormat = SimpleDateFormat(
-            "hh:mm a", Locale.getDefault()
+            "hh:mm a",
+            Locale.getDefault()
         )
         dateFormat.timeZone = TimeZone.getDefault()
         return dateFormat.format(this)
@@ -308,10 +314,11 @@ object DateUtils {
 
     fun getReminderTime(originalDate: String?, context: Context, policyTypeId: Int?): String {
         var rewardDate = originalDate
-        if (policyTypeId == RewardTypes.DAILY.value) rewardDate =
-            originalDate?.replaceAfter("T", "23:59:00")
+        if (policyTypeId == RewardTypes.DAILY.value)
+            rewardDate = originalDate?.replaceAfter("T", "23:59:00")
         val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.ENGLISH)
-        if (policyTypeId != RewardTypes.DAILY.value) sdf.timeZone = TimeZone.getTimeZone("utc")
+        if (policyTypeId != RewardTypes.DAILY.value)
+            sdf.timeZone = TimeZone.getTimeZone("utc")
         val endDate = sdf.parse(rewardDate)
         val currentDate = Calendar.getInstance(TimeZone.getDefault(), Locale.ENGLISH).time
         var different: Long = endDate.time - currentDate.time
@@ -331,21 +338,20 @@ object DateUtils {
 
         val elapsedSeconds: Long = different / secondsInMilli
 
-        return if (elapsedDays > 0) "$elapsedDays${context.getString(R.string._day)} : $elapsedHours${
-            context.getString(
-                R.string._hour
-            )
-        } : $elapsedMinutes${
-            context.getString(
-                R.string._mints
-            )
-        } "
-        else if (elapsedHours > 0) "$elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes${
-            context.getString(
-                R.string._mints
-            )
-        }"
-        else "$elapsedMinutes${context.getString(R.string._mints)}"
+        return if (elapsedDays > 0)
+            "$elapsedDays${context.getString(R.string._day)} : $elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes${
+                context.getString(
+                    R.string._mints
+                )
+            } "
+        else if (elapsedHours > 0)
+            "$elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes${
+                context.getString(
+                    R.string._mints
+                )
+            }"
+        else
+            "$elapsedMinutes${context.getString(R.string._mints)}"
 
     }
 
@@ -360,20 +366,24 @@ object DateUtils {
     fun convert24Hto12H(time: String): String {
         val localZone = TimeZone.getDefault()
         var inputFormat: DateFormat = SimpleDateFormat(
-            "HH:mm", Locale.ENGLISH
+            "HH:mm",
+            Locale.ENGLISH
         )
 
         var outputFormat: DateFormat = SimpleDateFormat(
-            "hh:mm aa", Locale.ENGLISH
+            "hh:mm aa",
+            Locale.ENGLISH
         )
 
         if (getAppLanguage() == "ar" || getAppLanguage() == "ar-SA") {
             inputFormat = SimpleDateFormat(
-                "HH:mm", Locale("ar")
+                "HH:mm",
+                Locale("ar")
             )
 
             outputFormat = SimpleDateFormat(
-                "hh:mm aa", Locale("ar")
+                "hh:mm aa",
+                Locale("ar")
             )
         }
 
@@ -387,11 +397,13 @@ object DateUtils {
     fun convert24Hto12HAr(time: String): String {
         val localZone = TimeZone.getDefault()
         val inputFormat: DateFormat = SimpleDateFormat(
-            "HH:mm", Locale("ar")
+            "HH:mm",
+            Locale("ar")
         )
         inputFormat.timeZone = localZone
         val outputFormat: DateFormat = SimpleDateFormat(
-            "hh:mm aa", Locale("ar")
+            "hh:mm aa",
+            Locale("ar")
         )
         outputFormat.timeZone = TimeZone.getDefault()
         val dateInput = inputFormat.parse(time)
@@ -467,9 +479,8 @@ object DateUtils {
 
     }
 
-    fun simpleDateFormat(
-        format: String, locale: Locale = Locale(LocalizationUtils.getAppLanguage())
-    ): SimpleDateFormat = SimpleDateFormat(format, locale)
+    fun simpleDateFormat(format: String, locale: Locale = Locale.ENGLISH): SimpleDateFormat =
+        SimpleDateFormat(format, locale)
 
 
     fun getCurrentTimeAsInt(): Int {

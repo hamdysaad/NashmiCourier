@@ -339,6 +339,16 @@ open class OrderModel(
         } else finalTotalR?.toString().plus(" ").plus(mContext?.getString(R.string.sar))
     }
 
+    fun hasStorePoint(): Boolean {
+        return orderType in listOf(OrderType.FOOD, OrderType.NORMAL, OrderType.PACKAGE)
+    }
+
+    fun canReassign(): Boolean {
+        if (isInvoiceIssued())
+            return false
+        return (orderStatus ?: 0) <= OrderStatus.PICKING_UP
+    }
+
     fun shouldShowPaid(): Boolean {
         return (orderType in listOf(
             com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type,
@@ -383,12 +393,12 @@ open class OrderModel(
         else context?.getText(R.string.you_not_pay_to_store).toString()
     }
 
-    fun showGoogleMapPickupToDropOff(activity: Activity, currentLocation: ShgardiLatLng?) {
+    fun showGoogleMapPickupToDropOff(activity: Activity) {
 
         try {
             loadNavigationView(
-                "" + currentLocation?.latitude,
-                "" + currentLocation?.longitude,
+                "" + pickupLocation?.latitude,
+                "" + pickupLocation?.longitude,
                 "" + dropOffLocation?.latitude,
                 "" + dropOffLocation?.longitude,
                 activity
@@ -413,7 +423,7 @@ open class OrderModel(
         }
     }
 
-    open fun getOrderTitle(mContext: Context) : String?{
+    open fun getOrderTitle(mContext: Context): String? {
         return when (orderType) {
             OrderType.FOOD -> mContext.getText(R.string.shgardi_partner).toString().plus("-")
                 .plus(pickupLocationDetails)
@@ -459,9 +469,13 @@ open class OrderModel(
 
     open fun clientShouldConfirmPickup() = !isDelivered && paymentType != PaymentType.Cash
 
-    open fun enableCancelFromGeneralConfig() = GeneralConfigSingle.instance?.isOrderCancellation() ?: false
+    open fun enableCancelFromGeneralConfig() =
+        GeneralConfigSingle.instance?.isOrderCancellation() ?: false
 
     open fun enableComplaintFromGeneralConfig() = GeneralConfigSingle.instance?.isShowComplain()
+
+    open fun enableVideoTutorialFromGeneralConfig() =
+        GeneralConfigSingle.instance?.videoTutorial() ?: false
 
     var shouldStoreConfirm: Boolean? = false
 
@@ -547,12 +561,16 @@ open class OrderModel(
             finalTotal?.toFloat(),
             cashFromCustomer,
             cashToStore,
-            showPaymentStatues,
-            orderStatus = orderStatus
+            showPaymentStatues
         )
     }
 
-    fun checkIfCourierInRangeInFood(activity: CourierLocationBaseActivity<*>,  distanceRange : Int , callback: (Boolean) -> Unit, ) { activity.getLocationBuilder()?.addOnSuccess {
+    fun checkIfCourierInRangeInFood(
+        activity: CourierLocationBaseActivity<*>,
+        distanceRange: Int,
+        callback: (Boolean) -> Unit,
+    ) {
+        activity.getLocationBuilder()?.addOnSuccess {
             it ?: return@addOnSuccess
             if (!isDriverInRange(
                     it.latitude,
@@ -584,7 +602,7 @@ open class OrderModel(
 
     fun isPaymentOnline(): Boolean = paymentType != PaymentType.Cash
 
-    fun getOrderId()  = id ?: ""
+    fun getOrderId() = id ?: ""
 
     fun isCash(): Boolean {
         return paymentType == PaymentType.Cash

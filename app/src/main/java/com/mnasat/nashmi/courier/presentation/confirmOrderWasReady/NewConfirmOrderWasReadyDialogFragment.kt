@@ -29,7 +29,7 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
         binding = NewConfirmOrderWasReadyDialogFragmentBinding.inflate(layoutInflater)
         val builder = AlertDialog.Builder(context).setView(binding.root)
         val dialog = builder.create()
-        dialog.window?.decorView?.setBackgroundResource(R.drawable.white_border_cornered_bg)
+        dialog.window?.decorView?.setBackgroundResource(R.drawable.white_border_bg)
         dialog.setCancelable(false)
 
         return dialog
@@ -71,7 +71,7 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
                 selectedTime = uiState?.getModel()?.id
                 binding.btnConfirm.isEnabled = true
                 binding.btnConfirm.background = ContextCompat.getDrawable(
-                    requireActivity(), R.drawable.round_orange_radius_5_bg
+                    requireActivity(), R.drawable.orange_cornered_bg_10dp
                 )
             }
         })
