@@ -12,9 +12,6 @@ import shgardi.finance.donation.presentation.donate.AbstractDonationActivity
 class DonationActivity : AbstractDonationActivity() {
 
 
-    override val schema: String
-        get() = getString(R.string.courierDonationSchemaCallback)
-
     override fun navigateToChargeWallet(chargeWalletResult: ActivityResultLauncher<Intent>?) {
         ChargeWalletActivity.startActivityForResult(
             this,
