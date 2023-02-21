@@ -71,23 +71,10 @@ class MapOrderDetailsViewModel @Inject constructor(
     fun getHeatPoint(latitude: Double, longitude: Double) {
         getHeatMapLiveData.value = NetworkResource.loading(null)
         viewModelScope.launch(Dispatchers.IO) {
-            when (val response = repo.getHeatPoint(latitude, longitude)) {
-                is APICallResult.Success<*> -> {
-                    val ordersHitMapResponse = response.data as GetOrdersHitMapResponse
-                    if (ordersHitMapResponse.response == null) return@launch
-                    val ordersPoints = Parser.getListOfOrdersHitMap(ordersHitMapResponse)
-                    if (ordersPoints.isEmpty()) return@launch
-                    getHeatMapLiveData.postValue(NetworkResource.success(ordersPoints))
-                }
-
-                is APICallResult.Error<*> -> {
-                    getHeatMapLiveData.postValue(
-                        NetworkResource.error(
-                            response.toErrorMessage().toString()
-                        )
-                    )
-                }
-            }
+            val response = repo.getHeatPoint(latitude, longitude)
+            val ordersHitMapResponse = response.data ?: return@launch
+            val ordersPoints = Parser.getListOfOrdersHitMap(ordersHitMapResponse)
+            getHeatMapLiveData.postValue(NetworkResource.success(ordersPoints))
         }
     }
 
