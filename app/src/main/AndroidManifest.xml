@@ -73,7 +73,7 @@
     <application
         android:name=".clean.domain.useCases.base.NashmiApplication"
         android:allowBackup="false"
-        android:hardwareAccelerated="true"
+        android:hardwareAccelerated="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name2"
         android:largeHeap="true"
@@ -118,7 +118,7 @@
         <activity
             android:name=".presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity"
             android:exported="false"
-            android:hardwareAccelerated="true" />
+            android:hardwareAccelerated="false" />
         <activity
             android:name=".presentation.premiumProgram.activity.BasePremiumProgramActivity"
             android:exported="false" />
