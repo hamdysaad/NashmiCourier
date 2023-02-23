@@ -13,7 +13,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.Navigation
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
@@ -24,7 +26,6 @@ import com.mnasat.nashmi.courier.databinding.FragmentMainBinding
 import com.mnasat.nashmi.courier.databinding.MainToolbarBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseTitleToolbarFragment
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
-import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.shgardi.basecore.data.utils.imageIdentityURL
@@ -34,6 +35,7 @@ import com.shgardi.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_P
 import com.shgardi.notifications.NotificationsPagerAdapter.Companion.NOTIFICATIONS_TAB_POSITION
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @AndroidEntryPoint
@@ -92,10 +94,12 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     }
 
     private fun initTabSelected(){
-        lifecycleScope.launchWhenResumed {
-            mainFragmentViewModel.startTabPos.collectLatest {
-                Timber.e("startTabPos $it")
-                binding.tabLayout.getTabAt(it)?.select()
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED){
+                mainFragmentViewModel.startTabPos.collectLatest {
+                    Timber.e("startTabPos $it")
+                    binding.tabLayout.getTabAt(it)?.select()
+                }
             }
         }
     }
@@ -180,7 +184,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
             override fun onPageSelected(position: Int) {
                 Timber.e("onPageSelected $position")
-                onTabSelected(position)
+//                onTabSelected(position)
             }
         })
     }
@@ -296,6 +300,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     }
 
     override fun onResume() {
+        Timber.e("onResume")
         super.onResume()
         registerRefreshNotificationsReceiver()
         homeViewModel.loadUnreadNotificationsCount()
