@@ -108,6 +108,8 @@ class OdrdManager @Inject constructor(
         return true
     }
 
+    fun getVehicleReporter() = vehicleReporter
+
     fun clear() {
         RidesharingDriverApi.clearInstance()
         vehicleReporter.clear()

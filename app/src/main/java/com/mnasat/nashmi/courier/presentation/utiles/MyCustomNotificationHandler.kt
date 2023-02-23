@@ -356,10 +356,12 @@ class MyCustomNotificationHandler @Inject constructor(
     }
 
     private fun handleSuspend(remoteMessage: ShgardiRemoteMessages, context: Context) {
+
         if (remoteMessage.data.containsKey("Suspend")) {
             val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
             isSuspended?.let { suspended ->
 
+                odrdManager.getVehicleReporter().setVehicleStatus(!isSuspended)
                 profilePref.setUserInfo(profilePref.getUserInfo().apply {
                     this.isSuspended = suspended
                 })
