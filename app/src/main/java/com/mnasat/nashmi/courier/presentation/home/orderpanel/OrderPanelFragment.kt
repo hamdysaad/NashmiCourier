@@ -10,7 +10,9 @@ import android.view.View
 import androidx.activity.addCallback
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
@@ -25,7 +27,7 @@ import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgro
 import com.shgardi.authentication.presentation.suspention.TempSuspendedActivity
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -57,17 +59,19 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
 
     private fun initDriverStatusState() {
         lifecycleScope.launchWhenResumed {
-            orderPanelVM.driverStatusStatus.collectLatest {
-                Timber.e("driverStatusStatus.collectLatest $it")
-                when (it.status) {
-                    Status.LOADING -> onDriverStatusLoading()
-                    Status.SUCCESS -> {
-                        hideDriverStatusLoading()
-                        onDriverStatusChanged(it.data)
-                    }
-                    else -> {
-                        hideDriverStatusLoading()
-                        toast(it.getErrorMessage(requireContext()))
+            repeatOnLifecycle(Lifecycle.State.RESUMED){
+                orderPanelVM.driverStatusStatus.collectLatest{
+                    Timber.e("driverStatusStatus $it")
+                    when (it.status) {
+                        Status.LOADING -> onDriverStatusLoading()
+                        Status.SUCCESS -> {
+                            hideDriverStatusLoading()
+                            onDriverStatusChanged(it.data)
+                        }
+                        else -> {
+                            hideDriverStatusLoading()
+                            toast(it.getErrorMessage(requireContext()))
+                        }
                     }
                 }
             }
