@@ -38,9 +38,6 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
-    <uses-feature
-        android:name="android.hardware.camera"
-        android:required="true" />
 
     <queries>
         <!-- Gallery -->
@@ -76,7 +73,7 @@
     <application
         android:name=".clean.domain.useCases.base.NashmiApplication"
         android:allowBackup="false"
-        android:hardwareAccelerated="true"
+        android:hardwareAccelerated="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name2"
         android:largeHeap="true"
@@ -121,7 +118,7 @@
         <activity
             android:name=".presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity"
             android:exported="false"
-            android:hardwareAccelerated="true" />
+            android:hardwareAccelerated="false" />
         <activity
             android:name=".presentation.premiumProgram.activity.BasePremiumProgramActivity"
             android:exported="false" />
@@ -244,7 +241,7 @@
 
         <activity
             android:name=".presentation.home.main.MainActivity"
-            android:hardwareAccelerated="true"
+            android:hardwareAccelerated="false"
             android:label=""
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.NoActionBar"
