@@ -46,9 +46,9 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="3"
-                android:clickable="@{viewModel.orderModelLD.canNavigateToStore()}"
-                android:focusable="@{viewModel.orderModelLD.canNavigateToStore()}"
-                android:onClick="@{()-> activity.showCurrentToPickup()}"
+                    android:clickable="@{viewModel.orderModelLD.canNavigateToStore()}"
+                    android:focusable="@{viewModel.orderModelLD.canNavigateToStore()}"
+                    android:onClick="@{()-> activity.navigateToStore()}"
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatImageView
@@ -172,7 +172,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="3"
-                android:onClick="@{()-> activity.showPickupToDropOff()}"
+                android:onClick="@{()-> activity.navigateToUser()}"
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatImageView

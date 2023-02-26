@@ -14,6 +14,7 @@ import base.shgardi.basestructure.presentation.dialogs.ForceUpdateDialog
 import base.shgardi.basestructure.presentation.dialogs.SimpleErrorWithRetryDialog
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
+import com.google.android.libraries.places.api.Places
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
@@ -60,6 +61,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         getConfigThenPrepareApp()
         observeUiState()
         observeEvents()
+        initGooglePlaces()
+    }
+
+    private fun initGooglePlaces() {
+        Places.initialize(applicationContext, getString(R.string.google_maps_key))
     }
 
     private fun observeUiState() {

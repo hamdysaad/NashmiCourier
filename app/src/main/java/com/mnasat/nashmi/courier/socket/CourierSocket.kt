@@ -109,6 +109,7 @@ class CourierSocket private constructor() : BaseSocket() {
     var userOrderDeliveredConfirmationCallback: ((Any?) -> Unit)? = null
     var userOrderPaymentTypeUpdatedCallback: ((Any?) -> Unit)? = null
     var userOrderPaidConfirmationCallback: ((Any?) -> Unit)? = null
+    var approveDriverReassignRequestCallback: ((Any?) -> Unit)? = null
     var orderCanceledByDriverCallback: ((Any?) -> Unit)? = null
 
 
@@ -242,6 +243,7 @@ class CourierSocket private constructor() : BaseSocket() {
         SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION to { userOrderDeliveredConfirmationCallback },
         SocketMethodListener.USER_ORDER_PAYMENT_TYPE_UPDATED to { userOrderPaymentTypeUpdatedCallback },
         SocketMethodListener.USER_ORDER__PAID_CONFIRMATION to { userOrderPaidConfirmationCallback },
+        SocketMethodListener.APPROVE_DRIVER_REASSIGN_REQUEST to { approveDriverReassignRequestCallback },
         SocketMethodListener.OrderCanceledByDriver to { userOrderPaidConfirmationCallback },
     )
 

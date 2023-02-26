@@ -278,7 +278,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
             map,
             shgardiMapLatLng,
             getText(R.string.you).toString(),
-            R.drawable.ic_shgardi_delivery
+            R.drawable.ic_driver_yellow
         )
         animateCameraToMyLocation(map, shgardiMapLatLng)
     }

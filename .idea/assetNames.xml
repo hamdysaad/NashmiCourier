@@ -22,6 +22,9 @@
         <entry key="group_21952" value="documents_will_reviewed" />
         <entry key="group_21972" value="reject_document_icon" />
         <entry key="group_21975" value="empty_document_placeholder" />
+        <entry key="group_220882" value="ic_user_orange" />
+        <entry key="group_220885" value="ic_store_red" />
+        <entry key="group_220909" value="ic_driver_yellow" />
         <entry key="group_22242" value="order_type_pharmacy" />
         <entry key="group_22245" value="order_type_supermarket" />
         <entry key="group_22247" value="order_type_pakage" />
@@ -43,7 +46,6 @@
         <entry key="icon_ionic_ios_camera-3" value="icon_ionic_ios_camera_3" />
         <entry key="icon_ionic_md_time" value="ic_time_yellow" />
         <entry key="icon_ionic_md_time-2" value="ic_time_icon" />
-        <entry key="mask_group" value="withdraw_rejection" />
         <entry key="mask_group-1" value="mask_group_1" />
         <entry key="mask_group-2" value="ic_stc_withdraw" />
         <entry key="send" value="ic_send_green" />

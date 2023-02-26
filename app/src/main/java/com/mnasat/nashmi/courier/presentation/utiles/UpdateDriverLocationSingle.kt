@@ -178,17 +178,12 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     private fun releaseForceAssign(timer: Int = 0) {
-        CoroutineScope(Dispatchers.Default).launch {
+        CoroutineScope(Dispatchers.IO).launch {
             delay(1000 * timer.toLong())
-            releaseForceAssign()
+            requestParam.hasAssigningOrder = null
+            invokeUpdateLocation()
         }
     }
-
-    fun releaseForceAssign() {
-        requestParam.hasAssigningOrder = null
-        invokeUpdateLocation()
-    }
-
 
     private fun invokeUpdateLocation(location: Location? = lastLocation) {
         lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
@@ -245,7 +240,8 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     fun setIsDedicated(isDedicatedCourier: Boolean) {
-        requestParam.isDedicatedCourier = if (isDedicatedCourier) true else null
+        if (isDedicatedCourier)
+            requestParam.isDedicatedCourier = true
     }
 
     suspend fun getCurrentLocation() = suspendCoroutine { continuation ->

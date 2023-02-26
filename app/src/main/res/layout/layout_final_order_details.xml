@@ -53,12 +53,12 @@
                 android:layout_marginBottom="5dp"
                 android:gravity="center"
                 android:maxLines="1"
-                android:visibility="gone"
                 android:padding="5dp"
                 android:text="@{activity.orderModel.getOrderTitle(context), default=`@String/order_accepted`}"
                 android:textColor="@color/white"
                 android:textSize="13sp"
                 android:textStyle="normal"
+                android:visibility="gone"
                 tools:text="Mac" />
 
 
@@ -71,21 +71,32 @@
                 app:layout_constraintBottom_toBottomOf="parent">
 
 
+                <ImageView
+                    android:id="@+id/close"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:onClick="@{()->activity.onBackPressed()}"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_close_back"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
                 <TextView
                     android:id="@+id/tv_on_way_to_client"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginBottom="5dp"
-                    android:textColor="@color/taupe"
-                    android:textStyle="bold"
-                    android:textAlignment="center"
                     android:text="@{viewModel.orderModelLD.getOrderStepTvText(context) , default=`@string/order_accepted`}"
+                    android:textAlignment="center"
+                    android:textColor="@color/taupe"
                     android:textSize="15sp"
-                    app:layout_constraintBottom_toTopOf="@+id/step_view_order_process"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@+id/close"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="@+id/close" />
 
                 <com.shuhart.stepview.StepView
                     android:id="@+id/step_view_order_process"
@@ -102,17 +113,17 @@
                     app:layout_constraintTop_toBottomOf="@+id/tv_on_way_to_client"
                     app:sv_animationDuration="1000"
                     app:sv_animationType="All"
-                    app:sv_doneCircleColor="@color/outrageous_orange"
+                    app:sv_doneCircleColor="@color/grain_yellow"
                     app:sv_doneCircleRadius="12dp"
-                    app:sv_doneStepLineColor="@color/outrageous_orange"
-                    app:sv_doneStepMarkColor="@color/white"
+                    app:sv_doneStepLineColor="@color/grain_yellow"
+                    app:sv_doneStepMarkColor="@color/taupe"
                     app:sv_nextStepLineColor="@color/pastal_grey"
                     app:sv_nextTextColor="@color/davy_gray"
                     app:sv_nextStepCircleColor="@color/pastal_grey"
-                    app:sv_selectedCircleColor="@color/outrageous_orange"
+                    app:sv_selectedCircleColor="@color/grain_yellow"
                     app:sv_selectedCircleRadius="12dp"
-                    app:sv_selectedStepNumberColor="@color/white"
-                    app:sv_selectedTextColor="@color/white"
+                    app:sv_selectedStepNumberColor="@color/taupe"
+                    app:sv_selectedTextColor="@color/taupe"
                     app:sv_stepLineWidth="5dp"
                     app:sv_stepNumberTextSize="12sp"
                     app:sv_stepPadding="5dp"
@@ -124,10 +135,12 @@
                     app:sv_typeface="@font/din_next_lt_arabic_regular" />
 
 
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
         </LinearLayout>
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

@@ -19,11 +19,13 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
+
         <include
             android:id="@+id/layoutToolbar"
             layout="@layout/layout_toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            app:visibility="@{activity.getToolBarVisibility()}"
             app:activity="@{activity}" />
 
         <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -36,6 +38,14 @@
                 android:name="com.shgardi.shgardimap.ShgardiMapFragment"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
+
+
+            <FrameLayout
+                android:id="@+id/navFragment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
 
             <include
                 android:id="@+id/include_final_activity_layout"

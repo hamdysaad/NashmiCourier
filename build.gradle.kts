@@ -17,6 +17,7 @@ buildscript {
         classpath(Config.Dependencies.crashlytics)
         classpath(Config.Dependencies.hilt)
         classpath(Config.Dependencies.navigationSafeArgs)
+        classpath(Config.Dependencies.google_secrets)
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.20")
     }
 }
@@ -41,6 +42,9 @@ allprojects {
 
         // Configure the Maven repository address for the HMS Core SDK.
         maven(url = Config.Dependencies.huwawiPackUrl)
+
+
+
     }
 }
 

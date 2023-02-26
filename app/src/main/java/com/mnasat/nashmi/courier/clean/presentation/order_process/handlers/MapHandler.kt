@@ -28,7 +28,7 @@ object MapHandler {
                     )
                     markerOptions.title(activity.getString(R.string.you))
                     markerOptions.icon(
-                        R.drawable.ic_shgardi_delivery
+                        R.drawable.ic_driver_yellow
                     )
                     map?.addMarker(markerOptions)
                     map?.moveCamera(myLatLng, 13f)
@@ -44,7 +44,7 @@ object MapHandler {
                         markerOptions2.title(activity.getString(R.string.store))
                         markerOptions2.icon(
                             if (orderModel?.orderType == OrderType.INTEGRATION) R.drawable.bask
-                            else R.drawable.bitmap_store_new
+                            else R.drawable.ic_store_red
                         )
                         map?.addMarker(markerOptions2)
 
@@ -61,7 +61,7 @@ object MapHandler {
                         )
                         markerOptions3.title(activity.getString(R.string.user))
                         markerOptions3.icon(
-                            R.drawable.bitmap_user
+                            R.drawable.ic_user_orange
                         )
 
                         try {

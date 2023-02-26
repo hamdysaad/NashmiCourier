@@ -5,5 +5,14 @@
     <dimen name="spacing">8dp</dimen>
 
 
+    <!-- left and right margins for dialog. -->
+    <dimen name="dialog_margin">25dp</dimen>
+    <!-- space height for dialog. -->
+    <dimen name="dialog_space_height">15dp</dimen>
+    <!-- margin for texts -->
+    <dimen name="text_margin">16dp</dimen>
+    <!-- status bar height -->
+    <dimen name="status_bar_height">24dp</dimen>
+
     <dimen name="wallet_transcation_history_panel_height">68dp</dimen>
 </resources>

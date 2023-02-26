@@ -59,11 +59,11 @@ class OrderPanelItemUiState(private val location: ShgardiLatLng, model: OrderMod
                     binding.llDropoffDistance.visibility = View.VISIBLE
                     binding.llIntegrationDeterminedLater.visibility = View.GONE
                 }
-                binding.ivStore.setImageResource(R.drawable.ic_store_location)
+                binding.ivStore.setImageResource(R.drawable.ic_store_red)
             } else {
                 binding.llDropoffDistance.visibility = View.VISIBLE
                 binding.llIntegrationDeterminedLater.visibility = View.GONE
-                binding.ivStore.setImageResource(R.drawable.ic_store_location)
+                binding.ivStore.setImageResource(R.drawable.ic_store_red)
             }
             if (getOrderType() == OrderType.INTEGRATION) {
                 binding.ivStore.setImageResource(R.drawable.bask)

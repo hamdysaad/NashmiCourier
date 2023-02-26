@@ -33,12 +33,11 @@
     <uses-permission android:name="android.permission.RECEIVE_LAUNCH_BROADCASTS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="com.huawei.permission.SECURITY_DIAGNOSE" />
+    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
-    <uses-feature
-        android:name="android.hardware.camera"
-        android:required="true" />
 
     <queries>
         <!-- Gallery -->
@@ -89,20 +88,6 @@
         tools:targetApi="n">
 
         <activity
-            android:name="base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity"
-            android:exported="true"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <data android:scheme="@string/courier_charge_WalletSchema_Callback" />
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-            </intent-filter>
-        </activity>
-        <activity
             android:name=".presentation.authentication.suspension.CourierSuspensionActivity"
             android:exported="false" />
         <activity
@@ -133,7 +118,7 @@
         <activity
             android:name=".presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity"
             android:exported="false"
-            android:hardwareAccelerated="true" />
+            android:hardwareAccelerated="false" />
         <activity
             android:name=".presentation.premiumProgram.activity.BasePremiumProgramActivity"
             android:exported="false" />
@@ -148,6 +133,11 @@
             android:exported="true" />
         <activity
             android:name=".presentation.issueinvoice.AttachInvoiceActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".presentation.odrd.utils.NavFragmentActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize" />
@@ -172,20 +162,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
-            android:exported="true"
-            android:launchMode="singleTask"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <data android:scheme="@string/courierSchemaCallback" />
 
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-            </intent-filter>
-        </activity>
         <activity android:name=".presentation.compensation.CompensationActivity" />
 
         <meta-data
@@ -205,6 +182,14 @@
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false" />
+
+        <activity
+            android:name=".presentation.odrd.utils.OdrdMainActivity"
+            android:exported="true"></activity>
+
+        <activity
+            android:name=".presentation.odrd.utils.OdrdMainActivityTest"
+            android:exported="true"></activity>
 
         <activity
             android:name=".presentation.splash.SplashActivity"
@@ -248,9 +233,15 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+
+        <activity
+            android:name=".presentation.odrd.utils.SplashScreenActivity"
+            android:exported="true" />
+
         <activity
             android:name=".presentation.home.main.MainActivity"
-            android:hardwareAccelerated="true"
+            android:hardwareAccelerated="false"
             android:label=""
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.NoActionBar"
@@ -260,9 +251,17 @@
         <meta-data
             android:name="com.google.android.gms.version"
             android:value="@integer/google_play_services_version" />
+
+        <!-- Please fill these fields in local.properties with values from your Cloud project. -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="@string/google_maps_key" />
+            android:value="${MAPS_API_KEY}" />
+        <meta-data
+            android:name="com.example.driver.sampleapp.provider_id"
+            android:value="${PROVIDER_ID}" />
+        <meta-data
+            android:name="com.example.driver.sampleapp.provider_url"
+            android:value="${PROVIDER_URL}" />
 
         <meta-data
             android:name="io.fabric.ApiKey"
@@ -296,9 +295,7 @@
             android:name=".presentation.tutorial.TutorialActivity"
             android:screenOrientation="portrait"
             android:theme="@style/activityTheme" />
-        <activity
-            android:name=".presentation.wallettransactions.TransactionDetailsActivity"
-            android:exported="true" />
+
         <activity
             android:name=".presentation.supportchat.SupportChatActivity"
             android:exported="true" />
@@ -307,6 +304,9 @@
             android:exported="true" />
         <activity
             android:name=".clean.presentation.order_process.NewOrderProcessActivity"
+            android:exported="true" />
+        <activity
+            android:name=".presentation.odrd.custom.OdrdOrderProcessActivity"
             android:exported="true" />
         <activity
             android:name=".clean.presentation.complaint.ComplaintActivity"
@@ -352,7 +352,7 @@
             android:name=".presentation.finance.loyalty.LoyaltyActivity"
             android:exported="false"
             android:launchMode="singleTask"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait" />
         <activity
             android:name="com.shgardi.payment.presentation.PaymentActivity"
             android:exported="true"

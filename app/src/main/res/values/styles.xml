@@ -120,8 +120,9 @@
 
     </style>
 
-    <style name="OrangeRadioButton" parent="Theme.AppCompat.Light">
-        <item name="colorControlNormal">@color/taupe</item>
-        <item name="colorControlActivated">@color/saffron</item>
+    <style name="DialogSectionHeaderText" parent="TextAppearance.AppCompat.Light.Widget.PopupMenu.Small">
+        <item name="android:textColor">@color/primaryColor</item>
     </style>
+
+    <style name="DialogCaptionText" parent="TextAppearance.AppCompat.Caption"/>
 </resources>
