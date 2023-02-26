@@ -28,14 +28,14 @@ class OrderPaymentInfo(
     var cashToStore: Float? = 0f,
     var showPaymentStatues: Boolean = true,
     var isOrderRunning: Boolean = false,
-    var orderStatus: Int? = null
+    var orderStatus: Int? = OrderStatus.ASSIGNING_DRIVER
 ) : Parcelable {
 
     fun getDeliveryFee(context: Context): String {
         if (deliverFee == null || deliverFee!! <= 0.0)
             return context.getString(R.string.to_be_determined)
 
-        return if ((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) > OrderStatus.ASSIGNING_DRIVER)
+        return if (isOrderRunning)
             deliverFee?.toString().toString()
         else
             deliverFee?.plus(userTips).toString()
