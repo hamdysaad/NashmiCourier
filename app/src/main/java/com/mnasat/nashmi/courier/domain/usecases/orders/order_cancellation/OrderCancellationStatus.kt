@@ -10,6 +10,7 @@ sealed class OrderCancellationStatus(val orderId : String?) {
     class OrderCancelled(orderId : String?) : OrderCancellationStatus(orderId)
     class ClosedBySystem(orderId : String?) : OrderCancellationStatus(orderId)
     class OrderDeclined(orderId : String?) : OrderCancellationStatus(orderId)
+    class OrderReassignRequestApproved(orderId : String?) : OrderCancellationStatus(orderId)
 
 
 }
