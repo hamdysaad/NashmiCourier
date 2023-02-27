@@ -104,6 +104,7 @@ class OdrdManager @Inject constructor(
     }
 
     fun logout() {
+        vehicleReporter.setVehicleStatus(false)
         clear()
     }
 

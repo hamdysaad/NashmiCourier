@@ -98,7 +98,6 @@ class VehicleReporter @Inject constructor(
     }
 
     fun clear() {
-        setVehicleStatus(false)
         vehicleReporter = null
     }
 }
