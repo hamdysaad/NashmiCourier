@@ -13,6 +13,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
@@ -349,6 +350,10 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
             return
         }
         navigateToMapOrderDetails(orderId, deliveryFee)
+    }
+
+    override fun onInformationHintClick() {
+        //todo show Hint Dialog
     }
 
 }
