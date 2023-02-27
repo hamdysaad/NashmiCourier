@@ -20,7 +20,6 @@ class OdrdManager @Inject constructor(
     private val viewModel: OdrdViewModel,
     private val vehicleReporter: VehicleReporter,
     private val tokenFactory: TokenFactory,
-    private val statusUseCase: GetDriverStatusUseCase,
     private val generalConfigSingle: GeneralConfigSingle,
     private val odrdPref: OdrdPref
 ) {
@@ -38,16 +37,6 @@ class OdrdManager @Inject constructor(
     private val vehicleId: String
         get() = odrdPref.getVehicleId()
 
-
-    private fun addObservers() {
-        CoroutineScope(Dispatchers.IO).launch {
-            statusUseCase.driverStatusState.collectLatest {
-                val isOnline = it.data?.canFetchOrdered() ?: return@collectLatest
-                vehicleReporter.setVehicleStatus(isOnline)
-            }
-        }
-    }
-
     private fun showTermsAndConditionsDialog() {
         NavigationApi.showTermsAndConditionsDialog(activity, "") { accepted ->
             if (accepted)
@@ -62,7 +51,6 @@ class OdrdManager @Inject constructor(
             return
 
         getVehicle()
-        addObservers()
     }
 
     private fun getVehicle() {
@@ -116,7 +104,6 @@ class OdrdManager @Inject constructor(
     }
 
     fun logout() {
-        vehicleReporter.setVehicleStatus(false)
         clear()
     }
 
