@@ -31,6 +31,7 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
         val dialog = builder.create()
         dialog.window?.decorView?.setBackgroundResource(R.drawable.white_border_bg)
         dialog.setCancelable(false)
+        dialog.setCanceledOnTouchOutside(false)
 
         return dialog
     }
