@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.orders.OrderItemUiState
 import com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelItemUiState
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
@@ -59,8 +60,8 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
 
     private fun initDriverStatusState() {
         lifecycleScope.launchWhenResumed {
-            repeatOnLifecycle(Lifecycle.State.RESUMED){
-                orderPanelVM.driverStatusStatus.collectLatest{
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                orderPanelVM.driverStatusStatus.collectLatest {
                     Timber.e("driverStatusStatus $it")
                     when (it.status) {
                         Status.LOADING -> onDriverStatusLoading()
@@ -351,4 +352,11 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         navigateToMapOrderDetails(orderId, deliveryFee)
     }
 
+    override fun onInformationHintClick() {
+        ClickUtills.canClick {
+            val dialog = HintDialogFragment(requireActivity())
+            dialog.show(childFragmentManager, dialog.tag)
+        }
+
+    }
 }
