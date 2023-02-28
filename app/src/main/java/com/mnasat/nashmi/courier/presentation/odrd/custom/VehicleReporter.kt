@@ -7,7 +7,12 @@ import com.google.android.libraries.mapsplatform.transportation.driver.api.rides
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
 import com.google.android.libraries.navigation.RoadSnappedLocationProvider
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.presentation.odrd.provider.ProviderUtils
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -15,6 +20,7 @@ import javax.inject.Singleton
 @Singleton
 class VehicleReporter @Inject constructor(
     private val tokenFactory: TokenFactory,
+    private val statusUseCase: GetDriverStatusUseCase,
     private val odrdPref: OdrdPref
 ) {
     private lateinit var application: Application
@@ -33,6 +39,17 @@ class VehicleReporter @Inject constructor(
         this.application = application
         this.mNavigator = mNavigator
         initVehicleReporter()
+        addObservers()
+    }
+
+
+    private fun addObservers() {
+        CoroutineScope(Dispatchers.IO).launch {
+            statusUseCase.driverStatusState.collectLatest {
+                val isOnline = it.data?.canFetchOrdered() ?: return@collectLatest
+                setVehicleStatus(isOnline)
+            }
+        }
     }
 
     private fun initVehicleReporter() {
