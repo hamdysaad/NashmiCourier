@@ -83,6 +83,7 @@ import shgardi.lib.wallet.WalletLibraryViewModel
 import shgardi.order.chat.group.presentation.ChatOtherSideInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
+import java.util.*
 import javax.inject.Inject
 import kotlin.coroutines.CoroutineContext
 
@@ -508,11 +509,16 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun changeLangIntercom() {
+        parseRemoteConfigStaticUrls()
         Intercom.client().updateUser(
             UserAttributes.Builder().withLanguageOverride(
-                getAppLanguage()
+                when (Locale.getDefault().language) {
+                    "en" -> "en-US"
+                    else -> "ar-SA"
+                }
             ).build()
         )
+
     }
 
     private fun observeWalletValue() {

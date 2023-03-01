@@ -43,8 +43,11 @@ import com.shgardi.shgardimap.ShgardiMapFragment
 import com.shgardi.shgardimap.ShgardiMapLatLng
 import com.shgardi.shgardimap.ShgardiOnMapReadyCallback
 import dagger.hilt.android.AndroidEntryPoint
+import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.UserAttributes
 import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
+import java.util.*
 
 @AndroidEntryPoint
 open class NewOrderProcessActivity :
@@ -68,6 +71,7 @@ open class NewOrderProcessActivity :
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
+        changeLangIntercom()
         initLayout()
         initMap()
         setUi()
@@ -75,6 +79,19 @@ open class NewOrderProcessActivity :
         observeOrderDetails()
         collectChannelEvents()
         initListeners()
+    }
+
+    private fun changeLangIntercom() {
+      //  parseRemoteConfigStaticUrls()
+        Intercom.client().updateUser(
+            UserAttributes.Builder().withLanguageOverride(
+                when (Locale.getDefault().language) {
+                    "en" -> "en-US"
+                    else -> "ar-SA"
+                }
+            ).build()
+        )
+
     }
 
     private fun initListeners() {
