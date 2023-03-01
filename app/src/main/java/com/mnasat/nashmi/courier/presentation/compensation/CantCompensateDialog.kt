@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import android.view.Window
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.DialogCantCompensateBinding
+import com.shgardi.basecore.utils.setSafeOnClickListener
 
 class CantCompensateDialog {
 
@@ -30,10 +31,11 @@ class CantCompensateDialog {
         window?.setGravity(Gravity.CENTER)
         window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window?.setWindowAnimations(R.style.DialogAnimationPopUp)
-        dialog.show()
+        if (!dialog.isShowing)
+            dialog.show()
 
 
-        binding.btnOkCantCompensation.setOnClickListener {
+        binding.btnOkCantCompensation.setSafeOnClickListener {
             dialog.dismiss()
         }
     }
