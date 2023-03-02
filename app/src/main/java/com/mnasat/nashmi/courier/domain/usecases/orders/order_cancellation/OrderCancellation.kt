@@ -22,6 +22,7 @@ class OrderCancellation @Inject constructor(
     private val removeOrderFromQueueListSocketListener: RemoveOrderFromQueueListSocketListener,
     private val orderDismissedSocketListener: OrderDismissedSocketListener,
     private val runningShiftSingle : RunningShiftSingle,
+    private val approveDriverReassignListener: ApproveDriverReassignListener,
     @ApplicationContext private var context: Context) : BaseObserver<OrderCancellationStatus?>() {
 
     private val allOrders = HashMap<String, Int>()
@@ -35,6 +36,13 @@ class OrderCancellation @Inject constructor(
         initDriverChangedSocketListener()
         initRemoveOrderFromQueueSocketListener()
         initOrderDismissedSocketListener()
+        initOnReassignOrderApprovedListener()
+    }
+
+    private fun initOnReassignOrderApprovedListener() {
+        approveDriverReassignListener.subscribe {
+            onOrderCancelledListenerFromSocket(OrderCancellationStatus.OrderReassignRequestApproved(it))
+        }
     }
 
     private fun initOrderDismissedSocketListener() {

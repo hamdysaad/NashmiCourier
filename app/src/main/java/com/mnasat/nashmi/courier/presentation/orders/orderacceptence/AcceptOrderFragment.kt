@@ -1,5 +1,4 @@
 package com.mnasat.nashmi.courier.presentation.orders.orderacceptence
-
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
@@ -11,13 +10,12 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
-import com.shgardi.shgardimap.ShgardiMapLatLng
-import base.shgardi.basestructure.utils.ToastUtils
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
@@ -33,6 +31,7 @@ import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
 import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -42,15 +41,16 @@ import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.imageIdentityURL
 import com.shgardi.chargewallet.presentation.ChargeWalletActivity
-import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.shgardimap.*
 import dagger.hilt.android.AndroidEntryPoint
-import de.hdodenhof.circleimageview.CircleImageView
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
@@ -99,10 +99,11 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
 
     @Inject
     lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
-
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
     private var chargeWalletResult: ActivityResultLauncher<Intent>? = null
+    private val mainFragmentViewModel by activityViewModels<MainFragmentViewModel>()
+
 
     override val layoutRes: Int
         get() = R.layout.fragment_accept_order
@@ -527,8 +528,9 @@ open class AcceptOrderFragment : CourierLocationBaseFragment<FragmentAcceptOrder
 
     private fun onOrderAccepted(acceptOrderState: AcceptOrderState.AcceptOrderSuccess) {
         hideDialogLoading()
-        navigateToOrderProcess(acceptOrderState.orderId)
+        mainFragmentViewModel.openRunningOrders()
         refreshOrderPanel()
+        navigateToOrderProcess(acceptOrderState.orderId)
     }
 
     open fun dismissOrderView() {

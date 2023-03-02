@@ -5,6 +5,8 @@
 
     <data>
 
+        <import type="com.mnasat.nashmi.courier.presentation.models.OrderType" />
+
         <variable
             name="uiState"
             type="com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelItemUiState" />
@@ -12,6 +14,8 @@
         <variable
             name="orderPaymentInfo"
             type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
+
+        <import type="android.view.View" />
     </data>
 
     <LinearLayout
@@ -71,6 +75,19 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="McDonald’s" />
+
+            <ImageView
+                android:id="@+id/ivInformation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:src="@drawable/information"
+                android:visibility="@{orderPaymentInfo.orderType == OrderType.PACKAGE ? View.VISIBLE : View.GONE , default = gone}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:padding="2dp"
+                tools:visibility="visible"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

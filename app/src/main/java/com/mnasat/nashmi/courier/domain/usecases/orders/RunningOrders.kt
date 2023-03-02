@@ -6,7 +6,6 @@ import com.mnasat.nashmi.courier.domain.order_paid.OrderPaidListener
 import com.mnasat.nashmi.courier.domain.order_payment_type_update.OnOrderPaymentTypeUpdatedListener
 import com.mnasat.nashmi.courier.domain.order_payment_type_update.OrderPaymentTypeUpdated
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
-import com.mnasat.nashmi.courier.domain.usecases.orders.socket.ApproveDriverReassignListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.DriverAcceptedOrderSocketListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderDriverChangedSocketListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderStatusUpdatedSocketListener
@@ -14,11 +13,14 @@ import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -33,7 +35,6 @@ class RunningOrders @Inject constructor(
     private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
     private val driverChangedSocketListener: OrderDriverChangedSocketListener,
     private val orderStatusUpdatedSocketListener: OrderStatusUpdatedSocketListener,
-    private val approveDriverReassignListener: ApproveDriverReassignListener,
     private val orderPaid: OrderPaid,
     private val orderPaymentTypeUpdated: OrderPaymentTypeUpdated
 ) : OnOrderPaymentTypeUpdatedListener, OrderPaidListener {
@@ -84,10 +85,6 @@ class RunningOrders @Inject constructor(
 
     private fun initOnOrderStatusUpdated() {
         orderStatusUpdatedSocketListener.subscribe {
-            loadRunningOrders()
-        }
-
-        approveDriverReassignListener.subscribe {
             loadRunningOrders()
         }
     }

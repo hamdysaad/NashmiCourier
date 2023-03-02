@@ -6,9 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
@@ -43,6 +43,13 @@ class MainFragmentViewModel @Inject constructor(
     fun setSelectedPosition(pos: Int) {
         viewModelScope.launch {
             _startTabPos.value = pos
+        }
+    }
+
+    fun openRunningOrders() {
+        viewModelScope.launch {
+            delay(2000)
+            _startTabPos.value = 1
         }
     }
 

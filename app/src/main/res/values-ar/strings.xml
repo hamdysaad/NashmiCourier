@@ -746,6 +746,7 @@
     <string name="vehicle_id_preference_key">vehicle_id</string>
     <string name="get_help">طلب مساعدة ؟</string>
     <string name="use_maps">استخدم الخرائط</string>
+    <string name="package_hint">الطلب عبارة عن طرد، لا يتوجب على المندوب دفع أي مبلغ وإنما استلم الطرد بعد التحقق من سلامته القانونية واستلم مبلغ التوصيل.</string>
 
     <string-array name="vehicle_types_array">
         <item>Auto</item>
