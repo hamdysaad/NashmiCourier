@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.shgardi.basecore.presentation.bases.BaseFragment
+import com.shgardi.basecore.utils.setSafeOnClickListener
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.*
 
@@ -40,7 +41,7 @@ class CompensationListFragment : BaseFragment<FragmentCompensationListBinding>()
         if (Locale.getDefault().language == "ar") binding.includeHeaderCompensationList.ivBackCompensation.rotationY =
             -180f
 
-        binding.includeHeaderCompensationList.ivNewCompensation.setOnClickListener {
+        binding.includeHeaderCompensationList.ivNewCompensation.setSafeOnClickListener {
             navigateToAddCompensation()
         }
 
@@ -48,7 +49,7 @@ class CompensationListFragment : BaseFragment<FragmentCompensationListBinding>()
             requireActivity().finish()
         })
 
-        binding.includeNoCompensation.btnAddCompensation.setOnClickListener {
+        binding.includeNoCompensation.btnAddCompensation.setSafeOnClickListener {
             navigateToAddCompensation()
         }
 

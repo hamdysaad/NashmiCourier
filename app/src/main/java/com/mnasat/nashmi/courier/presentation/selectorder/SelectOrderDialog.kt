@@ -65,7 +65,7 @@ class SelectOrderDialog : OrderNumberAdapter.OnItemClickListener {
     private fun getOrders(viewModel: AddCompensationViewModel) {
         viewModel.getMyOrdersToday()
         viewModel.ordersLiveData.observe(ownerFragment!!.viewLifecycleOwner) {
-            orders.addAll(it)
+            orders.addAll(it!!)
             ordersNumberAdapter!!.notifyDataSetChanged()
         }
     }
