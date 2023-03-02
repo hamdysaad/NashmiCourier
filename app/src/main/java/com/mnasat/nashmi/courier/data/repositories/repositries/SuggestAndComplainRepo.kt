@@ -51,65 +51,65 @@ class SuggestAndComplainRepo @Inject constructor(private val apiService: ApiServ
         }
     }
 
-
-    suspend fun sendSuggest(
-        complainsRequest: ComplainsRequest,
-        responseListener: ResponseListener
-    ) {
-        try {
-            withTimeout(TIMEOUT) {
-                val result = apiService.suggestAsync(complainsRequest).await()
-                when {
-                    result.code() == 200 -> responseListener.onSuccess(result)
-                    result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-                    else -> responseListener.onFailure(result)
-                }
-            }
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: Throwable) {
-            e.printStackTrace()
-        } catch (e: SSLHandshakeException) {
-            e.printStackTrace()
-        } catch (e: UnknownHostException) {
-            e.printStackTrace()
-        } catch (e: SSLException) {
-            e.printStackTrace()
-        } catch (e: ConnectException) {
-            e.printStackTrace()
-        } catch (e: KotlinNullPointerException) {
-            e.printStackTrace()
-        }
-
-    }
-
-    suspend fun getOrdersIds(responseListener: ResponseListener) {
-        try {
-            withTimeout(TIMEOUT) {
-                val result = apiService.getOrdersIdAsync().await()
-                when {
-                    result.code() == 200 -> responseListener.onSuccess(result)
-                    result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-                    else -> responseListener.onFailure(result)
-                }
-            }
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: Throwable) {
-            e.printStackTrace()
-        } catch (e: SSLHandshakeException) {
-            e.printStackTrace()
-        } catch (e: UnknownHostException) {
-            e.printStackTrace()
-        } catch (e: SSLException) {
-            e.printStackTrace()
-        } catch (e: ConnectException) {
-            e.printStackTrace()
-        } catch (e: KotlinNullPointerException) {
-            e.printStackTrace()
-        }
-
-    }
+            //old suggestion is deleted
+//    suspend fun sendSuggest(
+//        complainsRequest: ComplainsRequest,
+//        responseListener: ResponseListener
+//    ) {
+//        try {
+//            withTimeout(TIMEOUT) {
+//                val result = apiService.suggestAsync(complainsRequest).await()
+//                when {
+//                    result.code() == 200 -> responseListener.onSuccess(result)
+//                    result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+//                    else -> responseListener.onFailure(result)
+//                }
+//            }
+//        } catch (e: RuntimeException) {
+//            e.printStackTrace()
+//        } catch (e: Throwable) {
+//            e.printStackTrace()
+//        } catch (e: SSLHandshakeException) {
+//            e.printStackTrace()
+//        } catch (e: UnknownHostException) {
+//            e.printStackTrace()
+//        } catch (e: SSLException) {
+//            e.printStackTrace()
+//        } catch (e: ConnectException) {
+//            e.printStackTrace()
+//        } catch (e: KotlinNullPointerException) {
+//            e.printStackTrace()
+//        }
+//
+//    }
+//
+//    suspend fun getOrdersIds(responseListener: ResponseListener) {
+//        try {
+//            withTimeout(TIMEOUT) {
+//                val result = apiService.getOrdersIdAsync().await()
+//                when {
+//                    result.code() == 200 -> responseListener.onSuccess(result)
+//                    result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
+//                    else -> responseListener.onFailure(result)
+//                }
+//            }
+//        } catch (e: RuntimeException) {
+//            e.printStackTrace()
+//        } catch (e: Throwable) {
+//            e.printStackTrace()
+//        } catch (e: SSLHandshakeException) {
+//            e.printStackTrace()
+//        } catch (e: UnknownHostException) {
+//            e.printStackTrace()
+//        } catch (e: SSLException) {
+//            e.printStackTrace()
+//        } catch (e: ConnectException) {
+//            e.printStackTrace()
+//        } catch (e: KotlinNullPointerException) {
+//            e.printStackTrace()
+//        }
+//
+//    }
 
 
     var _Get_complainReasonsListLiveData: MutableLiveData<GetComplainReasonsResponse> =

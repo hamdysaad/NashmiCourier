@@ -6,7 +6,6 @@ import com.mnasat.nashmi.courier.data.repositories.repositries.SuggestAndComplai
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetComplainsResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersIdResponse
 import com.mnasat.nashmi.courier.presentation.home.main.ResponseListener
 import com.shgardi.network.DataLayerFactory
 import com.shgardi.network.NetworkResource
@@ -27,8 +26,8 @@ class SuggestAndComplainViewModel @Inject constructor(
     var suggestResponse = MutableLiveData<GetComplainsResponse>()
     var suggestStatusCode = MutableLiveData<Int>()
     var complainResponseGet: GetComplainsResponse? = null
-    var ordersIdsResponse: GetOrdersIdResponse? = null
-    var observedOrdersIdResponse = MutableLiveData<GetOrdersIdResponse>()
+//    var ordersIdsResponse: GetOrdersIdResponse? = null
+//    var observedOrdersIdResponse = MutableLiveData<GetOrdersIdResponse>()
     var observeResponseMessage = MutableLiveData<String>()
 
 
@@ -55,67 +54,67 @@ class SuggestAndComplainViewModel @Inject constructor(
         }
     }
 
-
-    fun sendSuggest(complainsRequest: ComplainsRequest) {
-        myJob = CoroutineScope(Dispatchers.IO).launch {
-            helpRepo?.sendSuggest(complainsRequest, object : ResponseListener {
-                override fun onSuccess(response: Response<*>) {
-                    complainResponseGet = response.body() as GetComplainsResponse
-                    if (complainResponseGet != null) {
-                        suggestResponse.postValue(response.body() as GetComplainsResponse)
-                        suggestStatusCode.postValue(200)
-                    }
-                }
-
-                override fun onFailure(response: Response<*>) {
-                    complainResponseGet = response.body() as GetComplainsResponse
-                    if (complainResponseGet != null) {
-                        suggestStatusCode.postValue(response.code())
-                        suggestResponse.postValue(complainResponseGet)
-
-                        if (response.code() != 401) {
-                            observeResponseMessage.postValue(complainResponseGet!!.message)
-                        }
-                    }
-                }
-
-                override fun onFailure() {
-                    suggestStatusCode.postValue(500)
-                }
-            })
-
-
-        }
-    }
-
-
-    fun getOrdersIds() {
-        myJob = CoroutineScope(Dispatchers.IO).launch {
-            helpRepo?.getOrdersIds(object : ResponseListener {
-                override fun onSuccess(response: Response<*>) {
-                    ordersIdsResponse = response.body() as GetOrdersIdResponse
-                    if (ordersIdsResponse != null) {
-                        observedOrdersIdResponse.postValue(ordersIdsResponse)
-                        suggestStatusCode.postValue(200)
-                    }
-                }
-
-                override fun onFailure(response: Response<*>) {
-                    suggestStatusCode.postValue(response.code())
-                    ordersIdsResponse = response.body() as GetOrdersIdResponse
-                    if (response.code() != 401) {
-                        observeResponseMessage.postValue(ordersIdsResponse!!.message!!)
-                    }
-                }
-
-                override fun onFailure() {
-                    suggestStatusCode.postValue(500)
-                }
-            })
+              //old suggestion is deleted
+//    fun sendSuggest(complainsRequest: ComplainsRequest) {
+//        myJob = CoroutineScope(Dispatchers.IO).launch {
+//            helpRepo?.sendSuggest(complainsRequest, object : ResponseListener {
+//                override fun onSuccess(response: Response<*>) {
+//                    complainResponseGet = response.body() as GetComplainsResponse
+//                    if (complainResponseGet != null) {
+//                        suggestResponse.postValue(response.body() as GetComplainsResponse)
+//                        suggestStatusCode.postValue(200)
+//                    }
+//                }
+//
+//                override fun onFailure(response: Response<*>) {
+//                    complainResponseGet = response.body() as GetComplainsResponse
+//                    if (complainResponseGet != null) {
+//                        suggestStatusCode.postValue(response.code())
+//                        suggestResponse.postValue(complainResponseGet)
+//
+//                        if (response.code() != 401) {
+//                            observeResponseMessage.postValue(complainResponseGet!!.message)
+//                        }
+//                    }
+//                }
+//
+//                override fun onFailure() {
+//                    suggestStatusCode.postValue(500)
+//                }
+//            })
+//
+//
+//        }
+//    }
 
 
-        }
-    }
+//    fun getOrdersIds() {
+//        myJob = CoroutineScope(Dispatchers.IO).launch {
+//            helpRepo?.getOrdersIds(object : ResponseListener {
+//                override fun onSuccess(response: Response<*>) {
+//                    ordersIdsResponse = response.body() as GetOrdersIdResponse
+//                    if (ordersIdsResponse != null) {
+//                        observedOrdersIdResponse.postValue(ordersIdsResponse)
+//                        suggestStatusCode.postValue(200)
+//                    }
+//                }
+//
+//                override fun onFailure(response: Response<*>) {
+//                    suggestStatusCode.postValue(response.code())
+//                    ordersIdsResponse = response.body() as GetOrdersIdResponse
+//                    if (response.code() != 401) {
+//                        observeResponseMessage.postValue(ordersIdsResponse!!.message!!)
+//                    }
+//                }
+//
+//                override fun onFailure() {
+//                    suggestStatusCode.postValue(500)
+//                }
+//            })
+//
+//
+//        }
+//    }
 
 
     var getComplainReasonsLiveData =

@@ -22,7 +22,6 @@ import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderVie
 import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
 import com.mnasat.nashmi.courier.presentation.notifications.TestNotificationActivity
 import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
-import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.basecore.presentation.utils.setSafeClickListener
@@ -91,14 +90,6 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
             if (!checkInternet(requireContext())) return@setSafeClickListener
             if (isAdded) AppStoreUtils.handleRateApp(requireActivity())
 
-        }
-
-        binding.tvSuggestAndComplain.setSafeClickListener {
-            requireContext().startActivity(
-                Intent(
-                    requireContext(), SuggestAndComplainActivity::class.java
-                )
-            )
         }
 
         binding.shareContainer.setSafeClickListener {
