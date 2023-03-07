@@ -12,7 +12,7 @@ class DonationBarFragment : BaseDonationFragment<DonationActivity>(){
     }
 
     override fun openLogInDialog() {
-        TODO("Not yet implemented")
+        //TODO("Not yet implemented")
     }
 }
 
