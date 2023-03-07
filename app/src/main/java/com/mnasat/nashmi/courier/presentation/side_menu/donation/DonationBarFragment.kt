@@ -10,5 +10,6 @@ class DonationBarFragment : BaseDonationFragment<DonationActivity>(){
     override fun getDonationClassName(): Class<DonationActivity> {
         return DonationActivity::class.java
     }
+
 }
 
