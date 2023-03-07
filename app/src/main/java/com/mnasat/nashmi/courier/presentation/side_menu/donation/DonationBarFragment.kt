@@ -11,5 +11,9 @@ class DonationBarFragment : BaseDonationFragment<DonationActivity>(){
         return DonationActivity::class.java
     }
 
+    override fun openLogInDialog() {
+        TODO("Not yet implemented")
+    }
+
 }
 
