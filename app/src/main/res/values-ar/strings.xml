@@ -747,6 +747,7 @@
     <string name="get_help">طلب مساعدة ؟</string>
     <string name="use_maps">استخدم الخرائط</string>
     <string name="package_hint">الطلب عبارة عن طرد، لا يتوجب على المندوب دفع أي مبلغ وإنما استلم الطرد بعد التحقق من سلامته القانونية واستلم مبلغ التوصيل.</string>
+    <string name="this_order_will_count_by_double_toward_your_reward">سوف يتم محاسبة هذا الطلب بضعف المكافئة</string>
 
     <string-array name="vehicle_types_array">
         <item>Auto</item>
