@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.content.Context" />
+
+        <variable
+            name="orderPaymentInfo"
+            type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="@{orderPaymentInfo.getDoubleRewardVisibility()}"
+        android:background="@drawable/curved_beige_5"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingTop="9dp"
+        android:paddingBottom="6dp"
+        tools:background="@drawable/curved_beige_5">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_medal_star_running"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:paddingBottom="1dp"
+            android:text="@string/this_order_will_count_by_double_toward_your_reward"
+            android:textColor="@color/taupe"
+            android:textSize="12sp"/>
+
+    </LinearLayout>
+</layout>

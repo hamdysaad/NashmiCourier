@@ -120,6 +120,10 @@ class OrderPaymentInfo(
             View.GONE
     }
 
+    fun getDoubleRewardVisibility(): Int {
+        return View.GONE
+    }
+
     fun isPaidToStoreAndFromClientVisible(): Int {
         return if (orderType in listOf(
                 OrderType.FOOD.type,
