@@ -13,7 +13,7 @@ class BankingAccountsPagedAdapter(val bankAccountsListeners: BankingAccountListe
     PagingDataAdapter<MainBankAccountUiState, BankingAccountsPagedAdapter.VoucherViewHolder>(
         ITEM_COMPARATOR
     ) {
-    var lastPosition = 0
+    var lastPosition = -1
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VoucherViewHolder {
         return VoucherViewHolder(DataBindingUtil.inflate(LayoutInflater.from(parent.context)  , viewType , parent , false))
