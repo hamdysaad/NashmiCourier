@@ -143,7 +143,7 @@ class WithDrawSelectAccountsFragment :
 
         if (this::primaryBankItem.isInitialized && primaryBankItem.isPrimary) {
             findNavController().navigate(
-               WithDrawSelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(
+                WithDrawSelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(
                     walletValue.toString(), claimResponse, primaryBankItem
                 )
             )
@@ -175,15 +175,16 @@ class WithDrawSelectAccountsFragment :
         lifecycleScope.launchWhenResumed {
             val data = bankAccountsAdapter.snapshot().items as MutableList
             // update last selected item
-            val lastSelectedItem =
-                bankAccountsAdapter.snapshot()[bankAccountsAdapter.lastPosition]
-            lastSelectedItem?.state()?.isPrimary = false
-            data[bankAccountsAdapter.lastPosition] = lastSelectedItem!!
-
+            if (bankAccountsAdapter.lastPosition != -1) {
+                val lastSelectedItem =
+                    bankAccountsAdapter.snapshot()[bankAccountsAdapter.lastPosition]
+                lastSelectedItem?.state()?.isPrimary = false
+                data[bankAccountsAdapter.lastPosition] = lastSelectedItem!!
+            }
             data[selectedPosition] = primaryBankItem
             bankAccountsAdapter.submitData(PagingData.empty())
-            bankAccountsAdapter.submitData(PagingData.from(data))
             bankAccountsAdapter.refresh()
+            bankAccountsAdapter.submitData(PagingData.from(data))
         }
     }
 
