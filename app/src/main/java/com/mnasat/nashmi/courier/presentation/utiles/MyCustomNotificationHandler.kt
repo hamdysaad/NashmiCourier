@@ -216,7 +216,6 @@ class MyCustomNotificationHandler @Inject constructor(
             currActivity?.getString(R.string.signed_in_from_another_device)
                 ?.let { doHandlerToast(context, it) }
             logoutUtils.logout(context)
-            odrdManager.logout()
             return
         }
 
