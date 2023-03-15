@@ -158,7 +158,8 @@ class RunningOrderViewModel @Inject constructor(
                     orderTotal = it.finalTotal?.toFloat(),
                     cashFromCustomer = it.cashFromCustomer,
                     cashToStore = it.cashToStore,
-                    orderStatus = it.orderStatus
+                    orderStatus = it.orderStatus,
+                    deliveryType = it.deliveryType,
                 )
 
             it.orderUserInfo = OrderUserInfo(it.id, it.name, it.phoneNumber, it.profileImageURL)

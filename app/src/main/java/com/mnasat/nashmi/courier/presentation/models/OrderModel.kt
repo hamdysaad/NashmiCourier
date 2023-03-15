@@ -108,6 +108,11 @@ open class OrderModel(
     ) open var orderStatus: Int? = null,
 
     @SerializedName(
+        alternate = arrayOf("deliveryType", "DeliveryType"),
+        value = "deliveryType"
+    ) open var deliveryType: Int? = null,
+
+    @SerializedName(
         alternate = arrayOf("Distance"),
         value = "distance"
     ) var distance: Double? = null,
@@ -561,7 +566,7 @@ open class OrderModel(
             finalTotal?.toFloat(),
             cashFromCustomer,
             cashToStore,
-            showPaymentStatues
+            showPaymentStatues,
         )
     }
 

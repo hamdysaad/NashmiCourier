@@ -8,6 +8,7 @@ import android.widget.LinearLayout
 import androidx.annotation.Keep
 import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.home.runningorders.DeliveryType
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
@@ -28,8 +29,10 @@ class OrderPaymentInfo(
     var cashToStore: Float? = 0f,
     var showPaymentStatues: Boolean = true,
     var isOrderRunning: Boolean = false,
-    var orderStatus: Int? = OrderStatus.ASSIGNING_DRIVER
-) : Parcelable {
+    var orderStatus: Int? = OrderStatus.ASSIGNING_DRIVER,
+    val deliveryType: Int? = DeliveryType.ByShgardi.value,
+
+    ) : Parcelable {
 
     fun getDeliveryFee(context: Context): String {
         if (deliverFee == null || deliverFee!! <= 0.0)
@@ -118,6 +121,13 @@ class OrderPaymentInfo(
         ) View.VISIBLE
         else
             View.GONE
+    }
+
+    fun getDoubleRewardVisibility(): Int {
+        if (deliveryType == DeliveryType.ByShgardiManualAssign.value)
+            return View.VISIBLE
+
+        return View.GONE
     }
 
     fun isPaidToStoreAndFromClientVisible(): Int {
