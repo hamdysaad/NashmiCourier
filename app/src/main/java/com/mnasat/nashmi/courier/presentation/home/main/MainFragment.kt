@@ -218,6 +218,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
         profileViewModel.profileDataLiveData.observe(viewLifecycleOwner) {
             toolbarBinging.profileImageUrl = imageIdentityURL + it.data?.profilePictureUrl
+            Timber.d("MainFragment profileImageUrl/ ${imageIdentityURL + it.data?.profilePictureUrl}")
         }
 
         toolbarBinging.ibNotification.setOnClickListener {
