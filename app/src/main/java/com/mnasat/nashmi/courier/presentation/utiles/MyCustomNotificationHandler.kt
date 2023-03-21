@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
+import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderPaidSocketListener
@@ -64,6 +65,7 @@ class MyCustomNotificationHandler @Inject constructor(
     private val orderCancellation: OrderCancellation,
     private val odrdManager: OdrdManager,
     private val ordersQueue: OrdersQueue,
+    private val runningOrders: RunningOrders,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     private val orderPaidListenerUseCase: OrderPaidSocketListener,
     private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
@@ -119,7 +121,7 @@ class MyCustomNotificationHandler @Inject constructor(
                 sendNotification(context, remoteMessage, false)
                 SoundUtils.playNewOrder()
                 //  NotificationPrefs.setNotificationType(NotificationType.NEW_ORDER)
-                NewOrder(remoteMessage)
+                newOrder(remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -253,7 +255,7 @@ class MyCustomNotificationHandler @Inject constructor(
                     isHasNotification = true,
                     image = remoteMessage.image
                 )
-                sendNotification(context , remoteMessage)
+                sendNotification(context, remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -343,6 +345,18 @@ class MyCustomNotificationHandler @Inject constructor(
         if (remoteMessage.data["notificationType"] == NotificationType.COURIER_DOCUMENTS_UPDATED) {
             try {
                 sendActionToDocumentsScreen(context)
+                sendNotification(context, remoteMessage)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            return
+        }
+
+        //Order manually assigned
+        if (remoteMessage.data["notificationType"] == NotificationType.ORDER_MANUALLY_ASSIGNED) {
+            try {
+                ordersQueue.refresh()
+                runningOrders.refresh()
                 sendNotification(context, remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -460,7 +474,7 @@ class MyCustomNotificationHandler @Inject constructor(
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
-    private fun NewOrder(remoteMessage: ShgardiRemoteMessages) {
+    private fun newOrder(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("NewOrder ${remoteMessage.data}")
         try {
             val orderModel = Gson().fromJson(remoteMessage.data["order"], OrderModel::class.java)
