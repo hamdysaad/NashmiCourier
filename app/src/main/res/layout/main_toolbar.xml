@@ -80,21 +80,23 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtNotificationsCount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
                 android:layout_margin="@dimen/_4sdp"
                 android:background="@drawable/tab_badge"
                 android:elevation="1dp"
                 android:gravity="center"
                 android:minWidth="@dimen/_20sdp"
-                android:visibility="gone"
-                tools:visibility="visible"
                 android:minHeight="@dimen/_20sdp"
                 android:textColor="@color/white"
                 android:textSize="11sp"
-                app:layout_constraintEnd_toEndOf="@id/ibNotification"
-                app:layout_constraintTop_toTopOf="@id/ibNotification"
-                tools:text="1" />
+                android:visibility="visible"
+                app:layout_constraintBottom_toBottomOf="@id/ibNotification"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.51"
+                app:layout_constraintStart_toStartOf="@id/ibNotification"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.32" />
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/ibReward"
