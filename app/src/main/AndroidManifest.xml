@@ -172,9 +172,6 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
 
-        <activity
-            android:name=".presentation.addbankaccount.CreateBankAccountActivity"
-            android:windowSoftInputMode="adjustResize"></activity>
         <activity android:name=".presentation.photoviewer.PhotoViewActivity" />
         <activity android:name=".presentation.suggestcomplain.SuggestAndComplainActivity" />
         <activity android:name=".presentation.notifications.TestNotificationActivity" />
@@ -285,12 +282,7 @@
             </intent-filter>
         </service>
 
-        <activity
-            android:name=".presentation.wallet.WalletActivity"
-            android:configChanges="orientation|screenSize"
-            android:screenOrientation="portrait"
-            android:theme="@style/FinanceTheme"
-            android:windowSoftInputMode="adjustResize|stateHidden" />
+
         <activity
             android:name=".presentation.tutorial.TutorialActivity"
             android:screenOrientation="portrait"
@@ -364,6 +356,7 @@
             <intent-filter>
                 <data android:scheme="@string/shgardi_courier_payment_schema" />
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
             </intent-filter>

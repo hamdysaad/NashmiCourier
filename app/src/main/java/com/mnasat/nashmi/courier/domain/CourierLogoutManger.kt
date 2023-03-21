@@ -13,9 +13,10 @@ class CourierLogoutManger @Inject constructor(logoutUseCase: LogoutUseCase, dele
     BaseLogoutManger(logoutUseCase,deleteFcmTokenUseCase) {
 
     @Synchronized
-    override fun logout(context: Context, triggerLogoutAPI: Boolean) {
-        super.logout(context,triggerLogoutAPI)
+    override fun logout(context: Context, triggerLogoutAPI: Boolean,triggerDeleteFcmToken: Boolean) {
+        super.logout(context,triggerLogoutAPI,triggerDeleteFcmToken)
         CourierLoginAndSignupActivity.start(context)
     }
+
 
 }
