@@ -720,7 +720,7 @@ Ask the customer to confirm receiving the order</string>
     <!-- Key for driver app shared preferences. [CHAR_LIMIT=NONE] -->
     <string name="shared_preference_key">demoappdriver</string>
 
-    <string name="maps_api_key">AIzaSyDhPxgO1fuYGweeuWwYtHnYnTy5e_HKu3I</string>
+    <string name="maps_api_key">AIzaSyAcpXoDdHaECQJ5RAMNjkMPBCCeDP-rTKg</string>
 
     <!-- Key for vehicle id on shared preferences. [CHAR_LIMIT=NONE] -->
     <string name="vehicle_id_preference_key">vehicle_id</string>

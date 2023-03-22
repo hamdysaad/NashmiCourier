@@ -19,10 +19,10 @@ import javax.inject.Singleton
 @Singleton
 class OdrdManager @Inject constructor(
     private val viewModel: OdrdViewModel,
-    private val vehicleReporter: VehicleReporter,
-    private val tokenFactory: TokenFactory,
-    private val generalConfigSingle: GeneralConfigSingle,
-    private val odrdPref: OdrdPref
+private val vehicleReporter: VehicleReporter,
+private val tokenFactory: TokenFactory,
+private val generalConfigSingle: GeneralConfigSingle,
+private val odrdPref: OdrdPref
 ) {
     private lateinit var activity: MainActivity
     var mNavigator: Navigator? = null
