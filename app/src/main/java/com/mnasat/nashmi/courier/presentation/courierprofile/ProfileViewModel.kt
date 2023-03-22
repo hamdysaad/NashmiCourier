@@ -38,6 +38,10 @@ class ProfileViewModel @Inject constructor(
     val profileDataLiveData: MutableLiveData<NetworkResource<User>> = MutableLiveData()
 
 
+    init {
+        getUserPref()
+    }
+
     fun getUserPref() {
         val user = profilePref.getUserInfo()
         profileDataLiveData.value = NetworkResource.success(user)

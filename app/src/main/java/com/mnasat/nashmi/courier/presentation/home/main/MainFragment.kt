@@ -218,6 +218,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
         profileViewModel.profileDataLiveData.observe(viewLifecycleOwner) {
             toolbarBinging.profileImageUrl = imageIdentityURL + it.data?.profilePictureUrl
+            Timber.d("MainFragment profileImageUrl/ ${imageIdentityURL + it.data?.profilePictureUrl}")
         }
 
         toolbarBinging.ibNotification.setOnClickListener {
@@ -242,7 +243,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
             //Update notification icon count
             val count = it.unreadInboxCount + it.unreadNotificationsCount
-            txtView.text = count.toString()
+//            txtView.text = count.toString()
             txtView.isVisible = count > 0
 
             //Show new message popup

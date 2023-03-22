@@ -39,7 +39,7 @@ class TokenFactory @Inject constructor(
                 return@getToken
             }
 
-            val fiveSeconds = ( 500 ).toLong()
+            val fiveSeconds = ( 5 ).toLong()
 
             token = it.response.token
             expiryTimeMs = it.response.expirationTimestampMs - fiveSeconds
