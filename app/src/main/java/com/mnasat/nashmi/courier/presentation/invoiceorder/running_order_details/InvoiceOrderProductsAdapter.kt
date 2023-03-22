@@ -99,6 +99,7 @@ class InvoiceOrderProductsAdapter(
 //        if (!imageUrl.isNullOrBlank())
 //            Glide.with(mContext).load(imageUrl).into(holder.ivOrderImage)
         if (!item.imageUrl.isNullOrEmpty()) Glide.with(mContext).load(imageUrl)
+            .placeholder(R.drawable.placeholder_order_image)
             .into(holder.ivOrderImage)
 
         if (orderType == OrderType.MERCHANT) {
