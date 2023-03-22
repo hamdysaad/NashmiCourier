@@ -188,5 +188,6 @@
     <color name="primaryTextDarkBg">#FFFFFF</color>
     <color name="primaryTextLightBg">#212121</color>
     <color name="cardInfoText">#757575</color>
+    <color name="misty_rose">#ffe5e5</color>
 </resources>
 

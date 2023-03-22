@@ -273,7 +273,7 @@ class AddCompensationFragment : BaseFragment<FragmentAddCompensationBinding>(),
         model.getQuestions(compensation.type)
         model.questionsLiveData.observe(viewLifecycleOwner) {
             questions.clear()
-            questions.addAll(it)
+            questions.addAll(it!!)
             questionsAdapter!!.notifyDataSetChanged()
             compensation.questions = questions
         }

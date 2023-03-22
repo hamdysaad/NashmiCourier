@@ -29,7 +29,6 @@ class TokenFactory @Inject constructor(
         return token ?: ""
     }
 
-
     fun fetchNewToken(vehicleId: String, onSuccess: (() -> Unit)? = null) {
         if (!isInternetConnected(NashmiApplication.context))
             return
@@ -40,8 +39,10 @@ class TokenFactory @Inject constructor(
                 return@getToken
             }
 
+            val fiveSeconds = ( 5 ).toLong()
+
             token = it.response.token
-            expiryTimeMs = it.response.expirationTimestampMs
+            expiryTimeMs = it.response.expirationTimestampMs - fiveSeconds
             OdrdLog.d("Token Generated Success")
             onSuccess?.invoke()
         }

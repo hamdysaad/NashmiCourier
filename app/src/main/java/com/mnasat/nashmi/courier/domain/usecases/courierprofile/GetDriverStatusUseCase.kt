@@ -16,7 +16,6 @@ import com.shgardi.network.Status
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
@@ -45,15 +44,17 @@ class GetDriverStatusUseCase @Inject constructor(
 
     private fun initRunningOrders() {
         runningOrders.currentOrdersState.asLiveData().observeForever {
-            Timber.e("initRunningOrders currentOrdersState $it")
-            if (it.status != Status.LOADING) {
-                val currentStateResource = getCurrentDriverState()
-                val currentState = currentStateResource.data
-                currentState?.enabled = isEnabled(it.data, currentState?.isOn)
-                _driverStatusState.value = currentStateResource.copy(data = currentState)
-                return@observeForever
-            }
-            _driverStatusState.value = NetworkResource.loading()
+            val currentStateResource = getCurrentDriverState()
+            val currentState = currentStateResource.data
+            currentState?.enabled = isEnabled(it.data, currentState?.isOn)
+            Timber.e("driverStatusStatus $it , isEnabled = ${ currentState?.enabled}")
+            Timber.e("driverStatusStatus , isEnabled = ${ currentState?.enabled}")
+            _driverStatusState.value = if(it.status == Status.LOADING)
+                NetworkResource.loading(currentState)
+            else
+                NetworkResource.success(currentState)
+
+            Timber.e("driverStatusStatus , _driverStatusState = ${_driverStatusState.value}")
         }
     }
 
@@ -67,7 +68,7 @@ class GetDriverStatusUseCase @Inject constructor(
             return@withLock loadDriverStatus()
         }
 
-    suspend fun loadDriverStatus() =
+    private suspend fun loadDriverStatus() =
         withContext(Dispatchers.Default) {
             Timber.e("loadDriverStatus _driverStatusState ${_driverStatusState.value} ")
             _driverStatusState.value = NetworkResource.loading()
@@ -145,6 +146,11 @@ class GetDriverStatusUseCase @Inject constructor(
             val result = setDriverConnectionStatus.invoke(ChangeDriverStatusModel(isOn))
             _driverStatusState.value = result
         }
+    }
+
+    fun onLogout() {
+        //Set isOne false to notify update location
+        _driverStatusState.value = NetworkResource.success(null)
     }
 }
 

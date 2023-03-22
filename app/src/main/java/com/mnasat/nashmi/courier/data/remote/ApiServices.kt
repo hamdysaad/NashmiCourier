@@ -41,12 +41,6 @@ interface ApiServices {
     @POST(ApiUrlsConstants.COMPLAINS)
     fun complainsAsync(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>
 
-    @POST(ApiUrlsConstants.SUGGEST)
-    fun suggestAsync(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>
-
-    @GET(ApiUrlsConstants.ORDERS_IDS)
-    fun getOrdersIdAsync(): Deferred<Response<GetOrdersIdResponse>>
-
 
     @GET(ApiUrlsConstants.MY_ORDERS)
     fun getMyOrdersPagined(

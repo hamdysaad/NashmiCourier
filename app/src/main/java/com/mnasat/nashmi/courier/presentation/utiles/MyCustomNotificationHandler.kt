@@ -218,7 +218,6 @@ class MyCustomNotificationHandler @Inject constructor(
             currActivity?.getString(R.string.signed_in_from_another_device)
                 ?.let { doHandlerToast(context, it) }
             logoutUtils.logout(context)
-            odrdManager.logout()
             return
         }
 
@@ -370,10 +369,12 @@ class MyCustomNotificationHandler @Inject constructor(
     }
 
     private fun handleSuspend(remoteMessage: ShgardiRemoteMessages, context: Context) {
+
         if (remoteMessage.data.containsKey("Suspend")) {
             val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
             isSuspended?.let { suspended ->
 
+                odrdManager.getVehicleReporter().setVehicleStatus(!isSuspended)
                 profilePref.setUserInfo(profilePref.getUserInfo().apply {
                     this.isSuspended = suspended
                 })

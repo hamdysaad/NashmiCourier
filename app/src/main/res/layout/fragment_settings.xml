@@ -200,22 +200,6 @@
 
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/tvSuggestAndComplain"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginBottom="10dp"
-                android:background="@drawable/setting_items_bg"
-                android:drawableStart="@drawable/complaints_and_suggestions"
-                android:drawablePadding="10dp"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
-                android:paddingBottom="20dp"
-                android:text="@string/suggestions"
-                android:textColor="@color/dimgray" />
-
 
             <LinearLayout
                 android:id="@+id/questionsAndAnswersContainer"

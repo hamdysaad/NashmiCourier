@@ -39,10 +39,13 @@ class ProfileViewModel @Inject constructor(
 
 
     init {
+        getUserPref()
+    }
+
+    fun getUserPref() {
         val user = profilePref.getUserInfo()
         profileDataLiveData.value = NetworkResource.success(user)
     }
-
 
     fun getProfileDocuments() {
         getDocumentsLiveData.postValue(NetworkResource.loading(null))
@@ -118,16 +121,16 @@ class ProfileViewModel @Inject constructor(
                         })
                     EditDocumentEnum.LicenceImage.value -> profilePref.setUserInfo(
                         profilePref.getUserInfo().apply {
-                                licenseNumberPicture = imageIdentityURL + it.url
-                            })
+                            licenseNumberPicture = imageIdentityURL + it.url
+                        })
                     EditDocumentEnum.VehicleRegistrationImage.value -> profilePref.setUserInfo(
                         profilePref.getUserInfo().apply {
                             vehicleRegistrationImageURL = imageIdentityURL + it.url
                         })
                     EditDocumentEnum.NationalityImage.value -> profilePref.setUserInfo(
                         profilePref.getUserInfo().apply {
-                                nationalIdImageUrl = imageIdentityURL + it.url
-                            })
+                            nationalIdImageUrl = imageIdentityURL + it.url
+                        })
                 }
             }
     }

@@ -117,6 +117,8 @@ class OrderPanelItemUiState(private val location: ShgardiLatLng, model: OrderMod
                 binding.llDistanceTo.visibility = View.GONE
             }
 
+            binding.ivInformation.setOnClickListener { listener?.onInformationHintClick() }
+
             setOnClickListener {
                 listener?.onOrderItemClick(this@OrderPanelItemUiState)
             }

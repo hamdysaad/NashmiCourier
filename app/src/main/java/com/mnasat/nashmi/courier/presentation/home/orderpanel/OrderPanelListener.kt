@@ -4,4 +4,6 @@ import com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelItemUi
 
 interface OrderPanelListener {
     fun onOrderItemClick(item : OrderPanelItemUiState)
+
+    fun onInformationHintClick()
 }

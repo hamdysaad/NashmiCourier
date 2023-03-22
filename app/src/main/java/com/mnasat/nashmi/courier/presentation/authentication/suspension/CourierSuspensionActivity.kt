@@ -48,7 +48,7 @@ class CourierSuspensionActivity : TempSuspendedActivity() {
     }
 
     private fun logout() {
-        logoutManger.logout(this, true)
+        logoutManger.logout(this, triggerLogoutAPI = true, triggerDeleteFcmToken = true)
         finish()
     }
 

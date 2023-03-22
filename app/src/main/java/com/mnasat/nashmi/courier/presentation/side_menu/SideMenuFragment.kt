@@ -137,6 +137,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
     }
 
     private fun initProfile() {
+        profileViewModel.getUserPref()
         profileViewModel.profileDataLiveData.observe(viewLifecycleOwner) {
             when (it.status) {
                 Status.LOADING -> {
