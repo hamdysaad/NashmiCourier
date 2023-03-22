@@ -178,7 +178,7 @@ fun getSegmentsUiState(driverRewardSegments: List<RewardSegmentItem>?): List<Rew
 private fun getRewardBackground(courierRewardItem: CourierRewardItemDto): Int {
     return if (courierRewardItem.status == RewardStatues.IN_PROGRESS.value) {
         if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) R.color.reward_blue
-        else R.color.Shamrock
+        else R.color.cornsilk
     } else R.color.Platinum_e6
 }
 

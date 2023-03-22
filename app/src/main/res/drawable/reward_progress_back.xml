@@ -6,7 +6,7 @@
         <shape android:shape="rectangle">
             <corners android:radius="10dp"/>
             <size android:height="5dp"/>
-            <solid android:color="@color/orange_new"/>
+            <solid android:color="@color/white"/>
         </shape>
     </item>
     <item
@@ -18,7 +18,7 @@
                     android:radius="10dp"
                     />
                 <size android:height="5dp"/>
-                <solid android:color="@color/color_orange1"/>
+                <solid android:color="@color/orange_new"/>
             </shape>
         </scale>
     </item>

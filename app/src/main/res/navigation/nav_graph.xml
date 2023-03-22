@@ -31,16 +31,6 @@
 
 
     <fragment
-        android:id="@+id/walletFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.wallet.WalletFragment"
-        android:label="@string/wallet"
-        tools:layout="@layout/fragment_wallet" />
-    <fragment
-        android:id="@+id/bankAccountsFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.BankAccountsFragment"
-        tools:layout="@layout/activity_bank_accounts" />
-
-    <fragment
         android:id="@+id/acceptOrder"
         android:name="com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment"
         tools:layout="@layout/fragment_home" />
@@ -66,18 +56,6 @@
         android:name="com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment"
         android:label="@string/orders_panel"
         tools:layout="@layout/fragment_order_panel" />
-    <fragment
-        android:id="@+id/selectedAccountFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.SelectAccountsFragment"
-        android:label="@string/bank_account"
-        tools:layout="@layout/fragment_select_account" />
-
-    <fragment
-        android:id="@+id/stcFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.wallet.StcFragment"
-        android:label="@string/STC"
-        tools:layout="@layout/fragment_stc_transfer" />
-
 
 
     <fragment
@@ -85,8 +63,6 @@
         android:name="com.mnasat.nashmi.courier.presentation.reward.CourierRewardsFragment"
         android:label="@string/rewards"
         tools:layout="@layout/fragment_courier_reward" />
-
-
 
 
     <include app:graph="@navigation/settings_graph" />
