@@ -65,7 +65,7 @@ class MainActivityViewModel @Inject constructor(
 
     private fun initDriverStatus() {
         viewModelScope.launch {
-            getDriverStatusUseCase.invoke()
+            getDriverStatusUseCase.refresh()
         }
     }
 }

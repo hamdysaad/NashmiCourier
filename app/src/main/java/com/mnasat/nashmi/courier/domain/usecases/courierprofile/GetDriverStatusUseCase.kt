@@ -147,5 +147,10 @@ class GetDriverStatusUseCase @Inject constructor(
             _driverStatusState.value = result
         }
     }
+
+    fun onLogout() {
+        //Set isOne false to notify update location
+        _driverStatusState.value = NetworkResource.success(null)
+    }
 }
 

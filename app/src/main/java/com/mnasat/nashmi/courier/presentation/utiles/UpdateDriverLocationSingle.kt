@@ -72,14 +72,25 @@ class UpdateDriverLocationSingle @Inject constructor(
         CoroutineScope(Dispatchers.Main).launch {
             observerRunningShift()
             auth.getOnAuthenticatedAbservable().observeForever {
-                if (it.accessToken.isNullOrEmpty().not()) updateLocation()
+                val accessToken = it.accessToken ?:""
+                val isEnable = accessToken.isNotEmpty()
+                if (isEnable)
+                    updateLocation()
                 else stopUpdateLocation()
             }
         }
     }
 
+    private fun updateLocationWithZero() {
+        invokeUpdateLocation(Location("").apply {
+            latitude = 0.0
+            longitude= 0.0
+        })
+    }
+
     private fun initUpdateLocation() {
         getDriverStatusUseCase.driverStatusState.asLiveData().observeForever {
+            Timber.e(" getDriverStatusUseCase.driverStatusState $it")
             val status = it.data ?: return@observeForever
             val isActive = status.isActive
             val isSuspended = status.isSuspended
@@ -186,6 +197,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     private fun invokeUpdateLocation(location: Location? = lastLocation) {
+        Timber.e("invokeUpdateLocation $location")
         lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
         if (!canUpdateLocation) return
         CoroutineScope(Dispatchers.IO).launch {
