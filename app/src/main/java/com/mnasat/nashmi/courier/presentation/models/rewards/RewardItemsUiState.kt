@@ -101,6 +101,19 @@ data class CourierRewardItemUiState(
         }
     }
 
+    fun getRewardStatusTransferText(context: Context): String {
+        return when (status) {
+            RewardStatues.ACHIEVED.value -> context.getString(R.string.achieved)
+            RewardStatues.EXPIRED.value -> {
+                context.getString(R.string.achieved)
+            }
+            RewardStatues.REJECTED.value -> {
+                context.getString(R.string.rejected)
+            }
+            else -> context.getString(R.string.failed_word)
+        }
+    }
+
     fun getRewardStatusVisible(): Int {
         return when (status) {
             RewardStatues.IN_PROGRESS.value -> {
@@ -219,16 +232,25 @@ private fun getRewardBackground(courierRewardItem: CourierRewardItemDto): Int {
 }
 
 
+//fun getRewardStatusTransferVisible(status: Int?, achievedAmount: Double?): Int {
+//    return if (status == RewardStatues.EXPIRED.value || status == RewardStatues.TRANSFERRED.value || status == RewardStatues.REJECTED.value)
+//        View.GONE
+//    else {
+//        if (achievedAmount != null && achievedAmount != 0.0)
+//            View.VISIBLE
+//        else
+//            View.GONE
+//    }
+//}
+
 fun getRewardStatusTransferVisible(status: Int?, achievedAmount: Double?): Int {
-    return if (status == RewardStatues.EXPIRED.value || status == RewardStatues.TRANSFERRED.value || status == RewardStatues.REJECTED.value)
+    return if (status == RewardStatues.IN_PROGRESS.value)
         View.GONE
     else {
-        if (achievedAmount != null && achievedAmount != 0.0)
-            View.VISIBLE
-        else
-            View.GONE
+        View.VISIBLE
     }
 }
+
 
 fun checkRewardStatuesColor(courierRewardItem: CourierRewardItemDto): Int {
     return when (courierRewardItem.status) {

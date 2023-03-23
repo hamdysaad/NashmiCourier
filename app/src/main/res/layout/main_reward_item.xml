@@ -56,7 +56,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
             android:layout_marginEnd="10dp"
-            android:drawableStart="@drawable/reward_valid_time"
+            android:drawableStart="@drawable/timer"
             android:drawablePadding="5dp"
             android:text="@{rewardUiState.getRemainTime(context)}"
             android:textColor="@color/taupe"
