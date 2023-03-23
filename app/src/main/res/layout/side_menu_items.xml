@@ -119,8 +119,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:onClick="@{()-> event.openMyPoints()}"
-                android:visibility="gone">
+                android:onClick="@{()-> event.openMyPoints()}">
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/iv_side_points"
