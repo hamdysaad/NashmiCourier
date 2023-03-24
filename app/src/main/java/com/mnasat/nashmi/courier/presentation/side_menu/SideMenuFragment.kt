@@ -236,6 +236,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
                 clVideo.isVisible = config.videoTutorial() && !config.getVideoTutorialUrl().isNullOrEmpty()
                 // shgardi pouch visibility
                 clPouch.isVisible = config.isPouchEnabled()
+                clPoints.isVisible = config.courierLoyaltyPoints?: false
             }
         }
         if (isFinanceCollapsed.not()) {
