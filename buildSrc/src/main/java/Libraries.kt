@@ -243,8 +243,8 @@ object Libraries {
     const val datatransport_back_cct = "com.google.android.datatransport:transport-backend-cct:${Versions.datatransport}"
     const val datatransport_run_time = "com.google.android.datatransport:transport-runtime:${Versions.datatransport}"
     const val places = "com.google.android.libraries.places:places:${Versions.places}"
-
-
+    const val AdvancedWebView =
+        "com.github.delight-im:Android-AdvancedWebView:${Versions.AdvancedWebView}"
 
     object HyperPay {
         const val shgardiHyperpaySDK =
