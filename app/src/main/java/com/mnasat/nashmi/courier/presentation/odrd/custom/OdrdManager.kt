@@ -89,6 +89,8 @@ private val odrdPref: OdrdPref
     }
 
     fun isOdrdEnabled(): Boolean {
+        return false
+
         if (!generalConfigSingle.getGeneralConfigModel().isGoogleOdrdFeature()) {
             OdrdLog.i("isGoogleOdrdFeature not enabled")
             return false
