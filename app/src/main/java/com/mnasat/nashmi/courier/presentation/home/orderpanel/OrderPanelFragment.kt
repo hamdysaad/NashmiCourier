@@ -315,6 +315,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     private fun observeManualAssign() {
         lifecycleScope.launch {
             runningOrders.currentOrdersState.collectLatest {
+                if(it.data?.isEmpty() == true) return@collectLatest
                 mainFragmentViewModel.openRunningOrders()
             }
         }

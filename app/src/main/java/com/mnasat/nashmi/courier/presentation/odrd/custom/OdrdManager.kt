@@ -5,13 +5,10 @@ import app.shgardi.generalconfig.GeneralConfigSingle
 import com.google.android.libraries.mapsplatform.transportation.driver.api.ridesharing.RidesharingDriverApi
 import com.google.android.libraries.navigation.NavigationApi
 import com.google.android.libraries.navigation.Navigator
-import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.shgardi.gms_hms.GmsHmsModule
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -19,10 +16,10 @@ import javax.inject.Singleton
 @Singleton
 class OdrdManager @Inject constructor(
     private val viewModel: OdrdViewModel,
-private val vehicleReporter: VehicleReporter,
-private val tokenFactory: TokenFactory,
-private val generalConfigSingle: GeneralConfigSingle,
-private val odrdPref: OdrdPref
+    private val vehicleReporter: VehicleReporter,
+    private val tokenFactory: TokenFactory,
+    private val generalConfigSingle: GeneralConfigSingle,
+    private val odrdPref: OdrdPref
 ) {
     private lateinit var activity: MainActivity
     var mNavigator: Navigator? = null
