@@ -124,7 +124,10 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     }
 
     private fun setOfflineToggle(isOn: Boolean) {
-        binding.toggleSwitch.isOn = isOn
+        binding.toggleSwitch.run {
+            this.isOn = isOn
+            colorDisabled = if (isOn) colorOn else colorOff
+        }
     }
 
     private fun enableOfflineToggle(enabled: Boolean) {
