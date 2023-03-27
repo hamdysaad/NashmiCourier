@@ -112,12 +112,12 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
 
 
     override fun onResume() {
-        navAudioGuidance.enableIfActive()
+        navAudioGuidance.setNavSound()
         super.onResume()
     }
 
     override fun onPause() {
-        navAudioGuidance.disableAudioGuidance()
+        navAudioGuidance.mute()
         super.onPause()
     }
 
@@ -138,7 +138,6 @@ class OdrdNavFragment : CourierLocationBaseFragment<FragmentNavOdrdBinding>() {
 
                     registerNavigationListeners()
 
-                    navAudioGuidance.enableAudioGuidance()
                     bindUI()
 
                     if (OdrdConfig.USE_SIMULATOR) {

@@ -48,6 +48,7 @@ class OdrdManager @Inject constructor(
         if (!isOdrdEnabled())
             return
 
+        SoundPref.init(activity)
         getVehicle()
     }
 
@@ -86,7 +87,7 @@ class OdrdManager @Inject constructor(
     }
 
     fun isOdrdEnabled(): Boolean {
-        return false
+       // return false
 
         if (!generalConfigSingle.getGeneralConfigModel().isGoogleOdrdFeature()) {
             OdrdLog.i("isGoogleOdrdFeature not enabled")
@@ -110,6 +111,7 @@ class OdrdManager @Inject constructor(
 
     fun logout() {
         vehicleReporter.setVehicleStatus(false)
+        SoundPref.clear()
         clear()
     }
 

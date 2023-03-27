@@ -9,28 +9,26 @@ import kotlinx.coroutines.*
 import javax.inject.Inject
 import javax.inject.Singleton
 
-@Singleton
 class NavAudioGuidance @Inject constructor(
     private val odrdManager: OdrdManager,
 ) {
 
-    private var isActive = true
+    private var isActive = SoundPref.read()
 
-    fun enableAudioGuidance() {
+
+    private fun enableAudioGuidance() {
         this.isActive = true
+        unMute()
+    }
+
+    private fun unMute() {
         odrdManager.mNavigator?.setAudioGuidance(Navigator.AudioGuidance.VOICE_ALERTS_AND_GUIDANCE)
 
     }
 
-    fun enableIfActive() {
-        if (!isActive)
-            return
-        enableAudioGuidance()
-    }
-
-    fun disableAudioGuidance() {
+    private fun disableAudioGuidance() {
         this.isActive = false
-        odrdManager.mNavigator?.setAudioGuidance(Navigator.AudioGuidance.SILENT)
+        mute()
     }
 
 
@@ -39,6 +37,18 @@ class NavAudioGuidance @Inject constructor(
             disableAudioGuidance()
         else
             enableAudioGuidance()
+        SoundPref.save(isActive)
+    }
+
+    fun mute() {
+        odrdManager.mNavigator?.setAudioGuidance(Navigator.AudioGuidance.SILENT)
+    }
+
+    fun setNavSound() {
+        if (isActive)
+            enableAudioGuidance()
+        else
+            disableAudioGuidance()
     }
 
     fun getIcon(context: Context): Drawable? {
@@ -57,5 +67,10 @@ class NavAudioGuidance @Inject constructor(
             odrdManager.mNavigator?.stopGuidance()
         }
 
+    }
+
+    fun clear()
+    {
+        isActive=true
     }
 }
