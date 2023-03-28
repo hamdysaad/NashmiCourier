@@ -255,5 +255,6 @@ object Libraries {
             "com.github.Shgardi.HyperpaySDKDependency:shgardiHyperpaySDK-deploy:${Versions.hyperSdkVersion}"
     }
 
-
+    const val AdvancedWebView =
+        "com.github.delight-im:Android-AdvancedWebView:${Versions.AdvancedWebView}"
 }

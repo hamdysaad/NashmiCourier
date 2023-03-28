@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPoin
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import retrofit2.http.*
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.ExpiredPointsHistoryResponse
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.LoyaltyFaqResponse
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.UsedPointsHistoryResponse
 
 interface FinanceApiServices {
@@ -42,5 +43,8 @@ interface FinanceApiServices {
 
     @GET("loyalty/api/1/CourierPointProgramPolicy/CourierPointsExpired")
     suspend fun getExpiredPoints(@Query("PageIndex") pageIndex: Int): ExpiredPointsHistoryResponse
+
+    @GET("loyalty/api/1/PointsQuestions/Courier")
+    suspend fun getFAQ(): LoyaltyFaqResponse
 
 }

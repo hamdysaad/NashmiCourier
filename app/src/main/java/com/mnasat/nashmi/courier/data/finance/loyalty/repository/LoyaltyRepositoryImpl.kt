@@ -4,6 +4,7 @@ import com.mnasat.nashmi.courier.data.finance.loyalty.*
 import com.mnasat.nashmi.courier.data.finance.loyalty.data_source.LoyaltyRemoteDataSource
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemPointRequest
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.badges.BadgeItemModel
+import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.faq.FAQModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.my_points.LoyaltyPointsModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.points_history.PointHistoryItemModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemOptionsModel
@@ -61,5 +62,12 @@ class LoyaltyRepositoryImpl(private val loyaltyRemoteDataSource: LoyaltyRemoteDa
             mapUserExpiredPointsHistoryResult(response)
         }
     }
+
+    override suspend fun getFaq(): NetworkResource<List<FAQModel>?> {
+        return loyaltyRemoteDataSource.getLoyaltyFaq().map {
+            mapLoyaltyFaq(it?.response)
+        }
+    }
+
 
 }

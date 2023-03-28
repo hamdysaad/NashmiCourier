@@ -1,18 +1,16 @@
 package com.mnasat.nashmi.courier.data.finance.loyalty
 
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.badges.BadgeItemDto
-import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.AvailablePointHistoryItemModelApi
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.*
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.CourierRedeemOptionSegment
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.redeempoint.RedeemOptionsResponse
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.badges.BadgeItemModel
+import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.faq.FAQModel
+import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.faq.LoyaltyQuestion
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.points_history.PointHistoryItemModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentsModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemOptionsModel
-import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.ExpiredPointHistoryItemModelApi
-import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.ExpiredPointsHistoryResponse
-import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.UsedPointHistoryItemModelApi
-import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.UsedPointsHistoryResponse
 
 
 fun mapUserAvailablePointsHistoryResult(result: List<AvailablePointHistoryItemModelApi>?): List<PointHistoryItemModel> {
@@ -121,3 +119,14 @@ fun mapBadgesItemModel(badgesList: List<BadgeItemDto>?): List<BadgeItemModel> {
     }
     return badges
 }
+
+fun mapLoyaltyFaq(response: List<LoyaltyFaqDto>?): List<FAQModel>? {
+    return response?.map {
+        FAQModel(
+            title = it.question,
+            items = listOf(LoyaltyQuestion(title = it.question, answers = listOf(it.answer)))
+        )
+    }
+
+}
+

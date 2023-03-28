@@ -32,6 +32,13 @@
             app:popEnterAnim="@anim/anim_slide_in_left_new"
             app:popExitAnim="@anim/anim_slide_out_right_new" />
 
+        <action
+            android:id="@+id/action_myPointsFragment_to_faq"
+            app:destination="@id/loyaltyFaqFragment"
+            app:enterAnim="@anim/anim_slide_in_right_new"
+            app:exitAnim="@anim/anim_slide_out_left_new"
+            app:popEnterAnim="@anim/anim_slide_in_left_new"
+            app:popExitAnim="@anim/anim_slide_out_right_new" />
 
     </fragment>
     <fragment
@@ -39,6 +46,13 @@
         android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.badges.BadgesFragment"
         android:label="@string/badges"
         tools:layout="@layout/fragment_loyalty_badges" />
+
+    <fragment
+        android:id="@+id/loyaltyFaqFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.faq.FAQFragment"
+        android:label="@string/faq"
+        tools:layout="@layout/loyalty_fragment_faq" />
+
     <fragment
         android:id="@+id/pointsHistoryFragment"
         android:name="com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.PointsHistoryFragment"

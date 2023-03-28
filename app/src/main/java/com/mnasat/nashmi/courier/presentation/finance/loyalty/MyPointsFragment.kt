@@ -75,6 +75,12 @@ class MyPointsFragment : CourierAppBaseAFragment<FragmentMyPointsBinding>(), MyP
         )
     }
 
+    override fun openFaq() {
+        navigateSafe(
+            MyPointsFragmentDirections.actionMyPointsFragmentToFaq()
+        )
+    }
+
     override fun openBadges() {
         navigateSafe(MyPointsFragmentDirections.actionMyPointsFragmentToBadgesFragment())
     }
