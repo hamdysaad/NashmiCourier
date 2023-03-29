@@ -111,7 +111,6 @@ class OdrdManager @Inject constructor(
 
     fun logout() {
         vehicleReporter.setVehicleStatus(false)
-        SoundPref.clear()
         clear()
     }
 
