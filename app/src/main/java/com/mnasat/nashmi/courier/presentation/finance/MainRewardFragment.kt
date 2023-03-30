@@ -47,59 +47,59 @@ class MainRewardFragment : CourierAppBaseAFragment<MainRewardItemBinding>() {
         binding.rewardUiState = courierRewardItemUiState
         binding.tvTitle.text = courierRewardItemUiState.rewardTitleText?.let { getString(it) }
         val segmentRewardAdapter = SegmentRewardAdapter()
-        var driverRewardSegments: MutableList<RewardSegmentUiState> = mutableListOf()
-        driverRewardSegments.apply {
-            add(RewardSegmentUiState(
-                amount = "20",
-                orderCount = 10,
-                achievedOrderCount = 10,
-                segmentProgress =100,
-
-            ))
-
-            add(RewardSegmentUiState(
-                amount = "25",
-                orderCount = 15,
-                achievedOrderCount = 10,
-                segmentProgress =80,
-
-            ))
-
-            add(RewardSegmentUiState(
-                amount = "30",
-                orderCount = 20,
-                achievedOrderCount = 0,
-                segmentProgress =0,
-
-            ))
-
-            add(RewardSegmentUiState(
-                amount = "35",
-                orderCount = 25,
-                achievedOrderCount = 0,
-                segmentProgress =0,
-
-            ))
-
-            add(RewardSegmentUiState(
-                amount = "40",
-                orderCount = 25,
-                achievedOrderCount = 0,
-                segmentProgress =0,
-
-            ))
-
-            add(RewardSegmentUiState(
-                amount = "45",
-                orderCount = 30,
-                achievedOrderCount = 0,
-                segmentProgress =0,
-
-            ))
-
-        }
-//        courierRewardItemUiState.driverRewardSegments?.let { segmentRewardAdapter.updateData(it) }
-        driverRewardSegments.let { segmentRewardAdapter.updateData(it) }
+//        var driverRewardSegments: MutableList<RewardSegmentUiState> = mutableListOf()
+//        driverRewardSegments.apply {
+//            add(RewardSegmentUiState(
+//                amount = "20",
+//                orderCount = 10,
+//                achievedOrderCount = 10,
+//                segmentProgress =100,
+//
+//            ))
+//
+//            add(RewardSegmentUiState(
+//                amount = "25",
+//                orderCount = 15,
+//                achievedOrderCount = 10,
+//                segmentProgress =80,
+//
+//            ))
+//
+//            add(RewardSegmentUiState(
+//                amount = "30",
+//                orderCount = 20,
+//                achievedOrderCount = 0,
+//                segmentProgress =0,
+//
+//            ))
+//
+//            add(RewardSegmentUiState(
+//                amount = "35",
+//                orderCount = 25,
+//                achievedOrderCount = 0,
+//                segmentProgress =0,
+//
+//            ))
+//
+//            add(RewardSegmentUiState(
+//                amount = "40",
+//                orderCount = 25,
+//                achievedOrderCount = 0,
+//                segmentProgress =0,
+//
+//            ))
+//
+//            add(RewardSegmentUiState(
+//                amount = "45",
+//                orderCount = 30,
+//                achievedOrderCount = 0,
+//                segmentProgress =0,
+//
+//            ))
+//
+//        }
+        courierRewardItemUiState.driverRewardSegments?.let { segmentRewardAdapter.updateData(it) }
+       // driverRewardSegments.let { segmentRewardAdapter.updateData(it) }
         binding.rcSegment.adapter = segmentRewardAdapter
 //        // check popup
         if (courierRewardItemUiState.showAchievedRewardPopup == true) {
