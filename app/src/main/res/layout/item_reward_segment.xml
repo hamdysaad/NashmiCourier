@@ -22,6 +22,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@{itemUiModel.getAchieved(context)}"
+            android:visibility="invisible"
             android:textAlignment="center"
             android:textAppearance="@style/TextAppearance.AppCompat.Small"
             android:textColor="@color/taupe"
@@ -51,7 +52,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
-            android:background="@drawable/ic_circle_segment"
+            android:background="@{itemUiModel.segmentProgress &lt; 100?@drawable/ic_circle_segment:@drawable/ic_sgment_done,default=@drawable/ic_circle_segment}"
             android:gravity="center"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -65,8 +66,9 @@
                 android:layout_gravity="center"
                 android:text="@{itemUiModel.amount}"
                 android:textColor="@color/black"
-                android:textSize="11sp"
+                android:textSize="@dimen/_6ssp"
                 android:textStyle="bold"
+                tools:visibility="visible"
                 android:visibility="@{itemUiModel.segmentProgress==100?View.GONE:View.VISIBLE}"
                 tools:text="200" />
 
@@ -77,16 +79,18 @@
                 android:layout_gravity="center_horizontal"
                 android:text="@string/sar"
                 android:textColor="@color/black"
-                android:textSize="7sp"
+                android:textSize="@dimen/_4ssp"
+                android:textStyle="bold"
+                tools:visibility="visible"
                 android:visibility="@{itemUiModel.segmentProgress==100?View.GONE:View.VISIBLE}"
                 tools:ignore="SmallSp"
                 tools:text="@string/sar" />
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_check"
-                android:visibility="@{itemUiModel.segmentProgress &lt; 100?View.GONE:View.VISIBLE}" />
+<!--            <androidx.appcompat.widget.AppCompatImageView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:src="@drawable/ic_check"-->
+<!--                android:visibility="@{itemUiModel.segmentProgress &lt; 100?View.GONE:View.VISIBLE}" />-->
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 

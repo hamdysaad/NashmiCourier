@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.models.rewards
 
 import android.content.Context
-import android.util.Log
 import android.view.View
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItemDto
@@ -40,28 +39,78 @@ data class CourierRewardItemUiState(
     var driverRewardSegments: List<RewardSegmentUiState>? = null
 ) {
 
-    fun getRewardStatuesText(context: Context): String {
+    //    fun getRewardStatuesText(context: Context): String {
+//        return when (status) {
+//            RewardStatues.EXPIRED.value -> context.getString(R.string.expired)
+//            (RewardStatues.ACHIEVED.value) -> {
+//                return if (policyTypeId == RewardTypes.DAILY.value && achievedamount != amount)
+//                    context.getString(R.string.achieved_money).plus(" ").plus(achievedamount)
+//                        .plus(" ").plus(context.getString(R.string.SAR))
+//                else
+//                    context.getString(R.string.achieved_money)
+//            }
+//            RewardStatues.IN_PROGRESS.value -> {
+//                context.getString(R.string.achieved_money).plus(" ").plus(achievedamount)
+//                    .plus(" ").plus(context.getString(R.string.SAR))
+//            }
+//            RewardStatues.TRANSFERRED.value -> {
+//                return if (policyTypeId == RewardTypes.DAILY.value)
+//                    context.getString(R.string.transferred).plus(" ").plus(achievedamount)
+//                        .plus(" ").plus(context.getString(R.string.SAR))
+//                else
+//                    context.getString(R.string.transferred)
+//            }
+//            else -> context.getString(R.string.rejected)
+//        }
+//    }
+    fun getRewardButtonStatuesText(context: Context): String {
         return when (status) {
             RewardStatues.EXPIRED.value -> context.getString(R.string.expired)
-            (RewardStatues.ACHIEVED.value) -> {
-                return if (policyTypeId == RewardTypes.DAILY.value && achievedamount != amount)
-                    context.getString(R.string.achieved_money).plus(" ").plus(achievedamount)
-                        .plus(" ").plus(context.getString(R.string.SAR))
-                else
-                    context.getString(R.string.achieved_money)
-            }
+            RewardStatues.ACHIEVED.value -> context.getString(R.string.achieved_money)
             RewardStatues.IN_PROGRESS.value -> {
-                context.getString(R.string.achieved_money).plus(" ").plus(achievedamount)
-                    .plus(" ").plus(context.getString(R.string.SAR))
-            }
-            RewardStatues.TRANSFERRED.value -> {
-                return if (policyTypeId == RewardTypes.DAILY.value)
-                    context.getString(R.string.transferred).plus(" ").plus(achievedamount)
-                        .plus(" ").plus(context.getString(R.string.SAR))
-                else
-                    context.getString(R.string.transferred)
+                amount.toString()
+                    .plus(" ${context.getString(R.string.SAR)}")
             }
             else -> context.getString(R.string.rejected)
+        }
+    }
+
+    fun getRewardStatuesBackground(): Int {
+        return when (status) {
+            RewardStatues.EXPIRED.value -> R.color.dark_gray
+            RewardStatues.ACHIEVED.value -> R.color.honey_dew
+            RewardStatues.IN_PROGRESS.value -> R.color.grain_yellow
+            else -> R.color.pastel_red
+        }
+    }
+
+    fun getRewardStatuesIcon(): Int {
+        return when (status) {
+            RewardStatues.EXPIRED.value -> R.drawable.ticket_expired
+            (RewardStatues.ACHIEVED.value) -> R.drawable.ic_achieved
+            RewardStatues.IN_PROGRESS.value -> R.drawable.ic_gift_vector
+            else -> R.drawable.ic_failed
+        }
+    }
+
+    fun getRewardStatuesIconTint(): Int {
+        return when (status) {
+            RewardStatues.ACHIEVED.value -> R.color.medium_sea_green
+            RewardStatues.IN_PROGRESS.value -> R.color.taupe
+            else -> R.color.white
+        }
+    }
+
+    fun getRewardStatusTransferText(context: Context): String {
+        return when (status) {
+            RewardStatues.ACHIEVED.value -> context.getString(R.string.achieved)
+            RewardStatues.EXPIRED.value -> {
+                context.getString(R.string.achieved)
+            }
+            RewardStatues.REJECTED.value -> {
+                context.getString(R.string.rejected)
+            }
+            else -> context.getString(R.string.failed_word)
         }
     }
 
@@ -178,21 +227,30 @@ fun getSegmentsUiState(driverRewardSegments: List<RewardSegmentItem>?): List<Rew
 private fun getRewardBackground(courierRewardItem: CourierRewardItemDto): Int {
     return if (courierRewardItem.status == RewardStatues.IN_PROGRESS.value) {
         if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) R.color.reward_blue
-        else R.color.Shamrock
+        else R.color.cornsilk
     } else R.color.Platinum_e6
 }
 
 
+//fun getRewardStatusTransferVisible(status: Int?, achievedAmount: Double?): Int {
+//    return if (status == RewardStatues.EXPIRED.value || status == RewardStatues.TRANSFERRED.value || status == RewardStatues.REJECTED.value)
+//        View.GONE
+//    else {
+//        if (achievedAmount != null && achievedAmount != 0.0)
+//            View.VISIBLE
+//        else
+//            View.GONE
+//    }
+//}
+
 fun getRewardStatusTransferVisible(status: Int?, achievedAmount: Double?): Int {
-    return if (status == RewardStatues.EXPIRED.value || status == RewardStatues.TRANSFERRED.value || status == RewardStatues.REJECTED.value)
+    return if (status == RewardStatues.IN_PROGRESS.value)
         View.GONE
     else {
-        if (achievedAmount != null && achievedAmount != 0.0)
-            View.VISIBLE
-        else
-            View.GONE
+        View.VISIBLE
     }
 }
+
 
 fun checkRewardStatuesColor(courierRewardItem: CourierRewardItemDto): Int {
     return when (courierRewardItem.status) {

@@ -124,7 +124,7 @@
     <color name="dark_color_orange1">#1AFF6A46</color>
     <color name="pastal_grey">#cbcbcb</color>
     <color name="title_grey">#969696</color>
-    <color name="reward_blue">#8b8ffc</color>
+    <color name="reward_blue">#a6a9f6</color>
     <color name="darkgray_2">#adadad</color>
     <color name="order_type_color_partner">#1AFF9999</color>
     <color name="order_type_color_pharmacy">#1A7cd3e9</color>
@@ -138,7 +138,7 @@
     <color name="colorAshGrey">#ffb2b2b2</color>
     <color name="orange_yellow_light">#57F5CB5E</color>
     <color name="orange_yellow">#C3F5CB5E</color>
-   <color name="orange_green_light">#565FC394</color>
+    <color name="orange_green_light">#565FC394</color>
     <color name="orange_green">#C15FC394</color>
     <color name="green">#BC067066</color>
     <color name="ufo_green">#38c976</color>
@@ -154,6 +154,9 @@
     <color name="jet">#353535</color>
     <color name="rich_black">#050402</color>
     <color name="grain_yellow">#ffd15d</color>
+    <color name="honey_dew">#e6faee</color>
+    <color name="dark_gary">#a7a7a7</color>
+    <color name="pastel_red">#ff7171</color>
     <color name="white_smoke_2">#F5F5F5F5</color>
     <color name="black_6">#99000000</color>
     <color name="deep_sky_blue">#00acea</color>
