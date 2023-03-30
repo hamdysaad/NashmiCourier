@@ -172,19 +172,6 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tv_saved_cards"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:background="@drawable/white_cornered_bg_10dp"
-            android:drawableStart="@drawable/wallet_charge_card"
-            android:drawableEnd="@drawable/arrow_left"
-            android:drawablePadding="10dp"
-            android:padding="@dimen/_15sdp"
-            android:text="@string/saved_cards"
-            android:textColor="@color/black"
-            android:visibility="gone" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tv_transactions"
@@ -202,6 +189,23 @@
             android:textColor="@color/black"
             android:textStyle="bold"
             app:drawableTint="@color/yellow_orange" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tv_saved_cards"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:background="@drawable/white_cornered_bg_10dp"
+            android:drawableStart="@drawable/wallet_charge_card"
+            android:drawableEnd="@drawable/arrow_left"
+            android:drawablePadding="10dp"
+            android:padding="@dimen/_15sdp"
+            android:text="@string/saved_cards"
+            android:textColor="@color/black"
+            android:onClick="@{()-> event.openSavedCards()}"
+            app:drawableTint="@color/yellow_orange"
+            />
+
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 </layout>

@@ -15,6 +15,7 @@ import com.shgardi.basecore.utils.to2DigitString
 import com.shgardi.chargewallet.presentation.ChargeWalletActivity
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
+import shgardi.finance.savedcards.presentation.SavedCardActivity
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.data.dto.ClaimResponse
 import shgardi.finance.wallet.databinding.ActivityWalletModuleBinding
@@ -151,6 +152,10 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
 
     override fun openWalletTransactions() {
         startActivity(Intent(this, WalletTransactionActivity::class.java))
+    }
+
+    override fun openSavedCards() {
+        startActivity(Intent(this, SavedCardActivity::class.java))
     }
 
 
