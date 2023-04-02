@@ -26,6 +26,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
 import com.shgardi.auth.domain.RefreshTokenUseCase
 import com.shgardi.authentication.presentation.biometrics.BiometricsPref
 import com.shgardi.basecore.data.utils.FlavorType
+import com.shgardi.basecore.pref.SettingsPrefs
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.gms_hms.GmsHmsModule
 import com.shgardi.intercom.initIntercom
@@ -77,6 +78,7 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider, SocketApp, App
         SupportChatPrefs.init(applicationContext)
         UserSettingPrefs.init(applicationContext)
         CommonPrefs.init(applicationContext)
+        SettingsPrefs.init(this)
         MyPrefs.init(applicationContext)
         BiometricsPref.init(applicationContext)
         context = applicationContext
