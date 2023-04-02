@@ -113,6 +113,7 @@
         <activity
             android:name=".presentation.premiumProgram.activity.AllShiftsPremiumActivity"
             android:exported="false"
+            android:screenOrientation="portrait"
             android:hardwareAccelerated="true" />
         <activity
             android:name=".presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity"
@@ -120,6 +121,7 @@
             android:hardwareAccelerated="false" />
         <activity
             android:name=".presentation.premiumProgram.activity.BasePremiumProgramActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".presentation.premiumProgram.activity.PremiumProgramApplyActivity"
