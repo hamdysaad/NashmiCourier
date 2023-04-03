@@ -50,10 +50,12 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
                     val chargedAmount = it.data?.getFloatExtra("wallet_value", 0f)
                     val walletValue =
                         chargedAmount?.plus(binding.tvWalletAmount.text.toString().toFloat())
-                    ChargeWalletSuccessDialog().showDialog(this, chargedAmount) {
-                        binding.tvWalletAmount.text =
+                    binding.tvWalletAmount.text =
                             walletValue?.toDouble()?.to2DigitString().toString()
-                    }
+//                    ChargeWalletSuccessDialog().showDialog(this, chargedAmount) {
+//                        binding.tvWalletAmount.text =
+//                            walletValue?.toDouble()?.to2DigitString().toString()
+//                    }
                 }
             }
 
