@@ -5,6 +5,7 @@
         <activity
             android:name="shgardi.finance.withdraw.presentation.WithDrawActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
     </application>
 </manifest>
