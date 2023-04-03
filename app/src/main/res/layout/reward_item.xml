@@ -52,8 +52,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/_4sdp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
                 android:text="@{rewardUiState.getRewardButtonStatuesText(context)}"
                 android:textAllCaps="false"
                 app:cornerRadius="@dimen/_8sdp"
@@ -79,6 +77,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginTop="@dimen/_6sdp"
                 android:orientation="horizontal"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -124,6 +123,23 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/rc_reward_segment" />
 
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/reward_achieved"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/tick_square"
+                android:drawablePadding="5dp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:text="@{rewardUiState.getRewardStatuesText(context)}"
+                android:textAlignment="viewStart"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textColor="@color/taupe"
+                android:visibility="@{rewardUiState.rewardStatusVisible}"
+                app:drawableTint="@color/taupe"
+                app:layout_constraintEnd_toEndOf="@id/flow1"
+                app:layout_constraintStart_toStartOf="@id/flow1"
+                app:layout_constraintTop_toBottomOf="@id/flow1"
+                tools:text="Achieved 50 SAR" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/reward_transaction_time"
@@ -131,15 +147,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_8sdp"
                 android:layout_marginEnd="@dimen/_8sdp"
-                android:text="@{rewardUiState.getRewardStatusTransferText(context)}"
+                android:text="@string/achieved"
                 android:textAlignment="viewStart"
                 android:textColor="@color/taupe"
-                android:textSize="@dimen/_10ssp"
+                android:textSize="@dimen/_8ssp"
                 android:visibility="@{rewardUiState.statuesTransferVisible}"
                 app:drawableTint="@color/taupe"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/flow1"
+                app:layout_constraintStart_toStartOf="@id/reward_achieved"
+                app:layout_constraintTop_toBottomOf="@id/reward_achieved"
                 tools:ignore="SmallSp"
                 tools:text="@string/achieved" />
 

@@ -39,32 +39,34 @@ data class CourierRewardItemUiState(
     var driverRewardSegments: List<RewardSegmentUiState>? = null
 ) {
 
-    //    fun getRewardStatuesText(context: Context): String {
-//        return when (status) {
-//            RewardStatues.EXPIRED.value -> context.getString(R.string.expired)
-//            (RewardStatues.ACHIEVED.value) -> {
-//                return if (policyTypeId == RewardTypes.DAILY.value && achievedamount != amount)
-//                    context.getString(R.string.achieved_money).plus(" ").plus(achievedamount)
-//                        .plus(" ").plus(context.getString(R.string.SAR))
-//                else
-//                    context.getString(R.string.achieved_money)
-//            }
-//            RewardStatues.IN_PROGRESS.value -> {
-//                context.getString(R.string.achieved_money).plus(" ").plus(achievedamount)
-//                    .plus(" ").plus(context.getString(R.string.SAR))
-//            }
-//            RewardStatues.TRANSFERRED.value -> {
-//                return if (policyTypeId == RewardTypes.DAILY.value)
-//                    context.getString(R.string.transferred).plus(" ").plus(achievedamount)
-//                        .plus(" ").plus(context.getString(R.string.SAR))
-//                else
-//                    context.getString(R.string.transferred)
-//            }
-//            else -> context.getString(R.string.rejected)
-//        }
-//    }
+    fun getRewardStatuesText(context: Context): String {
+        return when (status) {
+            RewardStatues.EXPIRED.value -> context.getString(R.string.expired)
+            (RewardStatues.ACHIEVED.value) -> {
+                return if (policyTypeId == RewardTypes.DAILY.value && achievedamount != amount)
+                    context.getString(R.string.achieved_money).plus(" ").plus(achievedamount)
+                        .plus(" ").plus(context.getString(R.string.SAR))
+                else
+                    context.getString(R.string.achieved_money)
+            }
+            RewardStatues.IN_PROGRESS.value -> {
+                context.getString(R.string.achieved_money).plus(" ").plus(achievedamount)
+                    .plus(" ").plus(context.getString(R.string.SAR))
+            }
+            RewardStatues.TRANSFERRED.value -> {
+                return if (policyTypeId == RewardTypes.DAILY.value)
+                    context.getString(R.string.transferred).plus(" ").plus(achievedamount)
+                        .plus(" ").plus(context.getString(R.string.SAR))
+                else
+                    context.getString(R.string.transferred)
+            }
+            else -> context.getString(R.string.rejected)
+        }
+    }
+
     fun getRewardButtonStatuesText(context: Context): String {
         return when (status) {
+            RewardStatues.TRANSFERRED.value -> context.getString(R.string.transferred)
             RewardStatues.EXPIRED.value -> context.getString(R.string.expired)
             RewardStatues.ACHIEVED.value -> context.getString(R.string.achieved_money)
             RewardStatues.IN_PROGRESS.value -> {
@@ -79,6 +81,7 @@ data class CourierRewardItemUiState(
         return when (status) {
             RewardStatues.EXPIRED.value -> R.color.dark_gray
             RewardStatues.ACHIEVED.value -> R.color.honey_dew
+            RewardStatues.TRANSFERRED.value -> R.color.honey_dew
             RewardStatues.IN_PROGRESS.value -> R.color.grain_yellow
             else -> R.color.pastel_red
         }
@@ -88,6 +91,7 @@ data class CourierRewardItemUiState(
         return when (status) {
             RewardStatues.EXPIRED.value -> R.drawable.ticket_expired
             (RewardStatues.ACHIEVED.value) -> R.drawable.ic_achieved
+            (RewardStatues.TRANSFERRED.value) -> R.drawable.ic_achieved
             RewardStatues.IN_PROGRESS.value -> R.drawable.ic_gift_vector
             else -> R.drawable.ic_failed
         }
@@ -96,6 +100,7 @@ data class CourierRewardItemUiState(
     fun getRewardStatuesIconTint(): Int {
         return when (status) {
             RewardStatues.ACHIEVED.value -> R.color.medium_sea_green
+            RewardStatues.TRANSFERRED.value -> R.color.medium_sea_green
             RewardStatues.IN_PROGRESS.value -> R.color.taupe
             else -> R.color.white
         }
@@ -232,24 +237,24 @@ private fun getRewardBackground(courierRewardItem: CourierRewardItemDto): Int {
 }
 
 
-//fun getRewardStatusTransferVisible(status: Int?, achievedAmount: Double?): Int {
-//    return if (status == RewardStatues.EXPIRED.value || status == RewardStatues.TRANSFERRED.value || status == RewardStatues.REJECTED.value)
-//        View.GONE
-//    else {
-//        if (achievedAmount != null && achievedAmount != 0.0)
-//            View.VISIBLE
-//        else
-//            View.GONE
-//    }
-//}
-
 fun getRewardStatusTransferVisible(status: Int?, achievedAmount: Double?): Int {
-    return if (status == RewardStatues.IN_PROGRESS.value)
+    return if (status == RewardStatues.EXPIRED.value || status == RewardStatues.TRANSFERRED.value || status == RewardStatues.REJECTED.value)
         View.GONE
     else {
-        View.VISIBLE
+        if (achievedAmount != null && achievedAmount != 0.0)
+            View.VISIBLE
+        else
+            View.GONE
     }
 }
+
+//fun getRewardStatusTransferVisible(status: Int?, achievedAmount: Double?): Int {
+//    return if (status == RewardStatues.IN_PROGRESS.value)
+//        View.GONE
+//    else {
+//        View.VISIBLE
+//    }
+//}
 
 
 fun checkRewardStatuesColor(courierRewardItem: CourierRewardItemDto): Int {

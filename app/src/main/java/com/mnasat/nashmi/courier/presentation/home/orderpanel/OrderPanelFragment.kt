@@ -15,6 +15,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
+import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
@@ -25,6 +26,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
+import com.mnasat.nashmi.courier.visible
 import com.shgardi.authentication.presentation.suspention.TempSuspendedActivity
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
@@ -109,9 +111,17 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         val isOn = driverStatus.isOn
         enableOfflineToggle(driverStatus.enabled)
         setOfflineToggle(isOn)
+        updateProgressContainerVisibility(isOn)
         updateNotConnectedText(isOn, driverStatus.enabled)
         stopTimer()
         if (driverStatus.isTempSuspended) prepareTimer(driverStatus.suspensionTime)
+    }
+
+    private fun updateProgressContainerVisibility(isOn: Boolean) {
+        if (isOn)
+            binding.orderPanelProgressContainer.visible()
+        else
+            binding.orderPanelProgressContainer.gone()
     }
 
     private fun setOfflineToggle(isOn: Boolean) {
@@ -130,6 +140,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     }
 
     private fun onRefresh() {
+        addProgressBarContainerFragment()
         orderPanelVM.refresh()
     }
 

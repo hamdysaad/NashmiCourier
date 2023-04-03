@@ -61,6 +61,7 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
     }
 
     fun refresh() {
+        addProgressBarContainerFragment()
         getRunningOrders(true)
     }
 
