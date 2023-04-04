@@ -40,6 +40,7 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
 
     override fun initUI(savedInstanceState: Bundle?) {
         Timber.e("initUI")
+        rewardViewModel.getRewardProgress()
         initProgressAdapter()
     }
 
