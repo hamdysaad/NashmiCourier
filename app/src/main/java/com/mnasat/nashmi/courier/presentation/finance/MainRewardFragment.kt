@@ -99,7 +99,7 @@ class MainRewardFragment : CourierAppBaseAFragment<MainRewardItemBinding>() {
 //
 //        }
         courierRewardItemUiState.driverRewardSegments?.let { segmentRewardAdapter.updateData(it) }
-       // driverRewardSegments.let { segmentRewardAdapter.updateData(it) }
+//        driverRewardSegments.let { segmentRewardAdapter.updateData(it) }
         binding.rcSegment.adapter = segmentRewardAdapter
 //        // check popup
         if (courierRewardItemUiState.showAchievedRewardPopup == true) {

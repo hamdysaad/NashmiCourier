@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.RewardItemBinding
+import com.mnasat.nashmi.courier.databinding.RewardItemOldBinding
 import com.mnasat.nashmi.courier.presentation.home.adapters.SegmentRewardAdapter
 import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.models.rewards.RewardSegmentUiState
@@ -35,7 +36,7 @@ class CourierRewardAdapter(val context: Context) :
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
-            RewardItemBinding.inflate(
+            RewardItemOldBinding.inflate(
                 LayoutInflater.from(parent.context), parent, false
             )
         )
@@ -63,7 +64,7 @@ class CourierRewardAdapter(val context: Context) :
     }
 
     private fun updateRewardSegments(
-        driverRewardSegments: List<RewardSegmentUiState>?, itemLayoutBinding: RewardItemBinding
+        driverRewardSegments: List<RewardSegmentUiState>?, itemLayoutBinding: RewardItemOldBinding
     ) {
         val segmentRewardAdapter = SegmentRewardAdapter()
         val layoutManager = LinearLayoutManager(
@@ -89,8 +90,8 @@ class CourierRewardAdapter(val context: Context) :
         holder.unBind()
     }
 
-    inner class ViewHolder(val binding: RewardItemBinding) : RecyclerView.ViewHolder(binding.root) {
-        lateinit var itemLayoutBinding: RewardItemBinding
+    inner class ViewHolder(val binding: RewardItemOldBinding) : RecyclerView.ViewHolder(binding.root) {
+        lateinit var itemLayoutBinding: RewardItemOldBinding
 
         init {
             bind()

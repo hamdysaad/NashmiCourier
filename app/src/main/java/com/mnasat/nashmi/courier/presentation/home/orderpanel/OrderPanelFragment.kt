@@ -15,10 +15,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
-import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
+import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.orders.OrderItemUiState
 import com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelItemUiState
@@ -27,11 +26,11 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
+import com.mnasat.nashmi.courier.visible
 import com.shgardi.authentication.presentation.suspention.TempSuspendedActivity
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -41,15 +40,10 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
 
     private var orderPanelAdapter: OrderPanelAdapter? = null
     private val orderPanelVM by activityViewModels<OrderPanelViewModel>()
-    private val mainFragmentViewModel by activityViewModels<MainFragmentViewModel>()
     private var filterType = NEARBY
 
     @Inject
     lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
-
-    @Inject
-    lateinit var runningOrders: RunningOrders
-
 
     override val layoutRes: Int
         get() = R.layout.fragment_order_panel
@@ -64,7 +58,6 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         initOrdersListRecyclarView()
         initOfflineToggle()
         initDriverStatusState()
-        observeManualAssign()
     }
 
     private fun initDriverStatusState() {
@@ -118,9 +111,17 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         val isOn = driverStatus.isOn
         enableOfflineToggle(driverStatus.enabled)
         setOfflineToggle(isOn)
+        updateProgressContainerVisibility(isOn)
         updateNotConnectedText(isOn, driverStatus.enabled)
         stopTimer()
         if (driverStatus.isTempSuspended) prepareTimer(driverStatus.suspensionTime)
+    }
+
+    private fun updateProgressContainerVisibility(isOn: Boolean) {
+        if (isOn)
+            binding.orderPanelProgressContainer.visible()
+        else
+            binding.orderPanelProgressContainer.gone()
     }
 
     private fun setOfflineToggle(isOn: Boolean) {
@@ -139,6 +140,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
     }
 
     private fun onRefresh() {
+        addProgressBarContainerFragment()
         orderPanelVM.refresh()
     }
 
@@ -309,15 +311,6 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
             setFilterType(HIGHEST_PRICE)
         }
 
-
-    }
-
-    private fun observeManualAssign() {
-        lifecycleScope.launch {
-            runningOrders.currentOrdersState.collectLatest {
-                mainFragmentViewModel.openRunningOrders()
-            }
-        }
     }
 
     private fun setFilterType(newFilterType: Int) {
