@@ -5,16 +5,22 @@ import android.os.Handler
 import android.os.Looper
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentProgressContainerBinding
+import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.adapters.ProgressAdapter
+import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
+import com.mnasat.nashmi.courier.visible
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
@@ -27,8 +33,10 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
         get() = R.layout.fragment_progress_container
 
     private val rewardViewModel by activityViewModels<RewardViewModel>()
+
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
+    private val orderPanelVM by activityViewModels<OrderPanelViewModel>()
 
     var fragmentTypes = mutableListOf<String>()
     private var progressAdapter: ProgressAdapter? = null
@@ -42,6 +50,28 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
         Timber.e("initUI")
         rewardViewModel.getRewardProgress()
         initProgressAdapter()
+        initDriverStatusState()
+    }
+
+    private fun initDriverStatusState() {
+        lifecycleScope.launchWhenResumed {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                orderPanelVM.driverStatusStatus.collectLatest {
+                    Timber.e("driverStatusStatus $it")
+                    when (it.status) {
+                        Status.LOADING -> {}
+                        Status.SUCCESS -> {
+                            if (it.data?.isOn == true)
+                                binding.root.visible()
+                            else
+                                binding.root.gone()
+                        }
+                        else -> {
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private fun initProgressAdapter() {
@@ -74,7 +104,7 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
     private fun updateAdapter() {
         Timber.e("updateAdapter")
         try {
-            if(progressDelay) return
+            if (progressDelay) return
             val isObservePremium = isObservePremium ?: return
             val isObserveReward = isObserveReward ?: return
             fragmentTypes.clear()
@@ -103,7 +133,7 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
             progressDelay = true
             Handler(Looper.getMainLooper()).postDelayed({
                 progressDelay = false
-            } , 3 *1000L)
+            }, 3 * 1000L)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
