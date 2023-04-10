@@ -78,7 +78,6 @@
                 android:layout_marginStart="6dp"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
-                android:maxLines="1"
                 android:text="@{model.getProductName}"
                 android:textColor="@color/taupe"
                 android:textDirection="locale"
@@ -86,12 +85,12 @@
                 app:layout_constraintEnd_toStartOf="@id/price"
                 app:layout_constraintStart_toEndOf="@id/photo"
                 app:layout_constraintTop_toTopOf="@id/photo"
-                tools:text="bbbbbbbbbbb bbbbbbbbbbbbbbb" />
+                tools:text="bbbbbbbbbbb bbbbbbbaklaslkassdjksdjksddsllksdklsdklasklasaslkasklasklbbbbbbbb" />
 
 
             <TextView
                 android:id="@+id/size"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:includeFontPadding="false"
                 android:text="@{model.skuName}"
@@ -99,9 +98,10 @@
                 android:textDirection="locale"
                 android:textSize="12sp"
                 android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/price"
                 app:layout_constraintStart_toStartOf="@id/name"
                 app:layout_constraintTop_toBottomOf="@id/name"
-                tools:text="small" />
+                tools:text="smalldkldklsdklklsdklsdsdlsdlksdklsdklsdkldklsdklsdklsdkldslkdsklsdklsdklsdlksd" />
 
             <TextView
                 android:id="@+id/price"
