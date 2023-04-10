@@ -133,7 +133,7 @@
         <activity
             android:name=".presentation.customerProfile.CustomerProfileActivity"
             android:exported="true"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".presentation.issueinvoice.AttachInvoiceActivity"
             android:exported="true"
@@ -168,7 +168,9 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".presentation.compensation.CompensationActivity" />
+        <activity
+            android:name=".presentation.compensation.CompensationActivity"
+            android:screenOrientation="portrait" />
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
