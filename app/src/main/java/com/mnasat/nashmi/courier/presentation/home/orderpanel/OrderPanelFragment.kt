@@ -111,18 +111,11 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         val isOn = driverStatus.isOn
         enableOfflineToggle(driverStatus.enabled)
         setOfflineToggle(isOn)
-        updateProgressContainerVisibility(isOn)
         updateNotConnectedText(isOn, driverStatus.enabled)
         stopTimer()
         if (driverStatus.isTempSuspended) prepareTimer(driverStatus.suspensionTime)
     }
 
-    private fun updateProgressContainerVisibility(isOn: Boolean) {
-        if (isOn)
-            binding.orderPanelProgressContainer.visible()
-        else
-            binding.orderPanelProgressContainer.gone()
-    }
 
     private fun setOfflineToggle(isOn: Boolean) {
         binding.toggleSwitch.isOn = isOn
