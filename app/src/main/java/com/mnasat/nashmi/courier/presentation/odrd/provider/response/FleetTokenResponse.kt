@@ -1,14 +1,11 @@
 package com.mnasat.nashmi.courier.presentation.odrd.provider.response
 
-import com.shgardi.network.BaseResponseModel
+import com.shgardi.network.AppBaseResponse
 
 data class FleetTokenResponse(
-    val message: String,
     val response: TokenResponse,
-    val status: String
-): BaseResponseModel(
+): AppBaseResponse() {
 
-) {
     override fun getError(): String? {
         return null
     }

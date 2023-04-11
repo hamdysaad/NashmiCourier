@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.OrderDetailsItemBinding
@@ -16,6 +17,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
 import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
+import com.shgardi.basecore.data.utils.images.ImageLoader
 
 /**
  * Created by shehab on 1/29/2018.
@@ -46,11 +48,15 @@ class OrderDetailsAdapter(
 
         val imageUrl = handleImageUrl(items[position].imageUrl)
 
-        if (!imageUrl.isNullOrEmpty()) {
-            Glide.with(mContext).load(imageUrl).into(holder.ivOrderImage)
-        }
 
-
+        Glide.with(mContext).load(imageUrl).into(holder.ivOrderImage)
+        ImageLoader.loadImageUrl(
+            holder.ivOrderImage,
+            imageUrl,
+            ContextCompat.getDrawable(mContext, R.drawable.placeholder_order_image),
+            ContextCompat.getDrawable(mContext, R.drawable.placeholder_order_image),
+            false
+        )
 
         if (!items[position].itemDetail.isNullOrEmpty() && orderType == OrderType.FOOD) {
             if (!items[position].itemDetailsModel?.itemDetails.isNullOrEmpty()) {

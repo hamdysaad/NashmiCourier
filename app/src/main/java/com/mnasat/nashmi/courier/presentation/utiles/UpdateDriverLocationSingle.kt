@@ -254,6 +254,8 @@ class UpdateDriverLocationSingle @Inject constructor(
     fun setIsDedicated(isDedicatedCourier: Boolean) {
         if (isDedicatedCourier)
             requestParam.isDedicatedCourier = true
+        else
+            requestParam.isDedicatedCourier = null
     }
 
     suspend fun getCurrentLocation() = suspendCoroutine { continuation ->

@@ -15,16 +15,12 @@
 package com.mnasat.nashmi.courier.presentation.odrd.provider.response
 
 import com.google.gson.annotations.SerializedName
-import com.shgardi.network.BaseResponseModel
+import com.shgardi.network.AppBaseResponse
 
 /** Non-extensive POJO representation of a Vehicle response object. */
 class VehicleResponse(
-    val message: String,
     val response: Vehicle,
-    val status: String
-) : BaseResponseModel(
-
-) {
+) : AppBaseResponse() {
     override fun getError(): String? {
         return null
     }
