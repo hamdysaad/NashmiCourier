@@ -162,7 +162,6 @@ object Versions {
     const val multidex_support = "1.0.3"
     const val work = "2.7.1"
     const val swipeRefreshLayout = "1.1.0"
-    const val AdvancedWebView = "v3.2.1"
 
     const val checker = "3.18.0"
     const val transportation_drive = "4.3.0"
