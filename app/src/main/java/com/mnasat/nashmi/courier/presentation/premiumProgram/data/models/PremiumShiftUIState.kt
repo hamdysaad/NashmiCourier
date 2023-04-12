@@ -6,7 +6,7 @@ import android.os.Build
 import android.view.View
 import androidx.annotation.RequiresApi
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
-import base.shgardi.basestructure.image_url.imageLogisticsUrl
+import com.shgardi.basecore.data.utils.imageLogisticsUrl
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils

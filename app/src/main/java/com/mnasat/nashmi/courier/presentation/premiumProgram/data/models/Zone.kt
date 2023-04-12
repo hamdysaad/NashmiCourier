@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
 import android.view.View
-import base.shgardi.basestructure.image_url.imageLogisticsUrl
+import com.shgardi.basecore.data.utils.imageLogisticsUrl
 import com.mnasat.nashmi.courier.R
 
 class Zone : BaseRegion() {

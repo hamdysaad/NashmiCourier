@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+
+        <variable
+            name="icon"
+            type="android.graphics.drawable.Drawable" />
+
+        <variable
+            name="title"
+            type="String" />
+    </data>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/curved_white_smoke_5"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="7dp">
+
+        <ImageView
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:src="@{icon}"
+            android:layout_marginTop="1.5dp"
+            tools:src="@drawable/ic_navigate_to_store" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:maxLines="2"
+            android:minLines="2"
+            android:text="@{title}"
+            android:lineSpacingExtra="-2dp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:textColor="@color/taupe"
+            android:textSize="11sp"
+            tools:ignore="SmallSp"
+            tools:text="@string/order_details" />
+    </LinearLayout>
+
+</layout>

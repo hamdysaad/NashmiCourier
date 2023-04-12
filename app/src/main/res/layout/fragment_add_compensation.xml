@@ -1,159 +1,163 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    tools:context=".presentation.compensation.addCompensation.AddCompensationFragment">
+<layout>
 
-
-    <!--header-->
-    <include layout="@layout/layout_header_compensation" />
-
-    <!-- tabs-->
-    <LinearLayout
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        android:background="@drawable/curved_yellow_bg"
-        android:elevation="3dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:padding="1.5dp"
-        android:weightSum="3">
-
-        <TextView
-            android:id="@+id/tvCompensationTabOther"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:background="@drawable/curved_white_bg_left"
-            android:gravity="center"
-            android:padding="5dp"
-            android:text="@string/other"
-            android:textColor="@color/dimgray" />
-
-        <TextView
-            android:id="@+id/tvCompensationTabDeliveryFee"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="1.5dp"
-            android:layout_weight="1"
-            android:background="@color/white"
-            android:gravity="center"
-            android:padding="5dp"
-            android:text="@string/with_delivery_fee"
-            android:textColor="@color/dimgray" />
-
-        <TextView
-            android:id="@+id/tvCompensationTabOrderAmount"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="1.5dp"
-            android:layout_weight="1"
-            android:background="@drawable/curved_white_bg_right"
-            android:gravity="center"
-            android:padding="5dp"
-            android:text="@string/with_order_amount"
-            android:textColor="@color/dimgray" />
+        android:orientation="vertical"
+        tools:context=".presentation.compensation.addCompensation.AddCompensationFragment">
 
 
-    </LinearLayout>
+        <!--header-->
+        <include
+            android:id="@+id/headerView"
+            layout="@layout/layout_header_compensation" />
 
-
-    <!--body-->
-    <ScrollView
-        android:id="@+id/scrollViewAddCompensation"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:fillViewport="true"
-        android:scrollbars="none">
-
+        <!-- tabs-->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:animateLayoutChanges="true"
-            android:orientation="vertical">
+            android:layout_margin="10dp"
+            android:background="@drawable/curved_yellow_bg"
+            android:elevation="3dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="1.5dp"
+            android:weightSum="3">
 
-            <!-- choose order number-->
+            <TextView
+                android:id="@+id/tvCompensationTabOther"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/curved_white_bg_left"
+                android:gravity="center"
+                android:padding="5dp"
+                android:text="@string/other"
+                android:textColor="@color/dimgray" />
+
+            <TextView
+                android:id="@+id/tvCompensationTabDeliveryFee"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="1.5dp"
+                android:layout_weight="1"
+                android:background="@color/white"
+                android:gravity="center"
+                android:padding="5dp"
+                android:text="@string/with_delivery_fee"
+                android:textColor="@color/dimgray" />
+
+            <TextView
+                android:id="@+id/tvCompensationTabOrderAmount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="1.5dp"
+                android:layout_weight="1"
+                android:background="@drawable/curved_white_bg_right"
+                android:gravity="center"
+                android:padding="5dp"
+                android:text="@string/with_order_amount"
+                android:textColor="@color/dimgray" />
+
+
+        </LinearLayout>
+
+
+        <!--body-->
+        <ScrollView
+            android:id="@+id/scrollViewAddCompensation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
+                android:animateLayoutChanges="true"
                 android:orientation="vertical">
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginEnd="20dp"
-                    android:background="@color/platinum" />
-
-
-                <TextView
-                    android:id="@+id/tvSelectCompensationOrderNumber"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="25dp"
-                    android:text="@string/choose_the_order_number" />
-
+                <!-- choose order number-->
                 <LinearLayout
-                    android:id="@+id/LinearSelectCompensationOrderNumber"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_margin="10dp"
-                    android:background="@drawable/curved_yellow_bg"
-                    android:elevation="5dp"
                     android:gravity="center"
-                    android:padding="1.5dp">
+                    android:orientation="vertical">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginEnd="20dp"
+                        android:background="@color/platinum" />
+
 
                     <TextView
-                        android:id="@+id/tvSelectedOrderNumber"
-                        android:layout_width="180dp"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/curved_white_bg"
-                        android:paddingStart="20dp"
-                        android:paddingTop="5dp"
-                        android:gravity="center"
-                        android:paddingEnd="20dp"
-                        android:paddingBottom="5dp"
-                        android:text="@string/unselected"
-                        tools:ignore="HardcodedText" />
-
-                    <ImageView
+                        android:id="@+id/tvSelectCompensationOrderNumber"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginEnd="8dp"
-                        android:padding="5dp"
-                        android:src="@drawable/icon_awesome_list_ul"
-                        tools:ignore="ContentDescription" />
+                        android:layout_marginTop="25dp"
+                        android:text="@string/choose_the_order_number" />
+
+                    <LinearLayout
+                        android:id="@+id/LinearSelectCompensationOrderNumber"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="10dp"
+                        android:background="@drawable/curved_yellow_bg"
+                        android:elevation="5dp"
+                        android:gravity="center"
+                        android:padding="1.5dp">
+
+                        <TextView
+                            android:id="@+id/tvSelectedOrderNumber"
+                            android:layout_width="180dp"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/curved_white_bg"
+                            android:gravity="center"
+                            android:paddingStart="20dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="20dp"
+                            android:paddingBottom="5dp"
+                            android:text="@string/unselected"
+                            tools:ignore="HardcodedText" />
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:padding="5dp"
+                            android:src="@drawable/icon_awesome_list_ul"
+                            tools:ignore="ContentDescription" />
+
+
+                    </LinearLayout>
 
 
                 </LinearLayout>
 
+                <!--questions-->
+                <include
+                    android:id="@+id/include_questions_compensation_add"
+                    layout="@layout/layout_compensation_questions" />
 
-            </LinearLayout>
+                <!--select image-->
+                <include
+                    android:id="@+id/include_select_image_compensation_add"
+                    layout="@layout/layout_compensation_select_image"
+                    android:visibility="gone" />
 
-            <!--questions-->
-            <include
-                android:id="@+id/include_questions_compensation_add"
-                layout="@layout/layout_compensation_questions" />
-
-            <!--select image-->
-            <include
-                android:id="@+id/include_select_image_compensation_add"
-                android:visibility="gone"
-                layout="@layout/layout_compensation_select_image" />
-
-            <!--other images-->
-            <include
-                android:id="@+id/includeUploadOtherImage"
-                layout="@layout/layout_compensation_attached_images"
-                android:visibility="gone"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                <!--other images-->
+                <include
+                    android:id="@+id/includeUploadOtherImage"
+                    layout="@layout/layout_compensation_attached_images"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
 
             <!-- add notes-->
             <EditText
@@ -161,7 +165,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
                 android:layout_margin="25dp"
-                android:background="@drawable/white_border_cornered_bg"
+                android:background="@drawable/gray_border_cornered_bg"
                 android:elevation="2dp"
                 android:ems="10"
                 android:gravity="start"
@@ -174,23 +178,24 @@
                 android:textSize="14sp"
                 tools:ignore="Autofill" />
 
-            <!--confirm-->
-            <Button
-                android:id="@+id/btnSubmitCompensation"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="50dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="50dp"
-                android:layout_marginBottom="20dp"
-                android:background="@drawable/accept_button_bg"
-                android:elevation="5dp"
-                android:text="@string/submit"
-                android:textAllCaps="false"
-                android:textColor="@color/white" />
+                <!--confirm-->
+                <Button
+                    android:id="@+id/btnSubmitCompensation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="50dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_marginBottom="20dp"
+                    android:background="@drawable/accept_button_bg"
+                    android:elevation="5dp"
+                    android:text="@string/submit"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white" />
 
-        </LinearLayout>
-    </ScrollView>
+            </LinearLayout>
+        </ScrollView>
 
 
-</LinearLayout>
+    </LinearLayout>
+</layout>

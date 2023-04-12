@@ -51,6 +51,7 @@
     <string name="share_app">شارك التطبيق</string>
     <string name="about_us">عن التطبيق</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="rassign_order">أعادة تعيين الطلب</string>
     <string name="accepted_transfer">تم التحويل</string>
     <string name="pending_transfer">التحويل قيد الانتظار</string>
     <string name="questions_and_answers">أسئلة واجوبة</string>
@@ -331,6 +332,7 @@
     <string name="order_on_way">طلب في الطريق</string>
     <string name="paid_with_cash2">نقدا</string>
     <string name="paid_with_wallet2">محفظه</string>
+    <string name="paid_with_elctronic_wallet">محفظة إلكترونية</string>
     <string name="paid_with_bank2">حساب بنكي</string>
     <string name="nearest_pharmacy">أقرب صيدلية</string>
 
@@ -408,7 +410,7 @@
     <string name="items">"عناصر "</string>
     <string name="the_way_to_the_customer">الطريق للعميل</string>
     <string name="order_detais">تفاصيل الطلب</string>
-    <string name="issue_invoice">اصدار الفاتورة</string>
+    <string name="issue_invoice">إصدار الفاتورة</string>
     <string name="the_way_to_the_store">الطريق للمتجر</string>
     <string name="customer_service">خدمة العملاء</string>
     <string name="make_a_complaint">تقديم شكوى</string>
@@ -422,6 +424,7 @@
     <string name="you_cant_receive_orders">لا يمكنك استقبال الطلبات</string>
     <string name="order_number__">رقم الطلب.#</string>
     <string name="paid_electronic">قام العميل بالدفع اليكترونينا</string>
+    <string name="paid_electronic_description">قام العميل بالدفع اليكترونيا سيتم أضافة كامل المبلغ الى محفظتك بعد تاكيد اللإستلام.</string>
     <string name="ask_store_confirm_order">اطلب من المتجر تأكيد استلام الطلب</string>
     <string name="attach_invoice_photo">رفع صورة الفاتورة</string>
     <string name="enter_invoice_price">أدخل سعر الفاتورة</string>
@@ -434,7 +437,6 @@
     <string name="nearest_supermarket">أقرب سوبر ماركت</string>
     <string name="serve_you">" خدمة"</string>
     <string name="send_package">أرسل غرض</string>
-    <string name="anything">أى غرض</string>
     <string name="new_picking_up">وصلت للمتجر</string>
     <string name="cant_accept_for_wallet">" لا يمكنك قبول طلبات . محفظتك اقل من -100 ريال "</string>
     <string name="customer_name">"اسم العميل "</string>
@@ -630,7 +632,6 @@
     <string name="emptyUsedPointsTitle">ليس لديك أي نقاط مستخدمة حتى الآن.</string>
     <string name="emptyExpiredPointsTitle">ليس لديك أي نقاط منتهية الصلاحية حتى الآن.</string>
     <string name="redeemed_point_success_cashback">تم ارسال القسيمة بنحاح للمستخدم</string>
-    <string name="redeemed_point_failure_cashback">فشل في تحويل القسيمة للمستخدم , حاول مرة اخري</string>
     <string name="error">خطأ</string>
     <string name="successfully">عملية ناجحه</string>
 
@@ -638,10 +639,130 @@
     <string name="message_enable_notifications">يرجى تفعيل الإشعارات يود شقردي أن يرسل لك إشعارات.</string>
     <string name="btn_settings">الإعدادات</string>
     <string name="btn_not_now">ليس الان</string>
+    <string name="order_pickup_location_not_found">The order pickup location not valid</string>
+    <string name="cash">Cash</string>
+    <string name="redeem_with_cash">You can redeem available points with cash into your wallet .</string>
     <string name="was_ready_description">ما المدة التي قضيتها بانتظار الطلب بالمطعم؟</string>
-    <string name="submit_2">تأكيد</string>
     <string name="cancelled_by_shgardi">تم الالغاء بواسطة المندوب</string>
 
+    <string name="history_order_status_suscessfull">ناجح</string>
+    <string name="history_order_status_failed">فاشل</string>
+    <string name="history_order_status_incomplete">متعثر</string>
+    <string name="reassign_dialog_title">لماذا تريد إعادة تعيين الأمر إلى شقردي آخر ؟</string>
+    <string name="title_request_been_processed">طلبك قيد المراجعة</string>
+    <string name="title_request_has_been_applied">شكرا لك، لقد تم تقديم طلبك</string>
+    <string name="title_request_been_rejected">نأسف لرفض طلبك!</string>
+    <string name="title_are_you_sure_reassigning">هل أنت متأكد من أنك لا تريد إكمال هذا الطلب ؟</string>
 
+    <!--    odrd-->
+    <string name="msg_require_permissions">App will not function unless the following permissions are granted: %1$s</string>
+    <string name="msg_provider_connection_error">Can\'t connect to Provider backend</string>
+    <!-- Button label to retry to connect to the provider backend [CHAR_LIMIT=50] -->
+    <string name="button_retry">Retry</string>
+
+    <!-- Label for vehicle add on top bar [CHAR_LIMIT=50] -->
+    <string name="vehicle_id_label">Vehicle ID:</string>
+    <!--Label for Trip Match [CHAR_LIMIT=50] -->
+    <string name="trip_id_label" translatable="false">Trip Id: %1$s</string>
+    <!--Label for Next Trip Match [CHAR_LIMIT=50] -->
+    <string name="next_trip_id_label" translatable="false">Next Trip Id: %1$s</string>
+    <!-- Unset vehicle status label [CHAR_LIMIT=50] -->
+    <string name="unset_vehicle_id">unset vehicle</string>
+    <string name="vehicle_state">Vehicle State</string>
+
+    <!-- Button label to start a trip [CHAR_LIMIT=50] -->
+    <string name="button_start_trip">Start navigation</string>
+    <!-- Button label to indicate arrival at a pickup point [CHAR_LIMIT=50] -->
+    <string name="button_arrived_at_pickup">Arrived at pickup</string>
+    <!-- Button label to navigate to dropoff point [CHAR_LIMIT=50] -->
+    <string name="button_enroute_to_dropoff">Drive to dropoff</string>
+    <!-- Button label to complete a trip [CHAR_LIMIT=50] -->
+    <string name="button_trip_complete">Complete trip</string>
+    <!-- Button label to indicate arrival at an intermediate stop [CHAR_LIMIT=50] -->
+    <string name="button_arrived_at_intermediate_stop">Arrived at intermediate stop</string>
+    <!-- Button label to navigate to intermediate stop [CHAR_LIMIT=50] -->
+    <string name="button_enroute_to_intermediate_stop">Drive to intermediate stop</string>
+
+    <!-- Waiting for a trip to be assigned [CHAR_LIMIT=50] -->
+    <string name="status_idle">Waiting for trip</string>
+    <!-- Trip status unknown [CHAR_LIMIT=50] -->
+    <string name="status_unknown">No trip assigned</string>
+    <!-- Trip status new [CHAR_LIMIT=50] -->
+    <string name="status_new">New trip</string>
+    <!-- Trip status enroute to pickup [CHAR_LIMIT=50] -->
+    <string name="status_enroute_to_pickup">Picking up rider</string>
+    <!-- Trip status arrived at pickup [CHAR_LIMIT=50] -->
+    <string name="status_arrived_at_pickup">Arrived at pickup</string>
+    <!-- Trip status enroute to dropoff [CHAR_LIMIT=50] -->
+    <string name="status_enroute_to_dropoff">Dropping off rider</string>
+    <!-- Trip status enroute to intermediate stop [CHAR_LIMIT=50] -->
+    <string name="status_enroute_to_intermediate_location">Driving to intermediate stop</string>
+    <!-- Trip status arrived to intermediate stop [CHAR_LIMIT=50] -->
+    <string name="status_arrived_to_intermediate_location">Arrived at intermediate stop</string>
+
+    <!-- Trip status complete [CHAR_LIMIT=50] -->
+    <string name="status_complete">Trip complete</string>
+    <!-- Trip status canceled [CHAR_LIMIT=50] -->
+    <string name="status_canceled">Trip canceled</string>
+    <!-- The simulation has stopped [CHAR_LIMIT=50] -->
+    <string name="stop_simulation">Stop simulation</string>
+    <!-- Trip name is not available [CHAR_LIMIT=50] -->
+    <string name="no_trip_name">No Trip</string>
+
+    <string name="new_match">New Match:</string>
+    <string name="button_accept">Accept</string>
+    <string name="button_decline">Decline</string>
+
+    <string name="set_vehicle_info_title">Set Vehicle Info</string>
+    <string name="vehicle_id_text">Vehicle Id</string>
+    <string name="match_filter_text">Match Filter</string>
+    <string name="vehicle_type_text">Vehicle Type</string>
+    <string name="vehicle_capacity_text">Vehicle Capacity</string>
+    <string name="vehicle_type_info_text">(must change vehicle id to change vehicle type)</string>
+    <!-- Header for section where the supported trip types can be selected. [CHAR_LIMIT=NONE] -->
+    <string name="trip_type_text">Trip Type(s)</string>
+    <!-- Option for exclusive trip type. [CHAR_LIMIT=NONE] -->
+    <string name="trip_type_exclusive">Exclusive</string>
+    <!-- Option for shared trip type. [CHAR_LIMIT=NONE] -->
+    <string name="trip_type_shared">Shared</string>
+    <!-- Explanatory toast that prompts user to change the vehicle Id if new vehicle creation is required. [CHAR_LIMIT=NONE] -->
+    <string name="vehicle_info_modified">Changed unmodifiable vehicle attribute. Set different vehicleId for a new vehicle.</string>
+
+    <string name="trip_mark_complete">Mark Trip Complete</string>
+    <string name="trip_go_to_dropoff">Go to dropoff</string>
+    <string name="trip_mark_arrived_at_pickup">Mark Arrived at Pickup</string>
+    <string name="trip_cancel">Cancel Trip</string>
+    <!-- Label for a save button [CHAR_LIMIT=50] -->
+    <string name="save_label">Save</string>
+    <!-- Label for a cancel button [CHAR_LIMIT=50] -->
+    <string name="cancel_label">Cancel</string>
+
+    <!-- Key for driver app shared preferences. [CHAR_LIMIT=NONE] -->
+    <string name="shared_preference_key">demoappdriver</string>
+
+    <string name="maps_api_key">AIzaSyAcpXoDdHaECQJ5RAMNjkMPBCCeDP-rTKg</string>
+
+    <!-- Key for vehicle id on shared preferences. [CHAR_LIMIT=NONE] -->
+    <string name="vehicle_id_preference_key">vehicle_id</string>
+    <string name="get_help">طلب مساعدة ؟</string>
+    <string name="use_maps">استخدم الخرائط</string>
+    <string name="package_hint">الطلب عبارة عن طرد، لا يتوجب على المندوب دفع أي مبلغ وإنما استلم الطرد بعد التحقق من سلامته القانونية واستلم مبلغ التوصيل.</string>
+    <string name="this_order_will_count_by_double_toward_your_reward">سوف يتم محاسبة هذا الطلب بضعف المكافئة</string>
+
+    <string-array name="vehicle_types_array">
+        <item>Auto</item>
+        <item>Taxi</item>
+        <item>Truck</item>
+        <item>TwoWheeler</item>
+    </string-array>
+
+    <string-array name="vehicle_capacities_array">
+        <item> 1 </item>
+        <item> 2 </item>
+        <item> 3 </item>
+        <item> 4 </item>
+        <item> 5 </item>
+        <item> 6 </item>
+    </string-array>
 
 </resources>

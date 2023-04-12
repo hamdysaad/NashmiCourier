@@ -1,11 +1,12 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkInfo
 import android.telephony.TelephonyManager
 
-import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 
 /**
  * Created by pentavalue on 4/17/2018.
@@ -95,6 +96,7 @@ object NetworkingUtils {
      * @return
      */
     val connectivityStatus: Int
+        @SuppressLint("MissingPermission")
         get() {
             val cm = NashmiApplication.context
                 .applicationContext?.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager

@@ -16,6 +16,7 @@
     <color name="liver">#4a4a4a</color>
     <color name="platinum">#e1e1e1</color>
     <color name="shamrock">#5fc394</color>
+    <color name="blond">#ffedbf</color>
     <color name="shamrock_light">#1A5fc394</color>
     <color name="red_orange">#f44d4d</color>
     <color name="outer_space">#4a4a4a</color>
@@ -157,6 +158,7 @@
     <color name="black_6">#99000000</color>
     <color name="deep_sky_blue">#00acea</color>
     <color name="beige">#f0f9df</color>
+    <color name="beige_2">#faf2dc</color>
     <color name="gray1">#ffefefef</color>
     <color name="bubbles">#e9f8ff</color>
     <color name="loading_color_gray_light">#A6DDDDDD</color>
@@ -170,8 +172,22 @@
     <color name="platinum_5">#99EDEDED</color>
     <color name="flavescent">#FDE5A9</color>
     <color name="medium_aquamarine">#31AF67</color>
-    <color name="saffron">#feb32a</color>
-    <color name="pastal_orange">#fffbc343</color>
 
+    <!-- odrd -->
+    <!-- System related colors -->
+    <color name="navigationBarColor">#FFFFFF</color>
+    <color name="dividerColor">#FFFFFF</color>
+
+    <!-- App related colors -->
+    <color name="primaryColor">#4a6176</color>
+    <color name="primaryColorDark">#3b4e5e</color>
+    <color name="actionable">#718394</color>
+    <color name="actionableImportant">#4285f4</color>
+
+    <!-- text -->
+    <color name="primaryTextDarkBg">#FFFFFF</color>
+    <color name="primaryTextLightBg">#212121</color>
+    <color name="cardInfoText">#757575</color>
+    <color name="misty_rose">#ffe5e5</color>
 </resources>
 

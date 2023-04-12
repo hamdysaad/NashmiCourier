@@ -3,8 +3,8 @@ package com.mnasat.nashmi.courier.presentation.compensation.addCompensation
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.APICallResult
-import base.shgardi.basestructure.data_layer.toErrorMessage
+import com.shgardi.network.APICallResult
+import com.shgardi.network.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.CompensationRepo
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.myOrdersToday.MyOrdersTodayResponse
@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderItem
 import com.mnasat.nashmi.courier.presentation.models.Policy
 import com.mnasat.nashmi.courier.presentation.models.Question
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
+
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

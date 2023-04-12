@@ -8,19 +8,16 @@ import android.content.IntentFilter
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.Navigation
 import androidx.viewpager2.widget.ViewPager2
-import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.presentation.notifications.AbstractNotificationsActivity
-import base.shgardi.basestructure.presentation.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_POSITION
-import base.shgardi.basestructure.presentation.notifications.NotificationsPagerAdapter.Companion.NOTIFICATIONS_TAB_POSITION
-import base.shgardi.basestructure.utils.ClickUtils
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.mnasat.nashmi.courier.R
@@ -29,10 +26,16 @@ import com.mnasat.nashmi.courier.databinding.FragmentMainBinding
 import com.mnasat.nashmi.courier.databinding.MainToolbarBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseTitleToolbarFragment
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
-import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.presentation.utils.ClickUtils
+import com.shgardi.notifications.AbstractNotificationsActivity
+import com.shgardi.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_POSITION
+import com.shgardi.notifications.NotificationsPagerAdapter.Companion.NOTIFICATIONS_TAB_POSITION
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @AndroidEntryPoint
@@ -44,7 +47,6 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     private var mapTab: CustomTabLayoutBinding? = null
     private val profileViewModel by activityViewModels<ProfileViewModel>()
     private val mainFragmentViewModel by activityViewModels<MainFragmentViewModel>()
-    private val runningOrderViewModel by activityViewModels<RunningOrderViewModel>()
     private val homeViewModel by activityViewModels<HomeViewModel>()
 
 
@@ -58,7 +60,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             }
         }
     }
-    val notificationsLauncher =
+    private val notificationsLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             if (it.resultCode == Activity.RESULT_OK) {
                 it.data?.let { intent ->
@@ -78,12 +80,27 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             }
         }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        listenSocketMethods()
+
+    override fun initUI(savedInstanceState: Bundle?) {
         setUpTabsWithViewPager2()
+        initTabSelected()
+        initNavigateToMap()
+    }
+
+    private fun initNavigateToMap(){
         homeViewModel.navigateToMapLiveData.observe(viewLifecycleOwner) {
             navigateToMap()
+        }
+    }
+
+    private fun initTabSelected(){
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED){
+                mainFragmentViewModel.startTabPos.collectLatest {
+                    Timber.e("startTabPos $it")
+                    binding.tabLayout.getTabAt(it)?.select()
+                }
+            }
         }
     }
 
@@ -143,11 +160,6 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             }
         }.attach()
 
-        runningOrderViewModel.startTabPos.observe(viewLifecycleOwner) {
-            Timber.e("startTabPos $it")
-            tab_layout.getTabAt(it)?.select()
-        }
-
 
         binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
@@ -155,12 +167,8 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
                 this@MainFragment.onTabSelected(tab?.position ?: 0)
             }
 
-            override fun onTabUnselected(tab: TabLayout.Tab?) {
-            }
-
-            override fun onTabReselected(tab: TabLayout.Tab?) {
-            }
-
+            override fun onTabUnselected(tab: TabLayout.Tab?) {}
+            override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
 
         binding.viewPagerMain.registerOnPageChangeCallback(object :
@@ -176,21 +184,16 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
             override fun onPageSelected(position: Int) {
                 Timber.e("onPageSelected $position")
-                onTabSelected(position)
+//                onTabSelected(position)
             }
         })
     }
 
-
-    private fun listenSocketMethods() {
-        mainFragmentViewModel.listenSocketMethods()
-    }
-
     private fun onTabSelected(position: Int) {
-        runningOrderViewModel.setSelectedPosition(position)
+        mainFragmentViewModel.setSelectedPosition(position)
     }
 
-    fun navigateToMap() {
+    private fun navigateToMap() {
         binding.tabLayout.getTabAt(2)?.select()
     }
 
@@ -215,6 +218,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
         profileViewModel.profileDataLiveData.observe(viewLifecycleOwner) {
             toolbarBinging.profileImageUrl = imageIdentityURL + it.data?.profilePictureUrl
+            Timber.d("MainFragment profileImageUrl/ ${imageIdentityURL + it.data?.profilePictureUrl}")
         }
 
         toolbarBinging.ibNotification.setOnClickListener {
@@ -239,7 +243,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
             //Update notification icon count
             val count = it.unreadInboxCount + it.unreadNotificationsCount
-            txtView.text = count.toString()
+//            txtView.text = count.toString()
             txtView.isVisible = count > 0
 
             //Show new message popup
@@ -297,6 +301,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     }
 
     override fun onResume() {
+        Timber.e("onResume")
         super.onResume()
         registerRefreshNotificationsReceiver()
         homeViewModel.loadUnreadNotificationsCount()
@@ -313,8 +318,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     override val layoutRes: Int
         get() = R.layout.fragment_main
 
-    override fun initUI(savedInstanceState: Bundle?) {
-    }
+
 
     companion object {
         fun getInstance(): MainFragment? {

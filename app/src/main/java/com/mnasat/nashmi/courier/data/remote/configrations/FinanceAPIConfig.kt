@@ -1,18 +1,15 @@
 package com.mnasat.nashmi.courier.data.remote.configrations
 
 import android.content.Context
-import base.shgardi.basestructure.App
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
-import base.shgardi.basestructure.data_layer.APIConfig
-import base.shgardi.basestructure.interfaces.NetworkErrorHandler
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.data.finance.apiservices.FinanceApiServices
+import com.shgardi.basecore.App
+import com.shgardi.network.APIConfig
 import retrofit2.Retrofit
 
 open class FinanceAPIConfig(
-        private val app : App,
-        authenticate: ShgardiAuthenticate
-) : APIConfig<FinanceApiServices>(authenticate) {
+    private val app: App,
+) : APIConfig<FinanceApiServices>() {
 
 
     override fun addRetrofitConfig(retrofitBuilder: Retrofit.Builder) {
@@ -21,7 +18,7 @@ open class FinanceAPIConfig(
 
     }
 
-    override fun  getApiService(): Class<FinanceApiServices> {
+    override fun getApiService(): Class<FinanceApiServices> {
         return FinanceApiServices::class.java
     }
 
@@ -29,9 +26,6 @@ open class FinanceAPIConfig(
         return app.getBaseUrl()
     }
 
-    override fun getErrorHandler(): NetworkErrorHandler? {
-        return NetworkErrorHandlerImp()
-    }
 
     override fun getContext(): Context? {
         return app.applicationContext

@@ -3,8 +3,8 @@ package com.mnasat.nashmi.courier.presentation.currency
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.data.repositories.repositries.CurrencyRepo
 import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
@@ -17,7 +17,7 @@ import javax.inject.Inject
 class CurrencyViewModel @Inject constructor(val currencyRepo: CurrencyRepo) : ViewModel() {
 
 
-    val currenciesLiveData = MutableLiveData<Resource<List<CurrenciesResponse>?>>()
+    val currenciesLiveData = MutableLiveData<NetworkResource<List<CurrenciesResponse>?>>()
 
     fun getAvailableCurrencies() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -26,20 +26,20 @@ class CurrencyViewModel @Inject constructor(val currencyRepo: CurrencyRepo) : Vi
 
                 if (response.status.equals(STATUS_SUCCESS, true))
                     currenciesLiveData.postValue(
-                        Resource(
+                        NetworkResource(
                             status = Status.SUCCESS,
                             data = response.response
                         )
                     )
                 else
                     currenciesLiveData.postValue(
-                        Resource(
+                        NetworkResource(
                             status = Status.ERROR,
                             message = response.message
                         )
                     )
             } catch (e: Exception) {
-                currenciesLiveData.postValue(Resource(status = Status.ERROR, message = e.message))
+                currenciesLiveData.postValue(NetworkResource(status = Status.ERROR, message = e.message))
             }
 
         }

@@ -9,20 +9,20 @@ import android.view.View
 import androidx.fragment.app.viewModels
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
-import base.shgardi.basestructure.base.BaseFragment
-import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.utils.ImageHandlerSelection
+import app.shgardi.generalconfig.GeneralConfigSingle
+import com.shgardi.basecore.presentation.bases.BaseFragment
+import com.shgardi.network.Status
+import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.imageselector.ImageHandlerSelection
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.databinding.FragmentEditDocumentsBinding
 import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
+import com.shgardi.basecore.pref.ProfilePref
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -35,14 +35,17 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
     var documentAdapter: CourierDocumentAdapter? = null
     val documentList = ArrayList<EditDocumentItem>()
     private val profileViewModel by viewModels<ProfileViewModel>()
-    val canEditDocument = GeneralConfig.instance?.editDocuments ?: true
-    override fun initUI(savedInstanceState: Bundle?) {
+    @Inject
+    lateinit var generalConfigSingle: GeneralConfigSingle
 
+    private fun canEditDocument() = generalConfigSingle.getGeneralConfigModel().editDocuments()
+
+    override fun initUI(savedInstanceState: Bundle?) {
         createDocumentList()
-        if (canEditDocument)
+        if (canEditDocument())
             profileViewModel.getProfileDocuments()
 
-        documentAdapter = CourierDocumentAdapter(this, requireContext(), this, canEditDocument)
+        documentAdapter = CourierDocumentAdapter(this, requireContext(), this, canEditDocument())
         documentAdapter?.setDocumentsItems(documentList)
         binding.rvDocuments.adapter = documentAdapter
         setActions()
@@ -103,7 +106,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
             }
         }
 
-        profileViewModel.documentsChangeStatuesLiveData.observe(viewLifecycleOwner, { statues ->
+        profileViewModel.documentsChangeStatuesLiveData.observe(viewLifecycleOwner) { statues ->
             when (statues.first) {
                 EditDocumentStatuesEnum.Rejected.value -> DialogHandler.showUpdateDocumentsRejectedDialog(
                     statues.second,
@@ -113,7 +116,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
                     requireContext()
                 )
             }
-        })
+        }
     }
 
     private fun clearRequestFiles() {

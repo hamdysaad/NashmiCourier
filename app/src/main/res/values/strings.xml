@@ -154,7 +154,6 @@
     <string name="the_complaint_will_be_resolved_as_soon_as_possible">The complaint will be resolved as soon as possible</string>
     <string name="the_complaint_number">The complaint Number</string>
     <string name="submit">Submit</string>
-    <string name="submit_2">Submit</string>
     <string name="select_complain_reason">Please select a complain reason</string>
     <string name="minimum_destrcition">Minimum description is 15 characters</string>
     <string name="nearby">Nearby</string>
@@ -315,6 +314,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="order_on_way">Extra Order</string>
     <string name="paid_with_cash2">Cash</string>
     <string name="paid_with_wallet2">Wallet</string>
+    <string name="paid_with_elctronic_wallet">Electronic wallet</string>
     <string name="paid_with_bank2">Online Payment</string>
     <string name="nearest_pharmacy">Nearest Pharmacy</string>
 
@@ -380,6 +380,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="you_cant_receive_orders">You can\'t receive orders</string>
     <string name="order_number__">Order No.#</string>
     <string name="paid_electronic">Paid electronic</string>
+    <string name="paid_electronic_description">The customer has paid electronically, the full amount will be added to your wallet upon user confirmation.</string>
     <string name="ask_store_confirm_order">Ask the store to confirm receiving the order</string>
     <string name="attach_invoice_photo">Upload invoice image</string>
     <string name="enter_invoice_price">Enter invoice price</string>
@@ -395,11 +396,12 @@ Ask the customer to confirm receiving the order</string>
     <string name="order_details">Order Details</string>
     <string name="items">"items "</string>
     <string name="order_controllers">Order Controllers</string>
-    <string name="the_way_to_the_customer">The way to the customer</string>
+    <string name="the_way_to_the_customer">Navigate to user</string>
     <string name="order_detais">Order Details</string>
     <string name="issue_invoice">Issue Invoice</string>
     <string name="the_issue_invoice">Invoice</string>
-    <string name="the_way_to_the_store">The way to the store</string>
+    <string name="rassign_order">Reassign Request</string>
+    <string name="the_way_to_the_store">Navigate to store</string>
     <string name="customer_service">Customer Service</string>
     <string name="make_a_complaint">Make a complaint</string>
     <string name="have_a_problem">Have a problem?</string>
@@ -409,7 +411,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="nearest_supermarket"> Nearest Supermarket </string>
     <string name="serve_you"> Serve you</string>
     <string name="send_package">Send package</string>
-    <string name="anything">Anything</string>
     <string name="cant_accept_for_wallet"> you can not accept orders, your wallet less than -100 SAR </string>
     <string name="cancelation_order">Cancelation Order</string>
     <string name="about_your_complaint">Tell us more about your complaint</string>
@@ -577,9 +578,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="anErrorOccured_try_again">An Error Occured, Please try again</string>
 
 
-    <item name="tab_id_one" type="id"/>
-    <item name="tab_id_two" type="id"/>
-    <item name="tab_id_three" type="id"/>
+    <item name="tab_id_one" type="id" />
+    <item name="tab_id_two" type="id" />
+    <item name="tab_id_three" type="id" />
 
     <string name="confirm_order_was_ready">The order was ready when you arrive at the store?</string>
     <string name="title_enable_notifications">Enable notifications</string>
@@ -611,17 +612,137 @@ Ask the customer to confirm receiving the order</string>
     <string name="redeem_point">Redeem Points</string>
     <string name="cash">Cash</string>
     <string name="redeem_with_cash">You can redeem available points with cash into your wallet .</string>
-    <string name="redeem_with_cash_back">You can redeem available points with a cashback voucher.</string>
     <string name="points">Points</string>
     <string name="emptyAvailablePointsTitle">You don\'t have Earned points</string>
     <string name="emptyUsedPointsTitle">You dont have any points Used yet.</string>
     <string name="emptyExpiredPointsTitle">You dont have any points expired yet.</string>
     <string name="redeemed_point_success_cashback">The voucher is transferred successfully to the user account</string>
-    <string name="redeemed_point_failure_cashback">Failed to transfer the voucher to the user account , Please Try again</string>
     <string name="error">Error</string>
     <string name="successfully">Successfully</string>
-    <string name="was_ready_description">How long have you been waiting to order at the restaurant?</string>
+    <string name="order_pickup_location_not_found">The order pickup location not valid</string>
+    <string name="was_ready_description">How long have you been waiting at the restaurant?</string>
     <string name="cancelled_by_shgardi">Cancelled by Shgardi</string>
 
+    <string name="history_order_status_suscessfull">Successful</string>
+    <string name="history_order_status_failed">Failed</string>
+    <string name="history_order_status_incomplete">Incomplete</string>
+    <string name="reassign_dialog_title">Why do you want to reassign the order to another Shgardi captain?</string>
+    <string name="title_request_been_processed">Your request has Been Processed</string>
+    <string name="title_request_has_been_applied">Thanks, your request has been submitted</string>
+    <string name="title_request_been_rejected">We’re sorry your request has been rejected!</string>
+    <string name="title_are_you_sure_reassigning">Are you sure you don\'t want to complete this order?</string>
+
+
+
+    <!--    odrd-->
+    <string name="msg_require_permissions">App will not function unless the following permissions are granted: %1$s</string>
+    <string name="msg_provider_connection_error">Can\'t connect to Provider backend</string>
+    <!-- Button label to retry to connect to the provider backend [CHAR_LIMIT=50] -->
+    <string name="button_retry">Retry</string>
+
+    <!-- Label for vehicle add on top bar [CHAR_LIMIT=50] -->
+    <string name="vehicle_id_label">Vehicle ID:</string>
+    <!--Label for Trip Match [CHAR_LIMIT=50] -->
+    <string name="trip_id_label" translatable="false">Trip Id: %1$s</string>
+    <!--Label for Next Trip Match [CHAR_LIMIT=50] -->
+    <string name="next_trip_id_label" translatable="false">Next Trip Id: %1$s</string>
+    <!-- Unset vehicle status label [CHAR_LIMIT=50] -->
+    <string name="unset_vehicle_id">unset vehicle</string>
+    <string name="vehicle_state">Vehicle State</string>
+
+    <!-- Button label to start a trip [CHAR_LIMIT=50] -->
+    <string name="button_start_trip">Start navigation</string>
+    <!-- Button label to indicate arrival at a pickup point [CHAR_LIMIT=50] -->
+    <string name="button_arrived_at_pickup">Arrived at pickup</string>
+    <!-- Button label to navigate to dropoff point [CHAR_LIMIT=50] -->
+    <string name="button_enroute_to_dropoff">Drive to dropoff</string>
+    <!-- Button label to complete a trip [CHAR_LIMIT=50] -->
+    <string name="button_trip_complete">Complete trip</string>
+    <!-- Button label to indicate arrival at an intermediate stop [CHAR_LIMIT=50] -->
+    <string name="button_arrived_at_intermediate_stop">Arrived at intermediate stop</string>
+    <!-- Button label to navigate to intermediate stop [CHAR_LIMIT=50] -->
+    <string name="button_enroute_to_intermediate_stop">Drive to intermediate stop</string>
+
+    <!-- Waiting for a trip to be assigned [CHAR_LIMIT=50] -->
+    <string name="status_idle">Waiting for trip</string>
+    <!-- Trip status unknown [CHAR_LIMIT=50] -->
+    <string name="status_unknown">No trip assigned</string>
+    <!-- Trip status new [CHAR_LIMIT=50] -->
+    <string name="status_new">New trip</string>
+    <!-- Trip status enroute to pickup [CHAR_LIMIT=50] -->
+    <string name="status_enroute_to_pickup">Picking up rider</string>
+    <!-- Trip status arrived at pickup [CHAR_LIMIT=50] -->
+    <string name="status_arrived_at_pickup">Arrived at pickup</string>
+    <!-- Trip status enroute to dropoff [CHAR_LIMIT=50] -->
+    <string name="status_enroute_to_dropoff">Dropping off rider</string>
+    <!-- Trip status enroute to intermediate stop [CHAR_LIMIT=50] -->
+    <string name="status_enroute_to_intermediate_location">Driving to intermediate stop</string>
+    <!-- Trip status arrived to intermediate stop [CHAR_LIMIT=50] -->
+    <string name="status_arrived_to_intermediate_location">Arrived at intermediate stop</string>
+
+    <!-- Trip status complete [CHAR_LIMIT=50] -->
+    <string name="status_complete">Trip complete</string>
+    <!-- Trip status canceled [CHAR_LIMIT=50] -->
+    <string name="status_canceled">Trip canceled</string>
+    <!-- The simulation has stopped [CHAR_LIMIT=50] -->
+    <string name="stop_simulation">Stop simulation</string>
+    <!-- Trip name is not available [CHAR_LIMIT=50] -->
+    <string name="no_trip_name">No Trip</string>
+
+    <string name="new_match">New Match:</string>
+    <string name="button_accept">Accept</string>
+    <string name="button_decline">Decline</string>
+
+    <string name="set_vehicle_info_title">Set Vehicle Info</string>
+    <string name="vehicle_id_text">Vehicle Id</string>
+    <string name="match_filter_text">Match Filter</string>
+    <string name="vehicle_type_text">Vehicle Type</string>
+    <string name="vehicle_capacity_text">Vehicle Capacity</string>
+    <string name="vehicle_type_info_text">(must change vehicle id to change vehicle type)</string>
+    <!-- Header for section where the supported trip types can be selected. [CHAR_LIMIT=NONE] -->
+    <string name="trip_type_text">Trip Type(s)</string>
+    <!-- Option for exclusive trip type. [CHAR_LIMIT=NONE] -->
+    <string name="trip_type_exclusive">Exclusive</string>
+    <!-- Option for shared trip type. [CHAR_LIMIT=NONE] -->
+    <string name="trip_type_shared">Shared</string>
+    <!-- Explanatory toast that prompts user to change the vehicle Id if new vehicle creation is required. [CHAR_LIMIT=NONE] -->
+    <string name="vehicle_info_modified">Changed unmodifiable vehicle attribute. Set different vehicleId for a new vehicle.</string>
+
+    <string name="trip_mark_complete">Mark Trip Complete</string>
+    <string name="trip_go_to_dropoff">Go to dropoff</string>
+    <string name="trip_mark_arrived_at_pickup">Mark Arrived at Pickup</string>
+    <string name="trip_cancel">Cancel Trip</string>
+    <!-- Label for a save button [CHAR_LIMIT=50] -->
+    <string name="save_label">Save</string>
+    <!-- Label for a cancel button [CHAR_LIMIT=50] -->
+    <string name="cancel_label">Cancel</string>
+
+    <!-- Key for driver app shared preferences. [CHAR_LIMIT=NONE] -->
+    <string name="shared_preference_key">demoappdriver</string>
+
+    <string name="maps_api_key">AIzaSyAcpXoDdHaECQJ5RAMNjkMPBCCeDP-rTKg</string>
+
+    <!-- Key for vehicle id on shared preferences. [CHAR_LIMIT=NONE] -->
+    <string name="vehicle_id_preference_key">vehicle_id</string>
+    <string name="get_help">Get Help?</string>
+    <string name="use_maps">Use Maps</string>
+    <string name="package_hint">The order is a package, the courier does not have to pay any amount, but rather receives the package after verifying its legal integrity and receiving the delivery amount.</string>
+    <string name="this_order_will_count_by_double_toward_your_reward">This order will count by double toward your reward</string>
+
+    <string-array name="vehicle_types_array">
+        <item>Auto</item>
+        <item>Taxi</item>
+        <item>Truck</item>
+        <item>TwoWheeler</item>
+    </string-array>
+
+    <string-array name="vehicle_capacities_array">
+        <item> 1 </item>
+        <item> 2 </item>
+        <item> 3 </item>
+        <item> 4 </item>
+        <item> 5 </item>
+        <item> 6 </item>
+    </string-array>
 </resources>
 

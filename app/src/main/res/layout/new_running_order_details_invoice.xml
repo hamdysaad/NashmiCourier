@@ -9,7 +9,7 @@
 
         <variable
             name="orderDetails"
-            type="com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.NewRunningOrderDetailsInvoiceUiState" />
+            type="com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.RunningOrderDetailsUiState" />
     </data>
 
     <androidx.cardview.widget.CardView

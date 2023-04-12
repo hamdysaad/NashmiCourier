@@ -9,8 +9,8 @@ import android.os.CountDownTimer
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity
 import com.mnasat.nashmi.courier.databinding.DialogTempSuspendedBinding
+import com.shgardi.authentication.presentation.suspention.TempSuspendedActivity
 
 class TempSuspensionDialogWrapper private constructor() {
 

@@ -7,21 +7,12 @@ import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.data.identity.UserType
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.presentation.dialogs.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
-import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
@@ -35,8 +26,17 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
 import com.mnasat.nashmi.courier.presentation.side_menu.listeners.SideMenuListeners
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
+import com.shgardi.basecore.data.UserType
+import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.pref.ProfilePref
+import com.shgardi.basecore.pref.User
+import com.shgardi.complaint.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
+import com.shgardi.network.Status
+import com.shgardi.rating.presentation.review.UserReviewsActivity
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
+import shgardi.finance.wallet.presentation.WalletCourierActivity
+import shgardi.finance.wallet.presentation.bankaccounts.BankAccountsActivity
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -88,9 +88,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
 
         binding.flFrag.clCitc.setOnClickListener {
             openWebViewActivity(
-                PERMIT_SHGARDI_APP,
-                getString(R.string.citc),
-                requireActivity()
+                PERMIT_SHGARDI_APP, getString(R.string.citc), requireActivity()
             )
         }
 
@@ -107,9 +105,13 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
     }
 
     private fun initDonationVisibility() {
-        homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
-            handleDonationSection(it.response?.showDonationSectionForCourier ?: false)
-        })
+        lifecycleScope.launchWhenResumed {
+            homeViewModel.getGeneralConfigLiveData.collectLatest {
+                if(it.status == Status.LOADING ) return@collectLatest
+                handleDonationSection(it.data?.isShowDonationSectionForCourier() ?: false)
+            }
+        }
+
     }
 
     private fun handleDonationSection(show: Boolean) {
@@ -135,6 +137,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
     }
 
     private fun initProfile() {
+        profileViewModel.getUserPref()
         profileViewModel.profileDataLiveData.observe(viewLifecycleOwner) {
             when (it.status) {
                 Status.LOADING -> {
@@ -152,8 +155,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
 
         val activity = activity
 
-        if (activity is MainActivity)
-            activity.navigateToEitherUpdateOrProfileFragment()
+        if (activity is MainActivity) activity.navigateToEitherUpdateOrProfileFragment()
 
     }
 
@@ -164,7 +166,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
                 toast(getString(R.string.no_internet))
                 return@setOnClickListener
             }
-            settingViewModel.changeServerLanguage(requireContext(), getFlippedAppLanguage())
+            settingViewModel.changeServerLanguage(requireContext())
         }
     }
 
@@ -224,20 +226,17 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
 
     private fun initMenuItems() {
         binding.event = this
-        GeneralConfig.instance?.let { config ->
+        homeViewModel.getGeneralConfigModel()?.let { config ->
             with(binding.flFrag) {
-
-                sideRequest.isVisible = config.compensationFeature
-                tvSideRequest.isVisible = config.compensationFeature
-
-                sideContact.isVisible = config.hotlineAppearance
-                tvContact.isVisible = config.hotlineAppearance
-                clPremiumProgram.isVisible = config.isPremiumProgramAvailable
-                clVideo.isVisible =
-                    config.videoTutorial && !config.videoTutorialLink.isNullOrEmpty()
-
+                sideRequest.isVisible = config.isCompensationFeature()
+                tvSideRequest.isVisible = config.isCompensationFeature()
+                sideContact.isVisible = config.isHotlineAppearance()
+                tvContact.isVisible = config.isHotlineAppearance()
+                clPremiumProgram.isVisible = config.isPremiumProgramAvailable()
+                clVideo.isVisible = config.videoTutorial() && !config.getVideoTutorialUrl().isNullOrEmpty()
                 // shgardi pouch visibility
-                clPouch.isVisible = config.isPouchEnabled ?: false
+                clPouch.isVisible = config.isPouchEnabled()
+                clPoints.isVisible = config.courierLoyaltyPoints?: false
             }
         }
         if (isFinanceCollapsed.not()) {
@@ -247,10 +246,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
         }
 
 
-        if (isSupportCollapsed.not())
-            expandSupport()
-        else
-            collapseSupport()
+        if (isSupportCollapsed.not()) expandSupport()
+        else collapseSupport()
 
 
         // home fragment
@@ -278,23 +275,18 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
         }
         // support fragments
         binding.flFrag.clSupport.setOnClickListener {
-            if (isSupportCollapsed)
-                expandSupport()
-            else
-                collapseSupport()
+            if (isSupportCollapsed) expandSupport()
+            else collapseSupport()
         }
 
         binding.flFrag.walletContainer.setOnClickListener {
-            WalletActivity.startActivity(requireContext())
+//            WalletActivity.startActivity(requireContext())
+            requireActivity().startActivity(Intent(requireActivity(), WalletCourierActivity::class.java))
             //findNavController().navigate(R.id.walletFragment)
         }
 
         binding.flFrag.tvSideBankAcc.setOnClickListener {
-            findNavController().navigate(R.id.bankAccountsFragment)
-//                    val bankAccountsFragment = BankAccountsFragment()
-//                    val sideMenuFragment = SideMenuFragment()
-//                    val fragmentManager: FragmentManager = requireActivity().supportFragmentManager
-//                    fragmentManager.beginTransaction().replace(R.id.cl_close,bankAccountsFragment).addToBackStack(null).commit()
+            requireActivity().startActivity(Intent(requireActivity(), BankAccountsActivity::class.java))
         }
         binding.flFrag.tvBankTutorial.setOnClickListener {
 
@@ -334,7 +326,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
 
 
         binding.flFrag.tvSideSupportt.setOnClickListener {
-            NavigationHandler.navigateToCustomerSupport(requireActivity())
+            NavigationHandler.navigateToCustomerSupport(requireActivity() , getGeneralConfigModel().isUseIntercomeChat())
         }
 
         binding.flFrag.tvSideRequest.setOnClickListener {
@@ -355,16 +347,13 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
         //video Tutorial
         binding.flFrag.clVideo.setOnClickListener {
             when {
-                NetworkingUtils.isNetworkConnected ->
-                    openWebViewActivity(
-                        GeneralConfig.instance?.videoTutorialLink,
-                        getString(R.string.video_tutorial),
-                        requireActivity()
-                    )
+                NetworkingUtils.isNetworkConnected -> openWebViewActivity(
+                   getVideoTutorialLink(),
+                    getString(R.string.video_tutorial),
+                    requireActivity()
+                )
                 else -> doToast(
-                    requireContext(),
-                    getString(R.string.no_internet),
-                    Toast.LENGTH_SHORT
+                    requireContext(), getString(R.string.no_internet), Toast.LENGTH_SHORT
                 )
             }
         }
@@ -374,18 +363,21 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
         }
     }
 
+    private fun getGeneralConfigModel() = homeViewModel.getGeneralConfigModel()
+
+    private fun getVideoTutorialLink() = homeViewModel.getGeneralConfigModel().getVideoTutorialUrl()
+
     private fun showCompalintsDialog() {
         ComplaintSuggestionBottomSheetFragment.show(
             fm = childFragmentManager,
-            userTypeId = base.shgardi.basestructure.data.identity.UserType.DRIVER.typeId,
-            toEmail = GeneralConfig.instance?.complaintSuggestionEmail ?: ""
+            userTypeId = UserType.DRIVER.typeId,
+            toEmail = homeViewModel.getGeneralConfigModel().getComplaintSuggestionEmail()
         )
     }
 
     private fun callUs() {
         val activity = activity
-        if (activity is MainActivity)
-            activity.callUs()
+        if (activity is MainActivity) activity.callUs()
     }
 
     private fun collapseFinance() {

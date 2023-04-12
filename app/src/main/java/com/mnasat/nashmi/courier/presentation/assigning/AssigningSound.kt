@@ -4,7 +4,7 @@ import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.utiles.FlashlightUtil
 import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils
 

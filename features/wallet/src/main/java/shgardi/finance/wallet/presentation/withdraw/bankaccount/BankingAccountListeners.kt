@@ -1,0 +1,4 @@
+package shgardi.finance.wallet.presentation.withdraw.bankaccount
+
+
+interface BankingAccountListeners

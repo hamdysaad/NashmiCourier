@@ -4,12 +4,12 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import base.shgardi.basestructure.data_layer.datasource.AbstractPagingSource
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.HistoryPointsTypes
 import com.mnasat.nashmi.courier.domain.finance.loyalty.repository.LoyaltyRepository
-import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.PointsEmptyUiState
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.ExpiredPointsItemUiState
+import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.PointsEmptyUiState
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.points_history.ui_state.PointsHistoryListMainUiState
+import com.shgardi.basecore.data.AbstractPagingSource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,11 +23,9 @@ class GetExpiredPointsUseCase @Inject constructor(
 ) {
 
     operator fun invoke(
-        dispatcher: CoroutineDispatcher = Dispatchers.IO,
-        lifecycleScope: CoroutineScope
+        dispatcher: CoroutineDispatcher = Dispatchers.IO, lifecycleScope: CoroutineScope
     ): Flow<PagingData<PointsHistoryListMainUiState>> {
-        return Pager(
-            config = PagingConfig(pageSize = 10, enablePlaceholders = false),
+        return Pager(config = PagingConfig(pageSize = 10, enablePlaceholders = false),
             pagingSourceFactory = {
                 object : AbstractPagingSource<PointsHistoryListMainUiState>() {
 
@@ -35,8 +33,7 @@ class GetExpiredPointsUseCase @Inject constructor(
                         get() = 1
 
                     override suspend fun fetchData(
-                        pageIndex: Int,
-                        pageSize: Int
+                        pageIndex: Int, pageSize: Int
                     ): List<PointsHistoryListMainUiState> {
                         val result = loyaltyRepository.getExpiredPoints(pageIndex)
                         val items = mutableListOf<PointsHistoryListMainUiState>()
@@ -57,7 +54,6 @@ class GetExpiredPointsUseCase @Inject constructor(
                         return nextPage
                     }
                 }.getPagingSource()
-            }
-        ).flow.flowOn(dispatcher).cachedIn(lifecycleScope)
+            }).flow.flowOn(dispatcher).cachedIn(lifecycleScope)
     }
 }

@@ -2,28 +2,32 @@ package com.mnasat.nashmi.courier.presentation.splash
 
 
 import android.content.Context
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data.identity.UserType
-import base.shgardi.basestructure.data_layer.*
-import base.shgardi.basestructure.domain.usecaes.authentication.CheckSessionUseCase
-import base.shgardi.basestructure.domain.usecaes.authentication.GetUserStatusUseCase
+import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.domain.usecaes.common.CheckForUpdatesUseCase
-import base.shgardi.basestructure.presentation.BaseUiState
-import base.shgardi.basestructure.presentation.BaseViewModel
 import base.shgardi.basestructure.utils.getVersionName
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.data.remote.ApiServices
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.shgardi.auth.domain.CheckSessionUseCase
+import com.shgardi.auth.domain.GetUserStatusUseCase
+import com.shgardi.basecore.data.UserType
+import com.shgardi.basecore.presentation.bases.BaseUiState
+import com.shgardi.basecore.presentation.bases.BaseViewModel
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
+import com.shgardi.network.remoteDataLayerOf
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -33,8 +37,9 @@ class SplashViewModel @Inject constructor(
     private val updatesUseCase: CheckForUpdatesUseCase,
     private val checkSessionUseCase: CheckSessionUseCase,
     private val checkStatusUseCase: GetUserStatusUseCase,
-    val apiService: ApiServices,
-    private val updateDriverLocationSingle: UpdateDriverLocationSingle
+    private val apiService: ApiServices,
+    private val updateDriverLocationSingle: UpdateDriverLocationSingle,
+    private val generalConfigSingle: GeneralConfigSingle
 ) : BaseViewModel<BaseUiState, SplashEvents>() {
 
 
@@ -46,30 +51,29 @@ class SplashViewModel @Inject constructor(
 
     private fun checkForUpdates() {
         viewModelScope.launch(exceptionHandler) {
-            updatesUseCase.invoke(UserType.DRIVER.typeId)
-                .collectLatest {
-                    when (it.status) {
-                        Status.LOADING -> triggerLoadingState()
-                        Status.SUCCESS -> {
-                            triggerUiState(initialUiState())
-                            it.data?.let { response ->
-                                val lastVersion = response.lastVersion.toDoubleOrNull() ?: 0.0
-                                val minimumSupportVersion =
-                                    response.minimumSupportVersion.toDoubleOrNull() ?: 0.0
-                                if (appVersion < lastVersion) {
-                                    triggerEvent(
-                                        SplashEvents.ShowNewUpdateDialog(appVersion < minimumSupportVersion)
-                                    )
-                                    return@collectLatest
-                                }
+            updatesUseCase.invoke(UserType.DRIVER.typeId).collectLatest {
+                when (it.status) {
+                    Status.LOADING -> triggerLoadingState()
+                    Status.SUCCESS -> {
+                        triggerUiState(initialUiState())
+                        it.data?.let { response ->
+                            val lastVersion = response.lastVersion.toDoubleOrNull() ?: 0.0
+                            val minimumSupportVersion =
+                                response.minimumSupportVersion.toDoubleOrNull() ?: 0.0
+                            if (appVersion < lastVersion) {
+                                triggerEvent(
+                                    SplashEvents.ShowNewUpdateDialog(appVersion < minimumSupportVersion)
+                                )
+                                return@collectLatest
                             }
-                            checkShouldShowTutorials()
                         }
-                        else -> {
-                            checkShouldShowTutorials()
-                        }
+                        checkShouldShowTutorials()
+                    }
+                    else -> {
+                        checkShouldShowTutorials()
                     }
                 }
+            }
         }
     }
 
@@ -130,34 +134,23 @@ class SplashViewModel @Inject constructor(
         }
     }
 
-
-    //TODO need to be refactored
-    fun getGeneralConfig(): LiveData<Resource<GeneralConfig?>> =
-        object :
-            NetworkBoundResource<GeneralConfig?, GetGeneralConfigurationResponse>() {
-            override fun createCall(): LiveData<ApiResponse<GetGeneralConfigurationResponse>> =
-                apiService.getGeneralConfigLD()
-
-            override fun getResult(): GeneralConfig? = itemsData
-
-            override fun saveCallResult(item: GetGeneralConfigurationResponse) {
-                val slogan = item.response?.slogan
-                Timber.e("TestingSlogan $slogan")
+    //TODO to be refactored
+    fun getGeneralConfig() {
+        viewModelScope.launch {
+            generalConfigSingle.getGeneralConfig().let {
+                val slogan = it.getCourierAppSlogan()
                 CommonPrefs.setSlogan(slogan)
-                GeneralConfig.instance = item.response
-                itemsData = item.response
             }
-        }.asLiveData()
+        }
 
+    }
 
     override val loadingUiState: BaseUiState
         get() = BaseUiState(isLoading = true)
 
     override fun errorState(errorMessage: String?, errorResId: Int): BaseUiState {
         return BaseUiState(
-            isError = true,
-            errorResId = errorResId,
-            errorMessage = errorMessage
+            isError = true, errorResId = errorResId, errorMessage = errorMessage
         )
     }
 

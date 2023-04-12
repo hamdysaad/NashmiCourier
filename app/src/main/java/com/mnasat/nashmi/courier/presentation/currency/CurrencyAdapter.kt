@@ -2,35 +2,36 @@ package com.mnasat.nashmi.courier.presentation.currency
 
 import android.content.Context
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication.Companion.context
+import com.mnasat.nashmi.courier.databinding.ItemCurrencyBinding
 import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
-import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
-import kotlinx.android.synthetic.main.item_currency.view.*
-import java.util.*
 
-class CurrencyAdapter(private var currencies: ArrayList<CurrenciesResponse>,
-                      private var mContext: Context,
-                      private var mListener: OnItemClickListener,
-                      private var selectedItemInAdapter: String
+class CurrencyAdapter(
+    private var currencies: ArrayList<CurrenciesResponse>,
+    private var mContext: Context,
+    private var mListener: OnItemClickListener,
+    private var selectedItemInAdapter: String
 ) : androidx.recyclerview.widget.RecyclerView.Adapter<CurrencyAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_currency, parent, false)
-        return ViewHolder(v)
+        return ViewHolder(
+            ItemCurrencyBinding.inflate(
+                LayoutInflater.from(parent.context), parent, false
+            )
+        )
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val currency = currencies[position]
         if (selectedItemInAdapter.isNotEmpty()) {
-            if(currency.id == selectedItemInAdapter)
-                holder.showSelected()
-            else
-                holder.showNotSelected()
+            if (currency.id == selectedItemInAdapter) holder.showSelected()
+            else holder.showNotSelected()
         }
 
 
@@ -47,19 +48,36 @@ class CurrencyAdapter(private var currencies: ArrayList<CurrenciesResponse>,
         return currencies.size
     }
 
-    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(itemView: ItemCurrencyBinding) :
+        androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView.root) {
         var tvCurrencyTitle: TextView = itemView.tvCurrencyName
-        var ivCurrencyImgChecked: ImageView = itemView.ivCurrencyChecked
+        private var ivCurrencyImgChecked: ImageView = itemView.ivCurrencyChecked
 //        var view: View = itemView.viewItemCompensationDialog
 
         fun showSelected() {
-            tvCurrencyTitle.setTextColor(context.resources.getColor(R.color.yellow_orange))
-            ivCurrencyImgChecked.setImageDrawable(context.getDrawable(R.drawable.ic_checked_orange))
+            tvCurrencyTitle.setTextColor(
+                ContextCompat.getColor(
+                    context, R.color.yellow_orange
+                )
+            )
+            ivCurrencyImgChecked.setImageDrawable(
+                AppCompatResources.getDrawable(
+                    context, R.drawable.ic_checked_orange
+                )
+            )
         }
 
         fun showNotSelected() {
-            tvCurrencyTitle.setTextColor(context.resources.getColor(R.color.battleship_grey))
-            ivCurrencyImgChecked.setImageDrawable(context.getDrawable(R.drawable.ic_checked_disabled))
+            tvCurrencyTitle.setTextColor(
+                ContextCompat.getColor(
+                    context, R.color.battleship_grey
+                )
+            )
+            ivCurrencyImgChecked.setImageDrawable(
+                AppCompatResources.getDrawable(
+                    context, R.drawable.ic_checked_disabled
+                )
+            )
         }
     }
 

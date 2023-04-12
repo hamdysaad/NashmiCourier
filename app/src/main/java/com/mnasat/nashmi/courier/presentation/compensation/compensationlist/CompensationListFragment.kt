@@ -2,15 +2,13 @@ package com.mnasat.nashmi.courier.presentation.compensation.compensationlist
 
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.activity.addCallback
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.databinding.FragmentCompensationListBinding
 import com.mnasat.nashmi.courier.presentation.compensation.CantCompensateDialog
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.compensation.addCompensation.AddCompensationViewModel
@@ -18,14 +16,14 @@ import com.mnasat.nashmi.courier.presentation.models.CompensationItem
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.shgardi.basecore.presentation.bases.BaseFragment
+import com.shgardi.basecore.utils.setSafeOnClickListener
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_compensation_list.*
-import kotlinx.android.synthetic.main.layout_header_compensation.*
-import kotlinx.android.synthetic.main.layout_no_compensation.*
 import java.util.*
 
 @AndroidEntryPoint
-class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemClickListener {
+class CompensationListFragment : BaseFragment<FragmentCompensationListBinding>(),
+    CompensationListAdapter.OnItemClickListener {
 
     private var layoutManager: LinearLayoutManager? = null
     private var compensationAdapter: CompensationListAdapter? = null
@@ -36,34 +34,27 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
     val model by viewModels<CompensationListViewModel>()
     val addCompensationViewModel by viewModels<AddCompensationViewModel>()
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        return inflater.inflate(R.layout.fragment_compensation_list, container, false)
-    }
+    override val layoutRes: Int
+        get() = R.layout.fragment_compensation_list
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+    override fun initUI(savedInstanceState: Bundle?) {
+        if (Locale.getDefault().language == "ar") binding.includeHeaderCompensationList.ivBackCompensation.rotationY =
+            -180f
 
-
-        if (Locale.getDefault().language == "ar")
-            ivBackCompensation.rotationY = -180f
-
-        ivNewCompensation.setOnClickListener {
+        binding.includeHeaderCompensationList.ivNewCompensation.setSafeOnClickListener {
             navigateToAddCompensation()
         }
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            activity!!.finish()
+            requireActivity().finish()
         })
 
-        btnAddCompensation.setOnClickListener {
+        binding.includeNoCompensation.btnAddCompensation.setSafeOnClickListener {
             navigateToAddCompensation()
         }
 
-        ivBackCompensation.setOnClickListener {
-            activity!!.finish()
+        binding.includeHeaderCompensationList.ivBackCompensation.setOnClickListener {
+            requireActivity().finish()
         }
 
         initCompensationList()
@@ -72,20 +63,17 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
 
         getCompensationList()
 
-
     }
 
     private fun addOnScrollListener() {
-        rvCompensationList.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+        binding.rvCompensationList.addOnScrollListener(object : RecyclerView.OnScrollListener() {
 
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
-                if (isLoading)
-                    return
+                if (isLoading) return
 
                 //scroll direction is up
-                if (dy < 0)
-                    return
+                if (dy < 0) return
 
                 val visibleItemCount = layoutManager!!.childCount
                 val totalItemCount = layoutManager!!.itemCount
@@ -106,8 +94,7 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
 
 
     private fun navigateToAddCompensation() {
-        if (!checkInternet(requireContext()))
-            return
+        if (!checkInternet(requireContext())) return
 
         addCompensationViewModel.getMyOrdersToday()
         addCompensationViewModel.ordersLiveData.observe(
@@ -130,8 +117,8 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
         isLoading = true
         model.listLiveData.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
             if (it.isEmpty()) {
-                rvCompensationList.visibility = View.GONE
-                include_no_compensation.visibility = View.VISIBLE
+                binding.rvCompensationList.visibility = View.GONE
+                binding.includeNoCompensation.root.visibility = View.VISIBLE
                 return@Observer
             }
 
@@ -155,23 +142,22 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
     private fun initCompensationList() {
         compensationList.clear()
         layoutManager = LinearLayoutManager(activity)
-        compensationAdapter = CompensationListAdapter(compensationList, activity!!, this)
-        rvCompensationList.layoutManager = layoutManager
-        rvCompensationList.setHasFixedSize(true)
-        rvCompensationList.adapter = compensationAdapter
+        compensationAdapter = CompensationListAdapter(compensationList, requireActivity(), this)
+        binding.rvCompensationList.layoutManager = layoutManager
+        binding.rvCompensationList.setHasFixedSize(true)
+        binding.rvCompensationList.adapter = compensationAdapter
     }
 
     override fun onItemClick(pos: Int) {
-        if (!checkInternet(context!!))
-            return
+        if (!checkInternet(requireContext())) return
 
         val bundle = Bundle()
         bundle.putString(ARG_COMPENSATION_ID, compensationList[pos].id)
         (activity as CompensationActivity).navController!!.navigate(
-            R.id.compensationDetailsFragment,
-            bundle
+            R.id.compensationDetailsFragment, bundle
         )
 
     }
+
 
 }

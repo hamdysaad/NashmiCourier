@@ -2,13 +2,13 @@ package com.mnasat.nashmi.courier.presentation.tutorial
 
 
 import android.os.Bundle
-import base.shgardi.basestructure.app_base.AppBaseFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentTutorialBinding
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class TutorialFragment : AppBaseFragment<FragmentTutorialBinding>(){
+class TutorialFragment : CourierAppBaseAFragment<FragmentTutorialBinding>(){
 
     private lateinit var title: String
     private var imageResource = 0

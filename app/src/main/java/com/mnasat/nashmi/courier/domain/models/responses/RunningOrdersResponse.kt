@@ -26,5 +26,6 @@ data class RunningOrdersResponse(
     var estimatingOrderPrice: Int = 0,
     var orderPaymentInfo: OrderPaymentInfo,
     var orderUserInfo: OrderUserInfo,
-    val unReadMessageCount: Int
+    val unReadMessageCount: Int,
+    val deliveryType: Int,
 )

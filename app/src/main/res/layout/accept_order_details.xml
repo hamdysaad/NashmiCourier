@@ -7,6 +7,8 @@
 
         <import type="android.view.View" />
 
+        <import type="com.mnasat.nashmi.courier.presentation.models.OrderType" />
+
         <variable
             name="orderPaymentInfo"
             type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
@@ -75,7 +77,7 @@
                             android:layout_height="45dp"
                             android:minWidth="@dimen/_30sdp"
                             android:minHeight="@dimen/_30sdp"
-                            android:src="@drawable/ic_shgardi_delivery_new"
+                            android:src="@drawable/ic_driver_yellow"
                             tools:ignore="ContentDescription" />
 
                         <TextView
@@ -200,13 +202,13 @@
                                 android:orientation="vertical"
                                 tools:ignore="UseCompoundDrawables">
 
-                                <de.hdodenhof.circleimageview.CircleImageView
+                                <ImageView
                                     android:id="@+id/civStoreImage"
                                     android:layout_width="45dp"
                                     android:layout_height="45dp"
                                     android:minWidth="@dimen/_30sdp"
                                     android:minHeight="@dimen/_30sdp"
-                                    android:src="@drawable/bitmap_store_new_2"
+                                    android:src="@drawable/ic_store_red"
                                     android:visibility="gone"
                                     tools:ignore="ContentDescription"
                                     tools:visibility="visible" />
@@ -217,7 +219,7 @@
                                     android:layout_height="45dp"
                                     android:minWidth="@dimen/_30sdp"
                                     android:minHeight="@dimen/_30sdp"
-                                    android:src="@drawable/bitmap_store_new_2"
+                                    android:src="@drawable/ic_store_red"
                                     android:visibility="gone"
                                     tools:ignore="ContentDescription"
                                     tools:visibility="gone" />
@@ -456,13 +458,13 @@
                         tools:ignore="UseCompoundDrawables">
 
 
-                        <de.hdodenhof.circleimageview.CircleImageView
+                        <ImageView
                             android:id="@+id/iv_user"
                             android:layout_width="45dp"
                             android:layout_height="45dp"
                             android:minWidth="@dimen/_35sdp"
                             android:minHeight="@dimen/_35sdp"
-                            android:src="@drawable/ic_shgardi_user"
+                            android:src="@drawable/ic_user_orange"
                             android:visibility="gone"
                             tools:ignore="ContentDescription"
                             tools:visibility="visible" />
@@ -473,7 +475,7 @@
                             android:layout_height="45dp"
                             android:minWidth="@dimen/_35sdp"
                             android:minHeight="@dimen/_35sdp"
-                            android:src="@drawable/ic_shgardi_user"
+                            android:src="@drawable/ic_user_orange"
                             android:visibility="gone"
                             tools:ignore="ContentDescription" />
 
@@ -533,6 +535,37 @@
                     android:id="@+id/acceptLoadingShimmer"
                     layout="@layout/accept_order_loading_shimmer" />
             </com.facebook.shimmer.ShimmerFrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="4dp"
+                android:layout_marginStart="17dp"
+                android:layout_marginEnd="17dp"
+                android:visibility="@{orderPaymentInfo.orderType == OrderType.PACKAGE ? View.VISIBLE : View.GONE , default = gone}"
+                tools:visibility="visible"
+                android:background="@drawable/rounded_red">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:src="@drawable/information_red" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:gravity="start"
+                    android:textColor="@color/expired"
+                    android:text="@string/package_hint" />
+
+            </LinearLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"

@@ -4,11 +4,12 @@ import android.content.Context
 import android.graphics.drawable.Drawable
 import android.view.View
 import androidx.appcompat.content.res.AppCompatResources
-import base.shgardi.basestructure.image_url.imageOrderingURL
+import com.shgardi.basecore.data.utils.imageCatalogUrl
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.shgardi.basecore.data.utils.imageOrderingURL
 
 class AttachInvoiceModel : IssueInvoiceModel() {
 
@@ -49,7 +50,7 @@ class AttachInvoiceModel : IssueInvoiceModel() {
 
     fun getPriceValue(): String {
         invoicePrice?.let {
-            return if (it >= 0.0) it.toInt().toString() else ""
+            return if (it >= 0.0) it.toString() else ""
         }
 
         return ""

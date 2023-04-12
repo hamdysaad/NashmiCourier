@@ -4,19 +4,17 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
-import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
-import base.shgardi.basestructure.intercom.startIntercom
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.complaint.ComplaintActivity
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
 import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.AttachInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
-import com.mnasat.nashmi.courier.presentation.utiles.VIDEO_TUTORIAL_URL
 import com.mnasat.nashmi.courier.presentation.utiles.openWebViewActivity
+import com.shgardi.intercom.startIntercom
+import shgardi.order.chat.group.presentation.ChatOtherSideInfo
 
 object NavigationHandler {
 
@@ -25,9 +23,7 @@ object NavigationHandler {
         context: Context,
         orderId: String?
     ) {
-
         AttachInvoiceActivity.startForResult(startForResult, context, orderId)
-
     }
 
     fun navigateToOrderDetails(activity: Activity?, orderId: String?) {
@@ -48,16 +44,16 @@ object NavigationHandler {
         )
     }
 
-    fun navigateToVideTutorial(activity: Activity) {
+    fun navigateToVideTutorial(activity: Activity ,  videoTutorialLink : String?) {
         openWebViewActivity(
-            GeneralConfig.instance?.videoTutorialLink,
+           videoTutorialLink,
             activity.getString(R.string.video_tutorial),
             activity
         )
     }
 
-    fun navigateToCustomerSupport(activity: Activity) {
-        if (GeneralConfig.instance?.useIntercomeChat == true) {
+    fun navigateToCustomerSupport(activity: Activity , useIntercomeChat : Boolean) {
+        if (useIntercomeChat) {
             startIntercom()
         } else
             startSupportChat(activity, LauncherType.HOME_MENU)

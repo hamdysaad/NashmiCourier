@@ -1,10 +1,9 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-import base.shgardi.basestructure.app_base.data.AppBaseResponse
-import base.shgardi.basestructure.image_url.imageIdentityURL
-import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.network.AppBaseResponse
 
 class GetUserReviewsResponse : AppBaseResponse() {
 
@@ -29,14 +28,15 @@ class GetUserReviewsResponse : AppBaseResponse() {
         val  commentWithProperties: RatePropertyList?= null,
         // not displaying
         val userName: String?,
-        val ratedUserName: String?,
+        val raterUserName: String?,
+        val raterUserProfileImageURL: String?,
         val orderNumber: String?,
         val ratingType: Int?,
         val ratedUserType: Int?,
         val userType: Int?,
         val id: String?
     ) {
-        fun getDriverLogo() = imageIdentityURL.plus(driverImage)
+        fun getDriverLogo() = imageIdentityURL.plus(raterUserProfileImageURL)
 
         fun getTimeAndDateString(): String? {
             return orderTime?.let {

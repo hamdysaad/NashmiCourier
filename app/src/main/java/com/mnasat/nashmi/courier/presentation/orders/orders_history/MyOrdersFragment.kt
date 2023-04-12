@@ -16,7 +16,6 @@ import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.adapters.MyOrdersRecyclerAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.DataOrderHistoryItemUiState
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_my_orders.*
 
 @AndroidEntryPoint
 class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnOrderListener {
@@ -47,20 +46,20 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
     private fun initOrdersList() {
         val layoutManager = LinearLayoutManager(activity)
         myOrdersAdapter = activity?.let { MyOrdersRecyclerAdapter(it, this) }
-        rvMyOrders?.layoutManager = layoutManager
-        rvMyOrders?.setHasFixedSize(true)
-        rvMyOrders?.adapter = myOrdersAdapter
+        binding.rvMyOrders.layoutManager = layoutManager
+        binding.rvMyOrders.setHasFixedSize(true)
+        binding.rvMyOrders.adapter = myOrdersAdapter
 
         myOrdersAdapter?.addLoadStateListener { loadState ->
 
             if (loadState.refresh is LoadState.Loading && !isDetached) {
-                progressBar?.visibility = View.VISIBLE
+                binding.progressBar.visibility = View.VISIBLE
             } else {
-                progressBar?.visibility = View.GONE
+                binding.progressBar.visibility = View.GONE
             }
 
-            if (loadState.source.refresh is LoadState.NotLoading &&
-                loadState.append.endOfPaginationReached && (myOrdersAdapter?.itemCount ?: 0) < 1
+            if (loadState.source.refresh is LoadState.NotLoading && loadState.append.endOfPaginationReached && (myOrdersAdapter?.itemCount
+                    ?: 0) < 1
             ) {
                 noOrdersFound()
 
@@ -73,10 +72,11 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
                 }
 
                 error?.let {
-                    if (it.error.message != null)
-                        if (it.error.message?.isNotEmpty() == true)
-                            Toast.makeText(requireContext(), it.error.message, Toast.LENGTH_LONG)
-                                .show()
+                    if (it.error.message != null) if (it.error.message?.isNotEmpty() == true) Toast.makeText(
+                        requireContext(),
+                        it.error.message,
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }
@@ -91,9 +91,9 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
 
 
     private fun noOrdersFound() {
-        progressBar?.visibility = View.GONE
-        rvMyOrders?.visibility = View.GONE
-        emptyViewContainer.visibility = View.VISIBLE
+        binding.progressBar.visibility = View.GONE
+        binding.rvMyOrders.visibility = View.GONE
+        binding.emptyViewContainer.visibility = View.VISIBLE
     }
 
     override val title: String?

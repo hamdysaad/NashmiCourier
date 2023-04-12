@@ -6,7 +6,7 @@ import android.hardware.camera2.CameraAccessException
 import android.hardware.camera2.CameraManager
 import android.os.Build
 import androidx.core.content.ContextCompat.getSystemService
-import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

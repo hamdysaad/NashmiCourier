@@ -48,7 +48,6 @@
             android:layout_height="0dp"
             android:layout_marginTop="22dp"
             android:layout_weight="1"
-            android:background="@drawable/bc_bottom_corners_white_smoke"
             android:orientation="vertical"
             android:paddingStart="16dp"
             android:paddingTop="18dp"
@@ -62,6 +61,13 @@
                 android:text="@string/was_ready_description"
                 android:textColor="@color/black"
                 android:textSize="16sp" />
+
+            <include android:id="@+id/new_confirm_order_was_ready_shimmer"
+                layout="@layout/new_confirm_order_was_ready_shimmer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"/>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv"
@@ -79,14 +85,14 @@
                 android:layout_marginStart="18dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="18dp"
-                android:background="@drawable/rounded_bg_grey_dimmed"
                 android:enabled="false"
                 android:gravity="center"
-                android:text="@string/submit_2"
                 android:textAllCaps="false"
                 android:textColor="@color/onyx_black"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:text="@string/submit"
+                />
 
         </LinearLayout>
 

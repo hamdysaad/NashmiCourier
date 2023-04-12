@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel" />
+
+        <import type="android.content.Context" />
+
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
+
+    </data>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/order_controllers"
+            android:textColor="@color/taupe"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:padding="5dp">
+
+            <include
+                android:id="@+id/one"
+                layout="@layout/layout_order_process_controll_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="3.5dp"
+                android:alpha="@{viewModel.orderModelLD.hasStorePoint()? 1f : 0.4f}"
+                android:clickable="@{viewModel.orderModelLD.hasStorePoint()}"
+                android:focusable="@{viewModel.orderModelLD.hasStorePoint()}"
+                android:onClick="@{()-> activity.navigateToStore()}"
+                app:icon="@{@drawable/ic_navigate_to_store}"
+                app:layout_constraintEnd_toStartOf="@+id/two"
+                app:layout_constraintStart_toStartOf="parent"
+                app:title="@{@string/the_way_to_the_store}" />
+
+            <include
+                android:id="@+id/two"
+                layout="@layout/layout_order_process_controll_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="3.5dp"
+                android:onClick="@{()-> activity.navigateToUser()}"
+                app:icon="@{@drawable/user_octagon}"
+                app:layout_constraintEnd_toStartOf="@+id/three"
+                app:layout_constraintStart_toEndOf="@id/one"
+                app:title="@{@string/the_way_to_the_customer}" />
+
+            <include
+                android:id="@+id/three"
+                layout="@layout/layout_order_process_controll_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="3.5dp"
+                android:onClick="@{()-> activity.navigateToOrderDetails()}"
+                app:icon="@{@drawable/cube}"
+                app:layout_constraintEnd_toStartOf="@+id/four"
+                app:layout_constraintStart_toEndOf="@id/two"
+                app:title="@{@string/order_detais}" />
+
+            <include
+                android:id="@+id/four"
+                layout="@layout/layout_order_process_controll_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="3.5dp"
+                android:alpha="@{viewModel.orderModelLD.canUploadInvoice()? 1f : 0.4f}"
+                android:clickable="@{viewModel.orderModelLD.canUploadInvoice()}"
+                android:focusable="@{viewModel.orderModelLD.canUploadInvoice()}"
+                android:onClick="@{()-> activity.navigateToIssueInvoice()}"
+                app:icon="@{@drawable/receipt_2}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/three"
+                app:title="@{viewModel.orderModelLD.handleInvoiceBtnText(context)}"
+
+                />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+
+</layout>

@@ -9,8 +9,8 @@ import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.points_history.Po
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentsModel
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemOptionsModel
-import com.mnasat.nashmi.data.finance.loyalty.dto.points_history.ExpiredPointHistoryItemModelApi
-import com.mnasat.nashmi.data.finance.loyalty.dto.points_history.ExpiredPointsHistoryResponse
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.ExpiredPointHistoryItemModelApi
+import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.ExpiredPointsHistoryResponse
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.UsedPointHistoryItemModelApi
 import com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history.UsedPointsHistoryResponse
 

@@ -2,30 +2,89 @@ package com.mnasat.nashmi.courier.presentation.complainorder
 
 import android.content.Context
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.callUs
+import androidx.recyclerview.widget.RecyclerView
+import app.shgardi.generalconfig.GeneralConfigSingle
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
+import com.mnasat.nashmi.courier.databinding.LayoutComplainOrderBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.dialog.ComplainCustomDialog
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.basecore.utils.callUs
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.layout_complain_order.*
+import javax.inject.Inject
 
 @AndroidEntryPoint
-class ComplainRunningOrderFragment : BaseFragment(), RadioAdapter.OnRadiobuttonItemClick,
+class ComplainRunningOrderFragment : CourierAppBaseAFragment<LayoutComplainOrderBinding>(), RadioAdapter.OnRadiobuttonItemClick,
     View.OnClickListener {
+
+    private lateinit var rvComplainReasons: RecyclerView
+    private lateinit var etComment: EditText
+    private lateinit var ibChat: ImageButton
+    private lateinit var ibCall: ImageButton
+    private lateinit var btnSend: Button
+    private var mListener: OnComplainRunningOrderInteractionListener? = null
+    private var orderNumber: String? = null
+    private var orderId: String? = null
+    private var complainReasonId: String? = null
+    private var supportCallNumber: String? = null
+    private var orderType: Int? = null
+    private val viewModel: SuggestAndComplainViewModel by viewModels()
+    private var requestRequest: ComplainsRequest? = null
+    private var complainReasonsAdapter: ComplainReasonsAdapter? = null
+    private var reasonsList: ArrayList<ComplainReasonsResponse> = ArrayList()
+    private var complainTitle = ""
+    private var isValidDescription = false
+    private var isValidReason = false
+
+    @Inject
+    lateinit var generalConfigSingle: GeneralConfigSingle
+
+
+    override val layoutRes: Int
+        get() = R.layout.layout_complain_order
+
+
+    var rootView: View? = null
+    override fun initUI(savedInstanceState: Bundle?) {
+        rootView = binding.root
+        orderNumber = arguments?.getString(ORDER_NUMBER)
+        orderId = arguments?.getString(ORDER_ID)
+        orderType = arguments?.getInt(ORDER_TYPE)
+        supportCallNumber = arguments?.getString(PHONE_NUMBER)
+
+        btnSend = binding.btnSend
+        ibCall = binding.ibCall
+        ibChat = binding.ibChat
+        etComment = binding.etComment
+        rvComplainReasons = binding.rvComplainReasons
+
+    }
+
+
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        initComplainReasonsList()
+        checkValidation()
+
+        btnSend.setOnClickListener(this)
+        ibCall.setOnClickListener(this)
+        ibChat.setOnClickListener(this)
+    }
 
     override fun onClick(v: View?) {
         when (v) {
@@ -61,7 +120,7 @@ class ComplainRunningOrderFragment : BaseFragment(), RadioAdapter.OnRadiobuttonI
 
             ibChat -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    NavigationHandler.navigateToCustomerSupport(requireActivity())
+                    NavigationHandler.navigateToCustomerSupport(requireActivity(), generalConfigSingle.getGeneralConfigModel().isUseIntercomeChat())
                 } else {
                     Toast.makeText(
                         activity,
@@ -85,47 +144,6 @@ class ComplainRunningOrderFragment : BaseFragment(), RadioAdapter.OnRadiobuttonI
         } catch (e: Exception) {
         }
 
-    }
-
-    private var mListener: OnComplainRunningOrderInteractionListener? = null
-    private var orderNumber: String? = null
-    private var orderId: String? = null
-    private var complainReasonId: String? = null
-    private var supportCallNumber: String? = null
-    private var orderType: Int? = null
-    private val viewModel: SuggestAndComplainViewModel by viewModels()
-    private var requestRequest: ComplainsRequest? = null
-    private var complainReasonsAdapter: ComplainReasonsAdapter? = null
-    private var reasonsList: ArrayList<ComplainReasonsResponse> = ArrayList()
-    private var complainTitle = ""
-    private var isValidDescription = false
-    private var isValidReason = false
-
-    var rootView: View? = null
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        rootView = inflater.inflate(R.layout.layout_complain_order, container, false)
-
-
-        orderNumber = arguments?.getString(ORDER_NUMBER)
-        orderId = arguments?.getString(ORDER_ID)
-        orderType = arguments?.getInt(ORDER_TYPE)
-        supportCallNumber = arguments?.getString(PHONE_NUMBER)
-
-
-        return rootView
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        initComplainReasonsList()
-        checkValidation()
-
-        btnSend.setOnClickListener(this)
-        ibCall.setOnClickListener(this)
-        ibChat.setOnClickListener(this)
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {

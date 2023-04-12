@@ -1,35 +1,32 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
 import android.content.Context
-import android.util.Log
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
-import androidx.recyclerview.widget.*
+import androidx.recyclerview.widget.AsyncListDiffer
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.RewardItemBinding
 import com.mnasat.nashmi.courier.presentation.home.adapters.SegmentRewardAdapter
 import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.models.rewards.RewardSegmentUiState
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
-import kotlinx.android.synthetic.main.main_reward_item.view.*
-import kotlinx.android.synthetic.main.reward_item.view.*
 
 class CourierRewardAdapter(val context: Context) :
     RecyclerView.Adapter<CourierRewardAdapter.ViewHolder>() {
     private val differCallback = object : DiffUtil.ItemCallback<CourierRewardItemUiState>() {
         override fun areItemsTheSame(
-            oldItem: CourierRewardItemUiState,
-            newItem: CourierRewardItemUiState
+            oldItem: CourierRewardItemUiState, newItem: CourierRewardItemUiState
         ): Boolean {
             return oldItem.amount == newItem.amount
         }
 
         override fun areContentsTheSame(
-            oldItem: CourierRewardItemUiState,
-            newItem: CourierRewardItemUiState
+            oldItem: CourierRewardItemUiState, newItem: CourierRewardItemUiState
         ): Boolean {
             return oldItem == newItem
         }
@@ -37,29 +34,28 @@ class CourierRewardAdapter(val context: Context) :
     val differ = AsyncListDiffer(this, differCallback)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(context).inflate(R.layout.reward_item, parent, false)
-        return ViewHolder(view)
+        return ViewHolder(
+            RewardItemBinding.inflate(
+                LayoutInflater.from(parent.context), parent, false
+            )
+        )
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
         val rewardItem = differ.currentList[position]
-        holder.itemView.reward_card.setCardBackgroundColor(
+        holder.binding.rewardCard.setCardBackgroundColor(
             ContextCompat.getColor(
-                context,
-                rewardItem?.backGroundColor ?: R.color.ruddy_pink
+                context, rewardItem?.backGroundColor ?: R.color.ruddy_pink
             )
         )
-        if (rewardItem.status == RewardStatues.EXPIRED.value)
-            holder.itemView.reward_card.cardElevation = 15F
-        else
-            holder.itemView.reward_card.cardElevation = 0F
+        if (rewardItem.status == RewardStatues.EXPIRED.value) holder.binding.rewardCard.cardElevation =
+            15F
+        else holder.binding.rewardCard.cardElevation = 0F
 
         holder.itemLayoutBinding.icTitle.setImageResource(rewardItem.rewardTitleDrawable)
         rewardItem.rewardReminderTime = DateUtils.getReminderTime(
-            rewardItem.rewardsDate,
-            context,
-            rewardItem.policyTypeId
+            rewardItem.rewardsDate, context, rewardItem.policyTypeId
         )
         updateRewardSegments(rewardItem.driverRewardSegments, holder.itemLayoutBinding)
         holder.setUiModel(rewardItem)
@@ -67,13 +63,11 @@ class CourierRewardAdapter(val context: Context) :
     }
 
     private fun updateRewardSegments(
-        driverRewardSegments: List<RewardSegmentUiState>?,
-        itemLayoutBinding: RewardItemBinding
+        driverRewardSegments: List<RewardSegmentUiState>?, itemLayoutBinding: RewardItemBinding
     ) {
         val segmentRewardAdapter = SegmentRewardAdapter()
         val layoutManager = LinearLayoutManager(
-            context,
-            LinearLayoutManager.HORIZONTAL, false
+            context, LinearLayoutManager.HORIZONTAL, false
         )
         itemLayoutBinding.rcRewardSegment.layoutManager = layoutManager
         itemLayoutBinding.rcRewardSegment.adapter = segmentRewardAdapter
@@ -95,7 +89,7 @@ class CourierRewardAdapter(val context: Context) :
         holder.unBind()
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(val binding: RewardItemBinding) : RecyclerView.ViewHolder(binding.root) {
         lateinit var itemLayoutBinding: RewardItemBinding
 
         init {

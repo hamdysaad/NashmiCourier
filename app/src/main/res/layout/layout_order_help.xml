@@ -17,7 +17,7 @@
 
         <variable
             name="config"
-            type="com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig" />
+            type="app.shgardi.generalconfig.GeneralConfig" />
     </data>
 
     <LinearLayout
@@ -56,7 +56,7 @@
                 android:onClick="@{()->activity.navigateToVideoTutorial()}"
                 android:orientation="horizontal"
                 android:padding="7dp"
-                android:visibility="@{config.Companion.instance.videoTutorial? View.VISIBLE : View.GONE}"
+                android:visibility="@{config.videoTutorial? View.VISIBLE : View.GONE}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/linearCustomerServices"
                 app:layout_constraintStart_toStartOf="parent"
@@ -182,7 +182,6 @@
                 android:layout_gravity="center"
                 android:layout_margin="10dp"
                 android:layout_weight="5"
-
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="3dp"
                 android:gravity="center"

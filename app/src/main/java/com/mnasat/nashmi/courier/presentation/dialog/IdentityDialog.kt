@@ -9,11 +9,11 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.ImageView
 import android.widget.TextView
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.extractDateFinal
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
+import com.shgardi.basecore.pref.ProfilePref
 
 class IdentityDialog(private val profilePref: ProfilePref) {
     var dialog: Dialog? = null

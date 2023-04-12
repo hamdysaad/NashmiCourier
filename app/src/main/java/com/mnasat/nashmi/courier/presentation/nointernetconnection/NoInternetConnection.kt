@@ -9,27 +9,29 @@ import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.ConnectivityReceiver
+import com.mnasat.nashmi.courier.databinding.ActivityCourierNoInternetConnectionBinding
 import com.mnasat.nashmi.courier.presentation.utiles.ConnectivityLiveData
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.shgardi.basecore.presentation.bases.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.activity_courier_no_internet_connection.*
 
 @AndroidEntryPoint
-class NoInternetConnection : BaseActivity(), View.OnClickListener {
+class NoInternetConnection : BaseActivity<ActivityCourierNoInternetConnectionBinding>(),
+    View.OnClickListener {
 
     val TAG = NoInternetConnection::class.java.simpleName
     private lateinit var connectivityReceiver: ConnectivityReceiver
 
+    override val layoutRes: Int
+        get() = R.layout.activity_courier_no_internet_connection
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_courier_no_internet_connection)
-        btnRetry.setOnClickListener(this)
+    override fun initUI(savedInstanceState: Bundle?) {
+        binding.btnRetry.setOnClickListener(this)
         checkInternetConnection()
     }
+
 
     private fun checkInternetConnection() {
         ConnectivityLiveData(this).observe(this) {
@@ -39,7 +41,7 @@ class NoInternetConnection : BaseActivity(), View.OnClickListener {
 
     override fun onClick(v: View?) {
         when (v) {
-            btnRetry -> {
+            binding.btnRetry -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     doToast(this, getString(R.string.internet_connected))
                     Handler().postDelayed({
@@ -47,9 +49,7 @@ class NoInternetConnection : BaseActivity(), View.OnClickListener {
                     }, 1000)
                 } else {
                     Toast.makeText(
-                        this,
-                        getString(R.string.no_internet_connection),
-                        Toast.LENGTH_SHORT
+                        this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT
                     ).show()
                 }
             }

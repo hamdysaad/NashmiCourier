@@ -8,11 +8,11 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
-import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.ShiftDetailsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID2
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
+import com.shgardi.notifications.push_notification.ShgardiRemoteMessages
 
 class ApproveShiftNotification(
     private val context: Context,

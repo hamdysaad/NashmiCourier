@@ -7,8 +7,10 @@ data class DriverStatusUiState(
 
     data class DriverStatus(
         val isOn: Boolean = false,
+        var enabled : Boolean = true,
         val isActive: Boolean = false,
         val isSuspended: Boolean = false,
+        var isWatchedIntro: Boolean = true,
         val isTempSuspended: Boolean = false,
         val suspensionTime: Long = 0,
         val reason: String = ""

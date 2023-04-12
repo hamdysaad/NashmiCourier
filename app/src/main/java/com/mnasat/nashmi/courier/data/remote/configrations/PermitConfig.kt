@@ -1,18 +1,15 @@
 package com.mnasat.nashmi.courier.data.remote.configrations
 
 import android.content.Context
-import base.shgardi.basestructure.App
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
-import base.shgardi.basestructure.base.FlavorType
-import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
-import base.shgardi.basestructure.data_layer.APIConfig
 import com.mnasat.nashmi.courier.data.remote.PermitService
+import com.shgardi.basecore.App
+import com.shgardi.basecore.data.utils.DebugEnvPrefs
+import com.shgardi.basecore.data.utils.FlavorType
+import com.shgardi.network.APIConfig
 
 class PermitConfig(
-    private val app: App,
-    auth: ShgardiAuthenticate,
-    private val debugEnvPrefs: DebugEnvPrefs
-) : APIConfig<PermitService>(auth) {
+    private val app: App, private val debugEnvPrefs: DebugEnvPrefs
+) : APIConfig<PermitService>() {
 
     override fun getApiService(): Class<PermitService> {
         return PermitService::class.java
@@ -32,6 +29,6 @@ class PermitConfig(
     }
 
     override fun getIsDebugBuild(): Boolean {
-       return app.getIsDebugBuild()
+        return app.getIsDebugBuild()
     }
 }

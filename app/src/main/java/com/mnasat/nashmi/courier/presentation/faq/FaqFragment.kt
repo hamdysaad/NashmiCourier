@@ -10,7 +10,6 @@ import com.mnasat.nashmi.courier.databinding.FragmentFaqBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_faq.*
 
 @AndroidEntryPoint
 class FaqFragment : CourierBaseBackFragment<FragmentFaqBinding>() {
@@ -22,8 +21,8 @@ class FaqFragment : CourierBaseBackFragment<FragmentFaqBinding>() {
         super.onViewCreated(view, savedInstanceState)
 
         // val faqViewModel = ViewModelProviders.of(this).get(FaqViewModel::class.java)
-        rv_faq.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
-        rv_faq.visibility = View.GONE
+        binding.rvFaq.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
+        binding.rvFaq.visibility = View.GONE
 
 
         if (NetworkingUtils.isNetworkConnected)
@@ -33,11 +32,11 @@ class FaqFragment : CourierBaseBackFragment<FragmentFaqBinding>() {
                 .show()
 
         faqViewModel.faqListLivedata.observe(viewLifecycleOwner) {
-            faqProgressbar.visibility = View.GONE
+            binding.faqProgressbar.visibility = View.GONE
             adapter = FaqExpandableAdapter(it)
 
-            rv_faq.adapter = adapter
-            rv_faq.visibility = View.VISIBLE
+            binding.rvFaq.adapter = adapter
+            binding.rvFaq.visibility = View.VISIBLE
         }
     }
 

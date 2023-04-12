@@ -11,7 +11,6 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
@@ -24,8 +23,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.goToWhatsappIfNotInContacts
 import com.mnasat.nashmi.courier.presentation.utiles.makeCall
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_running_orders.*
 import timber.log.Timber
 
 @AndroidEntryPoint
@@ -52,15 +51,13 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
 
     private fun addProgressBarContainerFragment() {
         ProgressContainerFragment.startFragment(
-            childFragmentManager,
-            R.id.running_order_progress_container,
-            javaClass.simpleName
+            childFragmentManager, R.id.running_order_progress_container, javaClass.simpleName
         )
     }
 
 
     private fun initSwipeToRefresh() {
-        swipeRefreshLayout.setOnRefreshListener { refresh() }
+        binding.swipeRefreshLayout.setOnRefreshListener { refresh() }
     }
 
     fun refresh() {
@@ -68,59 +65,56 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
     }
 
     private fun addObservers() {
-
-        runningOrderViewModel.courierSignalRService.closeOrderBySystem.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                getRunningOrders()
-            })
-
-        runningOrderViewModel.courierSignalRService.orderDropOffUpdated.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                getRunningOrders()
-            })
-
-        runningOrderViewModel.courierSignalRService.userOrderPaidConfirmation.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                getRunningOrders()
-            })
-        runningOrderViewModel.courierSignalRService.orderStatusUpdated.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                getRunningOrders()
-            })
-
-        runningOrderViewModel.courierSignalRService.orderedCanceled.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                doToast(requireContext(), getString(R.string.order_cancelled))
-                getRunningOrders()
-
-            })
-
-        runningOrderViewModel.courierSignalRService.driverChanged.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                doToast(requireContext(), getString(R.string.driver_changed))
-                getRunningOrders()
-            })
-
-        runningOrderViewModel.courierSignalRService.orderReassignedBySupport.asLiveData()
-            .observe(viewLifecycleOwner, Observer {
-                doToast(requireContext(), getString(R.string.order_reassigned_by_support))
-                getRunningOrders()
-            })
-
-        runningOrderViewModel.errorMessage.observe(viewLifecycleOwner, Observer {
-            swipeRefreshLayout.isRefreshing = false
-        })
+//
+//        runningOrderViewModel.courierSignalRService.closeOrderBySystem.asLiveData()
+//            .observe(viewLifecycleOwner, Observer {
+//                getRunningOrders()
+//            })
+//
+//        runningOrderViewModel.courierSignalRService.orderDropOffUpdated.asLiveData()
+//            .observe(viewLifecycleOwner, Observer {
+//                getRunningOrders()
+//            })
+//
+//        runningOrderViewModel.courierSignalRService.userOrderPaidConfirmation.asLiveData()
+//            .observe(viewLifecycleOwner, Observer {
+//                getRunningOrders()
+//            })
+//
+//
+//        runningOrderViewModel.courierSignalRService.orderedCanceled.asLiveData()
+//            .observe(viewLifecycleOwner, Observer {
+//                doToast(requireContext(), getString(R.string.order_cancelled))
+//                getRunningOrders()
+//
+//            })
+//
+//        runningOrderViewModel.courierSignalRService.driverChanged.asLiveData()
+//            .observe(viewLifecycleOwner, Observer {
+//                doToast(requireContext(), getString(R.string.driver_changed))
+//                getRunningOrders()
+//            })
+//
+//        runningOrderViewModel.courierSignalRService.orderReassignedBySupport.asLiveData()
+//            .observe(viewLifecycleOwner, Observer {
+//                doToast(requireContext(), getString(R.string.order_reassigned_by_support))
+//                getRunningOrders()
+//            })
+//
+//        runningOrderViewModel.errorMessage.observe(viewLifecycleOwner, Observer {
+//            binding.swipeRefreshLayout.isRefreshing = false
+//        })
 
 
         runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
             when (it.status) {
-                Status.LOADING -> swipeRefreshLayout.isRefreshing = true
+                Status.LOADING -> binding.swipeRefreshLayout.isRefreshing = true
                 Status.SUCCESS -> {
-                    swipeRefreshLayout.isRefreshing = false
+                    binding.swipeRefreshLayout.isRefreshing = false
                     setupOrderItems(it.data)
                 }
                 else -> {
-                    swipeRefreshLayout.isRefreshing = false
+                    binding.swipeRefreshLayout.isRefreshing = false
                 }
             }
         })
@@ -141,17 +135,16 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
     }
 
     private fun displayNoRunningOrders(isNoOrders: Boolean) {
-        layoutNoRunningOrders?.isVisible = isNoOrders
-        orders_containers?.isVisible = !isNoOrders
+        binding.layoutNoRunningOrders.root.isVisible = isNoOrders
+        binding.ordersContainers.isVisible = !isNoOrders
     }
 
     private fun initAdapter() {
         try {
             adapter = RunningOrdersAdapter(
-                requireContext(),
-                this
+                requireContext(), this
             )
-            val rvRecent = rvRunningOrders
+            val rvRecent = binding.rvRunningOrders
             rvRecent.adapter = adapter
         } catch (e: Exception) {
 
@@ -160,6 +153,7 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
 
     override fun onResume() {
         super.onResume()
+        runningOrderViewModel.refreshUnreadMessagesCount()
         registerMessageBroadcastReceiver(true)
     }
 
@@ -189,8 +183,7 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
 
     override fun onClickCall(pos: Int) {
         val phone = adapter.currentList[pos].phoneNumber
-        if (phone.isNullOrEmpty())
-            return
+        if (phone.isNullOrEmpty()) return
         makeCall(requireActivity(), phone)
     }
 
@@ -209,8 +202,7 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
             intent?.getStringExtra("argChatMessage")?.let {
                 runningOrderViewModel.onReceiveMessage(
                     Gson().fromJson(
-                        it,
-                        JsonObject::class.java
+                        it, JsonObject::class.java
                     )
                 )
             }

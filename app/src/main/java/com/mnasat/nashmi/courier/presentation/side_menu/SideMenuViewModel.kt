@@ -1,13 +1,14 @@
 package com.mnasat.nashmi.courier.presentation.side_menu
 
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.presentation.BaseEvent
-import base.shgardi.basestructure.presentation.BaseUiState
-import base.shgardi.basestructure.presentation.BaseViewModel
+import app.shgardi.generalconfig.GeneralConfigSingle
+
+import com.shgardi.basecore.presentation.bases.BaseEvent
+import com.shgardi.basecore.presentation.bases.BaseUiState
+import com.shgardi.basecore.presentation.bases.BaseViewModel
 import com.mnasat.nashmi.courier.domain.models.responses.CitcResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.usecases.citc.GetMCITCDriverStatus
+import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,6 +18,7 @@ import javax.inject.Inject
 @HiltViewModel
 class SideMenuViewModel @Inject constructor(
     private val getMCITCDriverStatus: GetMCITCDriverStatus,
+    private val generalConfigSingle: GeneralConfigSingle
 ) : BaseViewModel<BaseUiState, BaseEvent>() {
 
 
@@ -29,7 +31,7 @@ class SideMenuViewModel @Inject constructor(
 
     private fun getCitcDriverStatus() {
         viewModelScope.launch(exceptionHandler + Dispatchers.IO) {
-            val citcShowMenu = GeneralConfig.instance?.mcitcShowMenuItem ?: false
+            val citcShowMenu = generalConfigSingle.getGeneralConfigModel().isMcitcShowMenuItem()
             if (citcShowMenu) {
                 val it = getMCITCDriverStatus()
                 when (it.status) {

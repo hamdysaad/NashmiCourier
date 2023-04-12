@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
+import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
+
 data class GetOrdersHitMapResponse(
-    val message: String,
-    val response: List<OrdersHitMapResponse>?,
-    val status: String
-)
+    val response: List<OrdersHitMapResponse>?
+) : AppBaseResponse()

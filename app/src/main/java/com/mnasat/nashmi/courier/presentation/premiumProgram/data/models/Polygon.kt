@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
 import androidx.core.content.ContextCompat
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import com.shgardi.shgardimap.ShgardiMapLatLng
 import com.mnasat.nashmi.courier.R
 
 data class Polygon(
@@ -10,8 +10,8 @@ data class Polygon(
     val properties: Properties? = null,
     val type: String = ""
 ) {
-    fun getPoints(): List<ShgardiLatLng> {
-        return geometry?.coordinates?.map { it.map { point -> ShgardiLatLng(point[1], point[0]) } }
+    fun getPoints(): List<ShgardiMapLatLng> {
+        return geometry?.coordinates?.map { it.map { point -> ShgardiMapLatLng(point[1], point[0]) } }
             ?.firstOrNull() ?: emptyList()
     }
 

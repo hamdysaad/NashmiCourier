@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.data.datasource.remote.profile
 
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.responses.CitcDriverResponse
@@ -8,11 +8,11 @@ import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
 
 interface CourierProfileRelatedDataSource {
 
-    suspend fun getCourierCityArea(): Resource<DriverAreaCityResponse?>
+    suspend fun getCourierCityArea(): NetworkResource<DriverAreaCityResponse?>
 
-    suspend fun getDriverStatus(): Resource<DriverStatusResponse?>
+    suspend fun getDriverStatus(): NetworkResource<DriverStatusResponse?>
 
-    suspend fun setDriverStatus(status: ChangeDriverStatusModel): Resource<DriverStatusResponse?>
-    suspend fun getMCITCDriverStatus() : Resource<CitcDriverResponse?>
+    suspend fun setDriverStatus(status: ChangeDriverStatusModel): NetworkResource<DriverStatusResponse?>
+    suspend fun getMCITCDriverStatus() : NetworkResource<CitcDriverResponse?>
 
 }

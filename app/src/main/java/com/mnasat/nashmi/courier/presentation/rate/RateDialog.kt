@@ -17,7 +17,7 @@ import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.RateInfo
 import base.shgardi.basestructure.NetworkConstants
-import base.shgardi.basestructure.image_url.imageIdentityURL
+import com.shgardi.basecore.data.utils.imageIdentityURL
 
 
 class RateDialog {

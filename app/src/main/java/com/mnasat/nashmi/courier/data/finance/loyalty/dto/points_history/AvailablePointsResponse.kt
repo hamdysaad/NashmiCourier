@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.data.finance.loyalty.dto.points_history
 
-import base.shgardi.basestructure.app_base.data.AppBaseResponse
+import com.shgardi.network.AppBaseResponse
 import com.google.gson.annotations.SerializedName
 
 data class AvailablePointsResponse(

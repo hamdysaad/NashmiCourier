@@ -2,14 +2,12 @@ package com.mnasat.nashmi.courier.presentation.models
 
 import android.content.Context
 import android.os.Parcelable
-import base.shgardi.basestructure.image_url.imageCatalogUrl
-import base.shgardi.basestructure.image_url.imageIdentityURL
+import androidx.annotation.Keep
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
-import io.intercom.android.sdk.utilities.ImageUtils
 import kotlinx.android.parcel.Parcelize
-import java.lang.Exception
 
+@Keep
 @Parcelize
 data class ItemDetailsModel(
     var itemDetails: String? = null,
@@ -26,6 +24,7 @@ data class ItemDetailsModel(
 
 }
 
+@Keep
 @Parcelize
 data class ItemModel(
     var id: String? = "",
@@ -33,6 +32,7 @@ data class ItemModel(
     var localizedName: LocalizedName? = LocalizedName()
 ) : Parcelable
 
+@Keep
 @Parcelize
 data class ItemSkus(
     var localizedName: LocalizedName? = LocalizedName(),
@@ -42,6 +42,7 @@ data class ItemSkus(
     var hasDiscount: Boolean? = false
 ) : Parcelable
 
+@Keep
 @Parcelize
 data class LocalizedName(
     var ar: String = "",
@@ -51,6 +52,7 @@ data class LocalizedName(
 
 }
 
+@Keep
 @Parcelize
 data class CustomOrderItemHandler(
     var additions: MutableList<ItemModel>? = null,

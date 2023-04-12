@@ -11,9 +11,9 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.NewConfirmOrderWasReadyDialogFragmentBinding
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 
@@ -29,7 +29,9 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
         binding = NewConfirmOrderWasReadyDialogFragmentBinding.inflate(layoutInflater)
         val builder = AlertDialog.Builder(context).setView(binding.root)
         val dialog = builder.create()
-        dialog.window?.decorView?.setBackgroundResource(R.drawable.white_border_cornered_bg)
+        dialog.window?.decorView?.setBackgroundResource(R.drawable.white_border_bg)
+        dialog.setCancelable(false)
+        dialog.setCanceledOnTouchOutside(false)
 
         return dialog
     }
@@ -50,9 +52,14 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
                 Timber.d("TimesPeriod/Response: ${it.data.toString()}")
                 when (it.status) {
                     Status.SUCCESS -> {
+                        binding.newConfirmOrderWasReadyShimmer.root.visibility = View.GONE
+                        binding.rv.visibility = View.VISIBLE
                         initAdapter(it.data)
                     }
-                    else -> {}
+                    else -> {
+                        binding.newConfirmOrderWasReadyShimmer.root.visibility = View.VISIBLE
+                        binding.rv.visibility = View.GONE
+                    }
                 }
             }
         }
@@ -65,7 +72,7 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
                 selectedTime = uiState?.getModel()?.id
                 binding.btnConfirm.isEnabled = true
                 binding.btnConfirm.background = ContextCompat.getDrawable(
-                    requireActivity(), R.drawable.round_orange_radius_5_bg
+                    requireActivity(), R.drawable.orange_cornered_bg_10dp
                 )
             }
         })

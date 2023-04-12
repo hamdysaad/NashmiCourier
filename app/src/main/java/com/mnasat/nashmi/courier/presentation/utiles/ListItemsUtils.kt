@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-import base.shgardi.basestructure.data_layer.Resource
+import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.presentation.base.AppBaseRVAdapter
 
 class ListItemsUtils(val context: Context?,
@@ -40,7 +40,7 @@ class ListItemsUtils(val context: Context?,
     }
 
 
-    fun updateData(data: Resource<List<*>?>?) {
+    fun updateData(data: NetworkResource<List<*>?>?) {
         if (data == null || recyclerView == null) return
         (recyclerView.adapter as AppBaseRVAdapter<*, *>).submitData(data)
         updateRefreshIndicator()

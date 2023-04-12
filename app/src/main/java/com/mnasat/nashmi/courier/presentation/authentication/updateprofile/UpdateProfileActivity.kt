@@ -8,12 +8,12 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import base.shgardi.basestructure.app_base.AppBaseActivity
-import base.shgardi.basestructure.presentation.authentication.completeprofile.courier.CourierCompleteProfileEvents
-import base.shgardi.basestructure.presentation.authentication.completeprofile.courier.CourierCompleteProfileViewModel
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityCourierUpdateProfileBinding
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.shgardi.authentication.presentation.completeprofile.courier.CourierCompleteProfileEvents
+import com.shgardi.authentication.presentation.completeprofile.courier.CourierCompleteProfileViewModel
+import com.shgardi.basecore.presentation.bases.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class UpdateProfileActivity : AppBaseActivity<ActivityCourierUpdateProfileBinding>(),
+class UpdateProfileActivity : BaseActivity<ActivityCourierUpdateProfileBinding>(),
     UpdateProfileInterface {
 
 

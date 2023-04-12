@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="whitesmoke">#f7f7f7</color>
+    <color name="dim_gray">#6E6E6E</color>
+    <color name="light_yellow2">#FFFAF4E6</color>
+    <color name="light_Pumpkin">#51FD6220</color>
+    <color name="outrageous_orange">#ff6a46</color>
+    <color name="junglegreen">#303030</color>
+    <color name="silver_2">#bebebe</color>
+    <color name="snow">#fafafa</color>
+    <color name="medium_jungle_green">#2b2b2b</color>
+    <color name="colorPrimary">#faaf3b</color>
+    <color name="olive_drape">#5a9619</color>
+    <color name="darkgray">#a2a6b3</color>
+    <color name="snow_2">#fdfdfd</color>
+    <color name="dimgray_3">#707070</color>
+    <color name="white_smoke">#f8f8f8</color>
+    <color name="light_yellow">#f5cb5e</color>
+    <color name="paynegrey">#535d7e</color>
+
+</resources>

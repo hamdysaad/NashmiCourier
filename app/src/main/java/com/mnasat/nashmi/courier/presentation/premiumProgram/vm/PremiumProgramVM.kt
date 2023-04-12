@@ -4,9 +4,7 @@ import android.os.CountDownTimer
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.data_layer.DataLayerError
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
+import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
@@ -19,6 +17,8 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgram
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import com.shgardi.network.DataLayerError
+import com.shgardi.network.NetworkResource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import java.util.*
@@ -184,7 +184,7 @@ class PremiumProgramVM @Inject constructor(
         }
     }
 
-    fun getGuaranteeConfiguration(callback: (Resource<Any>) -> Unit) {
+    fun getGuaranteeConfiguration(callback: (NetworkResource<Any>) -> Unit) {
         viewModelScope.launch {
             callback.invoke(repo.getGuaranteeConfiguration())
         }

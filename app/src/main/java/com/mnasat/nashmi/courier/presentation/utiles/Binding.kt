@@ -21,7 +21,7 @@ import coil.transform.CircleCropTransformation
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication.Companion.context
 import com.shuhart.stepview.StepView
 import timber.log.Timber
 import java.io.File

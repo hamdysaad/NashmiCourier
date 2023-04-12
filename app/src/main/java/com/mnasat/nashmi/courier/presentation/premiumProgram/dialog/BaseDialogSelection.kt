@@ -11,7 +11,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.DialogPremiumRegionSelectionBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.GenericSelectionAdapter
-import kotlinx.android.synthetic.main.dialog_premium_region_selection.*
 
 abstract class BaseDialogSelection(val context: Context) {
 
@@ -29,27 +28,24 @@ abstract class BaseDialogSelection(val context: Context) {
         dialog?.setContentView(R.layout.dialog_premium_region_selection)
 
         binding = DataBindingUtil.inflate(
-            LayoutInflater.from(context),
-            R.layout.dialog_premium_region_selection, null, false
+            LayoutInflater.from(context), R.layout.dialog_premium_region_selection, null, false
         )
 
         dialog?.setContentView(binding?.root!!)
 
         val window = dialog?.window
         window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
         )
         window?.setGravity(Gravity.BOTTOM)
         window?.setWindowAnimations(R.style.DialogAnimationSlideUp)
 
-        if (dialog?.isShowing == false)
-            dialog?.show()
+        if (dialog?.isShowing == false) dialog?.show()
     }
 
     fun initAdapter() {
         binding?.rvRegions?.layoutManager = LinearLayoutManager(context)
-        dialog?.rvRegions?.adapter = adapterRegions
+        binding?.rvRegions?.adapter = adapterRegions
     }
 
 }

@@ -24,8 +24,9 @@ object NotificationType {
     const val FORCE_ORDER_REQUESTED = "38"
     const val PREMIUM_SHIFT = "41"
     const val IS_DEDICATED_COURIER = "47"
+    const val ORDER_MANUALLY_ASSIGNED = "52"
 
-
+    
     // store
     const val ORDER_CANCELED = "4"
     const val ORDER_Completed = "6"

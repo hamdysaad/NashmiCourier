@@ -1,21 +1,20 @@
 package com.mnasat.nashmi.courier.presentation.compensation
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.ItemCompensationPolicyBinding
 import com.mnasat.nashmi.courier.presentation.models.Policy
-import kotlinx.android.synthetic.main.item_compensation_policy.view.*
-import java.util.ArrayList
 
-class CompensationPolicyAdapter(private var policies: ArrayList<Policy>)
-    : androidx.recyclerview.widget.RecyclerView.Adapter<CompensationPolicyAdapter.ViewHolder>() {
+class CompensationPolicyAdapter(private var policies: ArrayList<Policy>) :
+    androidx.recyclerview.widget.RecyclerView.Adapter<CompensationPolicyAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_compensation_policy, parent, false)
-        return ViewHolder(v)
+        return ViewHolder(
+            ItemCompensationPolicyBinding.inflate(
+                LayoutInflater.from(parent.context), parent, false
+            )
+        )
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
@@ -30,7 +29,8 @@ class CompensationPolicyAdapter(private var policies: ArrayList<Policy>)
         return policies.size
     }
 
-    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(itemView: ItemCompensationPolicyBinding) :
+        androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView.root) {
         var tvPolicyString: TextView = itemView.tvCompensationPolicyItem
 
 

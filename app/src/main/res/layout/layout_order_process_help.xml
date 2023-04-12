@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="viewModel"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel" />
+
+        <import type="android.content.Context" />
+
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
+
+    </data>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/get_help"
+            android:textColor="@color/taupe"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:padding="8dp">
+
+            <include
+                android:id="@+id/one"
+                layout="@layout/layout_order_process_controll_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="3dp"
+                android:onClick="@{() ->activity.navigateToComplaint() }"
+                android:visibility="@{viewModel.orderModelLD.enableComplaintFromGeneralConfig() ? View.VISIBLE:  View.GONE }"
+                app:icon="@{@drawable/emoji_sad}"
+                app:layout_constraintEnd_toStartOf="@+id/two"
+                app:layout_constraintStart_toStartOf="parent"
+                app:title="@{@string/make_a_complaint}" />
+
+            <include
+                android:id="@+id/two"
+                layout="@layout/layout_order_process_controll_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="3dp"
+                android:onClick="@{()->activity.navigateToCustomerSupport()}"
+                app:icon="@{@drawable/headphone}"
+                app:layout_constraintEnd_toStartOf="@+id/three"
+                app:layout_constraintStart_toEndOf="@id/one"
+                app:title="@{@string/customer_service}" />
+
+            <include
+                android:id="@+id/three"
+                layout="@layout/layout_order_process_controll_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="3dp"
+                app:icon="@{@drawable/refresh_2}"
+                android:clickable="@{viewModel.orderModelLD.canReassign()}"
+                android:focusable="@{viewModel.orderModelLD.canReassign()}"
+                android:alpha="@{viewModel.orderModelLD.canReassign()? 1f : 0.4f}"
+                android:onClick="@{()->activity.reassign()}"
+                app:layout_constraintEnd_toStartOf="@+id/four"
+                app:layout_constraintStart_toEndOf="@id/two"
+                app:title="@{@string/rassign_order}" />
+
+            <include
+                android:id="@+id/four"
+                layout="@layout/layout_order_process_controll_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="3dp"
+                android:onClick="@{()->activity.navigateToVideoTutorial()}"
+                android:visibility="@{viewModel.orderModelLD.enableVideoTutorialFromGeneralConfig() ? View.VISIBLE : View.GONE}"
+                app:icon="@{@drawable/video_circle}"
+                app:layout_constraintEnd_toStartOf="@+id/five"
+                app:layout_constraintStart_toEndOf="@id/three"
+                app:title="@{@string/video_tutorial}" />
+
+            <include
+                android:id="@+id/five"
+                layout="@layout/layout_order_process_controll_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="3dp"
+                android:clickable="@{!viewModel.orderModelLD.hideCancelOrder()}"
+                android:focusable="@{!viewModel.orderModelLD.hideCancelOrder()}"
+                android:onClick="@{() ->activity.cancelOrder() }"
+                android:alpha="@{viewModel.orderModelLD.hideCancelOrder()? 0.4f : 1f}"
+                android:visibility="@{viewModel.orderModelLD.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE}"
+                app:icon="@{@drawable/ic_close_red_circle}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/four"
+                app:title="@{@string/cancel_order}" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+
+</layout>
