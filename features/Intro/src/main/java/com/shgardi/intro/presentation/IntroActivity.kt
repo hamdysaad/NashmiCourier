@@ -75,6 +75,10 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
 
         lifecycleScope.launch {
             viewModel.state().collectLatest {
+                if(it.list.isEmpty()){
+                    finish()
+                    return@collectLatest
+                }
                 initFragments(it.list)
                 viewModel.introList = it.list
                 viewModel.setIsWatchedIntro()
@@ -84,6 +88,7 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(), IntroListener {
     }
 
     private fun initFragments(list: List<IntroUiState.IntroItemsUiState>) {
+
         fragments.clear()
         repeat(list.size) {
             fragments.add(IntroFragment.newInstance(it))
