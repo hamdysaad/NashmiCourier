@@ -49,8 +49,7 @@ class OrdersQueue @Inject constructor(
     private var filter: Int = OrdersFilter.NEARBY
     private var location: ShgardiLatLng? = null
     private var allOrdersQueueResource: NetworkResource<HashMap<String, OrderModel>>? = null
-    private val _orderPanelState =
-        MutableStateFlow<OrderPanelUiState>(OrderPanelUiState.OrderQueueLoading)
+    private val _orderPanelState = MutableStateFlow<OrderPanelUiState>(OrderPanelUiState.OrderQueueLoading)
     val orderPanelState = _orderPanelState.asStateFlow()
 
     init {
@@ -60,6 +59,7 @@ class OrdersQueue @Inject constructor(
         initRemoveOrderFromQueueSocketListener()
         initDriverChangedSocketListener()
         initOnOrderCancelled()
+
     }
 
     private fun initOnOrderCancelled() {
@@ -143,6 +143,7 @@ class OrdersQueue @Inject constructor(
             }
 
             /*Get current location*/
+            setOrderPanelState(OrderPanelUiState.LocationLoading)
             val location = updateDriverLocationSingle.getCurrentLocation()
             if (location == null) {
                 setOrderPanelState(OrderPanelUiState.LocationError)
