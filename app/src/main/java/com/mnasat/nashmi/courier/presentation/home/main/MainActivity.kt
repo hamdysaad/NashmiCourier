@@ -21,6 +21,8 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
+import androidx.work.OneTimeWorkRequest
+import androidx.work.WorkManager
 import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -60,6 +62,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.socket.MyForegroundService
 import com.mnasat.nashmi.courier.socket.MyForegroundService.Companion.ACTION_STOP_FOREGROUND_SERVICE
+import com.mnasat.nashmi.courier.socket.MyWorker
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.imageIdentityURL
@@ -179,6 +182,15 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         initAskNotificationPermission()
         initOdrd()
         initForegroundService()
+        initWorker()
+    }
+
+    private fun initWorker() {
+        val workRequest = OneTimeWorkRequest.Builder(MyWorker::class.java).build()
+        val workManager = WorkManager.getInstance(this)
+        workManager.enqueue(workRequest)
+
+
     }
 
     private fun initForegroundService() {
@@ -186,6 +198,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             startForegroundService(serviceIntent)
         }
+
 
     }
 
