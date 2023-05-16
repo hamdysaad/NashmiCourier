@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
@@ -57,6 +58,8 @@ import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
+import com.mnasat.nashmi.courier.socket.MyForegroundService
+import com.mnasat.nashmi.courier.socket.MyForegroundService.Companion.ACTION_STOP_FOREGROUND_SERVICE
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.imageIdentityURL
@@ -175,6 +178,15 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         observeSettingsViewModelState()
         initAskNotificationPermission()
         initOdrd()
+        initForegroundService()
+    }
+
+    private fun initForegroundService() {
+        val serviceIntent = Intent(this, MyForegroundService::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            startForegroundService(serviceIntent)
+        }
+
     }
 
 
@@ -684,6 +696,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         job?.cancel()
         MyPrefs.setMainState(0)
         odrdManager.clear()
+
+        val stopForegroundServiceIntent = Intent(ACTION_STOP_FOREGROUND_SERVICE)
+        sendBroadcast(stopForegroundServiceIntent)
     }
 
     private fun saveLocale(it: ProfileResponse) {

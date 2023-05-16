@@ -415,6 +415,11 @@
             </intent-filter>
 
         </activity>
+
+        <service
+            android:name=".socket.MyForegroundService"
+            android:enabled="true"
+            android:exported="false" />
     </application>
 
 </manifest>
