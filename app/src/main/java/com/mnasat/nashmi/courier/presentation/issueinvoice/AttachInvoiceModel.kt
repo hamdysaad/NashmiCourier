@@ -4,12 +4,11 @@ import android.content.Context
 import android.graphics.drawable.Drawable
 import android.view.View
 import androidx.appcompat.content.res.AppCompatResources
-import com.shgardi.basecore.data.utils.imageCatalogUrl
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.shgardi.basecore.data.utils.imageOrderingURL
+import com.shgardi.basecore.data.utils.images.imageOrderingURL
 
 class AttachInvoiceModel : IssueInvoiceModel() {
 

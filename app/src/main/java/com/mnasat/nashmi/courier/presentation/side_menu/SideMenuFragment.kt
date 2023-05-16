@@ -27,9 +27,10 @@ import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFrag
 import com.mnasat.nashmi.courier.presentation.side_menu.listeners.SideMenuListeners
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.basecore.data.UserType
-import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
+import com.shgardi.basecore.presentation.bases.chat_support_floating.ChatSupportNavigation
 import com.shgardi.complaint.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.review.UserReviewsActivity
@@ -37,6 +38,9 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import shgardi.finance.wallet.presentation.WalletCourierActivity
 import shgardi.finance.wallet.presentation.bankaccounts.BankAccountsActivity
+import shgardi.order.chat.support.presentation.chat_support.ChatSupportActivity
+import shgardi.order.chat.support.presentation.chat_support.sessions.ChatSessionListUiState
+import shgardi.order.chat.support.presentation.chat_support.sessions.ChatSessionsListActivity
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -326,7 +330,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
 
 
         binding.flFrag.tvSideSupportt.setOnClickListener {
-            NavigationHandler.navigateToCustomerSupport(requireActivity() , getGeneralConfigModel().isUseIntercomeChat())
+            startActivity(Intent(this.requireActivity(),ChatSessionsListActivity::class.java ))
+//            NavigationHandler.navigateToCustomerSupport(requireActivity() , getGeneralConfigModel().isUseIntercomeChat())
         }
 
         binding.flFrag.tvSideRequest.setOnClickListener {

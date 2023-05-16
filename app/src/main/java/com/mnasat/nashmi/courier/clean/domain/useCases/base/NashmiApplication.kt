@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.clean.domain.useCases.base
 
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
@@ -98,6 +99,10 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider, SocketApp, App
 
     override fun disConnectSocket() {
         socketConnectionUseCase.disConnect()
+    }
+
+    override fun getCurrentActivity(): Activity? {
+        return mCurrentActivity
     }
 
     override fun getWorkManagerConfiguration() =

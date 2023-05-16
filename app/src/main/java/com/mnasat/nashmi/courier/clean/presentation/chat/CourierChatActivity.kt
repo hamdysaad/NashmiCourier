@@ -3,8 +3,7 @@ package com.mnasat.nashmi.courier.clean.presentation.chat
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
-import com.shgardi.basecore.data.utils.imageCatalogUrl
-import com.shgardi.basecore.data.utils.imageOrderingURL
+import com.shgardi.basecore.data.utils.images.imageOrderingURL
 import shgardi.order.chat.group.data.responses.ChatMessage
 import shgardi.order.chat.group.presentation.ChatActivity
 import shgardi.order.chat.group.presentation.ChatOtherSideInfo

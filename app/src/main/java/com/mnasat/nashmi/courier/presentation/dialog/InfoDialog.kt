@@ -16,7 +16,7 @@ import com.mnasat.nashmi.courier.databinding.UserInfoDialogLayoutBinding
 import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
-import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 
 
 class InfoDialog {
