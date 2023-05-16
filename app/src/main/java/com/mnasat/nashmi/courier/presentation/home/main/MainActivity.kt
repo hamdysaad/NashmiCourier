@@ -183,6 +183,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         val askNotificationPermission = AskNotificationPermission(this)
         val observLocation = object : Observer<NetworkResource<Location?>> {
             override fun onChanged(it: NetworkResource<Location?>?) {
+                Timber.e("initAskNotificationPermission $it")
                 if (it?.data != null) {
                     askNotificationPermission.checkAskNotificationPermission()
                     updateDriverLocationSingle.lastLocationLD.removeObserver(this)
@@ -242,8 +243,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun handleDriverStatus(driverStatus: DriverStatusUiState.DriverStatus?) {
         driverStatus ?: return
-        val isOn = driverStatus.isOn
-        updateDriverLocationSingle.enableUpdateLocation(isOn)
 
         /*if courier not active*/
         if (driverStatus.isActive.not()) {
@@ -322,7 +321,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun initUpdateLocation() {
-        updateDriverLocationSingle.requestLocationUpdate(this)
+        updateDriverLocationSingle.initLocationUpdate(this)
     }
 
     private fun observeSettingsViewModelState() {
