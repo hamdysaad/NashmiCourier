@@ -17,7 +17,7 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
         val view =
             LayoutInflater.from(parent.context).inflate(R.layout.item_reward_segment, parent, false)
         val itemWidth =
-            parent.measuredWidth / if (segmentList.size >= 4) 4 else segmentList.size
+            parent.measuredWidth / if (segmentList.size >= 6) 6 else segmentList.size
         view.layoutParams = ViewGroup.LayoutParams((itemWidth), ViewGroup.LayoutParams.WRAP_CONTENT)
 
         return ViewHolder(view)

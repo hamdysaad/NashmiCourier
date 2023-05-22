@@ -39,7 +39,6 @@
                     android:padding="5dp"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     app:layout_constraintTop_toBottomOf="@+id/tv_active_rewards"
-                    tools:itemCount="2"
                     tools:layout_editor_absoluteX="0dp"
                     tools:listitem="@layout/reward_item" />
 

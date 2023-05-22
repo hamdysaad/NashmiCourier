@@ -35,9 +35,9 @@ class RewardViewModel @Inject constructor(
     val rewardProgressFlowState =
         MutableStateFlow<NetworkResource<CourierRewardItemUiState>>(NetworkResource.empty())
 
-    init {
-        getRewardProgress()
-    }
+//    init {
+//        getRewardProgress()
+//    }
 
     private fun initOrderStatusUpdateListener() {
         orderStatusObserver = SocketMethodObserver {

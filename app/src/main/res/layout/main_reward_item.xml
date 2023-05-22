@@ -14,7 +14,7 @@
         android:id="@+id/main_container"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_119sdp"
-        android:background="@drawable/rounded_white_10_dp"
+        android:background="@drawable/rounded_daily_reward_10_dp"
         android:paddingStart="16dp"
         android:paddingTop="14dp"
         android:paddingEnd="16dp"
@@ -35,30 +35,17 @@
 
 
         <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/more_info"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/more_info"
-            android:textColor="@color/color_orange1"
-            android:textSize="12sp"
-            android:visibility="gone"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-
-        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/reward_price"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:layout_marginEnd="10dp"
-            android:drawableStart="@drawable/reward_valid_price"
+            android:drawableStart="@drawable/reward_price"
             android:drawablePadding="5dp"
             android:text="@{String.valueOf(rewardUiState.amount).concat(` `).concat(@string/sar)}"
             android:textColor="@color/taupe"
             android:textSize="12sp"
             android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/reward_time"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/tv_title"
             tools:text="10 SAR" />
 
@@ -68,16 +55,28 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:drawableStart="@drawable/reward_valid_time"
+            android:layout_marginEnd="10dp"
+            android:drawableStart="@drawable/timer"
             android:drawablePadding="5dp"
             android:text="@{rewardUiState.getRemainTime(context)}"
             android:textColor="@color/taupe"
             android:textSize="12sp"
             android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/reward_price"
             app:layout_constraintTop_toTopOf="@+id/tv_title"
             tools:text="12:12" />
 
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/more_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:text="@string/more_info"
+            android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/color_orange1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reward_price" />
 
         <ProgressBar
             android:id="@+id/reward_progress"
@@ -98,6 +97,7 @@
             android:layout_height="2dp"
             android:layout_marginTop="11dp"
             android:background="@color/snow_3"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="@+id/reward_time"
             app:layout_constraintStart_toStartOf="@+id/tv_title"
             app:layout_constraintTop_toBottomOf="@id/reward_price" />
@@ -106,16 +106,12 @@
             android:id="@+id/rc_segment"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
             android:orientation="horizontal"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="@+id/reward_time"
+            app:layout_constraintEnd_toEndOf="@+id/reward_price"
             app:layout_constraintStart_toStartOf="@+id/tv_title"
-            app:layout_constraintTop_toBottomOf="@+id/view1"
-            app:layout_constraintVertical_bias="0.93"
-            app:spanCount="3"
-            tools:itemCount="3"
+            app:layout_constraintTop_toBottomOf="@+id/more_info"
             tools:listitem="@layout/item_reward_segment" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

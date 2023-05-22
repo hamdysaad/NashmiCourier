@@ -57,6 +57,7 @@
         android:label="@string/orders_panel"
         tools:layout="@layout/fragment_order_panel" />
 
+
     <fragment
         android:id="@+id/courierRewards"
         android:name="com.mnasat.nashmi.courier.presentation.reward.CourierRewardsFragment"
