@@ -21,6 +21,8 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
+import androidx.work.OneTimeWorkRequest
+import androidx.work.WorkManager
 import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -55,10 +57,35 @@ import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.presentation.utiles.BatteryUtils
+import com.mnasat.nashmi.courier.presentation.utiles.CALL_US
+import com.mnasat.nashmi.courier.presentation.utiles.CallHandler
+import com.mnasat.nashmi.courier.presentation.utiles.DELIVERY_FEE_ORDER_INTEGRATION
+import com.mnasat.nashmi.courier.presentation.utiles.IS_FCM_TOKEN_SENT
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
+import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
+import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
-import com.mnasat.nashmi.courier.socket.MyForegroundService
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_IS_FROM_QUEUE
+import com.mnasat.nashmi.courier.presentation.utiles.OrderType
+import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
+import com.mnasat.nashmi.courier.presentation.utiles.STATIC_URLS
+import com.mnasat.nashmi.courier.presentation.utiles.Suspend
+import com.mnasat.nashmi.courier.presentation.utiles.UPDATED_LOCATION_LAT
+import com.mnasat.nashmi.courier.presentation.utiles.UPDATED_LOCATION_LNG
+import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_LOCATION
+import com.mnasat.nashmi.courier.presentation.utiles.USER_TYPE
+import com.mnasat.nashmi.courier.presentation.utiles.cacheExpiration
+import com.mnasat.nashmi.courier.presentation.utiles.initFireBaseRemoteConfig
+import com.mnasat.nashmi.courier.presentation.utiles.orderId
+import com.mnasat.nashmi.courier.presentation.utiles.restartApp
+import com.mnasat.nashmi.courier.presentation.utiles.toFloat2DigitString
+import com.mnasat.nashmi.courier.socket.SocketService
+import com.mnasat.nashmi.courier.socket.SocketService.Companion.ACTION_STOP_FOREGROUND_SERVICE
+import com.mnasat.nashmi.courier.socket.SocketWorker
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.imageIdentityURL
@@ -76,14 +103,18 @@ import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 import shgardi.lib.wallet.WalletLibraryViewModel
 import shgardi.order.chat.group.presentation.ChatOtherSideInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
-import java.util.*
+import java.util.Locale
 import javax.inject.Inject
 import kotlin.coroutines.CoroutineContext
 
@@ -102,12 +133,16 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     @Inject
     lateinit var profilePref: ProfilePref
+
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
+
     @Inject
     lateinit var assigningSingle: AssigningSingle
+
     @Inject
     lateinit var generalConfigSingle: GeneralConfigSingle
+
     @Inject
     lateinit var odrdManager: OdrdManager
 
@@ -178,15 +213,24 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         initAskNotificationPermission()
         initOdrd()
         initForegroundService()
+        initWorker()
+    }
+
+    private fun initWorker() {
+        val workRequest = OneTimeWorkRequest.Builder(SocketWorker::class.java).build()
+        val workManager = WorkManager.getInstance(this)
+        workManager.enqueue(workRequest)
+
+
     }
 
     private fun initForegroundService() {
-        val serviceIntent = Intent(this, MyForegroundService::class.java)
+        val serviceIntent = Intent(this, SocketService::class.java)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             startForegroundService(serviceIntent)
-        }else{
-            startService(serviceIntent)
         }
+
+
     }
 
 
@@ -240,6 +284,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                         hideDriverStatusLoading()
                         handleDriverStatus(it.data)
                     }
+
                     else -> {
                         hideDriverStatusLoading()
                         toast(R.string.anErrorOccured)
@@ -262,7 +307,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             return
         }
 
-        if (driverStatus.isActive && driverStatus.isWatchedIntro.not()){
+        if (driverStatus.isActive && driverStatus.isWatchedIntro.not()) {
             showIntro()
             driverStatus.isWatchedIntro = true
             return
@@ -277,8 +322,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun showIntro() {
-        if (MyPrefs.getMainState() == 0){
-            val introActivityIntent = Intent(this , IntroActivity::class.java )
+        if (MyPrefs.getMainState() == 0) {
+            val introActivityIntent = Intent(this, IntroActivity::class.java)
             startActivity(introActivityIntent)
         }
     }
@@ -696,6 +741,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         job?.cancel()
         MyPrefs.setMainState(0)
         odrdManager.clear()
+
+        val stopForegroundServiceIntent = Intent(ACTION_STOP_FOREGROUND_SERVICE)
+        sendBroadcast(stopForegroundServiceIntent)
 
     }
 

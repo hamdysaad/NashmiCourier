@@ -418,7 +418,7 @@
         </activity>
 
         <service
-            android:name=".socket.MyForegroundService"
+            android:name=".socket.SocketService"
             android:enabled="true"
             android:exported="false" />
     </application>
