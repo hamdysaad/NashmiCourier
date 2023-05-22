@@ -4,28 +4,21 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
-import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import android.util.Log
-import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
-import com.shgardi.socket.SocketService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import javax.inject.Singleton
 
 
-class MyForegroundService  constructor() : Service() {
+class MyForegroundService : Service() {
 
     private lateinit var wakeLock: PowerManager.WakeLock
 
@@ -34,15 +27,6 @@ class MyForegroundService  constructor() : Service() {
             "com.mnasat.nashmi.courier.ACTION_STOP_FOREGROUND_SERVICE"
         private const val CHANNEL_ID = "ForegroundServiceChannel"
         private const val NOTIFICATION_ID = 1
-    }
-
-
-    private val stopForegroundReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            if (intent.action == ACTION_STOP_FOREGROUND_SERVICE) {
-                stopForegroundService()
-            }
-        }
     }
 
     private fun stopForegroundService() {
@@ -54,7 +38,6 @@ class MyForegroundService  constructor() : Service() {
     override fun onCreate() {
         super.onCreate()
         startForeground(NOTIFICATION_ID, createNotification())
-        registerReceiver(stopForegroundReceiver, IntentFilter(ACTION_STOP_FOREGROUND_SERVICE))
 
         // Acquire a partial wake lock
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
@@ -89,7 +72,6 @@ class MyForegroundService  constructor() : Service() {
     override fun onDestroy() {
         super.onDestroy()
         // Unregister the broadcast receiver
-        unregisterReceiver(stopForegroundReceiver)
         wakeLock.release()
 
     }
@@ -117,4 +99,5 @@ class MyForegroundService  constructor() : Service() {
             manager.createNotificationChannel(channel)
         }
     }
+
 }
