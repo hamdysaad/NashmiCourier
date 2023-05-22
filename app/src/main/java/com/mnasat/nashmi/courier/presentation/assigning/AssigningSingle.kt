@@ -18,6 +18,7 @@ class AssigningSingle @Inject constructor(
     @ApplicationContext private val context: Context,
     private val shgardiAuthenticate: ShgardiAuthenticate,
     private val userProfileUseCase: GetLocaleUserUseCase,
+    private val forceAssignSocketListener: AssigningListener,
     private val generalConfigSingle: GeneralConfigSingle
 ) {
 
@@ -25,6 +26,15 @@ class AssigningSingle @Inject constructor(
 
     fun initObservers() {
         observerForegroundStatus()
+        observeSocket()
+    }
+
+    private fun observeSocket() {
+        forceAssignSocketListener.subscribe{
+            AssigningLog.e("forceAssignSocketListener",it?.toString())
+            val orderId=it?.getOrderId()
+            addOrder(orderId)
+        }
     }
 
     fun addOrder(orderId: String?) {
@@ -33,7 +43,7 @@ class AssigningSingle @Inject constructor(
         orders.clear()
 
         if (hasOrder(orderId)) return
-
+        AssigningSound.play(orderId)
         orders.add(AssigningOrder().apply {
             this.orderId = orderId
             this.counter = AssigningCounter(

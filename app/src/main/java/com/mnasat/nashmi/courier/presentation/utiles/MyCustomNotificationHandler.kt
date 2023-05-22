@@ -155,8 +155,6 @@ class MyCustomNotificationHandler @Inject constructor(
 
                 (context as? NashmiApplication)?.isApplicationActive ?: return
                 sendNotification(context, remoteMessage, false)
-                AssigningSound.play(remoteMessage.data["orderId"])
-                assigningSingle.addOrder(remoteMessage.data["orderId"])
                 forceOrderRequested(remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
