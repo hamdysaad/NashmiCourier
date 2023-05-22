@@ -517,7 +517,7 @@ class MyCustomNotificationHandler @Inject constructor(
     }
 
     @SuppressLint("WrongConstant")
-    private fun sendNotification(
+    fun sendNotification(
         context: Context, remoteMessage: ShgardiRemoteMessages, withSoundB: Boolean = false
     ) {
         if (!remoteMessage.isHasNotification) return

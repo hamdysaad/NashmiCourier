@@ -12,14 +12,12 @@ object SoundUtils {
 
     fun playSendChatMessageSound() {
         val notificationSound = Uri.parse(uriString + R.raw.send_chat_message)
-
         val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
     }
 
     fun playReceiveSupportMessageSound() {
         val notificationSound = Uri.parse(uriString + R.raw.support_message)
-
         val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
     }
