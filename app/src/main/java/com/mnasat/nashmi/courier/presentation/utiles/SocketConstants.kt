@@ -25,7 +25,7 @@ const val ORDER_LIST_QUEUE = "OrderQueue"
 /*Invocation methods*/
 const val UPDATE_ORDER_STATE = "UpdateOrderStatus"
 const val NotifyArrivingToDropFor45minutes = "NotifyArrivingToDropFor45minutes"
-const val NotifyArrivingToPickup = "NotifyArrivingToPickup"
+const val NotifyArrivingToPackagePickup = "NotifyArrivingToPackagePickup"
 const val NotifyArrivingToDropOff = "NotifyArrivingToDropOff"
 const val ShowUserConfirmed = "ShowUserConfirmed"
 const val ShowStorePickupConfirmed = "ShowStorePickupConfirmed"

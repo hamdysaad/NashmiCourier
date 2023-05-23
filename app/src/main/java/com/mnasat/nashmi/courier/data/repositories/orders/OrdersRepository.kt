@@ -57,6 +57,14 @@ interface OrdersRepository {
         notifyArrivingModel: NotifyArrivingModel,
         callback: ((NetworkResource<String?>) -> Unit)? = null
     )
+    fun notifyArrivingToPackagePickup(
+        notifyArrivingModel: NotifyArrivingModel,
+        callback: ((NetworkResource<String?>) -> Unit)? = null
+    )
+    fun notifyArrivingToDropOff(
+        notifyArrivingModel: NotifyArrivingModel,
+        callback: ((NetworkResource<String?>) -> Unit)? = null
+    )
 
     fun showUserConfirmedMode(
         it: ShowUserConfirmedModel,

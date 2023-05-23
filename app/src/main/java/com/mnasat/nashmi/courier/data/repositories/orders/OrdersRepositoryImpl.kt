@@ -145,6 +145,32 @@ class OrdersRepositoryImpl @Inject constructor(
         }
     }
 
+    override fun notifyArrivingToPackagePickup(
+        notifyArrivingModel: NotifyArrivingModel,
+        callback: ((NetworkResource<String?>) -> Unit)?
+    ) {
+        CoroutineScope(Dispatchers.IO).launch {
+            callback?.invoke(NetworkResource.loading(null))
+            callback?.invoke(
+                socketService.invoke(NotifyArrivingToPackagePickup, notifyArrivingModel)
+                    .map { notifyArrivingModel.orderId }.fromChatToNetworkResource()
+            )
+        }
+    }
+
+    override fun notifyArrivingToDropOff(
+        notifyArrivingModel: NotifyArrivingModel,
+        callback: ((NetworkResource<String?>) -> Unit)?
+    ) {
+        CoroutineScope(Dispatchers.IO).launch {
+            callback?.invoke(NetworkResource.loading(null))
+            callback?.invoke(
+                socketService.invoke(NotifyArrivingToDropOff, notifyArrivingModel)
+                    .map { notifyArrivingModel.orderId }.fromChatToNetworkResource()
+            )
+        }
+    }
+
     override fun showUserConfirmedMode(
         it: ShowUserConfirmedModel,
         callback: ((NetworkResource<Boolean?>) -> Unit)?
