@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.domain.notifyArriving
 
-import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import kotlinx.coroutines.CoroutineScope
@@ -26,23 +25,47 @@ class ArrivalNotifier @Inject constructor(
     private fun addObservers() {
         CoroutineScope(Dispatchers.Default).launch {
             runningOrders.currentOrdersState.collectLatest {
-                it.data?.first()
+                it.data?.forEach {
+                    val orderId = it.id
+                    val result = NotifyArrivingType.NotifyArrivingToDropOff
+                    notifyArriving(result, orderId)
+                }
 
             }
         }
     }
 
-    fun notifyArrivingToDropFor45minutes(orderId: String) {
+    private fun notifyArriving(type: NotifyArrivingType, orderId: String?) {
+        when (type) {
+            NotifyArrivingType.NotifyArrivingToDropFor45minutes -> {
+                notifyArrivingToDropFor45minutes(orderId)
+            }
+
+            NotifyArrivingType.NotifyArrivingToPackagePickup -> {
+                notifyArrivingToPackagePickup(orderId)
+            }
+
+            NotifyArrivingType.NotifyArrivingToDropOff -> {
+                notifyArrivingToDropOff(orderId)
+            }
+
+            NotifyArrivingType.NotArriving -> {
+
+            }
+        }
+    }
+
+    private fun notifyArrivingToDropFor45minutes(orderId: String?) {
         val model = NotifyArrivingModel(orderId)
         notifyArrivingToDropFor45minutesUseCase.invoke(model)
     }
 
-    fun notifyArrivingToPackagePickup(orderId: String) {
+    private fun notifyArrivingToPackagePickup(orderId: String?) {
         val model = NotifyArrivingModel(orderId)
         notifyArrivingToPackagePickupUseCase.invoke(model)
     }
 
-    fun notifyArrivingToDropOff(orderId: String) {
+    private fun notifyArrivingToDropOff(orderId: String?) {
         val model = NotifyArrivingModel(orderId)
         notifyArrivingToDropOffUseCase.invoke(model)
     }
