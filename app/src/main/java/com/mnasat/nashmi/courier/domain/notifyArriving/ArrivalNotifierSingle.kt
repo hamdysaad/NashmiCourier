@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.notifyArriving
 
-import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
+import com.mnasat.nashmi.courier.domain.notifyArriving.arrival.BaseArrival
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import kotlinx.coroutines.CoroutineScope
@@ -14,7 +14,7 @@ import javax.inject.Singleton
 class ArrivalNotifierSingle @Inject constructor(
     private val runningOrders: RunningOrders,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
-    private val notifyArrivingToDropFor45minutesUseCase: NotifyArrivingToDropFor45minutesUseCase,
+    private val notifyArrivingToDropFor45minutesUseCase: NotifyArrivingIn45minutesUseCase,
     private val notifyArrivingToPackagePickupUseCase: NotifyArrivingToPackagePickupUseCase,
     private val notifyArrivingToDropOffUseCase: NotifyArrivingToDropOffUseCase,
 
@@ -27,34 +27,28 @@ class ArrivalNotifierSingle @Inject constructor(
         CoroutineScope(Dispatchers.Default).launch {
             runningOrders.currentOrdersState.collectLatest {
                 it.data?.forEach { order ->
-                    val arrivingType = getArrivalType(order)
+                    val arrivingType = BaseArrival.isOrderArrived(order)
                     notifyArriving(arrivingType, order.id)
                 }
             }
         }
     }
 
-    private fun getArrivalType(order: RunningOrdersResponse): NotifyArrivingType {
-
-
-        return NotifyArrivingType.NotArriving
-    }
-
-    private fun notifyArriving(type: NotifyArrivingType, orderId: String?) {
+    private fun notifyArriving(type: ArrivingType, orderId: String?) {
         when (type) {
-            NotifyArrivingType.NotifyArrivingToDropFor45minutes -> {
+            ArrivingType.ArrivingIn45minutes -> {
                 notifyArrivingToDropFor45minutes(orderId)
             }
 
-            NotifyArrivingType.NotifyArrivingToPackagePickup -> {
+            ArrivingType.ArrivingToPackagePickup -> {
                 notifyArrivingToPackagePickup(orderId)
             }
 
-            NotifyArrivingType.NotifyArrivingToDropOff -> {
+            ArrivingType.ArrivingToDropOff -> {
                 notifyArrivingToDropOff(orderId)
             }
 
-            NotifyArrivingType.NotArriving -> {
+            ArrivingType.NotArriving -> {
 
             }
         }

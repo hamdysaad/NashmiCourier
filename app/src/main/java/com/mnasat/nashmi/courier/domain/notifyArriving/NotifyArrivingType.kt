@@ -1,11 +1,11 @@
 package com.mnasat.nashmi.courier.domain.notifyArriving
 
-enum class NotifyArrivingType {
-    NotifyArrivingToDropFor45minutes,
+enum class ArrivingType {
+    ArrivingIn45minutes,
 
-    NotifyArrivingToPackagePickup,
+    ArrivingToPackagePickup,
 
-    NotifyArrivingToDropOff,
+    ArrivingToDropOff,
 
     NotArriving
 }
