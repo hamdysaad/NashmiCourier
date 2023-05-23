@@ -258,7 +258,4 @@ object Libraries {
             "com.github.Shgardi.HyperpaySDKDependency:shgardiHyperpaySDK-deploy:${Versions.hyperSdkVersion}"
     }
 
-
-    const val MoyasarSDK = "com.moyasar:android-sdk:0.2.2"
-
 }
