@@ -9,6 +9,7 @@ import javax.inject.Singleton
 class ArrivalNotifier @Inject constructor(
     private val runningOrders: RunningOrders,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
+    private val notify45UseCase: NotifyArrivingToDropFor45minutesUseCase,
     ) {
 
     fun notifyWithRange() {
