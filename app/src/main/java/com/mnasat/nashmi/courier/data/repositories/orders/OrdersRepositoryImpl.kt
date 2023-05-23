@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.data.models.responses.CourierWaitingTimeRespons
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
+import com.mnasat.nashmi.courier.domain.notifyArriving.NotifyArrivingModel
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.network.*
@@ -127,6 +128,19 @@ class OrdersRepositoryImpl @Inject constructor(
             callback?.invoke(
                 socketService.invoke(UPDATE_ORDER_STATE, updateOrderStatusModel)
                     .map { updateOrderStatusModel.orderId }.fromChatToNetworkResource()
+            )
+        }
+    }
+
+    override fun notifyArrivingToDropFor45minutes(
+        notifyArrivingModel: NotifyArrivingModel,
+        callback: ((NetworkResource<String?>) -> Unit)?
+    ) {
+        CoroutineScope(Dispatchers.IO).launch {
+            callback?.invoke(NetworkResource.loading(null))
+            callback?.invoke(
+                socketService.invoke(NotifyArrivingToDropFor45minutes, notifyArrivingModel)
+                    .map { notifyArrivingModel.orderId }.fromChatToNetworkResource()
             )
         }
     }
