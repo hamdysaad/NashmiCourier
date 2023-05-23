@@ -18,6 +18,6 @@ class ArrivalToDropOff(private val order: RunningOrdersResponse) : BaseArrival()
     }
 
     override fun isUserNotified(): Boolean {
-        return false
+        return order.isNotifyArrivingToDropOff ?: false
     }
 }

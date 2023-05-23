@@ -18,6 +18,6 @@ class ArrivalFor45Minutes(private val order: RunningOrdersResponse) : BaseArriva
     }
 
     override fun isUserNotified(): Boolean {
-        return false
+        return order.isNotifyArrivingToDropFor45minutes ?: false
     }
 }

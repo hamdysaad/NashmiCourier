@@ -18,6 +18,6 @@ class ArrivalToPackagePickup(private val order: RunningOrdersResponse) : BaseArr
     }
 
     override fun isUserNotified(): Boolean {
-        return false
+        return order.isNotifyArrivingToPackagePickup ?: false
     }
 }
