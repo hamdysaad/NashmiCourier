@@ -1,9 +1,21 @@
 package com.mnasat.nashmi.courier.domain.notifyArriving.arrival
 
+import android.location.Location
+import app.shgardi.generalconfig.GeneralConfig
+import com.mnasat.nashmi.courier.data.location.LastLocationPref
+import com.mnasat.nashmi.courier.domain.models.responses.PickupLocation
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.notifyArriving.ArrivingType
+import com.shgardi.shgardimap.ShgardiMapLatLng
+import javax.inject.Inject
 
-abstract class BaseArrival {
+abstract class BaseArrival  {
+
+    @Inject
+    lateinit var lastLocationPref: LastLocationPref
+
+    @Inject
+    lateinit var generalConfig: GeneralConfig
 
     protected abstract fun inRange(): Boolean
 
@@ -14,6 +26,19 @@ abstract class BaseArrival {
     protected abstract fun isUserNotified(): Boolean
 
     fun isArrived() = inRange() && isValidOrderType() && isValidOrderStatus() && !isUserNotified()
+
+    private fun currentLocation() = lastLocationPref.getLastLocation() ?: ShgardiMapLatLng()
+    protected fun isLocationInRange(location: PickupLocation?, range: Int): Boolean {
+        location ?: return false
+        val distance = FloatArray(2)
+        Location.distanceBetween(
+            location.latitude,
+            location.longitude,
+            currentLocation().latitude,
+            currentLocation().longitude, distance
+        )
+        return distance[0] <= range
+    }
 
     companion object {
         fun isOrderArrived(order: RunningOrdersResponse): ArrivingType {

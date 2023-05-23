@@ -2,11 +2,13 @@ package com.mnasat.nashmi.courier.domain.notifyArriving.arrival
 
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
-import com.shgardi.basecore.data.OrderType
+import javax.inject.Inject
 
-class ArrivalToDropOff(private val order: RunningOrdersResponse) : BaseArrival() {
+class ArrivalToDropOff @Inject constructor(
+    private val order: RunningOrdersResponse
+) : BaseArrival() {
     override fun inRange(): Boolean {
-        return true
+        return isLocationInRange(order.dropOffLocation, generalConfig.getDistanceRange())
     }
 
     override fun isValidOrderType(): Boolean {
