@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.domain.notifyArriving
 
+import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import kotlinx.coroutines.CoroutineScope
@@ -10,7 +11,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class ArrivalNotifier @Inject constructor(
+class ArrivalNotifierSingle @Inject constructor(
     private val runningOrders: RunningOrders,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val notifyArrivingToDropFor45minutesUseCase: NotifyArrivingToDropFor45minutesUseCase,
@@ -25,14 +26,18 @@ class ArrivalNotifier @Inject constructor(
     private fun addObservers() {
         CoroutineScope(Dispatchers.Default).launch {
             runningOrders.currentOrdersState.collectLatest {
-                it.data?.forEach {
-                    val orderId = it.id
-                    val result = NotifyArrivingType.NotifyArrivingToDropOff
-                    notifyArriving(result, orderId)
+                it.data?.forEach { order ->
+                    val arrivingType = getArrivalType(order)
+                    notifyArriving(arrivingType, order.id)
                 }
-
             }
         }
+    }
+
+    private fun getArrivalType(order: RunningOrdersResponse): NotifyArrivingType {
+
+
+        return NotifyArrivingType.NotArriving
     }
 
     private fun notifyArriving(type: NotifyArrivingType, orderId: String?) {
