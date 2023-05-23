@@ -1,5 +1,10 @@
 package com.mnasat.nashmi.courier.domain.notifyArriving
 
+import android.util.Log
+import app.shgardi.generalconfig.GeneralConfig
+import app.shgardi.generalconfig.GeneralConfigSingle
+import com.mnasat.nashmi.courier.data.location.LastLocationPref
+import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.notifyArriving.arrival.BaseArrival
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
@@ -14,27 +19,38 @@ import javax.inject.Singleton
 class ArrivalNotifierSingle @Inject constructor(
     private val runningOrders: RunningOrders,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
+    private val generalConfig: GeneralConfigSingle,
+    private val lastLocationPref: LastLocationPref,
     private val notifyArrivingToDropFor45minutesUseCase: NotifyArrivingIn45minutesUseCase,
     private val notifyArrivingToPackagePickupUseCase: NotifyArrivingToPackagePickupUseCase,
     private val notifyArrivingToDropOffUseCase: NotifyArrivingToDropOffUseCase,
 
     ) {
-    init {
+    fun init() {
         addObservers()
+    }
+
+    private fun checkIsAnyOrderArrived(runningOrders: List<RunningOrdersResponse>?) {
+        runningOrders?.forEach { order ->
+            val arrivingType = BaseArrival.isOrderArrived(order)
+            notifyArrivingOrder(arrivingType, order.id)
+        }
     }
 
     private fun addObservers() {
         CoroutineScope(Dispatchers.Default).launch {
             runningOrders.currentOrdersState.collectLatest {
-                it.data?.forEach { order ->
-                    val arrivingType = BaseArrival.isOrderArrived(order)
-                    notifyArriving(arrivingType, order.id)
-                }
+                checkIsAnyOrderArrived(it.data)
+            }
+
+            updateDriverLocationSingle.lastLocationLD.observeForever {
+                checkIsAnyOrderArrived(runningOrders.currentOrdersState.value.data)
             }
         }
     }
 
-    private fun notifyArriving(type: ArrivingType, orderId: String?) {
+    private fun notifyArrivingOrder(type: ArrivingType, orderId: String?) {
+        Log.e("notifyArrivingOrder", "notifyArrivingOrder")
         when (type) {
             ArrivingType.ArrivingIn45minutes -> {
                 notifyArrivingToDropFor45minutes(orderId)
@@ -68,4 +84,6 @@ class ArrivalNotifierSingle @Inject constructor(
         val model = NotifyArrivingModel(orderId)
         notifyArrivingToDropOffUseCase.invoke(model)
     }
+
+
 }

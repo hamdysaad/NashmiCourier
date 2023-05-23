@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.domain.notifyArriving.arrival
 
 import android.location.Location
 import app.shgardi.generalconfig.GeneralConfig
+import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.responses.PickupLocation
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
@@ -14,8 +15,8 @@ abstract class BaseArrival  {
     @Inject
     lateinit var lastLocationPref: LastLocationPref
 
-    @Inject
-    lateinit var generalConfig: GeneralConfig
+//    @Inject
+//    lateinit var generalConfig: GeneralConfigSingle
 
     protected abstract fun inRange(): Boolean
 

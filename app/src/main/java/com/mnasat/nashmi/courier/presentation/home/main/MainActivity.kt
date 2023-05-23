@@ -34,6 +34,7 @@ import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.databinding.CourierActivityMainBinding
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
+import com.mnasat.nashmi.courier.domain.notifyArriving.ArrivalNotifierSingle
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentication.CourierActivatedDialog
@@ -108,6 +109,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     lateinit var generalConfigSingle: GeneralConfigSingle
     @Inject
     lateinit var odrdManager: OdrdManager
+    @Inject
+    lateinit var arrivalNotifierSingle: ArrivalNotifierSingle
 
     @Inject
     lateinit var orderProcessLauncher: OrderProcessLauncher
@@ -170,11 +173,17 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 //refreshCurrentOrders()
             }
+        initArrivalNotifier()
         initCallUs()
         callActivePremiumShifts()
         observeSettingsViewModelState()
         initAskNotificationPermission()
         initOdrd()
+
+    }
+
+    private fun initArrivalNotifier() {
+        arrivalNotifierSingle.init()
     }
 
 
