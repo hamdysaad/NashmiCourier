@@ -2,7 +2,7 @@ package shgardi.finance.wallet.presentation.withdraw.bankaccount
 
 import android.content.Context
 import androidx.databinding.ViewDataBinding
-import com.shgardi.basecore.data.utils.imageBankUrl
+import com.shgardi.basecore.data.utils.images.imageBankUrl
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.databinding.WithdrawItemSelectBankAccountBinding
 import shgardi.finance.wallet.domain.models.BankAccountModel

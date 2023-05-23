@@ -17,16 +17,15 @@ import com.shgardi.auth.domain.GetUserStatusUseCase
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.basecore.presentation.bases.BaseViewModel
+import com.shgardi.basecore.presentation.bases.BaseViewModel2
+import com.shgardi.intro.presentation.IntroUiState
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.network.remoteDataLayerOf
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -40,9 +39,12 @@ class SplashViewModel @Inject constructor(
     private val apiService: ApiServices,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val generalConfigSingle: GeneralConfigSingle
-) : BaseViewModel<BaseUiState, SplashEvents>() {
+) : BaseViewModel2<BaseUiState, SplashEvents>() {
 
 
+    override fun state(): Flow<BaseUiState> {
+        return state.filterIsInstance()
+    }
     private val appVersion = context.getVersionName().toDoubleOrNull() ?: 0.0
 
     fun start() {
@@ -55,7 +57,6 @@ class SplashViewModel @Inject constructor(
                 when (it.status) {
                     Status.LOADING -> triggerLoadingState()
                     Status.SUCCESS -> {
-                        triggerUiState(initialUiState())
                         it.data?.let { response ->
                             val lastVersion = response.lastVersion.toDoubleOrNull() ?: 0.0
                             val minimumSupportVersion =
@@ -92,7 +93,6 @@ class SplashViewModel @Inject constructor(
                 when (it.status) {
                     Status.LOADING -> triggerLoadingState()
                     Status.SUCCESS -> {
-                        triggerUiState(initialUiState())
                         if (it.data == true) {
                             checkCourierStatus()
                         } else {
@@ -111,7 +111,6 @@ class SplashViewModel @Inject constructor(
                 when (it.status) {
                     Status.LOADING -> triggerLoadingState()
                     Status.SUCCESS -> {
-                        triggerUiState(initialUiState())
                         it.data?.let { response ->
                             updateDriverLocationSingle.setIsDedicated(response.isDedicatedCourier)
                             when {
@@ -144,18 +143,18 @@ class SplashViewModel @Inject constructor(
         }
 
     }
-
-    override val loadingUiState: BaseUiState
-        get() = BaseUiState(isLoading = true)
-
-    override fun errorState(errorMessage: String?, errorResId: Int): BaseUiState {
-        return BaseUiState(
-            isError = true, errorResId = errorResId, errorMessage = errorMessage
-        )
-    }
-
-    override fun initialUiState(): BaseUiState {
-        return BaseUiState()
-    }
+//
+//    override val loadingUiState: BaseUiState
+//        get() = BaseUiState(isLoading = true)
+//
+//    override fun errorState(errorMessage: String?, errorResId: Int): BaseUiState {
+//        return BaseUiState(
+//            isError = true, errorResId = errorResId, errorMessage = errorMessage
+//        )
+//    }
+//
+//    override fun initialUiState(): BaseUiState {
+//        return BaseUiState()
+//    }
 
 }

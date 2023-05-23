@@ -60,26 +60,54 @@ class UpdateDriverLocationSingle @Inject constructor(
     var lastLocationLD = MutableLiveData<NetworkResource<Location?>>()
 
     init {
-
-        initUpdateLocation()
         lastLocationPref.getLastLocation()?.let {
             lastLocationLD.postValue(NetworkResource.success(Location("").apply {
                 latitude = it.latitude
                 longitude = it.longitude
             }))
         }
+    }
 
-        CoroutineScope(Dispatchers.Main).launch {
-            observerRunningShift()
-            auth.getOnAuthenticatedAbservable().observeForever {
-                val accessToken = it.accessToken ?:""
-                val isEnable = accessToken.isNotEmpty()
-                if (isEnable)
-                    updateLocation()
-                else stopUpdateLocation()
+    fun initLocationUpdate(activity: CourierLocationBaseActivity<*>) {
+        Timber.e("requestLocationUpdate")
+        this.activity = activity
+        updateLcationDelay = updateLocationDelayDefault
+        initGetLocation{
+            initOnDriverStateUpdate()
+            CoroutineScope(Dispatchers.Main).launch {
+                observerRunningShift()
+                auth.getOnAuthenticatedAbservable().observeForever {
+                    Timber.e(" auth.getOnAuthenticatedAbservable().observeForever $it")
+                    val accessToken = it.accessToken ?:""
+                    val isEnable = accessToken.isNotEmpty()
+                    if (isEnable)
+                        updateLocation()
+                    else
+                        stopUpdateLocation()
+                }
             }
         }
     }
+
+    private fun initGetLocation(function: () -> Unit) {
+        setCurrentLocationResource(NetworkResource.loading())
+        activity?.getLocationBuilder()?.addOnLoading {
+            setCurrentLocationResource(NetworkResource.loading())
+        }?.addOnSuccess {
+            if (it == null) {
+                initGetLocation(function)
+                return@addOnSuccess
+            }
+            onLocationSuccess(it)
+            updateLocation()
+            function()
+        }?.addOnError {
+            lastLocationLD.postValue(NetworkResource.error(null))
+        }?.addOnPermissionDeny {
+            lastLocationLD.postValue(NetworkResource.error(null))
+        }?.getCurrentLocation()
+    }
+
 
     private fun updateLocationWithZero() {
         invokeUpdateLocation(Location("").apply {
@@ -88,7 +116,7 @@ class UpdateDriverLocationSingle @Inject constructor(
         })
     }
 
-    private fun initUpdateLocation() {
+    private fun initOnDriverStateUpdate() {
         getDriverStatusUseCase.driverStatusState.asLiveData().observeForever {
             Timber.e(" getDriverStatusUseCase.driverStatusState $it")
             val status = it.data ?: return@observeForever
@@ -104,17 +132,11 @@ class UpdateDriverLocationSingle @Inject constructor(
         updateLocationJob?.cancel()
     }
 
-    fun enableUpdateLocation(mCanUpdateLocation: Boolean) {
+    private fun enableUpdateLocation(mCanUpdateLocation: Boolean) {
         canUpdateLocation = mCanUpdateLocation
         refreshGetCurrentLocation()
     }
 
-    fun requestLocationUpdate(activity: CourierLocationBaseActivity<*>) {
-        Timber.e("requestLocationUpdate")
-        this.activity = activity
-        updateLcationDelay = updateLocationDelayDefault
-        refreshGetCurrentLocation()
-    }
 
     private fun updateLocation(count: Int = 1) {
         val activity = activity ?: return

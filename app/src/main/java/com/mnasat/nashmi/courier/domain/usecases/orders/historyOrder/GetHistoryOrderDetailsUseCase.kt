@@ -17,9 +17,9 @@ import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 import com.shgardi.basecore.data.IoDispatcher
 import com.shgardi.basecore.data.OrderType
-import com.shgardi.basecore.data.utils.imageCatalogUrl
-import com.shgardi.basecore.data.utils.imageIdentityURL
-import com.shgardi.basecore.data.utils.imageOrderingURL
+import com.shgardi.basecore.data.utils.images.imageCatalogUrl
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
+import com.shgardi.basecore.data.utils.images.imageOrderingURL
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flow

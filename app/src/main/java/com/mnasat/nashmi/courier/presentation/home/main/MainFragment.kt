@@ -28,7 +28,7 @@ import com.mnasat.nashmi.courier.presentation.base.CourierBaseTitleToolbarFragme
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
-import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.presentation.utils.ClickUtils
 import com.shgardi.notifications.AbstractNotificationsActivity
 import com.shgardi.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_POSITION

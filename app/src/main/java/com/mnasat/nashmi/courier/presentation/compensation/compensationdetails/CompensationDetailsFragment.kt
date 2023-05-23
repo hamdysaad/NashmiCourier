@@ -23,7 +23,7 @@ import com.mnasat.nashmi.courier.presentation.models.ImageType
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeDate
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
-import com.shgardi.basecore.data.utils.imageComplaintUrl
+import com.shgardi.basecore.data.utils.images.imageComplaintUrl
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.*
 

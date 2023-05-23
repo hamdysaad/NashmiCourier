@@ -175,5 +175,6 @@ object Versions {
 
     const val biometric_version = "1.0.1"
 
+    const val MoyasarSDK = "0.2.2"
 
 }

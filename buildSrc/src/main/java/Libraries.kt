@@ -246,6 +246,9 @@ object Libraries {
     const val AdvancedWebView =
         "com.github.delight-im:Android-AdvancedWebView:${Versions.AdvancedWebView}"
 
+    const val MoyasarSDK =
+        "com.moyasar:android-sdk:${Versions.MoyasarSDK}"
+
     object HyperPay {
         const val shgardiHyperpaySDK =
             "com.github.Shgardi.HyperpaySDKDependency:shgardiHyperpaySDK:${Versions.hyperSdkVersion}"

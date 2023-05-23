@@ -87,7 +87,7 @@ class OdrdManager @Inject constructor(
     }
 
     fun isOdrdEnabled(): Boolean {
-       // return false
+        return false
 
         if (!generalConfigSingle.getGeneralConfigModel().isGoogleOdrdFeature()) {
             OdrdLog.i("isGoogleOdrdFeature not enabled")

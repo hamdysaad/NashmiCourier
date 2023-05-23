@@ -9,7 +9,7 @@ import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
-import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.network.DataLayerError

@@ -8,10 +8,13 @@ import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.basecore.presentation.bases.BaseViewModel
 import com.mnasat.nashmi.courier.domain.models.responses.CitcResponse
 import com.mnasat.nashmi.courier.domain.usecases.citc.GetMCITCDriverStatus
+import com.shgardi.basecore.presentation.bases.BaseViewModel2
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -19,7 +22,11 @@ import javax.inject.Inject
 class SideMenuViewModel @Inject constructor(
     private val getMCITCDriverStatus: GetMCITCDriverStatus,
     private val generalConfigSingle: GeneralConfigSingle
-) : BaseViewModel<BaseUiState, BaseEvent>() {
+) : BaseViewModel2<BaseUiState, BaseEvent>() {
+
+    override fun state(): Flow<BaseUiState> {
+        return state.filterIsInstance()
+    }
 
 
     val citcRegistration = MutableStateFlow<CitcResponse?>(null)
@@ -46,19 +53,19 @@ class SideMenuViewModel @Inject constructor(
         }
     }
 
-    override val loadingUiState: BaseUiState
-        get() = BaseUiState(isLoading = true)
-
-    override fun errorState(errorMessage: String?, errorResId: Int): BaseUiState {
-        return BaseUiState(
-            isError = true,
-            errorMessage = errorMessage,
-            errorResId = errorResId
-        )
-    }
-
-    override fun initialUiState(): BaseUiState {
-        return BaseUiState()
-    }
+//    override val loadingUiState: BaseUiState
+//        get() = BaseUiState(isLoading = true)
+//
+//    override fun errorState(errorMessage: String?, errorResId: Int): BaseUiState {
+//        return BaseUiState(
+//            isError = true,
+//            errorMessage = errorMessage,
+//            errorResId = errorResId
+//        )
+//    }
+//
+//    override fun initialUiState(): BaseUiState {
+//        return BaseUiState()
+//    }
 
 }

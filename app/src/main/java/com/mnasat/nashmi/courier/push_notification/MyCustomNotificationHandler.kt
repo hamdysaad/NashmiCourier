@@ -47,7 +47,7 @@ import com.shgardi.basecore.App
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.intercom.handlePush
-import com.shgardi.notifications.push_notification.ShgardiRemoteMessages
+import com.shgardi.basecore.push_notification.ShgardiRemoteMessages
 import kotlinx.android.parcel.Parcelize
 import shgardi.finance.wallet.presentation.WalletCourierActivity
 import timber.log.Timber
@@ -517,7 +517,7 @@ class MyCustomNotificationHandler @Inject constructor(
     }
 
     @SuppressLint("WrongConstant")
-    private fun sendNotification(
+    fun sendNotification(
         context: Context, remoteMessage: ShgardiRemoteMessages, withSoundB: Boolean = false
     ) {
         if (!remoteMessage.isHasNotification) return

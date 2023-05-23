@@ -30,6 +30,6 @@ class CheckLocationInRangeUseCase @Inject constructor() {
         Timber.d("CheckLocationInRangeUseCase : distance is ${distance[0]}")
         Timber.d("CheckLocationInRangeUseCase : location1 is $location1")
         Timber.d("CheckLocationInRangeUseCase : location2 is $location2")
-        distance[0] <= distanceRestriction //* 100
+        distance[0] <= distanceRestriction * 1000
     }
 }

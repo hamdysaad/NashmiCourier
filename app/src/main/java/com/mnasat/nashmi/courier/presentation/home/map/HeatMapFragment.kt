@@ -2,18 +2,18 @@ package com.mnasat.nashmi.courier.presentation.home.map
 
 import android.annotation.SuppressLint
 import android.os.Bundle
-import android.view.View
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
+import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
-import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
+import com.mnasat.nashmi.courier.visible
 import com.shgardi.basecore.presentation.utils.ClickUtils
 import com.shgardi.network.Status.*
 import com.shgardi.polygons.PolygonsLatLng
@@ -166,15 +166,20 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     private fun initDetectCurrentLocation(map: IShgardiMap) {
 
         getCurrentLocation {
+            Timber.e("initDetectCurrentLocation $it ")
             when (it.status) {
                 LOADING -> showLoading()
                 SUCCESS -> {
+                    hideLoading()
                     val shgardiLatLng = it.data ?: return@getCurrentLocation
                     mapMarkersModel.courierLocation = shgardiLatLng
                     getHeatPoint(ShgardiMapLatLng(shgardiLatLng.latitude , shgardiLatLng.longitude))
                     updateMap(map)
                 }
-                else -> showLocationError()
+                else -> {
+                    hideLoading()
+                    showLocationError()
+                }
             }
         }
 
@@ -186,11 +191,11 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     }
 
     private fun showLoading() {
-//        TODO("Not yet implemented")
+        binding.progressLoading.visible()
     }
 
     private fun hideLoading() {
-//        TODO("Not yet implemented")
+        binding.progressLoading.gone()
     }
 
     private fun getHeatPoint(shgardiMapLatLng: ShgardiMapLatLng) {
@@ -270,7 +275,6 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
     private fun drawCourierMarker(map: IShgardiMap, location: ShgardiLatLng?) {
         if (location == null) {
-            showLocationError()
             return
         }
         val shgardiMapLatLng = ShgardiMapLatLng(location.latitude, location.longitude)

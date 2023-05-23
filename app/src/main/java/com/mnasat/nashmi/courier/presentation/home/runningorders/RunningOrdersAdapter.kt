@@ -21,7 +21,7 @@ import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileAct
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shuhart.stepview.StepView
 
 class RunningOrdersAdapter(

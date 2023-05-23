@@ -20,7 +20,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.IS_RUNNING
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
-import com.shgardi.basecore.data.utils.imageOrderingURL
+import com.shgardi.basecore.data.utils.images.imageOrderingURL
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.*
