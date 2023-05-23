@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
-import com.shgardi.basecore.data.utils.imageCatalogUrl
-import com.shgardi.basecore.data.utils.imageOrderingURL
+import com.shgardi.basecore.data.utils.images.imageCatalogUrl
+import com.shgardi.basecore.data.utils.images.imageOrderingURL
 
 fun handleImageUrl(imageUrl: String?): String? {
     return if (imageUrl?.contains("OrderItemsImages") == true) imageOrderingURL + imageUrl

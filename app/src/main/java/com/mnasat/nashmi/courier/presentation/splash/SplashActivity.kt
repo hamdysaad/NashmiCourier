@@ -71,7 +71,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     private fun observeUiState() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.state.collectLatest {
+                viewModel.state().collectLatest {
                     if (it.isError) {
                         showErrorRetryDialog(it.errorMessage ?: getString(it.errorResId),
                             onRetry = { checkShouldShowTutorial() })

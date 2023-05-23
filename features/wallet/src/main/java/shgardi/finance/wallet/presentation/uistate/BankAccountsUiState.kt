@@ -3,7 +3,7 @@ package shgardi.finance.wallet.presentation.uistate
 import android.content.Context
 import android.view.View
 import androidx.databinding.ViewDataBinding
-import com.shgardi.basecore.data.utils.imageBankUrl
+import com.shgardi.basecore.data.utils.images.imageBankUrl
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.databinding.ItemBankAccountsBinding
 import shgardi.finance.wallet.presentation.listeners.BankAccountsListeners

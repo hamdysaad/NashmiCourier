@@ -6,7 +6,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.network.Status
-import base.shgardi.basestructure.utils.navigateSafe
+import com.shgardi.basecore.presentation.extensions.navigateSafe
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentRedeemPointOptionsBinding
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.LoyaltySegmentsModel

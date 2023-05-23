@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.domain.usecases.courierprofile
 
 import com.shgardi.basecore.data.IoDispatcher
-import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileUiState
 import com.shgardi.auth.data.repositories.AuthenticationRepository
 import kotlinx.coroutines.CoroutineDispatcher

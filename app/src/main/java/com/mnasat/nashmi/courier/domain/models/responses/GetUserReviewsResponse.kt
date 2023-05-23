@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.domain.models.responses
 
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
-import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.network.AppBaseResponse
 
 class GetUserReviewsResponse : AppBaseResponse() {

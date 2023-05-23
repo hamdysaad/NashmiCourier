@@ -5,7 +5,7 @@ import android.os.Bundle
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import com.shgardi.network.Status
-import base.shgardi.basestructure.utils.navigateSafe
+import com.shgardi.basecore.presentation.extensions.navigateSafe
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentMyPointsBinding
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.my_points.LoyaltyPointsModel

@@ -8,7 +8,6 @@ import androidx.navigation.fragment.navArgs
 import base.shgardi.basestructure.app_base.COUNTRY_CODE_EGYPT
 import base.shgardi.basestructure.app_base.COUNTRY_CODE_SAUDI
 import com.shgardi.network.Status
-import base.shgardi.basestructure.utils.navigateSafe
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.RedeemWithPhoneDialogBinding
 import com.mnasat.nashmi.courier.presentation.dialog.BaseDialog
@@ -16,6 +15,7 @@ import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs.ui_
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.LoyaltyPointRedeemViewModel
 import com.shgardi.auth.presentation.CountryUiState
 import com.shgardi.auth.presentation.dialog.SelectCountryCodeDialog
+import com.shgardi.basecore.presentation.extensions.navigateSafe
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

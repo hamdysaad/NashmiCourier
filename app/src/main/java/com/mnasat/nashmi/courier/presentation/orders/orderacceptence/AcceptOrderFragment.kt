@@ -46,7 +46,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.shgardi.basecore.data.UserType
-import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.chargewallet.presentation.ChargeWalletActivity
 import com.shgardi.network.Status
 import com.shgardi.shgardimap.*

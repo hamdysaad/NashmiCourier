@@ -95,6 +95,8 @@ object Config {
             const val charge_wallet_with_code =
                 ":BaseModules:baseFeatures:wallet:chargeWalletWithCode"
             const val chargeWallet = ":BaseModules:baseFeatures:wallet:ChargeWallet"
+            const val donation_lib = ":BaseModules:baseLibs:donationLib"
+
 
         }
         const val intro = ":features:Intro"

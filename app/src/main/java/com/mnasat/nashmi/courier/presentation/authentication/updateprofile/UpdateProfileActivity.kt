@@ -42,7 +42,7 @@ class UpdateProfileActivity : BaseActivity<ActivityCourierUpdateProfileBinding>(
     private fun observeUiState() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.state.map { it.isLoading }.distinctUntilChanged().collectLatest {
+                viewModel.state().map { it.isLoading }.distinctUntilChanged().collectLatest {
                     if (it) showDialogLoading()
                     else hideDialogLoading()
                 }
@@ -51,7 +51,7 @@ class UpdateProfileActivity : BaseActivity<ActivityCourierUpdateProfileBinding>(
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.state.collectLatest {
+                viewModel.state().collectLatest {
                     if (it.isError) {
                         it.errorMessage?.let { msg -> toast(msg) }
                             ?: toast(getString(it.errorResId))

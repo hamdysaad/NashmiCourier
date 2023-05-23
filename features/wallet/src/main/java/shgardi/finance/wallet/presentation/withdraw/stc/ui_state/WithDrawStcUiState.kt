@@ -6,7 +6,7 @@ import androidx.databinding.ObservableField
 import com.shgardi.auth.AuthenticationValidator
 import com.shgardi.basecore.pref.COUNTRY_CODE_SAUDI
 import com.shgardi.basecore.presentation.bases.BaseUiState
-import com.shgardi.basecore.presentation.utils.to2DigitDouble
+import com.shgardi.basecore.utils.to2DigitDouble
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.BR
 

@@ -88,7 +88,7 @@ import com.mnasat.nashmi.courier.socket.SocketService.Companion.ACTION_STOP_FORE
 import com.mnasat.nashmi.courier.socket.SocketWorker
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import com.shgardi.basecore.data.UserType
-import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.basecore.utils.AskNotificationPermission

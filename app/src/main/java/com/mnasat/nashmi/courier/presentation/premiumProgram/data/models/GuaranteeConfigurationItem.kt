@@ -4,10 +4,10 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
-import com.shgardi.basecore.data.utils.imageLogisticsUrl
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.GuaranteeConfigurationType
+import com.shgardi.basecore.data.utils.images.imageLogisticsUrl
 
 data class GuaranteeConfigurationItem(
     @SerializedName("description")

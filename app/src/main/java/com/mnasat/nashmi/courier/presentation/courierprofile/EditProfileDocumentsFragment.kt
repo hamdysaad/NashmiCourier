@@ -12,7 +12,7 @@ import androidx.navigation.fragment.findNavController
 import app.shgardi.generalconfig.GeneralConfigSingle
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.network.Status
-import com.shgardi.basecore.data.utils.imageIdentityURL
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.imageselector.ImageHandlerSelection
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
