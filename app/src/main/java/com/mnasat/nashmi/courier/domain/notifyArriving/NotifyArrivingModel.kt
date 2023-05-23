@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.domain.notifyUser
+package com.mnasat.nashmi.courier.domain.notifyArriving
 
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
@@ -8,6 +8,5 @@ class NotifyArrivingModel : Serializable {
     @SerializedName("orderId")
     @Expose
     var orderId: String? = null
-
 
 }

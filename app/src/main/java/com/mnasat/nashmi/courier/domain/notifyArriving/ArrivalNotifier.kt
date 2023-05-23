@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.domain.notifyUser
+package com.mnasat.nashmi.courier.domain.notifyArriving
 
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
@@ -6,7 +6,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class UserNotifier @Inject constructor(
+class ArrivalNotifier @Inject constructor(
     private val runningOrders: RunningOrders,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     ) {
