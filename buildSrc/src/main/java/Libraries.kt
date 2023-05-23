@@ -259,6 +259,5 @@ object Libraries {
     }
 
 
-    const val MoyasarSDK = "com.moyasar:android-sdk:0.2.2"
 
 }
