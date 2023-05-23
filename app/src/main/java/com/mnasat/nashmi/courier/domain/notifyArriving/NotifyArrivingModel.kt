@@ -4,9 +4,6 @@ import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
-class NotifyArrivingModel : Serializable {
-    @SerializedName("orderId")
-    @Expose
+data class NotifyArrivingModel(
     var orderId: String? = null
-
-}
+)
