@@ -228,6 +228,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         val serviceIntent = Intent(this, SocketService::class.java)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             startForegroundService(serviceIntent)
+        }else{
+            startService(serviceIntent)
         }
 
 
