@@ -8,6 +8,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.notifyArriving.arrival.BaseArrival
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.shgardi.basecore.utils.toJsonString
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -27,14 +28,26 @@ class ArrivalNotifierSingle @Inject constructor(
 ) {
 
     private var lastUpdatedLocation: Location? = null
+    private var runningOrdersList: List<RunningOrdersResponse> = emptyList()
 
     fun init() {
         observeUpdateLocation()
+        observeRunningOrders()
+    }
+
+    private fun observeRunningOrders() {
+        CoroutineScope(Dispatchers.IO).launch {
+            runningOrders.currentOrdersState.collectLatest {
+                runningOrdersList = it.data ?: emptyList()
+                NotifyArrivalLog.e("runningOrdersList ${runningOrdersList.toJsonString()}")
+
+            }
+        }
     }
 
     private fun checkIsAnyOrderArrived(runningOrders: List<RunningOrdersResponse>?) {
         runningOrders?.forEach { order ->
-            val arrivingType = BaseArrival.isOrderArrived(order,lastUpdatedLocation)
+            val arrivingType = BaseArrival.isOrderArrived(order, lastUpdatedLocation)
             notifyArrivingOrder(arrivingType, order.id)
         }
     }
@@ -42,7 +55,8 @@ class ArrivalNotifierSingle @Inject constructor(
     private fun observeUpdateLocation() {
         CoroutineScope(Dispatchers.IO).launch {
             updateDriverLocationSingle.updatedLocationLD.collectLatest {
-                lastUpdatedLocation=it
+                lastUpdatedLocation = it
+                NotifyArrivalLog.e("lastUpdatedLocation ${lastUpdatedLocation?.latitude},${lastUpdatedLocation?.longitude}")
                 checkIsAnyOrderArrived(runningOrders.currentOrdersState.value.data)
             }
         }
