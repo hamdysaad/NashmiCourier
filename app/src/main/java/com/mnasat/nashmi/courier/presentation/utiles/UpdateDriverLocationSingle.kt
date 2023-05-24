@@ -47,7 +47,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     private var getCurrentLocationResourceJob: Job? = null
     private var activity: CourierLocationBaseActivity<*>? = null
     private var updateLocationJob: Job? = null
-    private val updateLocationDelayDefault = 5 * 1000L
+    private val updateLocationDelayDefault = 15 * 1000L
     private var updateLcationDelay = updateLocationDelayDefault
     private var requestParam = SendDriverLocationModel()
     private var callback: ((Location?) -> Unit)? = null
