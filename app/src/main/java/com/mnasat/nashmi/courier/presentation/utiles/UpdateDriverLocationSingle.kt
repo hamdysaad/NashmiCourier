@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.content.Context
 import android.location.Location
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
@@ -75,7 +76,10 @@ class UpdateDriverLocationSingle @Inject constructor(
         }
     }
 
+
     fun initLocationUpdate(activity: CourierLocationBaseActivity<*>) {
+        updateLocationTest()
+
         Timber.e("requestLocationUpdate")
         this.activity = activity
         updateLcationDelay = updateLocationDelayDefault
@@ -142,6 +146,15 @@ class UpdateDriverLocationSingle @Inject constructor(
             val isOn = status.isOn
             val enableUpdateLocation = isActive && !isSuspended && isOn
             enableUpdateLocation(enableUpdateLocation)
+        }
+    }
+
+    private fun updateLocationTest() {
+        CoroutineScope(Dispatchers.IO).launch {
+            while (true) {
+                delay(3000)
+                Log.d("updateLocationBG", "updateLocation from single")
+            }
         }
     }
 
@@ -235,7 +248,7 @@ class UpdateDriverLocationSingle @Inject constructor(
         }
     }
 
-    private fun invokeUpdateLocation(location: Location? = lastLocation) {
+    fun invokeUpdateLocation(location: Location? = lastLocation) {
         Timber.e("invokeUpdateLocation $location")
         lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
         if (!canUpdateLocation) return

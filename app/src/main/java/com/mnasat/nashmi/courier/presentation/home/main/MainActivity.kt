@@ -1,11 +1,13 @@
 package com.mnasat.nashmi.courier.presentation.home.main
 
 
+//import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
@@ -20,6 +22,8 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
+import androidx.work.OneTimeWorkRequest
+import androidx.work.WorkManager
 import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -48,7 +52,6 @@ import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderVie
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
-import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
@@ -56,8 +59,12 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
+import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
+import com.mnasat.nashmi.courier.push_notification.Suspend
+import com.mnasat.nashmi.courier.socket.SocketService
+import com.mnasat.nashmi.courier.socket.SocketService.Companion.ACTION_STOP_FOREGROUND_SERVICE
+import com.mnasat.nashmi.courier.socket.SocketWorker
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
@@ -106,10 +113,12 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     lateinit var assigningSingle: AssigningSingle
     @Inject
     lateinit var generalConfigSingle: GeneralConfigSingle
-    @Inject
-    lateinit var odrdManager: OdrdManager
+
     @Inject
     lateinit var arrivalNotifierSingle: ArrivalNotifierSingle
+
+//    @Inject
+//    lateinit var odrdManager: OdrdManager
 
     @Inject
     lateinit var orderProcessLauncher: OrderProcessLauncher
@@ -178,11 +187,32 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         observeSettingsViewModelState()
         initAskNotificationPermission()
         initOdrd()
+        initForegroundService()
+        initWorker()
 
     }
 
     private fun initArrivalNotifier() {
         arrivalNotifierSingle.init()
+    }
+
+    private fun initWorker() {
+        val workRequest = OneTimeWorkRequest.Builder(SocketWorker::class.java).build()
+        val workManager = WorkManager.getInstance(this)
+        workManager.enqueue(workRequest)
+
+
+    }
+
+    private fun initForegroundService() {
+        val serviceIntent = Intent(this, SocketService::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            startForegroundService(serviceIntent)
+        }else{
+            startService(serviceIntent)
+        }
+
+
     }
 
 
@@ -212,7 +242,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun initOdrd() {
-        odrdManager.with(this).initialize()
+//        odrdManager.with(this).initialize()
     }
 
     private fun waitingForReviewDialog(): CourierWaitingForReviewDialog {
@@ -236,6 +266,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                         hideDriverStatusLoading()
                         handleDriverStatus(it.data)
                     }
+
                     else -> {
                         hideDriverStatusLoading()
                         toast(R.string.anErrorOccured)
@@ -258,7 +289,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             return
         }
 
-        if (driverStatus.isActive && driverStatus.isWatchedIntro.not()){
+        if (driverStatus.isActive && driverStatus.isWatchedIntro.not()) {
             showIntro()
             driverStatus.isWatchedIntro = true
             return
@@ -273,8 +304,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun showIntro() {
-        if (MyPrefs.getMainState() == 0){
-            val introActivityIntent = Intent(this , IntroActivity::class.java )
+        if (MyPrefs.getMainState() == 0) {
+            val introActivityIntent = Intent(this, IntroActivity::class.java)
             startActivity(introActivityIntent)
         }
     }
@@ -691,7 +722,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         }
         job?.cancel()
         MyPrefs.setMainState(0)
-        odrdManager.clear()
+//        odrdManager.clear()
+
+        val stopForegroundServiceIntent = Intent(ACTION_STOP_FOREGROUND_SERVICE)
+        sendBroadcast(stopForegroundServiceIntent)
+
     }
 
     private fun saveLocale(it: ProfileResponse) {

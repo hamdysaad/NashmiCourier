@@ -1,5 +1,4 @@
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
-import java.net.URI
 
 
 //repositories {
@@ -393,12 +392,12 @@ dependencies {
     implementation(Libraries.svg_coil)
 
     //============== odrd===============
-    implementation(files("libs/jetified-cronet-fallback-69.3497.100.jar"))
-    implementation(files("libs/jetified-cronet-common-69.3497.100.jar"))
-    implementation(files("libs/jetified-cronet-api-72.3626.96.jar"))
-    implementation(files("libs/mediarouter-1.0.0.aar"))
-    implementation(files("libs/jetified-navsdk-4.1.3.aar"))
-    implementation(files("libs/jetified-transportation-driver-4.3.0.aar"))
+//    implementation(files("libs/jetified-cronet-fallback-69.3497.100.jar"))
+//    implementation(files("libs/jetified-cronet-common-69.3497.100.jar"))
+//    implementation(files("libs/jetified-cronet-api-72.3626.96.jar"))
+//    implementation(files("libs/mediarouter-1.0.0.aar"))
+//    implementation(files("libs/jetified-navsdk-4.1.3.aar"))
+//    implementation(files("libs/jetified-transportation-driver-4.3.0.aar"))
 
 //    implementation(Libraries.transportation_drive)
 //    implementation(Libraries.navsdk)
@@ -415,12 +414,12 @@ dependencies {
 }
 
 
-repositories {
-    mavenCentral()
-
-    configurations {
-        all {
-            exclude(group = "com.google.android.gms", module = "play-services-maps")
-        }
-    }
-}
+//repositories {
+//    mavenCentral()
+//
+//    configurations {
+//        all {
+//            exclude(group = "com.google.android.gms", module = "play-services-maps")
+//        }
+//    }
+//}

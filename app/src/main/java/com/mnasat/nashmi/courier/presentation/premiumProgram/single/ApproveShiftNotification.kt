@@ -11,7 +11,7 @@ import androidx.core.app.NotificationCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.ShiftDetailsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID2
-import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
+import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler
 import com.shgardi.basecore.push_notification.ShgardiRemoteMessages
 
 class ApproveShiftNotification(

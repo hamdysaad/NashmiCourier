@@ -21,7 +21,7 @@ import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialo
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
 import com.mnasat.nashmi.courier.presentation.notifications.TestNotificationActivity
-import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
+//import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.basecore.presentation.utils.setSafeClickListener
@@ -41,8 +41,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
 
     @Inject
     lateinit var logoutManger: CourierLogoutManger
-    @Inject
-    lateinit var odrdManager: OdrdManager
+//    @Inject lateinit var odrdManager: OdrdManager
     private var driverAbout: String? = null
     private val logoutDialog = LogoutDialog()
 
@@ -168,7 +167,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
     }
 
     private fun logout() {
-        odrdManager.logout()
+//        odrdManager.logout()
         logoutManger.logout(requireContext(), true)
         requireActivity().finish()
     }

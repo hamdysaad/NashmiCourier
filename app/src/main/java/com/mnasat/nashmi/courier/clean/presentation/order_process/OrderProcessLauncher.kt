@@ -3,15 +3,13 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
-import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
-import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdOrderProcessActivity
 import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_ID
 import com.shgardi.gms_hms.GmsHmsModule
 import javax.inject.Inject
 
 
 class OrderProcessLauncher @Inject constructor(
-    private val odrdManager: OdrdManager,
+//    private val odrdManager: OdrdManager,
     private val gmsHmsModule: GmsHmsModule,
 ) {
     private var orderId: String? = null
@@ -40,12 +38,12 @@ class OrderProcessLauncher @Inject constructor(
     }
 
     private fun getIntent(): Intent {
-        val intent = if (!gmsHmsModule.isGmsAvailable() || !odrdManager.isOdrdEnabled())
-            Intent(context, NewOrderProcessActivity::class.java)
-        else
-            Intent(context, OdrdOrderProcessActivity::class.java)
+//        val intent = if (!gmsHmsModule.isGmsAvailable() || !odrdManager.isOdrdEnabled())
+//            Intent(context, NewOrderProcessActivity::class.java)
+//        else
+//            Intent(context, OdrdOrderProcessActivity::class.java)
 
-
+        val intent = Intent(context, NewOrderProcessActivity::class.java)
         return intent.putExtra(
             EXTRA_ORDER_ID, orderId
         )

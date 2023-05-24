@@ -1,5 +1,6 @@
-package com.mnasat.nashmi.courier.presentation.utiles
+package com.mnasat.nashmi.courier.push_notification
 
+//import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import android.annotation.SuppressLint
 import android.app.*
 import android.content.Context
@@ -31,23 +32,22 @@ import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderPaymentTypeU
 import com.mnasat.nashmi.courier.getNotificationType
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
-import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
-import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShiftNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils.playOrderIsCancelledSound
 import com.shgardi.basecore.App
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.ShgardiAuthenticate
-import com.shgardi.intercom.handlePush
 import com.shgardi.basecore.push_notification.ShgardiRemoteMessages
+import com.shgardi.intercom.handlePush
 import kotlinx.android.parcel.Parcelize
 import shgardi.finance.wallet.presentation.WalletCourierActivity
 import timber.log.Timber
@@ -63,7 +63,7 @@ class MyCustomNotificationHandler @Inject constructor(
     private val runningShiftSingle: RunningShiftSingle,
     private val assigningSingle: AssigningSingle,
     private val orderCancellation: OrderCancellation,
-    private val odrdManager: OdrdManager,
+//    private val odrdManager: OdrdManager,
     private val ordersQueue: OrdersQueue,
     private val runningOrders: RunningOrders,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
@@ -155,8 +155,6 @@ class MyCustomNotificationHandler @Inject constructor(
 
                 (context as? NashmiApplication)?.isApplicationActive ?: return
                 sendNotification(context, remoteMessage, false)
-                AssigningSound.play(remoteMessage.data["orderId"])
-                assigningSingle.addOrder(remoteMessage.data["orderId"])
                 forceOrderRequested(remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -363,6 +361,15 @@ class MyCustomNotificationHandler @Inject constructor(
             return
         }
 
+        if (remoteMessage.data["notificationType"] in listOf(
+                NotificationType.RE_ASSIGN_REQUEST_APPROVED,
+                NotificationType.RE_ASSIGN_REQUEST_REJECTED
+            )
+        ) {
+            ordersQueue.refresh()
+            runningOrders.refresh()
+        }
+
         Timber.d("Message body : %s", remoteMessage.body)
         sendNotification(context, remoteMessage)
 
@@ -374,7 +381,7 @@ class MyCustomNotificationHandler @Inject constructor(
             val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
             isSuspended?.let { suspended ->
 
-                odrdManager.getVehicleReporter().setVehicleStatus(!isSuspended)
+//                odrdManager.getVehicleReporter().setVehicleStatus(!isSuspended)
                 profilePref.setUserInfo(profilePref.getUserInfo().apply {
                     this.isSuspended = suspended
                 })
