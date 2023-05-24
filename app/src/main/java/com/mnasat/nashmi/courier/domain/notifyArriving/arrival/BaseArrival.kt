@@ -3,12 +3,9 @@ package com.mnasat.nashmi.courier.domain.notifyArriving.arrival
 import android.location.Location
 import app.shgardi.generalconfig.GeneralConfig
 import app.shgardi.generalconfig.GeneralConfigSingle
-import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.responses.PickupLocation
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.notifyArriving.ArrivingType
-import com.shgardi.shgardimap.ShgardiMapLatLng
-import javax.inject.Inject
 
 abstract class BaseArrival {
 
@@ -17,6 +14,8 @@ abstract class BaseArrival {
 
 //    @Inject
 //    lateinit var generalConfig: GeneralConfigSingle
+
+    private var lastUpdatedLocation: Location? = null
 
     protected abstract fun inRange(): Boolean
 
@@ -32,30 +31,40 @@ abstract class BaseArrival {
     open fun isArrived() =
         inRange() && isValidOrderType() && isValidOrderStatus() && !isUserNotified() && isFeatureOpened()
 
-    private fun currentLocation() = ShgardiMapLatLng()
+
+    fun location(location: Location?): BaseArrival {
+        this.lastUpdatedLocation = location
+        return this
+    }
+
     protected fun generalConfig() = GeneralConfigSingle.instance ?: GeneralConfig()
-    protected fun isLocationInRange(location: PickupLocation?, range: Int): Boolean {
-        location ?: return false
+    protected fun isLocationInRange(destination: PickupLocation?, range: Int): Boolean {
+        destination ?: return false
+        lastUpdatedLocation ?: return false
         val distance = FloatArray(2)
         Location.distanceBetween(
-            location.latitude,
-            location.longitude,
-            currentLocation().latitude,
-            currentLocation().longitude, distance
+            destination.latitude,
+            destination.longitude,
+            lastUpdatedLocation?.latitude ?: return false,
+            lastUpdatedLocation?.longitude ?: return false,
+            distance
         )
         return distance[0] <= range
     }
 
     companion object {
-        fun isOrderArrived(order: RunningOrdersResponse): ArrivingType {
+        fun isOrderArrived(
+            order: RunningOrdersResponse,
+            location: Location?
+        ): ArrivingType {
 
-            if (ArrivalToPackagePickup(order).isArrived())
+            if (ArrivalToPackagePickup(order).location(location).isArrived())
                 return ArrivingType.ArrivingToPackagePickup
 
-            if (ArrivalFor45Minutes(order).isArrived())
+            if (ArrivalFor45Minutes(order).location(location).isArrived())
                 return ArrivingType.ArrivingIn45minutes
 
-            if (ArrivalToDropOff(order).isArrived())
+            if (ArrivalToDropOff(order).location(location).isArrived())
                 return ArrivingType.ArrivingToDropOff
 
             return ArrivingType.NotArriving
