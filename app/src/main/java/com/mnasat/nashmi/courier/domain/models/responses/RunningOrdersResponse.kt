@@ -28,7 +28,7 @@ data class RunningOrdersResponse(
     var orderUserInfo: OrderUserInfo,
     val unReadMessageCount: Int,
     val deliveryType: Int,
-    val isNotifyArrivingToDropFor45minutes: Boolean? = false,
-    val isNotifyArrivingToDropOff: Boolean? = false,
-    val isNotifyArrivingToPackagePickup: Boolean? = false,
+    var isNotifyArrivingToDropFor45minutes: Boolean? = false,
+    var isNotifyArrivingToDropOff: Boolean? = false,
+    var isNotifyArrivingToPackagePickup: Boolean? = false,
 )

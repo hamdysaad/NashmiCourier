@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.domain.notifyArriving
 
 import android.location.Location
-import android.util.Log
 import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
@@ -41,7 +40,6 @@ class ArrivalNotifierSingle @Inject constructor(
             runningOrders.currentOrdersState.collectLatest {
                 runningOrdersList = it.data ?: emptyList()
                 NotifyArrivalLog.e("runningOrdersList ${runningOrdersList.toJsonString()}")
-
             }
         }
     }
@@ -49,7 +47,8 @@ class ArrivalNotifierSingle @Inject constructor(
     private fun checkIsAnyOrderArrived(runningOrders: List<RunningOrdersResponse>?) {
         runningOrders?.forEach { order ->
             val arrivingType = BaseArrival.isOrderArrived(order, lastUpdatedLocation)
-            notifyArrivingOrder(arrivingType, order.id)
+            notifyArrivingOnSocket(arrivingType, order.id)
+            updateIsNotifiedKey(arrivingType, order.id)
         }
     }
 
@@ -63,26 +62,34 @@ class ArrivalNotifierSingle @Inject constructor(
         }
     }
 
-    private fun notifyArrivingOrder(type: ArrivingType, orderId: String?) {
+    private fun notifyArrivingOnSocket(type: ArrivingType, orderId: String?) {
         NotifyArrivalLog.e("----- ${type.name} -----")
         when (type) {
             ArrivingType.ArrivingIn45minutes -> {
                 notifyArrivingToDropFor45minutes(orderId)
-                refreshRunningOrders()
             }
 
             ArrivingType.ArrivingToPackagePickup -> {
                 notifyArrivingToPackagePickup(orderId)
-                refreshRunningOrders()
             }
 
             ArrivingType.ArrivingToDropOff -> {
                 notifyArrivingToDropOff(orderId)
-                refreshRunningOrders()
             }
 
             ArrivingType.NotArriving -> {
 
+            }
+        }
+    }
+
+    private fun updateIsNotifiedKey(type: ArrivingType, orderId: String?) {
+        runningOrdersList.firstOrNull { it.id == orderId }?.let {
+            when (type) {
+                ArrivingType.ArrivingIn45minutes -> it.isNotifyArrivingToDropFor45minutes = true
+                ArrivingType.ArrivingToPackagePickup -> it.isNotifyArrivingToPackagePickup = true
+                ArrivingType.ArrivingToDropOff -> it.isNotifyArrivingToDropOff = true
+                ArrivingType.NotArriving -> {}
             }
         }
     }
