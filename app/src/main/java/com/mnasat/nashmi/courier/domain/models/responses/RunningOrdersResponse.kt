@@ -7,6 +7,7 @@ data class RunningOrdersResponse(
     var femaleFee: Double? = 0.0,
     var finalTotal: Double? = 0.0,
     var id: String? = "",
+    var buyerId: String? = "",
     var isDelivered: Boolean? = false,
     var isInvoiceIssued: Boolean? = false,
     var isPaid: Boolean? = false,
