@@ -9,7 +9,7 @@ class ArrivalToPackagePickup @Inject constructor(
     private val order: RunningOrdersResponse
 ) : BaseArrival() {
     override fun inRange(): Boolean {
-        return isLocationInRange(order.dropOffLocation, generalConfig().distanceToPickupForNotify())
+        return isLocationInRange(order.pickupLocation, generalConfig().distanceToPickupForNotify())
     }
 
     override fun isValidOrderType(): Boolean {
