@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.clean.presentation.chat
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
-import com.shgardi.basecore.data.utils.images.imageOrderingURL
 import shgardi.order.chat.group.data.responses.ChatMessage
 import shgardi.order.chat.group.presentation.ChatActivity
 import shgardi.order.chat.group.presentation.ChatOtherSideInfo
@@ -15,7 +14,7 @@ class CourierChatActivity : ChatActivity() {
         if (chatMessage.type == ChatMessage.TYPE_IMAGE) {
             startActivity(
                 Intent(this, CourierOpenPhotoViewActivity::class.java)
-                    .putExtra(PHOTO_URL, imageOrderingURL + chatMessage.message as String)
+                    .putExtra(PHOTO_URL,  chatMessage.message as String)
             )
             return
         }
@@ -40,6 +39,7 @@ class CourierChatActivity : ChatActivity() {
             orderId: String,
             chatOtherSideInfo: ChatOtherSideInfo
         ) {
+
             context.startActivity(
                 Intent(
                     context,

@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.content.Context
 import android.location.Location
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
@@ -68,17 +69,20 @@ class UpdateDriverLocationSingle @Inject constructor(
         }
     }
 
+
     fun initLocationUpdate(activity: CourierLocationBaseActivity<*>) {
+        updateLocationTest()
+
         Timber.e("requestLocationUpdate")
         this.activity = activity
         updateLcationDelay = updateLocationDelayDefault
-        initGetLocation{
+        initGetLocation {
             initOnDriverStateUpdate()
             CoroutineScope(Dispatchers.Main).launch {
                 observerRunningShift()
                 auth.getOnAuthenticatedAbservable().observeForever {
                     Timber.e(" auth.getOnAuthenticatedAbservable().observeForever $it")
-                    val accessToken = it.accessToken ?:""
+                    val accessToken = it.accessToken ?: ""
                     val isEnable = accessToken.isNotEmpty()
                     if (isEnable)
                         updateLocation()
@@ -112,7 +116,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     private fun updateLocationWithZero() {
         invokeUpdateLocation(Location("").apply {
             latitude = 0.0
-            longitude= 0.0
+            longitude = 0.0
         })
     }
 
@@ -125,6 +129,15 @@ class UpdateDriverLocationSingle @Inject constructor(
             val isOn = status.isOn
             val enableUpdateLocation = isActive && !isSuspended && isOn
             enableUpdateLocation(enableUpdateLocation)
+        }
+    }
+
+    private fun updateLocationTest() {
+        CoroutineScope(Dispatchers.IO).launch {
+            while (true) {
+                delay(3000)
+                Log.d("updateLocationBG", "updateLocation from single")
+            }
         }
     }
 
@@ -218,7 +231,7 @@ class UpdateDriverLocationSingle @Inject constructor(
         }
     }
 
-    private fun invokeUpdateLocation(location: Location? = lastLocation) {
+    fun invokeUpdateLocation(location: Location? = lastLocation) {
         Timber.e("invokeUpdateLocation $location")
         lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
         if (!canUpdateLocation) return
@@ -268,7 +281,7 @@ class UpdateDriverLocationSingle @Inject constructor(
             val isOnline = driverStatus.data?.isOn == true
             val isActive = driverStatus.data?.isActive == true
             val isSuspended = driverStatus.data?.isSuspended == true
-            if(isOnline && isActive && !isSuspended)
+            if (isOnline && isActive && !isSuspended)
                 updateLocation()
         }
     }

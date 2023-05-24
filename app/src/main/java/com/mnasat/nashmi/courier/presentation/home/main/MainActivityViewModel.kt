@@ -12,9 +12,9 @@ import com.shgardi.rating.domain.usecase.GetLastUnratedOrderUseCase
 import com.shgardi.rating.presentation.rate.UnratedOrderModel
 import com.shgardi.socket.usecases.SocketConnectionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import shgardi.order.chat.support.data.socket.ChatSupportSocketConnection
 import javax.inject.Inject
 
 @HiltViewModel
@@ -22,6 +22,7 @@ class MainActivityViewModel @Inject constructor(
     private val courierSignalRService: CourierSocket,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     private val socketConnectionUseCase: SocketConnectionUseCase,
+    private val chatSupportSocketConnection: ChatSupportSocketConnection,
     private val lastUnratedOrderUseCase: GetLastUnratedOrderUseCase
 ) : ViewModel() {
 
@@ -43,16 +44,10 @@ class MainActivityViewModel @Inject constructor(
     }
 
     private fun reconnectSocket() {
-        socketConnectionUseCase.reconnect()
+        socketConnectionUseCase.initSocketConnection()
+        chatSupportSocketConnection.initSocketConnection()
     }
 
-    override fun onCleared() {
-        super.onCleared()
-        myJob?.cancel()
-
-        socketConnectionUseCase.disConnect()
-        courierSignalRService.stopSocket()
-    }
 
 
     fun checkLastUnratedOrder(onSuccess: (UnratedOrderModel) -> Unit) {

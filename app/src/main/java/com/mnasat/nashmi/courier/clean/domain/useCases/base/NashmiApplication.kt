@@ -188,9 +188,9 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider, SocketApp, App
                 return authenticate.getAccessToken()
             }
 
-            override fun getOnAuthenticatedAbservable(): LiveData<Any>? {
+            override fun getOnAuthenticatedAbservable(): LiveData<Boolean>? {
                 return authenticate.getOnAuthenticatedAbservable()
-                    .let { Transformations.map(it) { it.accessToken } }
+                    .let { Transformations.map(it) { it.isLoggedIn } }
             }
 
             override fun isLoggedIn(): Boolean {
