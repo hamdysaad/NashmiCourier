@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.domain.notifyArriving
 
 import android.util.Log
-import app.shgardi.generalconfig.GeneralConfig
 import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
@@ -27,7 +26,7 @@ class ArrivalNotifierSingle @Inject constructor(
 
     ) {
     fun init() {
-        addObservers()
+        observeUpdateLocation()
     }
 
     private fun checkIsAnyOrderArrived(runningOrders: List<RunningOrdersResponse>?) {
@@ -37,20 +36,15 @@ class ArrivalNotifierSingle @Inject constructor(
         }
     }
 
-    private fun addObservers() {
-        CoroutineScope(Dispatchers.Default).launch {
-            runningOrders.currentOrdersState.collectLatest {
-                checkIsAnyOrderArrived(it.data)
-            }
-
-            updateDriverLocationSingle.lastLocationLD.observeForever {
+    private fun observeUpdateLocation() {
+        CoroutineScope(Dispatchers.IO).launch {
+            updateDriverLocationSingle.updatedLocationLD.collectLatest {
                 checkIsAnyOrderArrived(runningOrders.currentOrdersState.value.data)
             }
         }
     }
 
     private fun notifyArrivingOrder(type: ArrivingType, orderId: String?) {
-        Log.e("notifyArrivingOrder", "notifyArrivingOrder")
         when (type) {
             ArrivingType.ArrivingIn45minutes -> {
                 notifyArrivingToDropFor45minutes(orderId)

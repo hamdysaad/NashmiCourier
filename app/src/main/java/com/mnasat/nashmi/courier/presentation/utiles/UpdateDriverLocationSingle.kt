@@ -21,6 +21,7 @@ import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
 import com.shgardi.socket.SocketService
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -58,6 +59,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     private var canUpdateLocation = true
 
     var lastLocationLD = MutableLiveData<NetworkResource<Location?>>()
+    var updatedLocationLD = MutableStateFlow <Location?>(null)
 
     init {
         lastLocationPref.getLastLocation()?.let {
@@ -237,6 +239,7 @@ class UpdateDriverLocationSingle @Inject constructor(
             socketService.invoke(UPDATE_DRIVER_LOCATION, requestParam)
             callback?.invoke(location)
             lastLocation = location
+             updatedLocationLD.emit(location)
         }
     }
 
