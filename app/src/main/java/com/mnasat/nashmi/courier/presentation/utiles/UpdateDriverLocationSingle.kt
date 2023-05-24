@@ -10,7 +10,9 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseA
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
+import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.shgardi.basecore.data.BasePreferenceStorage
@@ -22,6 +24,7 @@ import com.shgardi.socket.SocketService
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -36,6 +39,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     private val lastLocationPref: LastLocationPref,
     private val outOfZoneNotification: OutOfZoneNotification,
     private val runningShiftSingle: RunningShiftSingle,
+    private val runningOrders: RunningOrders,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     @ApplicationContext context: Context,
     private val checkIsInPolygonAreaUseCase: CheckIsInPolygonAreaUseCase,
@@ -59,7 +63,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     private var canUpdateLocation = true
 
     var lastLocationLD = MutableLiveData<NetworkResource<Location?>>()
-    var updatedLocationLD = MutableStateFlow <Location?>(null)
+    var updatedLocationLD = MutableStateFlow<Location?>(null)
 
     init {
         lastLocationPref.getLastLocation()?.let {
@@ -67,6 +71,7 @@ class UpdateDriverLocationSingle @Inject constructor(
                 latitude = it.latitude
                 longitude = it.longitude
             }))
+            observeRunningOrders()
         }
     }
 
@@ -74,19 +79,27 @@ class UpdateDriverLocationSingle @Inject constructor(
         Timber.e("requestLocationUpdate")
         this.activity = activity
         updateLcationDelay = updateLocationDelayDefault
-        initGetLocation{
+        initGetLocation {
             initOnDriverStateUpdate()
             CoroutineScope(Dispatchers.Main).launch {
                 observerRunningShift()
                 auth.getOnAuthenticatedAbservable().observeForever {
                     Timber.e(" auth.getOnAuthenticatedAbservable().observeForever $it")
-                    val accessToken = it.accessToken ?:""
+                    val accessToken = it.accessToken ?: ""
                     val isEnable = accessToken.isNotEmpty()
                     if (isEnable)
                         updateLocation()
                     else
                         stopUpdateLocation()
                 }
+            }
+        }
+    }
+
+    private fun observeRunningOrders() {
+        CoroutineScope(Dispatchers.IO).launch {
+            runningOrders.currentOrdersState.collectLatest {
+                requestParam.orderLocationData = it.data?.map { it.orderLocationData() }
             }
         }
     }
@@ -114,7 +127,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     private fun updateLocationWithZero() {
         invokeUpdateLocation(Location("").apply {
             latitude = 0.0
-            longitude= 0.0
+            longitude = 0.0
         })
     }
 
@@ -239,7 +252,7 @@ class UpdateDriverLocationSingle @Inject constructor(
             socketService.invoke(UPDATE_DRIVER_LOCATION, requestParam)
             callback?.invoke(location)
             lastLocation = location
-             updatedLocationLD.emit(location)
+            updatedLocationLD.emit(location)
         }
     }
 
@@ -271,7 +284,7 @@ class UpdateDriverLocationSingle @Inject constructor(
             val isOnline = driverStatus.data?.isOn == true
             val isActive = driverStatus.data?.isActive == true
             val isSuspended = driverStatus.data?.isSuspended == true
-            if(isOnline && isActive && !isSuspended)
+            if (isOnline && isActive && !isSuspended)
                 updateLocation()
         }
     }
@@ -300,4 +313,11 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     }
 
+}
+
+private fun RunningOrdersResponse.orderLocationData(): SendDriverLocationModel.OrderLocationData {
+    val orderLocationData = SendDriverLocationModel.OrderLocationData()
+    orderLocationData.orderId = this.id
+    orderLocationData.buyerId = this.id
+    return orderLocationData
 }

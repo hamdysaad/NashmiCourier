@@ -30,6 +30,23 @@ class SendDriverLocationModel(
 
     @SerializedName("isDedicatedCourier")
     @Expose
-    var isDedicatedCourier: Boolean? = null
+    var isDedicatedCourier: Boolean? = null,
 
-)
+    @SerializedName("orderLocationData")
+    @Expose
+    var orderLocationData: List<OrderLocationData>? = null
+
+) {
+    class OrderLocationData(
+
+        @SerializedName("orderId")
+        @Expose
+        var orderId: String? = null,
+
+        @SerializedName("buyerId")
+        @Expose
+        var buyerId: String? = null,
+
+        )
+}
+
