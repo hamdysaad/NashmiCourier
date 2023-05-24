@@ -59,7 +59,6 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
-import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
@@ -748,7 +747,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             name = (if (order.orderType == OrderType.FOOD.type) order.name + " & " + order.pickup_Details
             else order.name).toString(),
             phone = order.phoneNumber ?: "",
-            userType = UserType.USER.typeId,
             otherSideLocation = OtherSideLocation(
                 order.dropOffLocation?.latitude ?: 0.0, order.dropOffLocation?.longitude ?: 0.0
             )

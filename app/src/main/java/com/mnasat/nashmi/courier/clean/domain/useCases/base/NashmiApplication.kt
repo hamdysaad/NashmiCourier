@@ -74,7 +74,7 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider, SocketApp, App
     override fun onCreate() {
         super.onCreate()
         NetworkModule.initNetworkModule(this)
-        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+        disableDarkMode()
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
         UserSettingPrefs.init(applicationContext)
@@ -87,6 +87,11 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider, SocketApp, App
         subscribeMainTopic()
         integrateWithInterCome()
         checkInternetConnection()
+    }
+
+    private fun disableDarkMode(){
+        SettingsPrefs.setDarkModeState(AppCompatDelegate.MODE_NIGHT_NO)
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
     }
 
     override fun isGmsAvailable(): Boolean {
@@ -183,9 +188,9 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider, SocketApp, App
                 return authenticate.getAccessToken()
             }
 
-            override fun getOnAuthenticatedAbservable(): LiveData<Any>? {
+            override fun getOnAuthenticatedAbservable(): LiveData<Boolean>? {
                 return authenticate.getOnAuthenticatedAbservable()
-                    .let { Transformations.map(it) { it.accessToken } }
+                    .let { Transformations.map(it) { it.isLoggedIn } }
             }
 
             override fun isLoggedIn(): Boolean {
