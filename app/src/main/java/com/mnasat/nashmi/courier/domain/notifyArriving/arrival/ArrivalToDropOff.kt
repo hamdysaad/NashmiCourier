@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.domain.notifyArriving.arrival
 
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
+import com.mnasat.nashmi.courier.presentation.models.OrderType
 import javax.inject.Inject
 
 class ArrivalToDropOff @Inject constructor(
@@ -23,6 +24,11 @@ class ArrivalToDropOff @Inject constructor(
         return order.isNotifyArrivingToDropOff ?: true
     }
 
-    override fun isFeatureOpened() = true
+    override fun isFeatureOpened(): Boolean {
+        if (generalConfig().within45minutesFeature == true && order.orderType == OrderType.FOOD)
+            return false
+
+        return true
+    }
 
 }

@@ -8,6 +8,6 @@ class NotifyArrivingIn45minutesUseCase  @Inject constructor(private val ordersRe
 
     operator fun invoke(
         notifyArrivingModel: NotifyArrivingModel,
-        callback: ((NetworkResource<String?>) -> Unit)? = null
+        callback: ((NetworkResource<String?>) -> Unit)? = {  }
     ) = ordersRepo.notifyArrivingToDropFor45minutes(notifyArrivingModel, callback)
 }
