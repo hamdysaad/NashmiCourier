@@ -46,8 +46,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils.playOrderIsCance
 import com.shgardi.basecore.App
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.ShgardiAuthenticate
-import com.shgardi.intercom.handlePush
 import com.shgardi.basecore.push_notification.ShgardiRemoteMessages
+import com.shgardi.intercom.handlePush
 import kotlinx.android.parcel.Parcelize
 import shgardi.finance.wallet.presentation.WalletCourierActivity
 import timber.log.Timber
@@ -361,6 +361,15 @@ class MyCustomNotificationHandler @Inject constructor(
                 e.printStackTrace()
             }
             return
+        }
+
+        if (remoteMessage.data["notificationType"] in listOf(
+                NotificationType.RE_ASSIGN_REQUEST_APPROVED,
+                NotificationType.RE_ASSIGN_REQUEST_REJECTED
+            )
+        ) {
+            ordersQueue.refresh()
+            runningOrders.refresh()
         }
 
         Timber.d("Message body : %s", remoteMessage.body)

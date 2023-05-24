@@ -24,6 +24,8 @@ object NotificationType {
     const val FORCE_ORDER_REQUESTED = "38"
     const val PREMIUM_SHIFT = "41"
     const val IS_DEDICATED_COURIER = "47"
+    const val RE_ASSIGN_REQUEST_APPROVED = "50"
+    const val RE_ASSIGN_REQUEST_REJECTED = "51"
     const val ORDER_MANUALLY_ASSIGNED = "52"
 
     
