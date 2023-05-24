@@ -26,9 +26,13 @@ abstract class BaseArrival {
 
     protected abstract fun isUserNotified(): Boolean
 
-    fun isArrived() = inRange() && isValidOrderType() && isValidOrderStatus() && !isUserNotified()
+    protected abstract fun isFeatureOpened(): Boolean
 
-    private fun currentLocation() =  ShgardiMapLatLng()
+
+    open fun isArrived() =
+        inRange() && isValidOrderType() && isValidOrderStatus() && !isUserNotified() && isFeatureOpened()
+
+    private fun currentLocation() = ShgardiMapLatLng()
     protected fun generalConfig() = GeneralConfigSingle.instance ?: GeneralConfig()
     protected fun isLocationInRange(location: PickupLocation?, range: Int): Boolean {
         location ?: return false

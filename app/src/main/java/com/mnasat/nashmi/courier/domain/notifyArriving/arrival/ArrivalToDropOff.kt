@@ -22,4 +22,7 @@ class ArrivalToDropOff @Inject constructor(
     override fun isUserNotified(): Boolean {
         return order.isNotifyArrivingToDropOff ?: false
     }
+
+    override fun isFeatureOpened() = true
+
 }
