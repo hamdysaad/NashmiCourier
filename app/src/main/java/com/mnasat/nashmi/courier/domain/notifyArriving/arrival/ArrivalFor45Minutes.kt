@@ -9,7 +9,7 @@ class ArrivalFor45Minutes @Inject constructor(
     private val order: RunningOrdersResponse,
 ) : BaseArrival() {
     override fun inRange(): Boolean {
-        return isLocationInRange(order.dropOffLocation, generalConfig().getDistanceRange())
+        return isLocationInRange(order.dropOffLocation, generalConfig().distanceToDropFor45minutesNotify())
     }
 
     override fun isValidOrderType(): Boolean {
