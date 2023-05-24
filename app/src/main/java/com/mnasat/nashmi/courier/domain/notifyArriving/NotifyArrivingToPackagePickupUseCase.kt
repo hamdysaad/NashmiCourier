@@ -9,6 +9,6 @@ class NotifyArrivingToPackagePickupUseCase  @Inject constructor(private val orde
 
     operator fun invoke(
         notifyArrivingModel: NotifyArrivingModel,
-        callback: ((NetworkResource<String?>) -> Unit)? = null
+        callback: ((NetworkResource<String?>) -> Unit)? = {}
     ) = ordersRepo.notifyArrivingToPackagePickup(notifyArrivingModel, callback)
 }

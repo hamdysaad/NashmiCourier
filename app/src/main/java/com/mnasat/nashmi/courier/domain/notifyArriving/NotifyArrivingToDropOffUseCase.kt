@@ -9,6 +9,6 @@ class NotifyArrivingToDropOffUseCase  @Inject constructor(private val ordersRepo
 
     operator fun invoke(
         notifyArrivingModel: NotifyArrivingModel,
-        callback: ((NetworkResource<String?>) -> Unit)? = null
+        callback: ((NetworkResource<String?>) -> Unit)? = {  }
     ) = ordersRepo.notifyArrivingToDropOff(notifyArrivingModel, callback)
 }
