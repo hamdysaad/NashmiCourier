@@ -4,7 +4,7 @@ import android.annotation.SuppressLint
 import com.google.gson.Gson
 import com.huawei.hms.push.HmsMessageService
 import com.huawei.hms.push.RemoteMessage
-import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
+import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.toShgardiRemoteMessage
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber

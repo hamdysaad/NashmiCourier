@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.push_notification
 
 import android.content.Context
-import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.shgardi.basecore.push_notification.ShgardiRemoteMessages
 import com.shgardi.basecore.push_notification.ShowNotification
 import dagger.Module

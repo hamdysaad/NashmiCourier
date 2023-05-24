@@ -76,8 +76,8 @@ class SplashScreenActivity : AppCompatActivity() {
     }
 
     private fun loadMainActivity() {
-        startActivity(Intent(this, OdrdMainActivity::class.java))
-        finish()
+//        startActivity(Intent(this, OdrdMainActivity::class.java))
+//        finish()
     }
 
     companion object {

@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.home.main
 
 
+//import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -50,39 +51,16 @@ import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderVie
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
-import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
-import com.mnasat.nashmi.courier.presentation.utiles.ACCEPT_ORDER
-import com.mnasat.nashmi.courier.presentation.utiles.BatteryUtils
-import com.mnasat.nashmi.courier.presentation.utiles.CALL_US
-import com.mnasat.nashmi.courier.presentation.utiles.CallHandler
-import com.mnasat.nashmi.courier.presentation.utiles.DELIVERY_FEE_ORDER_INTEGRATION
-import com.mnasat.nashmi.courier.presentation.utiles.IS_FCM_TOKEN_SENT
-import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
-import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
-import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
+import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_IS_FROM_QUEUE
-import com.mnasat.nashmi.courier.presentation.utiles.OrderType
-import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
-import com.mnasat.nashmi.courier.presentation.utiles.STATIC_URLS
-import com.mnasat.nashmi.courier.presentation.utiles.Suspend
-import com.mnasat.nashmi.courier.presentation.utiles.UPDATED_LOCATION_LAT
-import com.mnasat.nashmi.courier.presentation.utiles.UPDATED_LOCATION_LNG
-import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_LOCATION
-import com.mnasat.nashmi.courier.presentation.utiles.USER_TYPE
-import com.mnasat.nashmi.courier.presentation.utiles.cacheExpiration
-import com.mnasat.nashmi.courier.presentation.utiles.initFireBaseRemoteConfig
-import com.mnasat.nashmi.courier.presentation.utiles.orderId
-import com.mnasat.nashmi.courier.presentation.utiles.restartApp
-import com.mnasat.nashmi.courier.presentation.utiles.toFloat2DigitString
+import com.mnasat.nashmi.courier.push_notification.Suspend
 import com.mnasat.nashmi.courier.socket.SocketService
 import com.mnasat.nashmi.courier.socket.SocketService.Companion.ACTION_STOP_FOREGROUND_SERVICE
 import com.mnasat.nashmi.courier.socket.SocketWorker
@@ -102,18 +80,14 @@ import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 import org.json.JSONObject
 import shgardi.lib.wallet.WalletLibraryViewModel
 import shgardi.order.chat.group.presentation.ChatOtherSideInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
-import java.util.Locale
+import java.util.*
 import javax.inject.Inject
 import kotlin.coroutines.CoroutineContext
 
@@ -142,8 +116,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     @Inject
     lateinit var generalConfigSingle: GeneralConfigSingle
 
-    @Inject
-    lateinit var odrdManager: OdrdManager
+//    @Inject
+//    lateinit var odrdManager: OdrdManager
 
     @Inject
     lateinit var orderProcessLauncher: OrderProcessLauncher
@@ -261,7 +235,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun initOdrd() {
-        odrdManager.with(this).initialize()
+//        odrdManager.with(this).initialize()
     }
 
     private fun waitingForReviewDialog(): CourierWaitingForReviewDialog {
@@ -741,7 +715,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         }
         job?.cancel()
         MyPrefs.setMainState(0)
-        odrdManager.clear()
+//        odrdManager.clear()
 
         val stopForegroundServiceIntent = Intent(ACTION_STOP_FOREGROUND_SERVICE)
         sendBroadcast(stopForegroundServiceIntent)

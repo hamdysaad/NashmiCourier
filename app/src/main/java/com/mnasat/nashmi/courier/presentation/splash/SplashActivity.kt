@@ -21,7 +21,7 @@ import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.Cour
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
-import com.mnasat.nashmi.courier.presentation.utiles.Suspend
+import com.mnasat.nashmi.courier.push_notification.Suspend
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.presentation.utiles.orderId
 import com.shgardi.authentication.presentation.AuthScreenName
