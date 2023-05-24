@@ -21,7 +21,7 @@ class ArrivalToPackagePickup @Inject constructor(
     }
 
     override fun isUserNotified(): Boolean {
-        return order.isNotifyArrivingToPackagePickup ?: false
+        return order.isNotifyArrivingToPackagePickup ?: true
     }
 
     override fun isFeatureOpened() = true

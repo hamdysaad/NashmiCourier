@@ -24,7 +24,7 @@ class ArrivalFor45Minutes @Inject constructor(
     }
 
     override fun isUserNotified(): Boolean {
-        return order.isNotifyArrivingToDropFor45minutes ?: false
+        return order.isNotifyArrivingToDropFor45minutes ?: true
     }
 
     override fun isFeatureOpened() = generalConfig().within45minutesFeature ?: false

@@ -64,7 +64,7 @@ class ArrivalNotifierSingle @Inject constructor(
     }
 
     private fun notifyArrivingOrder(type: ArrivingType, orderId: String?) {
-        NotifyArrivalLog.e("notifyArrivingOrder ${type.name}")
+        NotifyArrivalLog.e("----- ${type.name} -----")
         when (type) {
             ArrivingType.ArrivingIn45minutes -> {
                 notifyArrivingToDropFor45minutes(orderId)

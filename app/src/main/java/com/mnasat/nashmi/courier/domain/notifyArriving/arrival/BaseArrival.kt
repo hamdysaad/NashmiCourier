@@ -6,6 +6,7 @@ import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.domain.models.responses.PickupLocation
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.notifyArriving.ArrivingType
+import com.mnasat.nashmi.courier.domain.notifyArriving.NotifyArrivalLog
 
 abstract class BaseArrival {
 
@@ -28,8 +29,26 @@ abstract class BaseArrival {
     protected abstract fun isFeatureOpened(): Boolean
 
 
-    open fun isArrived() =
+    private fun isArrivalConditionsAchieved() =
         inRange() && isValidOrderType() && isValidOrderStatus() && !isUserNotified() && isFeatureOpened()
+
+    fun isArrived(): Boolean {
+        logIsArrivedStatus()
+        return isArrivalConditionsAchieved()
+    }
+
+
+    private fun logIsArrivedStatus() {
+        NotifyArrivalLog.e(
+            this::class.java.simpleName
+                    + " [inRange-" + inRange()
+                    + ", isValidOrderType-" + isValidOrderType()
+                    + ", isValidOrderStatus-" + isValidOrderStatus()
+                    + ", isFeatureOpened-" + isFeatureOpened()
+                    + ", isUserNotified-" + isUserNotified()
+                    + " --- TotalState " + isArrivalConditionsAchieved() + "]"
+        )
+    }
 
 
     fun location(location: Location?): BaseArrival {

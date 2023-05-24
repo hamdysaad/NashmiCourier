@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.domain.notifyArriving
 import android.annotation.SuppressLint
 import android.util.Log
 import com.google.gson.Gson
+import com.mnasat.nashmi.courier.domain.notifyArriving.arrival.BaseArrival
 
 
 object NotifyArrivalLog {
@@ -22,4 +23,6 @@ object NotifyArrivalLog {
     fun str(str: String?) {
         Log.e(tag, str ?: "")
     }
+
+
 }
