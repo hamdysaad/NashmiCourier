@@ -10,10 +10,10 @@ import com.mnasat.nashmi.courier.domain.notifyArriving.ArrivingType
 import com.shgardi.shgardimap.ShgardiMapLatLng
 import javax.inject.Inject
 
-abstract class BaseArrival  {
+abstract class BaseArrival {
 
-    @Inject
-    lateinit var lastLocationPref: LastLocationPref
+//    @Inject
+//    lateinit var lastLocationPref: LastLocationPref
 
 //    @Inject
 //    lateinit var generalConfig: GeneralConfigSingle
@@ -28,7 +28,8 @@ abstract class BaseArrival  {
 
     fun isArrived() = inRange() && isValidOrderType() && isValidOrderStatus() && !isUserNotified()
 
-    private fun currentLocation() = lastLocationPref.getLastLocation() ?: ShgardiMapLatLng()
+    private fun currentLocation() =  ShgardiMapLatLng()
+    protected fun generalConfig() = GeneralConfigSingle.instance ?: GeneralConfig()
     protected fun isLocationInRange(location: PickupLocation?, range: Int): Boolean {
         location ?: return false
         val distance = FloatArray(2)
