@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.shgardi.basecore.utils.toJsonString
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -63,22 +64,33 @@ class ArrivalNotifierSingle @Inject constructor(
     }
 
     private fun notifyArrivingOrder(type: ArrivingType, orderId: String?) {
+        NotifyArrivalLog.e("notifyArrivingOrder ${type.name}")
         when (type) {
             ArrivingType.ArrivingIn45minutes -> {
                 notifyArrivingToDropFor45minutes(orderId)
+                refreshRunningOrders()
             }
 
             ArrivingType.ArrivingToPackagePickup -> {
                 notifyArrivingToPackagePickup(orderId)
+                refreshRunningOrders()
             }
 
             ArrivingType.ArrivingToDropOff -> {
                 notifyArrivingToDropOff(orderId)
+                refreshRunningOrders()
             }
 
             ArrivingType.NotArriving -> {
 
             }
+        }
+    }
+
+    private fun refreshRunningOrders() {
+        CoroutineScope(Dispatchers.IO).launch {
+            delay(2000)
+            runningOrders.getRunningOrders()
         }
     }
 
