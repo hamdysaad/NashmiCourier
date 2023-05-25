@@ -10,12 +10,6 @@ import com.mnasat.nashmi.courier.domain.notifyArriving.NotifyArrivalLog
 
 abstract class BaseArrival {
 
-//    @Inject
-//    lateinit var lastLocationPref: LastLocationPref
-
-//    @Inject
-//    lateinit var generalConfig: GeneralConfigSingle
-
     private var lastUpdatedLocation: Location? = null
 
     protected abstract fun inRange(): Boolean

@@ -20,8 +20,6 @@ import javax.inject.Singleton
 class ArrivalNotifierSingle @Inject constructor(
     private val runningOrders: RunningOrders,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
-    private val generalConfig: GeneralConfigSingle,
-    private val lastLocationPref: LastLocationPref,
     private val notifyArrivingToDropFor45minutesUseCase: NotifyArrivingIn45minutesUseCase,
     private val notifyArrivingToPackagePickupUseCase: NotifyArrivingToPackagePickupUseCase,
     private val notifyArrivingToDropOffUseCase: NotifyArrivingToDropOffUseCase,
@@ -56,7 +54,6 @@ class ArrivalNotifierSingle @Inject constructor(
         CoroutineScope(Dispatchers.IO).launch {
             updateDriverLocationSingle.updatedLocationLD.collectLatest {
                 lastUpdatedLocation = it
-                NotifyArrivalLog.e("lastUpdatedLocation ${lastUpdatedLocation?.latitude},${lastUpdatedLocation?.longitude}")
                 checkIsAnyOrderArrived(runningOrders.currentOrdersState.value.data)
             }
         }
@@ -91,13 +88,6 @@ class ArrivalNotifierSingle @Inject constructor(
                 ArrivingType.ArrivingToDropOff -> it.isNotifyArrivingToDropOff = true
                 ArrivingType.NotArriving -> {}
             }
-        }
-    }
-
-    private fun refreshRunningOrders() {
-        CoroutineScope(Dispatchers.IO).launch {
-            delay(2000)
-            runningOrders.getRunningOrders()
         }
     }
 
