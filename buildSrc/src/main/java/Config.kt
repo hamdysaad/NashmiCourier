@@ -76,6 +76,7 @@ object Config {
         const val payment = ":BaseModules:baseLibs:payment"
         const val baseAuth = ":BaseModules:baseLibs:auth"
         const val generalConfig = ":BaseModules:baseLibs:generalConfig"
+        const val baseNavigation = ":BaseModules:baseLibs:BaseNavigation"
 
         //Base features
         const val baseFeature_orderChatGroup = ":BaseModules:baseFeatures:OrderChatGroup"
