@@ -103,10 +103,10 @@ class UpdateDriverLocationSingle @Inject constructor(
     private fun observeRunningOrders() {
         CoroutineScope(Dispatchers.IO).launch {
             runningOrders.currentOrdersState.collectLatest {
-                val runningOrdersList = it.data ?: return@collectLatest
-                if (runningOrdersList.isEmpty()) return@collectLatest
-                requestParam.orderLocationData = runningOrdersList.map { it.orderLocationData() }
+                requestParam.orderLocationData =
+                    if (it.data?.isNotEmpty() == true) it.data?.map { it.orderLocationData() } else null
             }
+
         }
     }
 
