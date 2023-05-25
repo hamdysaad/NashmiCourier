@@ -220,7 +220,6 @@ open class NewOrderProcessActivity :
         myOrderId = intent?.getStringExtra(EXTRA_ORDER_ID)
         val orderType: String? = intent?.getStringExtra(EXTRA_ORDER_TYPE)
 
-        updateDriverLocationSingle.setOrderId(myOrderId)
 
         orderProcessViewModel.getOrderDetails(myOrderId)
 
@@ -270,9 +269,7 @@ open class NewOrderProcessActivity :
     private fun finishOrder() {
         hideDialogLoading()
         finish()
-        updateDriverLocationSingle.setOrderId(null)
         goToRateUserScreen()
-        updateDriverLocationSingle.setOrderId(null)
         this.sendBroadcast(Intent(ORDER_FINISHED))
     }
 

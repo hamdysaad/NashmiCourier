@@ -37,7 +37,6 @@ class ArrivalNotifierSingle @Inject constructor(
         CoroutineScope(Dispatchers.IO).launch {
             runningOrders.currentOrdersState.collectLatest {
                 runningOrdersList = it.data ?: emptyList()
-                NotifyArrivalLog.e("runningOrdersList ${runningOrdersList.toJsonString()}")
             }
         }
     }

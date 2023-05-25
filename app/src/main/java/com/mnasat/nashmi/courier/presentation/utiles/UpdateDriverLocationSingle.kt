@@ -58,8 +58,6 @@ class UpdateDriverLocationSingle @Inject constructor(
     private var updateLocationJob: Job? = null
     private var requestParam = SendDriverLocationModel()
     private var callback: ((Location?) -> Unit)? = null
-    private var orderId: String? = getString("orderId", null)
-    private fun getOrderId(): String? = orderId
     private var lastLocation: Location? = null
     private val rangeWithOrder = 20 //M
     private val rangeWithoutOrder = 500 //M
@@ -228,12 +226,6 @@ class UpdateDriverLocationSingle @Inject constructor(
             requestParam.zoneId = it?.zoneId
         }
     }
-
-    fun setOrderId(value: String?) {
-        orderId = value
-        putString("orderId", orderId)
-    }
-
     fun blockForceAssign() {
         Timber.e("blockForceAssign")
         requestParam.hasAssigningOrder = true
@@ -254,7 +246,6 @@ class UpdateDriverLocationSingle @Inject constructor(
         lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
         if (!canUpdateLocation) return
         CoroutineScope(Dispatchers.IO).launch {
-            requestParam.orderId = getOrderId()
             location ?: return@launch
             requestParam.location = LocationLatLng(location.latitude, location.longitude)
             runningShiftSingle.polygonLD.value?.let { polygon ->

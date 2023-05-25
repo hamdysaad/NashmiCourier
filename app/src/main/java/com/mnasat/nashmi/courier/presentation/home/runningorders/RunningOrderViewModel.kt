@@ -32,7 +32,6 @@ class RunningOrderViewModel @Inject constructor(
     val courierSignalRService: CourierSocket,
     val repo: HitMapRepository,
     private val unreadMessageUsecase: GetUnreadMessagesUseCase,
-    private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val runningOrders: RunningOrders
 ) : ViewModel() {
 
@@ -62,7 +61,6 @@ class RunningOrderViewModel @Inject constructor(
                     runningOrdersLiveData.postValue(
                         it.map {
                             val currentRunningOrders = checkOrdersData(it)
-                            updateDriverLocationSingle.setOrderId(currentRunningOrders.firstOrNull()?.id)
                             runningOrdersLiveData.setValue(
                                 NetworkResource.success(
                                     currentRunningOrders
