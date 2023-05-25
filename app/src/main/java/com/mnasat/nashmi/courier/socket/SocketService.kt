@@ -14,6 +14,7 @@ import android.os.PowerManager
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -70,7 +71,7 @@ class SocketService : Service() {
     private fun updateLocation() {
         CoroutineScope(Dispatchers.IO).launch {
             while (true) {
-                delay(3000)
+                delay(UpdateDriverLocationSingle.DELAY_TIME)
                 Log.e("updateLocationBG", "updateLocationBG from service")
             }
         }
@@ -93,7 +94,7 @@ class SocketService : Service() {
         createNotificationChannel()
 
         val notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Foreground Service")
+            .setContentTitle("UpdateLocation Service")
             .setContentText("Your service is running in the foreground.")
             .setSmallIcon(R.drawable.ic_notification)
         // Add any additional settings or actions to the notification

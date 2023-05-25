@@ -23,9 +23,13 @@ import com.shgardi.network.Status
 import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
 import com.shgardi.socket.SocketService
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -52,8 +56,6 @@ class UpdateDriverLocationSingle @Inject constructor(
     private var getCurrentLocationResourceJob: Job? = null
     private var activity: CourierLocationBaseActivity<*>? = null
     private var updateLocationJob: Job? = null
-    private val updateLocationDelayDefault = 15 * 1000L
-    private var updateLcationDelay = updateLocationDelayDefault
     private var requestParam = SendDriverLocationModel()
     private var callback: ((Location?) -> Unit)? = null
     private var orderId: String? = getString("orderId", null)
@@ -82,7 +84,6 @@ class UpdateDriverLocationSingle @Inject constructor(
 
         Timber.e("requestLocationUpdate")
         this.activity = activity
-        updateLcationDelay = updateLocationDelayDefault
         initGetLocation {
             initOnDriverStateUpdate()
             CoroutineScope(Dispatchers.Main).launch {
@@ -186,7 +187,7 @@ class UpdateDriverLocationSingle @Inject constructor(
             updateLocationJob?.cancel()
             refreshLocationJop?.cancel()
             updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
-                delay(updateLcationDelay)
+                delay(DELAY_TIME)
                 updateLocation()
             }
         }?.addOnError {
@@ -325,6 +326,11 @@ class UpdateDriverLocationSingle @Inject constructor(
             }
         }
         CoroutineScope(Dispatchers.Main).launch { lastLocationLD.observeForever(observer) }
+
+    }
+
+    companion object {
+        const val DELAY_TIME = 15 * 1000L
 
     }
 

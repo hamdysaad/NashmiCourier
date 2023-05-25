@@ -5,6 +5,7 @@ import android.content.Context
 import android.util.Log
 import androidx.work.Worker
 import androidx.work.WorkerParameters
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -24,7 +25,7 @@ class SocketWorker(context: Context, params: WorkerParameters) : Worker(context,
     private fun updateLocation() {
         CoroutineScope(Dispatchers.IO).launch {
             while (true) {
-                delay(10000)
+                delay(UpdateDriverLocationSingle.DELAY_TIME)
                 Log.e("updateLocationBG", "updateLocationBG from worker")
             }
         }
