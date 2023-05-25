@@ -87,6 +87,7 @@ import org.json.JSONObject
 import shgardi.lib.wallet.WalletLibraryViewModel
 import shgardi.order.chat.group.presentation.ChatOtherSideInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
+import shgardi.order.chat.support.presentation.chat_support.floatingmessage.FloatingMessageViewHandler
 import timber.log.Timber
 import java.util.*
 import javax.inject.Inject
@@ -107,15 +108,21 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     @Inject
     lateinit var profilePref: ProfilePref
+
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
+
     @Inject
     lateinit var assigningSingle: AssigningSingle
+
     @Inject
     lateinit var generalConfigSingle: GeneralConfigSingle
 
     @Inject
     lateinit var arrivalNotifierSingle: ArrivalNotifierSingle
+
+    @Inject
+    lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
 
 //    @Inject
 //    lateinit var odrdManager: OdrdManager
@@ -189,6 +196,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         initOdrd()
         initForegroundService()
         initWorker()
+        startFloatingMesageViewService()
+    }
+
+    private fun startFloatingMesageViewService() {
+        floatingMessageViewHandler.init()
 
     }
 
@@ -712,6 +724,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     override fun onDestroy() {
         super.onDestroy()
+        floatingMessageViewHandler.dismiss()
         try {
             if (connectivityReceiver.isOrderedBroadcast) unregisterReceiver(connectivityReceiver)
 
