@@ -10,20 +10,21 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import base.shgardi.basestructure.data_layer.BasePushNotificationType
 import base.shgardi.basestructure.presentation.dialogs.ForceUpdateDialog
 import base.shgardi.basestructure.presentation.dialogs.SimpleErrorWithRetryDialog
+import com.google.android.libraries.places.api.Places
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
-import com.google.android.libraries.places.api.Places
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
-import com.mnasat.nashmi.courier.push_notification.Suspend
+import com.mnasat.nashmi.courier.presentation.utiles.FCM_NOTIFICATION_TYPE
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
-import com.mnasat.nashmi.courier.presentation.utiles.orderId
+import com.mnasat.nashmi.courier.push_notification.Suspend
 import com.shgardi.authentication.presentation.AuthScreenName
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.presentation.bases.BaseActivity
@@ -31,7 +32,7 @@ import com.shgardi.basecore.presentation.utils.openExternalBrowser
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import timber.log.Timber
+import shgardi.order.chat.support.presentation.chat_support.ChatSupportActivity
 import javax.inject.Inject
 
 @SuppressLint("CustomSplashScreen")
@@ -174,13 +175,33 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openHomeActivity() {
-        val id = intent?.getStringExtra(orderId)
-        val notificationType = intent?.getStringExtra("notificationType")
-        Timber.e("checkNotificaiton $notificationType $id")
-        startActivity(Intent(this@SplashActivity, MainActivity::class.java).apply {
-            putExtra(orderId, id)
-            putExtra("notificationType", notificationType)
-        })
+        val mainActivityIntent = Intent(this, MainActivity::class.java)
+        var otherActivityIntent: Intent? = null
+
+        when (val notificationType = intent.getStringExtra(FCM_NOTIFICATION_TYPE)) {
+            BasePushNotificationType.CHAT_SUPPORT_MESSAGE -> {
+                val sessionId = intent.getStringExtra("chatSessionId")
+                sessionId?.let {
+                    otherActivityIntent =
+                        ChatSupportActivity.getIntent(this, it)
+                }
+            }
+
+            else -> {
+                val orderId = intent.getStringExtra("orderId")
+                mainActivityIntent.apply {
+                    putExtra(FCM_NOTIFICATION_TYPE, notificationType)
+                    orderId?.let {
+                        putExtra("orderId", orderId)
+                    }
+                }
+            }
+        }
+
+        startActivity(mainActivityIntent)
+        otherActivityIntent?.let {
+            startActivity(it)
+        }
         finish()
     }
 

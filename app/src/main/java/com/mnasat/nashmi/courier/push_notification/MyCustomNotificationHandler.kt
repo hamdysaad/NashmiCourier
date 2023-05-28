@@ -202,11 +202,6 @@ class MyCustomNotificationHandler @Inject constructor(
 
         //chat support
         if (remoteMessage.data[FCM_NOTIFICATION_TYPE] == NotificationType.CHAT_SUPPORT_MESSAGE) {
-            SupportChatPrefs.setSessionId(remoteMessage.data["chatSessionId"]!!)
-            SoundUtils.playReceiveSupportMessageSound()
-            FloatingButtonObserver.isVisible.postValue(true)
-            FloatingButtonObserver.notificationCount.postValue(++FloatingButtonObserver.count)
-            sendNotification(context, remoteMessage)
             return
         }
 

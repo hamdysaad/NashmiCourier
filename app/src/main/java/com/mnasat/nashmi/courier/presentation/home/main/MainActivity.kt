@@ -480,11 +480,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
         val notificationType = intent?.getStringExtra("notificationType")
 
-        if (notificationType == NotificationType.CHAT_SUPPORT_MESSAGE && SupportChatPrefs.isLaunchFromNotification()) {
-            startSupportChat(this, LauncherType.NOTIFICATION)
-            return
-        }
-
         if (notificationType == NotificationType.COMPENSATION_REQUEST) {
             startActivity(Intent(this, CompensationActivity::class.java))
             return
