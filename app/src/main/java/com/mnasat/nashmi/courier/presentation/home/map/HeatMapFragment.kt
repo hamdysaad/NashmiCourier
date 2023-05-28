@@ -51,7 +51,6 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
-    private var currentLatLng: ShgardiMapLatLng? = null
     private val mapMarkersModel = MapMarkersModel()
 
     override val layoutRes: Int
@@ -96,6 +95,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
             if (runningShift == null) clearPremiumZone(iMyMap)
         }
         runningShiftSingle.polygonLD.observe(viewLifecycleOwner) {
+            it ?: return@observe
             mapMarkersModel.mPolygon = it
             val currentLocation = mapMarkersModel.courierLocation
             currentLocation ?: return@observe

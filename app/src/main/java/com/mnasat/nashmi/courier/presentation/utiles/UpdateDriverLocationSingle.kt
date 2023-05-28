@@ -231,7 +231,7 @@ class UpdateDriverLocationSingle @Inject constructor(
         }
     }
 
-    fun invokeUpdateLocation(location: Location? = lastLocation) {
+    private fun invokeUpdateLocation(location: Location? = lastLocation) {
         Timber.e("invokeUpdateLocation $location")
         lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
         if (!canUpdateLocation) return

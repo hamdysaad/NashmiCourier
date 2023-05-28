@@ -7,11 +7,9 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShi
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
-import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -19,14 +17,13 @@ import javax.inject.Singleton
 @Singleton
 class RunningShiftSingle @Inject constructor(
     private val preferenceData: RunningShiftDataSource,
-    private val courierSignalRService: CourierSocket,
     val repo: PremiumProgramRepo,
     private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener
 ) {
 
     private val premiumProgramVM = PremiumProgramVM(repo, this)
     val runningShiftLD = MutableLiveData<RunningShift?>()
-    val polygonLD = MutableLiveData<Polygon>()
+    val polygonLD = MutableLiveData<Polygon?>()
     private val BEFORE_START_SHIFT_MINUTES = 10
     private var allActiveShifts: List<RunningShift> = emptyList()
 
