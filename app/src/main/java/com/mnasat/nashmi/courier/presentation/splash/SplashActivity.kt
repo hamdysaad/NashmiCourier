@@ -210,4 +210,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         finish()
     }
 
+    override fun shouldShowFloatingMessageViewForSupportChat(): Boolean {
+        return false
+    }
+
 }
