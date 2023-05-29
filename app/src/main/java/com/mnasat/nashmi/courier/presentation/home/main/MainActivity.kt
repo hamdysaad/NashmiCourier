@@ -173,7 +173,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         observeSettingsViewModelState()
         initAskNotificationPermission()
         initOdrd()
-//        initForegroundService()
+        initForegroundService()
         startFloatingMesageViewService()
         addScreenOnFlag()
     }
