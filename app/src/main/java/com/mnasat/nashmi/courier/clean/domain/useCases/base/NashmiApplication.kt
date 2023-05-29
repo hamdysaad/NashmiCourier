@@ -9,11 +9,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.hilt.work.HiltWorkerFactory
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.Transformations
-import androidx.work.Configuration
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
@@ -42,25 +40,15 @@ import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 
 @HiltAndroidApp
-class NashmiApplication : LifecycleApp(), Configuration.Provider, SocketApp, AppNetwork,
+class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
     PolygonsGmsHms, ShgardiMapApp {
 
     private lateinit var connectivityLiveData: ConnectivityLiveData
 
-    @Inject
-    lateinit var workerFactory: HiltWorkerFactory
-
-    @Inject
-    lateinit var gmsHmsModule: GmsHmsModule
-
-    @Inject
-    lateinit var socketConnectionUseCase: SocketConnectionUseCase
-
-    @Inject
-    lateinit var refreshTokenUseCase: RefreshTokenUseCase
-
-    @Inject
-    lateinit var authenticate: ShgardiAuthenticate
+    @Inject lateinit var gmsHmsModule: GmsHmsModule
+    @Inject lateinit var socketConnectionUseCase: SocketConnectionUseCase
+    @Inject lateinit var refreshTokenUseCase: RefreshTokenUseCase
+    @Inject lateinit var authenticate: ShgardiAuthenticate
 
 
     companion object {
@@ -109,9 +97,6 @@ class NashmiApplication : LifecycleApp(), Configuration.Provider, SocketApp, App
     override fun getCurrentActivity(): Activity? {
         return mCurrentActivity
     }
-
-    override fun getWorkManagerConfiguration() =
-        Configuration.Builder().setWorkerFactory(workerFactory).build()
 
     private val internetConnObserver = Observer<NetworkState> {
         if (!it.isConnected) {
