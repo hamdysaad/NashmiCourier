@@ -9,6 +9,7 @@ import android.content.IntentFilter
 import android.location.Location
 import android.os.Build
 import android.os.Bundle
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,7 +23,6 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import androidx.work.OneTimeWorkRequest
 import androidx.work.WorkManager
 import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
@@ -58,12 +58,11 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
+import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.push_notification.Suspend
 import com.mnasat.nashmi.courier.socket.SocketService
 import com.mnasat.nashmi.courier.socket.SocketService.Companion.ACTION_STOP_FOREGROUND_SERVICE
-import com.mnasat.nashmi.courier.socket.SocketWorker
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
@@ -77,11 +76,14 @@ import com.shgardi.intro.presentation.IntroActivity
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
+import com.shgardi.socket.usecases.SocketWorker
 import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
-import kotlinx.coroutines.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 import shgardi.lib.wallet.WalletLibraryViewModel
 import shgardi.order.chat.group.presentation.ChatOtherSideInfo
@@ -90,12 +92,10 @@ import shgardi.order.chat.support.presentation.chat_support.floatingmessage.Floa
 import timber.log.Timber
 import java.util.*
 import javax.inject.Inject
-import kotlin.coroutines.CoroutineContext
 
 
 @AndroidEntryPoint
-open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>(),
-    CoroutineScope {
+open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>() {
 
     private var callUsHandler: CallHandler? = null
     var orderPanelFragment: OrderPanelFragment? = null
@@ -127,7 +127,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     lateinit var orderProcessLauncher: OrderProcessLauncher
 
     var user: User = User()
-    private var job: Job? = null
     lateinit var navOptions: NavOptions
     var language = ""
     private var callUs: String? = null
@@ -148,9 +147,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
 //        checkIfShouldShowAnyDialogs()
-        user = profilePref.getUserInfo()
+        initUserInfo()
         initIntercom(user)
-        navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
+        initNavContriller()
         loadInitialAPI()
 //        checkIfUserActivated()
         //intercom
@@ -159,62 +158,68 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         initDriverStatus()
         handleUnTempSuspendDialogShowIng()
         instance = this
-        job = Job()
-        connectivityReceiver = ConnectivityReceiver()
-        batteryReceiver = BatteryReceiver()
-        remoteConfig = initFireBaseRemoteConfig()
+        initConnectivityReceiver()
+        initBatteryReceiver()
+        initFirebaseRemoteConfig()
         parseRemoteConfigStaticUrls()
         initNavOptions()
-        runOnUiThread {
-            val intent = intent
-            if (intent != null) {
-                if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
-                    isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
-                } else if (intent.getStringExtra(ACCEPT_ORDER) == ACCEPT_ORDER) {
-                    sharedViewModel.acceptOrderAutomatically(true)
-                }
-            }
-        }
         observeWalletValue()
         checkNotification()
         addObserve()
         checkLastUnratedOrder()
-
-        startForResult =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                //refreshCurrentOrders()
-            }
+        initStartOrderProcessForResult()
         initCallUs()
         callActivePremiumShifts()
         observeSettingsViewModelState()
         initAskNotificationPermission()
         initOdrd()
-        initForegroundService()
-        initWorker()
+//        initForegroundService()
         startFloatingMesageViewService()
+        addScreenOnFlag()
+    }
+
+    private fun initUserInfo() {
+        user = profilePref.getUserInfo()
+    }
+
+    private fun initNavContriller() {
+        navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
+    }
+
+    private fun initConnectivityReceiver() {
+        connectivityReceiver = ConnectivityReceiver()
+    }
+
+    private fun initBatteryReceiver() {
+        batteryReceiver = BatteryReceiver()
+    }
+
+    private fun initFirebaseRemoteConfig() {
+        remoteConfig = initFireBaseRemoteConfig()
+    }
+
+    private fun initStartOrderProcessForResult() {
+        startForResult =
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { }
+    }
+
+
+    private fun addScreenOnFlag() {
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
     private fun startFloatingMesageViewService() {
         floatingMessageViewHandler.init()
     }
 
-    private fun initWorker() {
-        val workRequest = OneTimeWorkRequest.Builder(SocketWorker::class.java).build()
-        val workManager = WorkManager.getInstance(this)
-        workManager.enqueue(workRequest)
-
-
-    }
 
     private fun initForegroundService() {
         val serviceIntent = Intent(this, SocketService::class.java)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             startForegroundService(serviceIntent)
-        }else{
+        } else {
             startService(serviceIntent)
         }
-
-
     }
 
 
@@ -244,7 +249,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private fun initOdrd() {
-//        odrdManager.with(this).initialize()
+//        odrdManager.with(this).initialize() // todo will be uncommented when enable odrd
     }
 
     private fun waitingForReviewDialog(): CourierWaitingForReviewDialog {
@@ -465,9 +470,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     private var walletValue: String = "0.0"
-    override val coroutineContext: CoroutineContext
-        get() = Dispatchers.Main + job!!
-
 
     private fun checkNotification() {
         Timber.e(
@@ -477,6 +479,17 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                 )
             }"
         )
+
+        runOnUiThread {
+            val intent = intent
+            if (intent != null) {
+                if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
+                    isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
+                } else if (intent.getStringExtra(ACCEPT_ORDER) == ACCEPT_ORDER) {
+                    sharedViewModel.acceptOrderAutomatically(true)
+                }
+            }
+        }
 
         val notificationType = intent?.getStringExtra("notificationType")
 
@@ -723,7 +736,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         } catch (e: IllegalArgumentException) {
             e.printStackTrace()
         }
-        job?.cancel()
         MyPrefs.setMainState(0)
 //        odrdManager.clear()
 
@@ -731,6 +743,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         sendBroadcast(stopForegroundServiceIntent)
 
     }
+
+
 
     private fun saveLocale(it: ProfileResponse) {
         profilePref.setUserInfo(profilePref.getUserInfo().apply {
