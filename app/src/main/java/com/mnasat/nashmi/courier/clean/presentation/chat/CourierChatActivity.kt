@@ -3,19 +3,18 @@ package com.mnasat.nashmi.courier.clean.presentation.chat
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
+import dagger.hilt.android.AndroidEntryPoint
 import shgardi.order.chat.group.data.responses.ChatMessage
 import shgardi.order.chat.group.presentation.ChatActivity
 import shgardi.order.chat.group.presentation.ChatOtherSideInfo
-import shgardi.order.chat.group.presentation.OpenPhotoViewActivity.Companion.PHOTO_URL
 
+@AndroidEntryPoint
 class CourierChatActivity : ChatActivity() {
+
 
     override fun onItemClick(position: Int, chatMessage: ChatMessage) {
         if (chatMessage.type == ChatMessage.TYPE_IMAGE) {
-            startActivity(
-                Intent(this, CourierOpenPhotoViewActivity::class.java)
-                    .putExtra(PHOTO_URL,  chatMessage.message as String)
-            )
+            photoViewerNavigation.start(this, chatMessage.message as String)
             return
         }
         super.onItemClick(position, chatMessage)

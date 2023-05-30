@@ -29,4 +29,5 @@ include(":BaseModules:baseFeatures:donation")
 include(":BaseModules:baseFeatures:wallet:SavedCards")
 include(":BaseModules:baseLibs:donationLib")
 include(":BaseModules:baseLibs:BaseNavigation")
+include(":BaseModules:baseFeatures:PhotoViewer")
 
