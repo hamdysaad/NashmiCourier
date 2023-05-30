@@ -325,10 +325,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
             }
         }
 
-
         binding.flFrag.tvSideSupportt.setOnClickListener {
-            startActivity(Intent(this.requireActivity(),ChatSessionsListActivity::class.java ))
-//            NavigationHandler.navigateToCustomerSupport(requireActivity() , getGeneralConfigModel().isUseIntercomeChat())
+            NavigationHandler.navigateToCustomerSupport(requireActivity() , getGeneralConfigModel().isUseIntercomeChat())
         }
 
         binding.flFrag.tvSideRequest.setOnClickListener {
