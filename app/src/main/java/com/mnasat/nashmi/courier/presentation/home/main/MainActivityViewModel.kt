@@ -63,4 +63,10 @@ class MainActivityViewModel @Inject constructor(
             getDriverStatusUseCase.refresh()
         }
     }
+
+    override fun onCleared() {
+        super.onCleared()
+        socketConnectionUseCase.disConnect()
+        chatSupportSocketConnection.disConnect()
+    }
 }

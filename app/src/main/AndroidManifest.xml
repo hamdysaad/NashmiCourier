@@ -426,11 +426,6 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.Transparent"
             android:windowSoftInputMode="adjustResize"/>
-
-        <service
-            android:name=".socket.SocketService"
-            android:enabled="true"
-            android:exported="false" />
     </application>
 
 </manifest>

@@ -23,7 +23,6 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import androidx.work.WorkManager
 import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -34,7 +33,6 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.Con
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.OrderProcessLauncher
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
-import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.databinding.CourierActivityMainBinding
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
@@ -48,7 +46,6 @@ import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
@@ -56,13 +53,12 @@ import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
-import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.push_notification.Suspend
-import com.mnasat.nashmi.courier.socket.SocketService
-import com.mnasat.nashmi.courier.socket.SocketService.Companion.ACTION_STOP_FOREGROUND_SERVICE
+import com.shgardi.socket.foreground_service.SocketService
+import com.shgardi.socket.foreground_service.SocketService.Companion.ACTION_STOP_FOREGROUND_SERVICE
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
@@ -76,7 +72,6 @@ import com.shgardi.intro.presentation.IntroActivity
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
-import com.shgardi.socket.usecases.SocketWorker
 import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
@@ -105,26 +100,16 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private val runningOrderVM by viewModels<RunningOrderViewModel>()
     lateinit var navController: NavController
 
-    @Inject
-    lateinit var profilePref: ProfilePref
-
-    @Inject
-    lateinit var runningShiftSingle: RunningShiftSingle
-
-    @Inject
-    lateinit var assigningSingle: AssigningSingle
-
-    @Inject
-    lateinit var generalConfigSingle: GeneralConfigSingle
-
-    @Inject
-    lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
+    @Inject lateinit var profilePref: ProfilePref
+    @Inject lateinit var runningShiftSingle: RunningShiftSingle
+    @Inject lateinit var assigningSingle: AssigningSingle
+    @Inject lateinit var generalConfigSingle: GeneralConfigSingle
+    @Inject lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
 
 //    @Inject
 //    lateinit var odrdManager: OdrdManager
 
-    @Inject
-    lateinit var orderProcessLauncher: OrderProcessLauncher
+    @Inject lateinit var orderProcessLauncher: OrderProcessLauncher
 
     var user: User = User()
     lateinit var navOptions: NavOptions
@@ -173,7 +158,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         observeSettingsViewModelState()
         initAskNotificationPermission()
         initOdrd()
-        initForegroundService()
         startFloatingMesageViewService()
         addScreenOnFlag()
     }
@@ -211,17 +195,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private fun startFloatingMesageViewService() {
         floatingMessageViewHandler.init()
     }
-
-
-    private fun initForegroundService() {
-        val serviceIntent = Intent(this, SocketService::class.java)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(serviceIntent)
-        } else {
-            startService(serviceIntent)
-        }
-    }
-
 
     /*Check Notification permission For Android 13*/
     private fun initAskNotificationPermission() {
@@ -733,10 +706,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         }
         MyPrefs.setMainState(0)
 //        odrdManager.clear()
-
-        val stopForegroundServiceIntent = Intent(ACTION_STOP_FOREGROUND_SERVICE)
-        sendBroadcast(stopForegroundServiceIntent)
-
     }
 
 

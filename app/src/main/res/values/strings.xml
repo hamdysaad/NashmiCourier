@@ -728,6 +728,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="use_maps">Use Maps</string>
     <string name="package_hint">The order is a package, the courier does not have to pay any amount, but rather receives the package after verifying its legal integrity and receiving the delivery amount.</string>
     <string name="this_order_will_count_by_double_toward_your_reward">This order will count by double toward your reward</string>
+    <string name="socket_service_content">"Receiving orders "</string>
 
     <string-array name="vehicle_types_array">
         <item>Auto</item>
