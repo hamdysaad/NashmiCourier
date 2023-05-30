@@ -10,20 +10,23 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityHistoryOrderDetailsBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
-import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
+import com.shgardi.basenavigation.PhotoViewerNavigation
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class HistoryOrderDetailsActivity : CourierAppBaseActivity<ActivityHistoryOrderDetailsBinding>() {
 
     private val viewModel: HistoryOrderDetailsViewModel by viewModels()
     private val productsAdapter = ProductsAdapter()
+
+    @Inject
+    lateinit var photoViewerNavigation: PhotoViewerNavigation
 
     override val layoutRes: Int
         get() = R.layout.activity_history_order_details
@@ -87,9 +90,10 @@ class HistoryOrderDetailsActivity : CourierAppBaseActivity<ActivityHistoryOrderD
         }
 
         binding.viewScannedInvoice.setOnClickListener {
-            startActivity(Intent(this, PhotoViewActivity::class.java).apply {
-                putExtra(PHOTO_URL, binding.order?.invoice?.invoiceImage)
-            })
+            photoViewerNavigation.start(
+                this,
+                binding.order?.invoice?.invoiceImage ?: return@setOnClickListener
+            )
         }
 
 

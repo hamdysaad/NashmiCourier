@@ -85,6 +85,7 @@ object Config {
         const val baseFeature_donation = ":BaseModules:baseFeatures:donation"
         const val baseFeature_rating = ":BaseModules:baseFeatures:Rating"
         const val baseFeature_compalint = ":BaseModules:baseFeatures:complaint"
+        const val baseFeature_photoViewer = ":BaseModules:baseFeatures:PhotoViewer"
 
         object FinanceModule {
             const val wallet = ":features:wallet"
