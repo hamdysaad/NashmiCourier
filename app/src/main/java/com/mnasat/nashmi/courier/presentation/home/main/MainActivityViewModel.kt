@@ -66,6 +66,7 @@ class MainActivityViewModel @Inject constructor(
 
     override fun onCleared() {
         super.onCleared()
+        socketConnectionUseCase.stopForegroundService()
         socketConnectionUseCase.disConnect()
         chatSupportSocketConnection.disConnect()
     }
