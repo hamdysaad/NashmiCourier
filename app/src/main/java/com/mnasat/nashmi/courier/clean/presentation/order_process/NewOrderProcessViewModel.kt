@@ -414,7 +414,7 @@ class NewOrderProcessViewModel @Inject constructor(
     fun getChatOtherSideInfo(storeName: String?): ChatOtherSideInfo {
         val order = orderModelLD.value
         return ChatOtherSideInfo(
-            name = (if (order?.orderType == OrderType.FOOD.type) order.buyerInfo?.fullName + " & " + storeName
+            name = (if (order?.orderType == OrderType.FOOD.type) order.buyerInfo?.fullName
             else order?.buyerInfo?.fullName).toString(),
             order?.buyerInfo?.phoneNumber ?: "",
             OtherSideLocation(

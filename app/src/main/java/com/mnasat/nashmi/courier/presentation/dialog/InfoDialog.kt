@@ -14,8 +14,8 @@ import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.databinding.UserInfoDialogLayoutBinding
 import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
-import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
+import com.shgardi.base.photoviewer.PhotoViewActivity
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 
 

@@ -7,8 +7,8 @@ object Config {
         const val compileSdkVersion = 33
         const val minSdkVersion = 21
         const val ndkVersion = "23.1.7779620"
-        const val versionCode = 186
-        const val versionName = "4.50"
+        const val versionCode = 189
+        const val versionName = "4.53"
         const val testRunner = "androidx.test.runner.AndroidJUnitRunner"
         const val consumerProguardFiles = "consumer-rules.pro"
         const val DeveloperFlavorDimension = "developer"
@@ -85,6 +85,7 @@ object Config {
         const val baseFeature_donation = ":BaseModules:baseFeatures:donation"
         const val baseFeature_rating = ":BaseModules:baseFeatures:Rating"
         const val baseFeature_compalint = ":BaseModules:baseFeatures:complaint"
+        const val baseFeature_photoViewer = ":BaseModules:baseFeatures:PhotoViewer"
 
         object FinanceModule {
             const val wallet = ":features:wallet"

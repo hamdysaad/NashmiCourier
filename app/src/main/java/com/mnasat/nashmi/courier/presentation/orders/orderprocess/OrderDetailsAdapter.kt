@@ -14,9 +14,9 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.OrderDetailsItemBinding
 import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
 import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
+import com.shgardi.base.photoviewer.PhotoViewActivity
 import com.shgardi.basecore.data.utils.images.ImageLoader
 
 /**

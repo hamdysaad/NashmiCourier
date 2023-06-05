@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.CHAT_SESSION_DATA
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.SnackbarUtils
 import dagger.hilt.android.AndroidEntryPoint
+import shgardi.order.chat.support.presentation.chat_support.sessions.ChatSessionsListActivity
 
 @AndroidEntryPoint
 class SupportChatActivity : CourierAppBaseActivity<ActivitySupportChatBinding>() {
@@ -111,17 +112,11 @@ class SupportChatActivity : CourierAppBaseActivity<ActivitySupportChatBinding>()
 }
 
 fun startSupportChat(activity: Activity, launcherType: Int = LauncherType.HOME_MENU) {
-    if (!NetworkingUtils.isNetworkConnected)
-        return
-
-
     //clear floating button
     FloatingButtonObserver.isVisible.postValue(false)
     SupportChatPrefs.setFloatingButtonCounter(0)
     FloatingButtonObserver.count = 0
 
-    val intent = Intent(activity, SupportChatActivity::class.java)
-    intent.putExtra(ARG_LAUNCH_SUPPORT, launcherType)
-    activity.startActivity(intent)
+    ChatSessionsListActivity.start(activity)
 }
 
