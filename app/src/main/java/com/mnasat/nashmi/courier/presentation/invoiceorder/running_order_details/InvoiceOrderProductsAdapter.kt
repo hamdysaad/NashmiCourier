@@ -12,8 +12,8 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.OrderListItemBinding
 import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.shgardi.basecore.data.utils.images.imageCatalogUrl
-import com.shgardi.basecore.data.utils.images.imageOrderingURL
+import com.shgardi.basecore.data.utils.imageCatalogUrl
+import com.shgardi.basecore.data.utils.imageOrderingURL
 
 /**
  * Created by shehab on 1/29/2018.
@@ -104,6 +104,11 @@ class InvoiceOrderProductsAdapter(
 
         if (orderType == OrderType.MERCHANT) {
             holder.tvQuantity.visibility = View.GONE
+        }
+
+        if (orderType == OrderType.NORMAL){
+            holder.tvOptions.text = item.note
+            holder.tvOptions.visibility = View.VISIBLE
         }
 
 //        holder.ivOrderImage.setOnClickListener {
