@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.domain.models.requests
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 
-class SendDriverLocationModel(
+data class SendDriverLocationModel(
     @SerializedName("orderId")
     @Expose
     var orderId: String? = null,
@@ -37,7 +37,7 @@ class SendDriverLocationModel(
     var orderLocationData: List<OrderLocationData>? = null
 
 ) {
-    class OrderLocationData(
+    data class OrderLocationData(
 
         @SerializedName("orderId")
         @Expose

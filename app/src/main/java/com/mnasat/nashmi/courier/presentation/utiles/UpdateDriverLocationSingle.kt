@@ -78,7 +78,7 @@ class UpdateDriverLocationSingle @Inject constructor(
 
 
     fun initLocationUpdate(activity: CourierLocationBaseActivity<*>) {
-        updateLocationTest()
+        //updateLocationTest()
 
         Timber.e("requestLocationUpdate")
         this.activity = activity
@@ -128,13 +128,6 @@ class UpdateDriverLocationSingle @Inject constructor(
         }?.getCurrentLocation()
     }
 
-
-    private fun updateLocationWithZero() {
-        invokeUpdateLocation(Location("").apply {
-            latitude = 0.0
-            longitude = 0.0
-        })
-    }
 
     private fun initOnDriverStateUpdate() {
         getDriverStatusUseCase.driverStatusState.asLiveData().observeForever {
@@ -256,6 +249,7 @@ class UpdateDriverLocationSingle @Inject constructor(
                 }
             }
             outOfZoneNotification.check(requestParam)
+            Timber.i("UpdateLocation -> $requestParam")
             socketService.invoke(UPDATE_DRIVER_LOCATION, requestParam)
             callback?.invoke(location)
             lastLocation = location
@@ -321,7 +315,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     companion object {
-        const val DELAY_TIME = 15 * 1000L
+        const val DELAY_TIME = 30 * 1000L
 
     }
 
