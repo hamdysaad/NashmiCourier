@@ -4,6 +4,8 @@ import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 
 data class SendDriverLocationModel(
+
+    //TODO should be deleted
     @SerializedName("orderId")
     @Expose
     var orderId: String? = null,

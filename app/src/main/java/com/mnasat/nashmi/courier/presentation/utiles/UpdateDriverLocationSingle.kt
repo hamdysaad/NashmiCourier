@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.content.Context
 import android.location.Location
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
@@ -30,12 +29,13 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
-import kotlin.math.absoluteValue
 
 @Singleton
 class UpdateDriverLocationSingle @Inject constructor(
@@ -59,8 +59,6 @@ class UpdateDriverLocationSingle @Inject constructor(
     private var requestParam = SendDriverLocationModel()
     private var callback: ((Location?) -> Unit)? = null
     private var lastLocation: Location? = null
-    private val rangeWithOrder = 20 //M
-    private val rangeWithoutOrder = 500 //M
     private var canUpdateLocation = true
 
     var lastLocationLD = MutableLiveData<NetworkResource<Location?>>()
@@ -141,15 +139,6 @@ class UpdateDriverLocationSingle @Inject constructor(
         }
     }
 
-    private fun updateLocationTest() {
-        CoroutineScope(Dispatchers.IO).launch {
-            while (true) {
-                delay(3000)
-                Log.d("updateLocationBG", "updateLocation from single")
-            }
-        }
-    }
-
     private fun stopUpdateLocation() {
         updateLocationJob?.cancel()
     }
@@ -196,8 +185,9 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     private fun onLocationSuccess(it: Location?) {
+        lastLocation = it
         lastLocationLD.postValue(NetworkResource.success(it))
-        invokeUpdateLocation(it)
+        invokeUpdateLocation(it, false)
         setCurrentLocationResource(lastLocationLD.value)
     }
 
@@ -219,10 +209,11 @@ class UpdateDriverLocationSingle @Inject constructor(
             requestParam.zoneId = it?.zoneId
         }
     }
+
     fun blockForceAssign() {
         Timber.e("blockForceAssign")
         requestParam.hasAssigningOrder = true
-        invokeUpdateLocation()
+        invokeUpdateLocation(forceInvoke = true)
         releaseForceAssign(generalConfigSingle.getGeneralConfigModel().getOneToOneTimerAcceptance())
     }
 
@@ -230,16 +221,53 @@ class UpdateDriverLocationSingle @Inject constructor(
         CoroutineScope(Dispatchers.IO).launch {
             delay(1000 * timer.toLong())
             requestParam.hasAssigningOrder = null
-            invokeUpdateLocation()
+            invokeUpdateLocation(forceInvoke = true)
         }
     }
 
-    private fun invokeUpdateLocation(location: Location? = lastLocation) {
-        Timber.e("invokeUpdateLocation $location")
-        lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
-        if (!canUpdateLocation) return
-        CoroutineScope(Dispatchers.IO).launch {
-            location ?: return@launch
+    val mutex = Mutex()
+
+
+//    private fun invokeUpdateLocation(location: Location? = lastLocation) {
+//        Timber.e("invokeUpdateLocation $location")
+//        lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
+//        if (!canUpdateLocation) return
+//        CoroutineScope(Dispatchers.IO).launch {
+//            location ?: return@launch
+//            requestParam.location = LocationLatLng(location.latitude, location.longitude)
+//            runningShiftSingle.polygonLD.value?.let { polygon ->
+//                location.toShgardiLatLng().let { currentLocation ->
+//                    requestParam.isInBoundingGeofencing = checkIsInPolygonAreaUseCase.invoke(
+//                        currentLocation.latitude, currentLocation.longitude
+//                    )
+//                }
+//            }
+//            outOfZoneNotification.check(requestParam)
+//            Timber.i("UpdateLocation -> $requestParam")
+//            socketService.invoke(UPDATE_DRIVER_LOCATION, requestParam)
+//            callback?.invoke(location)
+//            lastLocation = location
+//            updatedLocationLD.emit(location)
+//        }
+//    }
+
+    private fun invokeUpdateLocation(location: Location? = lastLocation, forceInvoke: Boolean) {
+        if (forceInvoke && mutex.isLocked) mutex.unlock(this)
+        if (mutex.isLocked.not()) {
+            CoroutineScope(Dispatchers.IO).launch {
+                invokeUpdateLocation(location)
+            }
+        }
+    }
+
+    private suspend fun invokeUpdateLocation(location: Location?) {
+        mutex.withLock(this) {
+            location ?: return
+
+            lastLocationPref.saveLastLocation(location.toShgardiLatLng())
+
+            if (!canUpdateLocation) return
+
             requestParam.location = LocationLatLng(location.latitude, location.longitude)
             runningShiftSingle.polygonLD.value?.let { polygon ->
                 location.toShgardiLatLng().let { currentLocation ->
@@ -257,24 +285,6 @@ class UpdateDriverLocationSingle @Inject constructor(
         }
     }
 
-    private fun isLocationWithOrderInRange(it: Location): Boolean {
-        lastLocation ?: return false
-        return calculateTheDiff(rangeWithOrder, it)
-    }
-
-    private fun isLocationWithoutOrderInRange(it: Location): Boolean {
-        lastLocation ?: return false
-        return calculateTheDiff(rangeWithoutOrder, it)
-
-    }
-
-    private fun calculateTheDiff(range: Int, location: Location): Boolean {
-        val distance = location.distanceTo(lastLocation!!).absoluteValue
-        Timber.e("distance : $distance")
-        val b = distance < range
-        Timber.e("calculateTheDiff , b : $b")
-        return b
-    }
 
     fun getLastLocation() = lastLocationLD.value?.data?.toShgardiLatLng()
 
