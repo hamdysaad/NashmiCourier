@@ -63,6 +63,7 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     var lastLocationLD = MutableLiveData<NetworkResource<Location?>>()
     var updatedLocationLD = MutableStateFlow<Location?>(null)
+    val invokeUpdateLocationScope = CoroutineScope(Dispatchers.IO)
 
     init {
         lastLocationPref.getLastLocation()?.let {
@@ -100,10 +101,11 @@ class UpdateDriverLocationSingle @Inject constructor(
     private fun observeRunningOrders() {
         CoroutineScope(Dispatchers.IO).launch {
             runningOrders.currentOrdersState.collectLatest {
-                requestParam.orderLocationData =
+                val orderLocationDateList =
                     if (it.data?.isNotEmpty() == true) it.data?.map { it.orderLocationData() } else null
+                Timber.i("UpdateLocation orderLocationDataList: $orderLocationDateList")
+                requestParam.orderLocationData = orderLocationDateList
             }
-
         }
     }
 
@@ -185,6 +187,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     private fun onLocationSuccess(it: Location?) {
+        Timber.i("UpdateLocation: onLocationSuccess")
         lastLocation = it
         lastLocationLD.postValue(NetworkResource.success(it))
         invokeUpdateLocation(it, false)
@@ -211,13 +214,14 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     fun blockForceAssign() {
-        Timber.e("blockForceAssign")
+        Timber.i("UpdateLocation blockForceAssign")
         requestParam.hasAssigningOrder = true
         invokeUpdateLocation(forceInvoke = true)
         releaseForceAssign(generalConfigSingle.getGeneralConfigModel().getOneToOneTimerAcceptance())
     }
 
     private fun releaseForceAssign(timer: Int = 0) {
+        Timber.i("UpdateLocation releaseForceAssign")
         CoroutineScope(Dispatchers.IO).launch {
             delay(1000 * timer.toLong())
             requestParam.hasAssigningOrder = null
@@ -254,7 +258,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     private fun invokeUpdateLocation(location: Location? = lastLocation, forceInvoke: Boolean) {
         if (forceInvoke && mutex.isLocked) mutex.unlock(this)
         if (mutex.isLocked.not()) {
-            CoroutineScope(Dispatchers.IO).launch {
+            invokeUpdateLocationScope.launch {
                 invokeUpdateLocation(location)
             }
         }
