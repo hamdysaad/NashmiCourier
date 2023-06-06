@@ -12,8 +12,8 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.OrderListItemBinding
 import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.shgardi.basecore.data.utils.imageCatalogUrl
-import com.shgardi.basecore.data.utils.imageOrderingURL
+import com.shgardi.basecore.data.utils.images.imageCatalogUrl
+import com.shgardi.basecore.data.utils.images.imageOrderingURL
 
 /**
  * Created by shehab on 1/29/2018.
