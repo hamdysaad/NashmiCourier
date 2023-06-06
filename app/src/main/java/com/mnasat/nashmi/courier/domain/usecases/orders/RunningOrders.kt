@@ -8,6 +8,7 @@ import com.mnasat.nashmi.courier.domain.order_payment_type_update.OrderPaymentTy
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.DriverAcceptedOrderSocketListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderDriverChangedSocketListener
+import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderDropOffUpdatedSocketListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderStatusUpdatedSocketListener
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.basecore.pref.ShgardiAuthenticate
@@ -36,7 +37,8 @@ class RunningOrders @Inject constructor(
     private val driverChangedSocketListener: OrderDriverChangedSocketListener,
     private val orderStatusUpdatedSocketListener: OrderStatusUpdatedSocketListener,
     private val orderPaid: OrderPaid,
-    private val orderPaymentTypeUpdated: OrderPaymentTypeUpdated
+    private val orderPaymentTypeUpdated: OrderPaymentTypeUpdated,
+    private val orderUpdateMethod: OrderDropOffUpdatedSocketListener
 ) : OnOrderPaymentTypeUpdatedListener, OrderPaidListener {
     private val mutex = Mutex()
 
@@ -53,6 +55,13 @@ class RunningOrders @Inject constructor(
         initDriverChangedSocketListener()
         initOnOrderPaid()
         initOrderPaymentTypeUpdated()
+        listenOnOrderUpdatedSocketEvent()
+    }
+
+    private fun listenOnOrderUpdatedSocketEvent() {
+        orderUpdateMethod.subscribe{
+            refresh()
+        }
     }
 
     private fun initOrderPaymentTypeUpdated() {
