@@ -10,7 +10,6 @@ import com.mnasat.nashmi.courier.domain.usecases.orders.socket.DriverAcceptedOrd
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderDriverChangedSocketListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderDropOffUpdatedSocketListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderStatusUpdatedSocketListener
-import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
@@ -30,7 +29,6 @@ import kotlin.coroutines.CoroutineContext
 @Singleton
 class RunningOrders @Inject constructor(
     private val authenticate: ShgardiAuthenticate,
-    private val socket: CourierSocket,
     private val orderCancellation: OrderCancellation,
     private val getRunningOrdersUseCase: GetRunningOrdersUseCase,
     private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
