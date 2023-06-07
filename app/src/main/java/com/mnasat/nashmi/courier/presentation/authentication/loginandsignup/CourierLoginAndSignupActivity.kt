@@ -4,17 +4,22 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
-import com.shgardi.basecore.data.UserType
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.shgardi.authentication.presentation.AuthScreenName
 import com.shgardi.authentication.presentation.LoginAndSignupActivity
+import com.shgardi.basecore.data.UserType
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
+
+    @Inject
+    lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
 
     private val getUserProfileViewModel by viewModels<GetCourierLoginAndSignupViewModel>()
 
@@ -28,6 +33,9 @@ class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
 
     override fun goToMainScreen(withoutLogin: Boolean) {
         getUserProfileViewModel.getLocaleUserData {
+
+            updateDriverLocationSingle.setIsDedicated(it.isDedicatedCourier)
+
             if (it.shouldShowVerifyEmailScreen) {
                 CourierVerifyEmailActivity.start(
                     this,
