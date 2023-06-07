@@ -21,4 +21,8 @@ class DonationActivity : AbstractDonationActivity() {
 
     }
 
+    override fun onDonationFinished() {
+        //ignore
+    }
+
 }
