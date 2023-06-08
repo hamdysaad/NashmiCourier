@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges
 import com.shgardi.basecore.presentation.bases.BaseUiState
+import kotlin.math.absoluteValue
 
 data class RunningOrderDetailsUiState(var order: OrderModel?) : BaseUiState() {
     private var orderType: Int? = order?.orderType
@@ -86,7 +87,7 @@ data class RunningOrderDetailsUiState(var order: OrderModel?) : BaseUiState() {
         ?: "0.0 ${context.getString(R.string.sar)}"
 
     fun getActionWallet(context: Context) =
-        walletAction?.toString().plus(" ${context.getString(R.string.sar)}")
+        walletAction?.absoluteValue?.toString().plus(" ${context.getString(R.string.sar)}")
 
     fun getWalletActionLabel(context: Context) =
         if (walletAction!! < 0f) context.getString(R.string.deduction_from_wallet)

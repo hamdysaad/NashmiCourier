@@ -14,7 +14,12 @@ import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityOrderDetailsRunningBinding
-import com.mnasat.nashmi.courier.presentation.models.*
+import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
+import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
+import com.mnasat.nashmi.courier.presentation.models.ItemModel
+import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.IS_RUNNING
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
@@ -23,8 +28,11 @@ import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import com.shgardi.basecore.data.utils.images.imageOrderingURL
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @AndroidEntryPoint
 class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBinding>() {
@@ -44,7 +52,6 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
 
     override fun initUI(savedInstanceState: Bundle?) {
         val orderId = intent?.getStringExtra(ORDER_ID)
-        val isRunning = intent?.getBooleanExtra(IS_RUNNING, false)
 
         layout_invoice_image_container = binding.layoutInvoiceImageContainer
         layout_products = binding.layoutProducts
@@ -68,11 +75,8 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
         }
 
         lifecycleScope.launch {
-            viewModel.errorState().collectLatest {
-                showErrorMsgDialog(
-                    it.first ?: getString(it.second)
-                )
-                finish()
+            viewModel.errorUiState().collectLatest {
+                showErrorMsgDialog(it.getMessage(this@OrderDetailsRunningActivity))
             }
         }
 
@@ -134,7 +138,7 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
     private fun initListItems(
         items: ArrayList<OrderItemModel>, extraItems: ArrayList<OrderItemModel>
     ) {
-        if (!items.isNullOrEmpty()) {
+        if (items.isNotEmpty()) {
             if (order?.isFood() == true) {
                 CoroutineScope(Dispatchers.IO).launch {
                     val finalList = withContext(Dispatchers.IO) {
@@ -176,7 +180,7 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
                 rvMainItems.adapter = invoiceOrderProductsAdapter
             }
         }
-        if (!extraItems.isNullOrEmpty()) {
+        if (extraItems.isNotEmpty()) {
             if (order?.isFood() == false) {
                 rvExtraStoreItems.visibility = View.VISIBLE
                 rvExtraStoreItems.layoutManager = LinearLayoutManager(this)
