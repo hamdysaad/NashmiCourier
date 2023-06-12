@@ -1,86 +1,10 @@
 package com.mnasat.nashmi.courier.socket
 
-import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.signalr.enums.SocketMethodListener
-import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
-import com.mnasat.nashmi.courier.domain.usecases.courierprofile.ReceiveIsSuspendedUseCase
-import com.mnasat.nashmi.courier.domain.usecases.orders.*
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.shgardi.shgardimap.ShgardiMapLatLng
 import com.shgardi.socket.BaseSocket
-import com.shgardi.socket.SocketErrorModel
-import io.reactivex.subjects.PublishSubject
-import kotlinx.coroutines.flow.MutableSharedFlow
 
 
 class CourierSocket private constructor() : BaseSocket() {
-
-    val socketErrorHandler by lazy {
-        MutableSharedFlow<SocketErrorModel?>(
-            0, extraBufferCapacity = 10
-        )
-    }
-    val receivedOrder by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
-    val forceAssigned by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
-    val storePickupConfirmation by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
-    val StoreNotConfirmedPickup by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
-    val orderStatusUpdated by lazy {
-        MutableSharedFlow<OrderModel?>(
-            0, extraBufferCapacity = 10
-        )
-    }
-    val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
-    val orderDeclined by lazy { MutableSharedFlow<String?>(
-        0, extraBufferCapacity = 10
-    ) }
-
-    val isCourierSuspended by lazy {
-        MutableSharedFlow<IsCourierSuspended?>(
-            0, extraBufferCapacity = 10
-        )
-    }
-    val orderedCanceled by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
-    val driverChanged by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
-    val storeOrderCanceled by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
-    val orderDropOffUpdated by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
-    val invoiceIssued by lazy {
-        MutableSharedFlow<String?>(
-            0, extraBufferCapacity = 10
-        )
-    }
-    val invoiceIssuedUpdated by lazy { PublishSubject.create<String?>() }
-    val closeOrderBySystem by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
-    val orderReassignedBySupport by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
-    val receiveListQueue by lazy { PublishSubject.create<JsonObject?>() }
-    val removeOrderFromListQueue by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
-    val itemAddedToListQueue by lazy { MutableSharedFlow<JsonObject?>(0, extraBufferCapacity = 10) }
-    val addToOrderQueue by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
-    val addToHitMap by lazy {
-        MutableSharedFlow<Map<String?, ShgardiMapLatLng>?>(
-            0, extraBufferCapacity = 10
-        )
-    }
-    val driverAcceptedOrder by lazy {
-        MutableSharedFlow<String?>(
-            0, extraBufferCapacity = 10
-        )
-    }
-    val userOrderDeliveredConfirmation by lazy {
-        MutableSharedFlow<String?>(
-            0, extraBufferCapacity = 10
-        )
-    }
-    val userOrderPaymentTypeUpdated by lazy {
-        MutableSharedFlow<String?>(
-            0, extraBufferCapacity = 10
-        )
-    }
-    val userOrderPaidConfirmation by lazy {
-        MutableSharedFlow<String?>(
-            0, extraBufferCapacity = 10
-        )
-    }
-
 
     var receivedOrderCallback: ((Any?) -> Unit)? = null
     var forceAssignedCallback: ((Any?) -> Unit)? = null
@@ -111,107 +35,7 @@ class CourierSocket private constructor() : BaseSocket() {
     var userOrderPaidConfirmationCallback: ((Any?) -> Unit)? = null
     var approveDriverReassignRequestCallback: ((Any?) -> Unit)? = null
     var orderCanceledByDriverCallback: ((Any?) -> Unit)? = null
-
-
-    //   private val  socketErrorListenerUseCase  : SocketErrorListenerUseCase by inject()
-//    init {
-////        socketErrorListenerUseCase.subscribe{
-////            socketErrorHandler.tryEmit(it)
-////        }
-////        ReceiveOrderUseCase(this).subscribe {
-////            receivedOrder.tryEmit(it)
-////        }
-//
-//        ForceAssignedUseCase(this).subscribe() {
-//            forceAssigned.tryEmit(it)
-//        }
-//
-//        StorePickupConfirmationUseCase(this).subscribe() {
-//            storePickupConfirmation.tryEmit(it)
-//        }
-//
-//        StorePickupNotConfirmationUseCase(this).subscribe() {
-//            StoreNotConfirmedPickup.tryEmit(it)
-//        }
-//        OrderStatusUpdatedUseCase(this).subscribe() {
-//            orderStatusUpdated.tryEmit(it)
-//        }
-//
-//        OrderDeclinedUseCase(this).subscribe() {
-//            it ?: return@subscribe
-//            orderDeclined.tryEmit(it)
-//        }
-//
-//        ReceiveIsSuspendedUseCase(this).subscribe() {
-//            isCourierSuspended.tryEmit(it)
-//        }
-//
-//        OrderDismissedUseCase(this).subscribe() {
-//            orderDismissed.tryEmit(it)
-//        }
-//        OrderCanceledListenerSocketUseCase(this).subscribe() {
-//            orderedCanceled.tryEmit(it)
-//        }
-//
-//        OrderDriverChangedUseCase(this).subscribe() {
-//            driverChanged.tryEmit(it)
-//        }
-//
-//        StoreOrderCanceledUseCase(this).subscribe() {
-//            storeOrderCanceled.tryEmit(it)
-//        }
-//
-//        OrderDropOffUpdatedUseCase(this).subscribe() {
-//            orderDropOffUpdated.tryEmit(it)
-//        }
-//
-//        OrderInvoiceIssuedUseCase(this).subscribe() {
-//            invoiceIssued.tryEmit(it)
-//        }
-//
-//        OrderInvoiceUpdatedUseCase(this).subscribe() {
-//            it ?: return@subscribe
-//            invoiceIssuedUpdated.onNext(it)
-//        }
-//
-//        OrderClosedBySystemUseCase(this).subscribe() {
-//            closeOrderBySystem.tryEmit(it)
-//        }
-//
-//        OrderReAssignedBySupportUseCase(this).subscribe() {
-//            it ?: return@subscribe
-//            orderReassignedBySupport.tryEmit(it)
-//        }
-//
-//        RemoveOrderFromQueueListUseCase(this).subscribe() {
-//            removeOrderFromListQueue.tryEmit(it)
-//        }
-//
-//        AddOrderToOrderQueueUseCase(this).subscribe() {
-//            addToOrderQueue.tryEmit(it)
-//        }
-//
-//        AddToHitMapUseCase(this).subscribe() {
-//            addToHitMap.tryEmit(it)
-//        }
-//
-//        DriverAcceptedOrderUseCase(this).subscribe() {
-//            driverAcceptedOrder.tryEmit(it)
-//        }
-//
-//        OrderDeliveredConfirmationUseCase(this).subscribe() {
-//            userOrderDeliveredConfirmation.tryEmit(it)
-//        }
-//
-//        OrderPaymentTypeUpdatedUseCase(this).subscribe() {
-//            userOrderPaymentTypeUpdated.tryEmit(it)
-//        }
-//
-//        OrderPaidUseCase(this).subscribe() {
-//            userOrderPaidConfirmation.tryEmit(it)
-//        }
-//
-//    }
+    var forceDriverAcceptedOrder: ((Any?) -> Unit)? = null
 
     private val methodsListeners = listOf(
         SocketMethodListener.RECEIVED_ORDER to { receivedOrderCallback },
@@ -245,6 +69,7 @@ class CourierSocket private constructor() : BaseSocket() {
         SocketMethodListener.USER_ORDER__PAID_CONFIRMATION to { userOrderPaidConfirmationCallback },
         SocketMethodListener.APPROVE_DRIVER_REASSIGN_REQUEST to { approveDriverReassignRequestCallback },
         SocketMethodListener.OrderCanceledByDriver to { userOrderPaidConfirmationCallback },
+        SocketMethodListener.FORCE_DRIVER_ACCEPTED_ORDER to { forceDriverAcceptedOrder }
     )
 
     override fun getMethodsListeners(): List<Pair<String, () -> ((Any?) -> Unit)?>> {

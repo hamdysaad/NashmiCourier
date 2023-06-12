@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders.socket
 
+import com.google.gson.Gson
+import com.google.gson.JsonObject
 import com.shgardi.socket.BaseSocketMethods
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import javax.inject.Inject
@@ -12,7 +14,9 @@ class OrderDismissedSocketListener @Inject constructor(socket: CourierSocket) : 
 
     override fun parseJsonToModel(it: Any?): String? {
        return  try {
-          it?.toString()
+           val gson = Gson()
+           val jsonObject =  gson.fromJson(gson.toJson(it), JsonObject::class.java)
+           jsonObject?.get("orderId")?.asString
        } catch (ex: Exception) {
            ex.printStackTrace()
            null
