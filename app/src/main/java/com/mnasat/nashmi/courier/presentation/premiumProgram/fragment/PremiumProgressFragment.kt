@@ -5,6 +5,7 @@ import android.graphics.Point
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.View
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
@@ -15,8 +16,8 @@ import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgressUiState
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.toPremiumProgressUiState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
@@ -42,13 +43,18 @@ class PremiumProgressFragment : CourierLocationBaseFragment<FragmentPremiumProgr
     override fun initUI(savedInstanceState: Bundle?) {
         bindingUI()
         addObserver()
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         checkCurrentLocation()
     }
 
     private fun checkCurrentLocation() {
-        runningShiftSingle.polygonLD.observe(this) { polygon ->
+        runningShiftSingle.polygonLD.observe(viewLifecycleOwner) { polygon ->
             lifecycleScope.launch {
                 while (true) {
+                    if (view == null) return@launch
                     getCurrentLocation {
                         it.data?.let {
                             updateInZoneState(it, polygon)
