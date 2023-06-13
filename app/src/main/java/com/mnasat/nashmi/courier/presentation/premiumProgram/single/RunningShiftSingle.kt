@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
 import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.DriverAcceptedOrderSocketListener
+import com.mnasat.nashmi.courier.domain.usecases.orders.socket.ForceDriverAcceptedOrderSocketListener
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
@@ -18,8 +19,9 @@ import javax.inject.Singleton
 class RunningShiftSingle @Inject constructor(
     private val preferenceData: RunningShiftDataSource,
     val repo: PremiumProgramRepo,
-    private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener
-) {
+    private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
+    private val forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener,
+    ) {
 
     private val premiumProgramVM = PremiumProgramVM(repo, this)
     val runningShiftLD = MutableLiveData<RunningShift?>()
@@ -29,6 +31,9 @@ class RunningShiftSingle @Inject constructor(
 
     init {
         addSocketObservers()
+        forceDriverAcceptedOrderSocketListener.subscribe{
+            refreshActiveShifts()
+        }
     }
 
     fun loadActiveShifts() {

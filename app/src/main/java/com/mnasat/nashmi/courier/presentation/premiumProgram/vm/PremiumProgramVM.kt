@@ -15,7 +15,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverSh
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.shgardi.network.DataLayerError
 import com.shgardi.network.NetworkResource

@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.adapter
 
-import com.mnasat.nashmi.courier.presentation.premiumProgram.to12Hour
+import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.to12Hour
 
 
 class HoursSelectionAdapter(

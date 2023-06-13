@@ -8,7 +8,6 @@ import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
-import com.mnasat.nashmi.courier.presentation.premiumProgram.toUIState
 import com.shgardi.auth.domain.RefreshTokenUseCase
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 
