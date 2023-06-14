@@ -16,8 +16,8 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiu
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftsSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.interfaces.ApplyActivityListener
-import com.mnasat.nashmi.courier.presentation.premiumProgram.toApplyBody
-import com.mnasat.nashmi.courier.presentation.premiumProgram.toCalculateBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.toApplyBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.toCalculateBody
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import dagger.hilt.android.AndroidEntryPoint
 

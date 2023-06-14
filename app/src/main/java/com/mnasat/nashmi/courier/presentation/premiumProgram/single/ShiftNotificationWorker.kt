@@ -27,6 +27,7 @@ class ShiftNotificationWorker @AssistedInject constructor(
 
     override fun doWork(): Result {
         AssigningLog.str("doWork() ShiftNotificationWorker")
+        var result = Result.success()
         CoroutineScope(Dispatchers.IO).launch {
             preferenceData.read().collect {
                 try {
@@ -35,10 +36,11 @@ class ShiftNotificationWorker @AssistedInject constructor(
                     AssigningLog.e(runningShift)
                 } catch (ex: Exception) {
                     ex.printStackTrace()
+                    result = Result.retry()
                 }
             }
         }
-        return Result.success()
+        return result
     }
 
     companion object {

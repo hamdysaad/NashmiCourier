@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram
+package com.mnasat.nashmi.courier.presentation.premiumProgram.repo
 
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgramState
