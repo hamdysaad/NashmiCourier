@@ -43,7 +43,6 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
     override fun initUI(savedInstanceState: Bundle?) {
         binding.event = this
         walletViewModel.fetchWalletValue()
-        walletViewModel.getWalletFirstState()
         chargeWalletResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 if (it.resultCode == RESULT_OK) {
