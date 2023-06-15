@@ -126,7 +126,7 @@ class SplashViewModel @Inject constructor(
     //TODO to be refactored
     fun getGeneralConfig() {
         viewModelScope.launch {
-            generalConfigSingle.getGeneralConfig().let {
+            generalConfigSingle.refreshGeneralConfigSuspended().let {
                 val slogan = it.getCourierAppSlogan()
                 CommonPrefs.setSlogan(slogan)
             }

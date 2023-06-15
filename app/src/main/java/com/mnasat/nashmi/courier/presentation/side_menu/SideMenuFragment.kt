@@ -37,7 +37,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import shgardi.finance.wallet.presentation.WalletCourierActivity
 import shgardi.finance.wallet.presentation.bankaccounts.BankAccountsActivity
-import shgardi.order.chat.support.presentation.chat_support.sessions.ChatSessionsListActivity
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -227,7 +226,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
 
     private fun initMenuItems() {
         binding.event = this
-        homeViewModel.getGeneralConfigModel()?.let { config ->
+        homeViewModel.getGeneralConfigModel().let { config ->
             with(binding.flFrag) {
                 sideRequest.isVisible = config.isCompensationFeature()
                 tvSideRequest.isVisible = config.isCompensationFeature()
