@@ -160,6 +160,15 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         initOdrd()
         startFloatingMesageViewService()
         addScreenOnFlag()
+        startSocketService()
+    }
+
+    private fun startSocketService() {
+        SocketService.startService(this)
+    }
+
+    private fun stopSocketService() {
+        SocketService.stopService(this)
     }
 
     private fun initUserInfo() {
@@ -695,6 +704,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     override fun onDestroy() {
         super.onDestroy()
+        stopSocketService()
         floatingMessageViewHandler.dismiss()
         try {
             if (connectivityReceiver.isOrderedBroadcast) unregisterReceiver(connectivityReceiver)
