@@ -250,7 +250,7 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     private suspend fun invokeUpdateLocation(location: Location?) {
         try {
-            invokeUpdateLocationMutex.withLock(this) {
+            invokeUpdateLocationMutex.withLock {
                 location ?: return
 
                 lastLocationPref.saveLastLocation(location.toShgardiLatLng())
