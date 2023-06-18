@@ -12,16 +12,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-class RunningShiftSingle @Inject constructor(
+class RunningShiftSingle constructor(
     private val preferenceData: RunningShiftDataSource,
     val repo: PremiumProgramRepo,
     private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
-    private val forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener,
-    ) {
+    forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener,
+) {
 
     private val premiumProgramVM = PremiumProgramVM(repo, this)
     val runningShiftLD = MutableLiveData<RunningShift?>()
@@ -31,7 +28,7 @@ class RunningShiftSingle @Inject constructor(
 
     init {
         addSocketObservers()
-        forceDriverAcceptedOrderSocketListener.subscribe{
+        forceDriverAcceptedOrderSocketListener.subscribe {
             refreshActiveShifts()
         }
     }
@@ -101,6 +98,6 @@ class RunningShiftSingle @Inject constructor(
         return allActiveShifts.filter { it.isUpcoming() }
 
     }
-
-
 }
+
+
