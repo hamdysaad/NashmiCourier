@@ -1,6 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.repo
 
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBodyItem
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBodyItem
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgramState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShift
@@ -54,6 +58,8 @@ fun RunningShift.toPremiumProgressUiState(): PremiumProgressUiState {
     val uiState = PremiumProgressUiState()
     uiState.timeFrom = timeFrom
     uiState.timeTo = timeTo
+    uiState.timeDateFrom = timeDateFrom
+    uiState.timeDateTo = timeDateTo
     uiState.city = city
     uiState.governorate = governorate
     uiState.zone = zone
@@ -64,7 +70,6 @@ fun RunningShift.toPremiumProgressUiState(): PremiumProgressUiState {
     uiState.shfitHour = shfitHour
     uiState.percentageAcceptedOrder = percentageAcceptedOrder
     uiState.guaranteeAmount = guaranteeAmount
-
     return uiState
 }
 

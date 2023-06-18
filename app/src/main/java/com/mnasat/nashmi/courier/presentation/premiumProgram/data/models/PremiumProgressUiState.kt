@@ -12,6 +12,8 @@ class PremiumProgressUiState {
     var zone: Name? = Name()
     var timeFrom: String? = "05:00 PM"
     var timeTo: String? = "10:00 PM"
+    var timeDateFrom: String? = null
+    var timeDateTo: String? = null
     var shfitHour: Int? = 10
     var totalOrders: Int? = 11
     var acceptedOrders: Int? = 5
@@ -34,17 +36,10 @@ class PremiumProgressUiState {
     fun getAmountTxt(context: Context) =
         "$guaranteeAmount ${context.getString(R.string.currency_unit)}"
 
-    fun getAcceptedOrdersString() = acceptedOrders.toString()
-
     fun getZoneString() = city?.getLocalizedName()?.plus(", ").plus(zone?.getLocalizedName())
 
     fun showTimeFromTO() =
         "$timeFrom - $timeTo"
-
-    fun getTimeFrom24Format() = DateUtils.convertTo24Format(timeFrom)
-
-    fun getTimeTo24Format() = DateUtils.convertTo24Format(timeTo)
-
 
     fun getHeaderBG(context: Context): Drawable? {
         return context.resources?.let {

@@ -7,7 +7,6 @@ import android.util.Log
 import androidx.annotation.RequiresApi
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
-import com.shgardi.basecore.data.utils.localization.LocalizationUtils
 import java.text.DateFormat
 import java.text.DateFormatSymbols
 import java.text.ParseException
@@ -446,6 +445,7 @@ object DateUtils {
         return currentTime
     }
 
+
     //TODO to move next part to base module
     const val SERVER_FORMAT = "yyyy-MM-dd'T'HH:mm:ss"
     const val DATE_WITH_DASHES_FORMAT = "dd-MM-yyyy"
@@ -501,6 +501,14 @@ object DateUtils {
         }
         return date
 
+    }
+
+    fun parseDateTime(dateTime: String, format: String): Long {
+        return try {
+            simpleDateFormat(format).parse(dateTime)?.time ?: 0
+        } catch (e: Exception) {
+            0
+        }
     }
 
 }
