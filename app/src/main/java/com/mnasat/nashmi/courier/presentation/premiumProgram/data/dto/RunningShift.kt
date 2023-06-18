@@ -21,6 +21,10 @@ data class RunningShift(
     var timeFrom: String? = "",
     @SerializedName("timeTo")
     var timeTo: String?,
+    @SerializedName("timeDateFrom")
+    var timeDateFrom: String? = "",
+    @SerializedName("timeDateTo")
+    var timeDateTo: String?,
     @SerializedName("totalAcceptedOrder")
     var totalAcceptedOrder: Int?,
     @SerializedName("totalOrder")
