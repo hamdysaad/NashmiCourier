@@ -2,19 +2,25 @@ package com.mnasat.nashmi.courier.presentation.home.main
 
 
 //import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
+import android.Manifest
+import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.IdRes
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -57,13 +63,12 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.push_notification.Suspend
-import com.shgardi.socket.foreground_service.SocketService
-import com.shgardi.socket.foreground_service.SocketService.Companion.ACTION_STOP_FOREGROUND_SERVICE
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.basecore.utils.AskNotificationPermission
+import com.shgardi.gms_hms_location.base.DialogToOpenSetting
 import com.shgardi.intercom.initIntercomUserData
 import com.shgardi.intercom.logoutFromIntercom
 import com.shgardi.intercom.registerIntercomUser
@@ -72,6 +77,7 @@ import com.shgardi.intro.presentation.IntroActivity
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
+import com.shgardi.socket.foreground_service.SocketService
 import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
@@ -129,6 +135,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         get() = R.layout.courier_activity_main
 
 
+    @RequiresApi(Build.VERSION_CODES.M)
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
 //        checkIfShouldShowAnyDialogs()
@@ -203,6 +210,19 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun startFloatingMesageViewService() {
         floatingMessageViewHandler.init()
+    }
+
+    @SuppressLint("BatteryLife")
+    @RequiresApi(Build.VERSION_CODES.M)
+    private fun initAskBatteryOptimizationPermission(){
+        val powerManager = getSystemService(POWER_SERVICE) as PowerManager
+        val isOptimized = powerManager.isIgnoringBatteryOptimizations(packageName).not()
+        if (isOptimized) DialogToOpenSetting.getInstance().showDialogToDisableBatteryOptimization(this){
+            val batteryIntent = Intent()
+            batteryIntent.action = Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+            batteryIntent.data = Uri.parse("package:$packageName")
+            startActivity(batteryIntent)
+        }
     }
 
     /*Check Notification permission For Android 13*/
