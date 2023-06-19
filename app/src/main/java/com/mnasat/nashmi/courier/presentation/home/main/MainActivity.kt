@@ -213,11 +213,18 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                 Timber.e("initAskNotificationPermission $it")
                 if (it?.data != null) {
                     askNotificationPermission.checkAskNotificationPermission()
+                    askNotificationPermission.setOnRequestPermissionFinished{
+                        checkBattaryOptimisation()
+                    }
                     updateDriverLocationSingle.lastLocationLD.removeObserver(this)
                 }
             }
         }
         updateDriverLocationSingle.lastLocationLD.observeForever(observLocation)
+    }
+
+    private fun checkBattaryOptimisation() {
+//        TODO("Not yet implemented")
     }
 
     private fun handleUnTempSuspendDialogShowIng() {
