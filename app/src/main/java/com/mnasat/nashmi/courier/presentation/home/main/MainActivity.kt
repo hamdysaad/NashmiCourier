@@ -98,6 +98,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding>() {
 
+    private var askNotificationPermission: AskNotificationPermission? = null
     private var callUsHandler: CallHandler? = null
     var orderPanelFragment: OrderPanelFragment? = null
     val sharedViewModel by viewModels<SharedViewModel>()
@@ -213,29 +214,32 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     @SuppressLint("BatteryLife")
-    @RequiresApi(Build.VERSION_CODES.M)
     private fun initAskBatteryOptimizationPermission(){
-        val powerManager = getSystemService(POWER_SERVICE) as PowerManager
-        val isOptimized = powerManager.isIgnoringBatteryOptimizations(packageName).not()
-        if (isOptimized) DialogToOpenSetting.getInstance().showDialogToDisableBatteryOptimization(this){
-            val batteryIntent = Intent()
-            batteryIntent.action = Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
-            batteryIntent.data = Uri.parse("package:$packageName")
-            startActivity(batteryIntent)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
+            val powerManager = getSystemService(POWER_SERVICE) as PowerManager
+            val isOptimized = powerManager.isIgnoringBatteryOptimizations(packageName).not()
+            if (isOptimized) DialogToOpenSetting.getInstance().showDialogToDisableBatteryOptimization(this){
+                val batteryIntent = Intent()
+                batteryIntent.action = Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+                batteryIntent.data = Uri.parse("package:$packageName")
+                startActivity(batteryIntent)
+            }
         }
     }
 
     /*Check Notification permission For Android 13*/
     private fun initAskNotificationPermission() {
-        val askNotificationPermission = AskNotificationPermission(this)
+        askNotificationPermission = AskNotificationPermission(this)
         val observLocation = object : Observer<NetworkResource<Location?>> {
             override fun onChanged(it: NetworkResource<Location?>?) {
                 Timber.e("initAskNotificationPermission $it")
                 if (it?.data != null) {
-                    askNotificationPermission.checkAskNotificationPermission()
-                    askNotificationPermission.setOnRequestPermissionFinished{
-                        checkBattaryOptimisation()
+                    askNotificationPermission?.checkAskNotificationPermission()
+                    askNotificationPermission?.setOnRequestPermissionFinished{
+                        Timber.e("initAskNotificationPermission approved")
+                        initAskBatteryOptimizationPermission()
                     }
+                    askNotificationPermission?.checkAskNotificationPermission()
                     updateDriverLocationSingle.lastLocationLD.removeObserver(this)
                 }
             }
@@ -243,9 +247,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         updateDriverLocationSingle.lastLocationLD.observeForever(observLocation)
     }
 
-    private fun checkBattaryOptimisation() {
-//        TODO("Not yet implemented")
-    }
 
     private fun handleUnTempSuspendDialogShowIng() {
         lifecycleScope.launchWhenResumed {
