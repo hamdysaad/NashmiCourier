@@ -12,8 +12,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class RunningShiftSingle constructor(
+@Singleton
+class RunningShiftSingle @Inject constructor(
     private val preferenceData: RunningShiftDataSource,
     val repo: PremiumProgramRepo,
     private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
