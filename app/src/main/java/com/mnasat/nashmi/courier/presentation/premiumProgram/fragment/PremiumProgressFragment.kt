@@ -101,7 +101,7 @@ class PremiumProgressFragment : CourierLocationBaseFragment<FragmentPremiumProgr
             binding.premiumProgress = uiState
             setPositionProgressValue(uiState.calcPercentage())
             if (vm.isFirstShowTimer.value == true) {
-                vm.calcShiftProgressTimer(uiState.getTimeTo24Format())
+                vm.calcShiftProgressTimer(uiState.timeDateTo)
                 vm.isFirstShowTimer.value = false
             }
         }
