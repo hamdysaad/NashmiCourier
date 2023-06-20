@@ -20,6 +20,7 @@ import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
+import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import com.shgardi.socket.SocketService
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -47,7 +48,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     private val runningOrders: RunningOrders,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     @ApplicationContext context: Context,
-    private val checkIsInPolygonAreaUseCase: CheckIsInPolygonAreaUseCase,
+    private val checkLocationOutSidePolygonUseCase: CheckLocationOutSidePolygonUseCase,
     private val generalConfigSingle: GeneralConfigSingle
 ) : BasePreferenceStorage(context) {
 
@@ -258,11 +259,15 @@ class UpdateDriverLocationSingle @Inject constructor(
                 if (!canUpdateLocation) return
 
                 requestParam.location = LocationLatLng(location.latitude, location.longitude)
-                runningShiftSingle.polygonLD.value?.let { polygon ->
+                val polygons =  runningShiftSingle.polygonLD.value
+                Timber.e("polygons $polygons")
+                polygons?.let { polygon ->
                     location.toShgardiLatLng().let { currentLocation ->
-                        requestParam.isInBoundingGeofencing = checkIsInPolygonAreaUseCase.invoke(
-                            currentLocation.latitude, currentLocation.longitude
-                        )
+                        requestParam.isInBoundingGeofencing =
+                            checkLocationOutSidePolygonUseCase.invoke(
+                                currentLocation.toLocation(),
+                                polygon.getGeometries()
+                            )
                     }
                 }
                 outOfZoneNotification.check(requestParam)

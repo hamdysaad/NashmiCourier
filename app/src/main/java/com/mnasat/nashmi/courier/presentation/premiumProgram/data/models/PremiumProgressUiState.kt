@@ -5,6 +5,7 @@ import android.graphics.drawable.Drawable
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import timber.log.Timber
 
 class PremiumProgressUiState {
     var city: Name? = Name()
@@ -55,7 +56,10 @@ class PremiumProgressUiState {
         return context.getString(if (inZone == true) R.string.in_zone else R.string.warning_out_of_zone)
     }
 
-    fun isShowHeader() = inZone != null
-    fun isShowHeaderLoading() = inZone == null
+    fun isShowHeader(): Boolean {
+        Timber.e("isShowHeader inZone != null ${inZone != null}")
+        return inZone != null
+    }
+    fun isShowHeaderLoading() = !isShowHeader()
 
 }
