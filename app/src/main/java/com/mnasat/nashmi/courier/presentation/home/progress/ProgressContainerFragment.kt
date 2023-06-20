@@ -101,8 +101,9 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
     }
 
 
+    @Synchronized
     private fun updateAdapter() {
-        Timber.e("updateAdapter")
+        Timber.e("updateAdapter progressDelay $progressDelay")
         try {
             if (progressDelay) return
             val isObservePremium = isObservePremium ?: return
@@ -130,13 +131,18 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
             Timber.e("updateAdapter setItems")
             progressAdapter?.setItems(distinctFragments)
             binding.rvProgress.adapter = progressAdapter
-            progressDelay = true
+            progressDelay = false
             Handler(Looper.getMainLooper()).postDelayed({
                 progressDelay = false
             }, 3 * 1000L)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        progressDelay = false
     }
 
 
