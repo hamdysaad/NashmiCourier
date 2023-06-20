@@ -22,8 +22,8 @@ class RunningShiftSingle @Inject constructor(
     val repo: PremiumProgramRepo,
     private val shgardiAuthenticate: ShgardiAuthenticate,
     private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
-    forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener,
-) {
+    private val forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener,
+    ) {
 
     private val premiumProgramVM = PremiumProgramVM(repo, this)
     val runningShiftLD = MutableLiveData<RunningShift?>()
@@ -33,7 +33,7 @@ class RunningShiftSingle @Inject constructor(
 
     init {
         addSocketObservers()
-        forceDriverAcceptedOrderSocketListener.subscribe {
+        forceDriverAcceptedOrderSocketListener.subscribe{
             refreshActiveShifts()
         }
         initAuthObserver()
