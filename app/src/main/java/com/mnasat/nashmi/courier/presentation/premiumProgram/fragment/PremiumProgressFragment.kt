@@ -100,10 +100,7 @@ class PremiumProgressFragment : CourierLocationBaseFragment<FragmentPremiumProgr
             vm.premiumProgressVisible.postValue(true)
             binding.premiumProgress = uiState
             setPositionProgressValue(uiState.calcPercentage())
-            if (vm.isFirstShowTimer.value == true) {
-                vm.calcShiftProgressTimer(uiState.timeDateTo)
-                vm.isFirstShowTimer.value = false
-            }
+            vm.calcShiftProgressTimer(uiState.timeDateTo)
         }
     }
 

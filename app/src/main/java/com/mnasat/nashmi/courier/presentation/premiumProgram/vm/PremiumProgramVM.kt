@@ -46,8 +46,8 @@ class PremiumProgramVM @Inject constructor(
     val timerValue = _timerFlow
     private val _premiumProgressVisible = MutableLiveData(false)
     val premiumProgressVisible = _premiumProgressVisible
-    val isFirstShowTimer = MutableLiveData(true)
 
+    var timer: CountDownTimer? = null
 
     fun getGovernment(callback: (List<Government>) -> Unit) {
         viewModelScope.launch {
@@ -291,7 +291,8 @@ class PremiumProgramVM @Inject constructor(
         end ?: return
         val timeTo = DateUtils.parseDateTime(end, DateUtils.SERVER_FORMAT)
         val timeFrom = Date().time
-        val timer = object :
+        timer?.cancel()
+        timer = object :
             CountDownTimer((timeTo - timeFrom) + (60 * 1000), 1000) {
             override fun onTick(p0: Long) {
                 val millis: Long = p0
@@ -310,16 +311,14 @@ class PremiumProgramVM @Inject constructor(
                     ))
                 )
 
-                println("PremiumTimerText : $hms")
-                println("PremiumTimerDigits : $millis")
+                //println("PremiumTimerText : $hms")
+                //println("PremiumTimerDigits : $millis")
                 _timerFlow.value = hms
 
                 if (hms == "00:00:00") {
                     cancel()
                     runningShiftSingle.refreshActiveShifts()
-                    isFirstShowTimer.value = true
-                    println("PremiumTimer Time up")
-
+                    //println("PremiumTimer Time up")
                 }
             }
 
@@ -327,6 +326,6 @@ class PremiumProgramVM @Inject constructor(
                 _timerFlow.value = "Done"
             }
         }
-        timer.start()
+        timer?.start()
     }
 }
