@@ -19,6 +19,7 @@ import com.shgardi.basecore.data.BasePreferenceStorage
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
+import com.shgardi.polygons.PolygonsLatLng
 import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
 import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import com.shgardi.socket.SocketService
@@ -259,14 +260,15 @@ class UpdateDriverLocationSingle @Inject constructor(
                 if (!canUpdateLocation) return
 
                 requestParam.location = LocationLatLng(location.latitude, location.longitude)
-                val polygons =  runningShiftSingle.polygonLD.value
+                val polygons = runningShiftSingle.polygonLD.value
                 Timber.e("polygons $polygons")
                 polygons?.let { polygon ->
                     location.toShgardiLatLng().let { currentLocation ->
                         requestParam.isInBoundingGeofencing =
-                            checkLocationOutSidePolygonUseCase.invoke(
-                                currentLocation.toLocation(),
-                                polygon.getGeometries()
+                            checkLocationOutSidePolygonUseCase.isLocationInArea(
+                                currentLocation.latitude,
+                                currentLocation.longitude,
+                                polygon.getPoints().map { PolygonsLatLng(it.latitude, it.longitude) }
                             )
                     }
                 }

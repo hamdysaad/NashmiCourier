@@ -22,6 +22,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import com.shgardi.polygons.PolygonsLatLng
 import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
 import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import dagger.hilt.android.AndroidEntryPoint
@@ -74,9 +75,10 @@ class PremiumProgressFragment : CourierLocationBaseFragment<FragmentPremiumProgr
     private fun updateInZoneState(currentLocation: Location?, polygon: Polygon?) {
         polygon ?: return
         currentLocation?.let {
-            uiState.inZone = checkLocationOutSidePolygonUseCase.invoke(
-                currentLocation,
-                polygon.getGeometries()
+            uiState.inZone = checkLocationOutSidePolygonUseCase.isLocationInArea(
+                currentLocation.latitude,
+                currentLocation.longitude,
+                polygon.getPoints().map { PolygonsLatLng(it.latitude, it.longitude) }
             )
             Timber.e("updateInZoneState uiState.inZone ${uiState.inZone} currentLocation $currentLocation  polygon  $polygon")
         }
