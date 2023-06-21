@@ -20,7 +20,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
-import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
@@ -35,7 +34,6 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShiftNotification
@@ -92,7 +90,7 @@ class MyCustomNotificationHandler @Inject constructor(
         )
 
         //premium shift
-        if (remoteMessage.data["notificationType"] == NotificationType.PREMIUM_SHIFT) {
+        if (remoteMessage.data["notificationType"] in listOf(NotificationType.ACCEPTED_PREMIUM_SHIFT,NotificationType.UPDATED_PREMIUM_SHIFT)) {
             ApproveShiftNotification(context, remoteMessage).sendNotification()
             runningShiftSingle.loadActiveShifts()
             return
