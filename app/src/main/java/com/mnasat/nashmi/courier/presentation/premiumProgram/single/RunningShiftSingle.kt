@@ -81,7 +81,7 @@ class RunningShiftSingle @Inject constructor(
     }
 
     private fun notifyRunningShift() {
-        allActiveShifts.firstOrNull { it.isRunning == true }
+        allActiveShifts.firstOrNull { it.isRunning == true && !it.isShiftFinished() }
             .let { runningShift ->
                 runningShiftLD.value = runningShift
             }
