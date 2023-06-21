@@ -22,8 +22,7 @@ class RunningShiftSingle @Inject constructor(
     val repo: PremiumProgramRepo,
     private val shgardiAuthenticate: ShgardiAuthenticate,
     private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
-    private val forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener,
-    ) {
+    forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener) {
 
     private val premiumProgramVM = PremiumProgramVM(repo, this)
     val runningShiftLD = MutableLiveData<RunningShift?>()
@@ -68,8 +67,10 @@ class RunningShiftSingle @Inject constructor(
     }
 
     private fun getZoneDetails() {
-        if (runningShiftLD.value == null)
+        if (runningShiftLD.value == null) {
+            polygonLD.value = null
             return
+        }
 
         premiumProgramVM.getZoneDetails()
     }
