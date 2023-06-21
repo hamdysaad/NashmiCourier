@@ -162,6 +162,9 @@ class PremiumProgramRepo @Inject constructor(
             }.addOnSuccess {
 //                if(it?.response?.isNullOrEmpty() == true)
 //                    it.setDummyData()
+//                it?.response?.get((it.response?.size ?: 2)-2)?.let { r->
+//                    r.timeFrom = "07:52 PM"
+//                }
                 continuation.resume(NetworkResource.success(it))
             }.addOnError {
                 continuation.resume(NetworkResource.error(it ?: ErrorString(null)))

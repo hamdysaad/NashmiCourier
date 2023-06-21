@@ -131,7 +131,7 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
             Timber.e("updateAdapter setItems")
             progressAdapter?.setItems(distinctFragments)
             binding.rvProgress.adapter = progressAdapter
-            progressDelay = false
+            progressDelay = true
             Handler(Looper.getMainLooper()).postDelayed({
                 progressDelay = false
             }, 3 * 1000L)

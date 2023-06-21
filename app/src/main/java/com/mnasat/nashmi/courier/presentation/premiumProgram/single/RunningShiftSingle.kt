@@ -81,7 +81,7 @@ class RunningShiftSingle @Inject constructor(
     }
 
     private fun notifyRunningShift() {
-        allActiveShifts.firstOrNull { it.isRunning == true && !it.isShiftFinished() }
+        allActiveShifts.firstOrNull { it.isRunning() }
             .let { runningShift ->
                 runningShiftLD.value = runningShift
             }
@@ -112,7 +112,14 @@ class RunningShiftSingle @Inject constructor(
 
     private fun getUpcomingShifts(): List<RunningShift> {
         return allActiveShifts.filter { it.isUpcoming() }
+    }
 
+    fun refreshGetZoneDetails() {
+        premiumProgramVM.getZoneDetails()
+    }
+
+    fun onShiftFinished() {
+        runningShiftLD.value = null
     }
 }
 
