@@ -2,9 +2,11 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.fragment
 
 
 import android.graphics.Point
+import android.location.Location
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.View
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
@@ -15,21 +17,25 @@ import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgressUiState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import com.shgardi.polygons.PolygonsLatLng
 import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
-import com.shgardi.shgardimap.ShgardiMapLatLng
+import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import timber.log.Timber
 import javax.inject.Inject
 
 @AndroidEntryPoint
 class PremiumProgressFragment : CourierLocationBaseFragment<FragmentPremiumProgressBinding>() {
+    private var updateLocationJopCollect: Job? = null
     private val homeViewModel by activityViewModels<HomeViewModel>()
     private val vm: PremiumProgramVM by activityViewModels()
     private var uiState: PremiumProgressUiState = PremiumProgressUiState()
@@ -40,39 +46,43 @@ class PremiumProgressFragment : CourierLocationBaseFragment<FragmentPremiumProgr
     lateinit var runningShiftSingle: RunningShiftSingle
 
     @Inject
-    lateinit var checkIsInPolygonAreaUseCase: CheckIsInPolygonAreaUseCase
+    lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
+
+    @Inject
+    lateinit var checkLocationOutSidePolygonUseCase: CheckLocationOutSidePolygonUseCase
 
     override fun initUI(savedInstanceState: Bundle?) {
+        Timber.e("initUI")
         bindingUI()
         addObserver()
         checkCurrentLocation()
     }
 
     private fun checkCurrentLocation() {
-        runningShiftSingle.polygonLD.observe(this) { polygon ->
-            lifecycleScope.launch {
-                while (true) {
-                    getCurrentLocation {
-                        it.data?.let {
-                            updateInZoneState(it, polygon)
-                        }
+        runningShiftSingle.polygonLD.observe(viewLifecycleOwner) { polygon ->
+            updateLocationJopCollect?.cancel()
+            updateLocationJopCollect = lifecycleScope.launchWhenResumed {
+                updateDriverLocationSingle.lastLocationLD.observe(viewLifecycleOwner) {
+                    Timber.e("checkCurrentLocation locationResource $it")
+                    it.data?.let {
+                        updateInZoneState(it, polygon)
                     }
-                    delay(20 * 1000L)
                 }
             }
         }
     }
 
-    private fun updateInZoneState(currentLocation: ShgardiLatLng?, polygon: Polygon?) {
+    private fun updateInZoneState(currentLocation: Location?, polygon: Polygon?) {
         polygon ?: return
         currentLocation?.let {
-            viewLifecycleOwner.lifecycleScope.launch {
-                uiState.inZone = checkIsInPolygonAreaUseCase.invoke(
-                    currentLocation.latitude, currentLocation.longitude
-                )
-                binding.premiumProgress = uiState
-            }
+            uiState.inZone = checkLocationOutSidePolygonUseCase.isLocationInArea(
+                currentLocation.latitude,
+                currentLocation.longitude,
+                polygon.getPoints().map { PolygonsLatLng(it.latitude, it.longitude) }
+            )
+            Timber.e("updateInZoneState uiState.inZone ${uiState.inZone} currentLocation $currentLocation  polygon  $polygon")
         }
+        binding.premiumProgress = uiState
     }
 
     fun navigateToMap() {
@@ -95,12 +105,12 @@ class PremiumProgressFragment : CourierLocationBaseFragment<FragmentPremiumProgr
             it ?: return@observe
             uiState = it.toPremiumProgressUiState()
             vm.premiumProgressVisible.postValue(true)
-            binding.premiumProgress = uiState
+            updateInZoneState(
+                updateDriverLocationSingle.lastLocationLD.value?.data,
+                runningShiftSingle.polygonLD.value
+            )
             setPositionProgressValue(uiState.calcPercentage())
-            if (vm.isFirstShowTimer.value == true) {
-                vm.calcShiftProgressTimer(uiState.getTimeTo24Format())
-                vm.isFirstShowTimer.value = false
-            }
+            vm.calcShiftProgressTimer(uiState.timeDateTo)
         }
     }
 

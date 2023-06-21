@@ -34,4 +34,5 @@ enum class SocketMethodListener(var method: String) {
     ORDER_DROP_OFF_UPDATED("OrderUpdated"),
     IS_SUSPENDED("CourierSuspend"),
     OrderCanceledByDriver("OrderCanceledByDriver"),
+    FORCE_DRIVER_ACCEPTED_ORDER("ForceDriverAcceptedOrder"),
 }

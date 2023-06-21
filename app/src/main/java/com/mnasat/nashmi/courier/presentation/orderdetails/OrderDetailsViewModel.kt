@@ -31,7 +31,6 @@ import kotlin.collections.set
 @HiltViewModel
 class OrderDetailsViewModel @Inject constructor(
     val getOrderDetails: GetOrderDetails,
-    val courierSocket: CourierSocket,
     private val driverAcceptOrderUseCase : DriverAcceptOrderUseCase,
     private val socketService: SocketService,
     private val runningOrders: RunningOrders,

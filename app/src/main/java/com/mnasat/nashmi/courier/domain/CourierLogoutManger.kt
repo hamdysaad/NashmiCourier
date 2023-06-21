@@ -30,10 +30,10 @@ class CourierLogoutManger @Inject constructor(
         triggerLogoutAPI: Boolean,
         triggerDeleteFcmToken: Boolean
     ) {
-       //update Location with Zero
+        //update Location with Zero
         CoroutineScope(Dispatchers.Default).launch {
             val sendDriverLocationModel = SendDriverLocationModel()
-            sendDriverLocationModel.location = LocationLatLng(0.0 ,0.0)
+            sendDriverLocationModel.location = LocationLatLng(0.0, 0.0)
             socketService.invoke(UPDATE_DRIVER_LOCATION, sendDriverLocationModel)
         }
         getDriverStatusUseCase.onLogout()

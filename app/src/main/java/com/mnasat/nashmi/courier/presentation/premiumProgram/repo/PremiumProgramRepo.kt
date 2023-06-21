@@ -8,7 +8,6 @@ import com.shgardi.network.NetworkResource
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
-import com.mnasat.nashmi.courier.presentation.premiumProgram.toUIState
 import com.shgardi.auth.domain.RefreshTokenUseCase
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 
@@ -163,6 +162,9 @@ class PremiumProgramRepo @Inject constructor(
             }.addOnSuccess {
 //                if(it?.response?.isNullOrEmpty() == true)
 //                    it.setDummyData()
+//                it?.response?.get((it.response?.size ?: 2)-2)?.let { r->
+//                    r.timeFrom = "07:52 PM"
+//                }
                 continuation.resume(NetworkResource.success(it))
             }.addOnError {
                 continuation.resume(NetworkResource.error(it ?: ErrorString(null)))

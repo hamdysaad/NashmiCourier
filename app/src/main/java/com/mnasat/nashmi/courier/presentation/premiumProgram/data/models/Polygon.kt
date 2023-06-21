@@ -4,9 +4,10 @@ import android.content.Context
 import androidx.core.content.ContextCompat
 import com.shgardi.shgardimap.ShgardiMapLatLng
 import com.mnasat.nashmi.courier.R
+import com.shgardi.polygons.Geometries
 
 data class Polygon(
-    val geometry: Geometry? = null,
+    val geometry: Geometries? = null,
     val properties: Properties? = null,
     val type: String = ""
 ) {
@@ -24,11 +25,11 @@ data class Polygon(
         val color = if (inPolygon) R.color.shamrock_light else R.color.light_coral
         return ContextCompat.getColor(context, color)
     }
+
+    fun getGeometries(): List<Geometries> {
+        return geometry?.let { listOf(it) } ?: emptyList()
+    }
 }
 
-data class Geometry(
-    val coordinates: List<List<List<Double>>>? = emptyList(),
-    val type: String = ""
-)
 
 class Properties

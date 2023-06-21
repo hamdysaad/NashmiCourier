@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GetRunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
+import com.mnasat.nashmi.courier.domain.notifyArriving.NotifyArrivingModel
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.shgardi.network.AppBaseResponse
 import com.shgardi.network.NetworkResource
@@ -50,6 +51,18 @@ interface OrdersRepository {
 
     fun invokeOrderUpdateStatus(
         updateOrderStatusModel: UpdateOrderStatusModel,
+        callback: ((NetworkResource<String?>) -> Unit)? = null
+    )
+    fun notifyArrivingToDropFor45minutes(
+        notifyArrivingModel: NotifyArrivingModel,
+        callback: ((NetworkResource<String?>) -> Unit)? = null
+    )
+    fun notifyArrivingToPackagePickup(
+        notifyArrivingModel: NotifyArrivingModel,
+        callback: ((NetworkResource<String?>) -> Unit)? = null
+    )
+    fun notifyArrivingToDropOff(
+        notifyArrivingModel: NotifyArrivingModel,
         callback: ((NetworkResource<String?>) -> Unit)? = null
     )
 

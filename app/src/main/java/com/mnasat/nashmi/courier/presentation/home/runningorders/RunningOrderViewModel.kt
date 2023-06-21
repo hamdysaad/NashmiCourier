@@ -13,11 +13,13 @@ import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
 import com.mnasat.nashmi.courier.domain.models.responses.OrderUserInfo
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
+import com.mnasat.nashmi.courier.domain.usecases.orders.socket.ForceDriverAcceptedOrderSocketListener
 import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.network.NetworkResource
+import com.shgardi.socket.SocketMethodObserver
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -29,18 +31,19 @@ import kotlin.collections.set
 
 @HiltViewModel
 class RunningOrderViewModel @Inject constructor(
-    val courierSignalRService: CourierSocket,
     val repo: HitMapRepository,
     private val unreadMessageUsecase: GetUnreadMessagesUseCase,
-    private val updateDriverLocationSingle: UpdateDriverLocationSingle,
-    private val runningOrders: RunningOrders
+    private val runningOrders: RunningOrders,
+    private val forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener
 ) : ViewModel() {
 
     private val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
     private val messageBadgesCount = MutableLiveData<HashMap<String, ArrayList<MessageResponse>>>()
     val errorMessage = MutableLiveData<String>()
     val runningOrdersLiveData = MutableLiveData<NetworkResource<List<RunningOrdersResponse>?>>()
-
+    private val observe: SocketMethodObserver<String?> = SocketMethodObserver {
+        runningOrders.refresh()
+    }
 
     val refreshUnreadMessagesCountReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -52,7 +55,15 @@ class RunningOrderViewModel @Inject constructor(
 
     init {
         initRunningOrders()
+        listenOnForceAccept()
     }
+
+
+
+    private fun listenOnForceAccept() {
+        forceDriverAcceptedOrderSocketListener.subscribe(observe)
+    }
+
 
     private fun initRunningOrders() {
         viewModelScope.launch {
@@ -62,7 +73,6 @@ class RunningOrderViewModel @Inject constructor(
                     runningOrdersLiveData.postValue(
                         it.map {
                             val currentRunningOrders = checkOrdersData(it)
-                            updateDriverLocationSingle.setOrderId(currentRunningOrders.firstOrNull()?.id)
                             runningOrdersLiveData.setValue(
                                 NetworkResource.success(
                                     currentRunningOrders
@@ -166,5 +176,11 @@ class RunningOrderViewModel @Inject constructor(
         }
         return data ?: emptyList()
     }
+
+    override fun onCleared() {
+        super.onCleared()
+        forceDriverAcceptedOrderSocketListener.unsubscribe(observe)
+    }
+
 
 }

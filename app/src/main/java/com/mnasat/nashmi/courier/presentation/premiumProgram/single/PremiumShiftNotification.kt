@@ -10,7 +10,6 @@ import androidx.core.app.NotificationManagerCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
-import com.mnasat.nashmi.courier.presentation.premiumProgram.to12Hour
 
 
 open class PremiumShiftNotification {
@@ -67,9 +66,9 @@ open class PremiumShiftNotification {
     open fun getBody() =
         getContext().getString(R.string.there_is_an_upcoming_shift)
             .plus(" ")
-            .plus(nextShift?.timeFrom?.to12Hour()).plus(" ")
+            .plus(nextShift?.timeFrom).plus(" ")
             .plus(getContext().getString(R.string.till)).plus(" ")
-            .plus(nextShift?.timeTo?.to12Hour())
+            .plus(nextShift?.timeTo)
 
     companion object {
         private const val CHANNEL_ID = "premiumShiftStart"

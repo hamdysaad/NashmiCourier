@@ -6,6 +6,7 @@ import androidx.activity.addCallback
 import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.OrderProcessLauncher
+import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
@@ -26,6 +27,8 @@ class AssigningFragment : AcceptOrderFragment() {
 
     @Inject
     lateinit var orderProcessLauncher: OrderProcessLauncher
+
+    @Inject lateinit var ordersQueue: OrdersQueue
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -78,6 +81,7 @@ class AssigningFragment : AcceptOrderFragment() {
             ) { acceptCount ->
                 if (acceptCount == 0) {
                     runningShiftSingle.refreshActiveShifts()
+                    ordersQueue.refresh()
                     requireActivity().finish()
                     return@observe
                 }

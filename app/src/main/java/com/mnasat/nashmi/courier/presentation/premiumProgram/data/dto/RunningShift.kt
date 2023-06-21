@@ -21,6 +21,10 @@ data class RunningShift(
     var timeFrom: String? = "",
     @SerializedName("timeTo")
     var timeTo: String?,
+    @SerializedName("timeDateFrom")
+    var timeDateFrom: String? = "",
+    @SerializedName("timeDateTo")
+    var timeDateTo: String?,
     @SerializedName("totalAcceptedOrder")
     var totalAcceptedOrder: Int?,
     @SerializedName("totalOrder")
@@ -44,6 +48,10 @@ data class RunningShift(
         return DateUtils.convertTo24Format(timeFrom).replace(":", "").toIntOrNull() ?: 0
     }
 
+    private fun getEndTimeAsInt(): Int {
+        return DateUtils.convertTo24Format(timeTo).replace(":", "").toIntOrNull() ?: 0
+    }
+
     fun getRemainingMinutesToShiftStart(): Long {
         val currentTime = DateUtils.getCurrentTime24().split(":")
         val startShiftTime = DateUtils.convertTo24Format(timeFrom).split(":")
@@ -51,8 +59,21 @@ data class RunningShift(
             (startShiftTime[0].toIntOrNull() ?: 0) - (currentTime[0].toIntOrNull() ?: 0)
         val remainingMinutes = 60 - (currentTime[1].toIntOrNull() ?: 0)
         val totalRemainingMinutes = (remainingHours - 1) * 60 + remainingMinutes
-        Timber.d("getRemainingMinutesToShiftStart: ${totalRemainingMinutes.toLong()}")
+        Timber.d("getRemainingMinutesToShiftStart: remainingHours ${remainingHours.toLong()}")
+        Timber.d("getRemainingMinutesToShiftStart: totalRemainingMinutes ${totalRemainingMinutes.toLong()}")
         return (totalRemainingMinutes).toLong()
+    }
+
+    private fun isShiftFinished(): Boolean {
+        return getEndTimeAsInt() < DateUtils.getCurrentTimeAsInt()
+    }
+
+    private fun isShiftStarted(): Boolean {
+        return getStartTimeAsInt() <= DateUtils.getCurrentTimeAsInt()
+    }
+
+    fun isRunning(): Boolean {
+        return isRunning == true && !isShiftFinished() && isShiftStarted()
     }
 
 }

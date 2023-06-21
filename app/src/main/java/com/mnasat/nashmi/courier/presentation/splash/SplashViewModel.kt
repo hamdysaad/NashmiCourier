@@ -2,41 +2,31 @@ package com.mnasat.nashmi.courier.presentation.splash
 
 
 import android.content.Context
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.domain.usecaes.common.CheckForUpdatesUseCase
 import base.shgardi.basestructure.utils.getVersionName
 import com.mnasat.nashmi.courier.CommonPrefs
-import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.shgardi.auth.domain.CheckSessionUseCase
 import com.shgardi.auth.domain.GetUserStatusUseCase
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.presentation.bases.BaseUiState
-import com.shgardi.basecore.presentation.bases.BaseViewModel
 import com.shgardi.basecore.presentation.bases.BaseViewModel2
-import com.shgardi.intro.presentation.IntroUiState
-import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
-import com.shgardi.network.remoteDataLayerOf
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class SplashViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
     @ApplicationContext context: Context,
     private val updatesUseCase: CheckForUpdatesUseCase,
     private val checkSessionUseCase: CheckSessionUseCase,
     private val checkStatusUseCase: GetUserStatusUseCase,
-    private val apiService: ApiServices,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val generalConfigSingle: GeneralConfigSingle
 ) : BaseViewModel2<BaseUiState, SplashEvents>() {
@@ -136,7 +126,7 @@ class SplashViewModel @Inject constructor(
     //TODO to be refactored
     fun getGeneralConfig() {
         viewModelScope.launch {
-            generalConfigSingle.getGeneralConfig().let {
+            generalConfigSingle.refreshGeneralConfigSuspended().let {
                 val slogan = it.getCourierAppSlogan()
                 CommonPrefs.setSlogan(slogan)
             }

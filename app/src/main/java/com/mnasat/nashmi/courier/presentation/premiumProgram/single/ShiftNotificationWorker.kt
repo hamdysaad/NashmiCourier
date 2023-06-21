@@ -27,6 +27,7 @@ class ShiftNotificationWorker @AssistedInject constructor(
 
     override fun doWork(): Result {
         AssigningLog.str("doWork() ShiftNotificationWorker")
+        var result = Result.success()
         CoroutineScope(Dispatchers.IO).launch {
             preferenceData.read().collect {
                 try {
@@ -35,16 +36,17 @@ class ShiftNotificationWorker @AssistedInject constructor(
                     AssigningLog.e(runningShift)
                 } catch (ex: Exception) {
                     ex.printStackTrace()
+                    result = Result.retry()
                 }
             }
         }
-        return Result.success()
+        return result
     }
 
     companion object {
         private const val WORK_TAG: String = "ShiftNotificationWorker"
         fun schedule(initialDelay: Long) {
-            AssigningLog.str("schedule after ${initialDelay / 1000} second")
+            AssigningLog.str("schedule after ShiftNotificationWorker ${initialDelay / 1000} second")
             if (initialDelay < 0)
                 return
 

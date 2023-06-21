@@ -7,6 +7,7 @@ data class RunningOrdersResponse(
     var femaleFee: Double? = 0.0,
     var finalTotal: Double? = 0.0,
     var id: String? = "",
+    var buyerId: String? = "",
     var isDelivered: Boolean? = false,
     var isInvoiceIssued: Boolean? = false,
     var isPaid: Boolean? = false,
@@ -28,4 +29,7 @@ data class RunningOrdersResponse(
     var orderUserInfo: OrderUserInfo,
     val unReadMessageCount: Int,
     val deliveryType: Int,
+    var isNotifyArrivingToDropFor45minutes: Boolean? = false,
+    var isNotifyArrivingToDropOff: Boolean? = false,
+    var isNotifyArrivingToPackagePickup: Boolean? = false,
 )

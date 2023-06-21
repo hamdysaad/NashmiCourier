@@ -106,6 +106,11 @@ class InvoiceOrderProductsAdapter(
             holder.tvQuantity.visibility = View.GONE
         }
 
+        if (orderType == OrderType.NORMAL){
+            holder.tvOptions.text = item.note
+            holder.tvOptions.visibility = View.VISIBLE
+        }
+
 //        holder.ivOrderImage.setOnClickListener {
 //            mContext.startActivity(
 //                Intent(mContext, PhotoViewActivity::class.java)

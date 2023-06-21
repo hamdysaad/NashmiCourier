@@ -3,7 +3,9 @@ package com.mnasat.nashmi.courier.domain.models.requests
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 
-class SendDriverLocationModel(
+data class SendDriverLocationModel(
+
+    //TODO should be deleted
     @SerializedName("orderId")
     @Expose
     var orderId: String? = null,
@@ -30,6 +32,23 @@ class SendDriverLocationModel(
 
     @SerializedName("isDedicatedCourier")
     @Expose
-    var isDedicatedCourier: Boolean? = null
+    var isDedicatedCourier: Boolean? = null,
 
-)
+    @SerializedName("orderLocationData")
+    @Expose
+    var orderLocationData: List<OrderLocationData>? = null
+
+) {
+    data class OrderLocationData(
+
+        @SerializedName("orderId")
+        @Expose
+        var orderId: String? = null,
+
+        @SerializedName("buyerId")
+        @Expose
+        var buyerId: String? = null,
+
+        )
+}
+

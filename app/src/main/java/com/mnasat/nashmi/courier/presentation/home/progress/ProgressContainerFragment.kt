@@ -101,8 +101,9 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
     }
 
 
+    @Synchronized
     private fun updateAdapter() {
-        Timber.e("updateAdapter")
+        Timber.e("updateAdapter progressDelay $progressDelay")
         try {
             if (progressDelay) return
             val isObservePremium = isObservePremium ?: return
@@ -137,6 +138,11 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        progressDelay = false
     }
 
 
