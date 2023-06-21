@@ -18,10 +18,7 @@ class DonationActivity : AbstractDonationActivity() {
             chargeWalletResult,
             UserType.DRIVER.typeId
         )
-    }
 
-    override fun onDonationFinished() {
-        //ignore
     }
 
     override fun onDonationFinished() {
