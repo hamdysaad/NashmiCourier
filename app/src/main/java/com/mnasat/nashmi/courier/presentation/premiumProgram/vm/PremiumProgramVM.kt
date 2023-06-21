@@ -324,6 +324,7 @@ class PremiumProgramVM @Inject constructor(
 
             override fun onFinish() {
                 _timerFlow.value = "Done"
+                runningShiftSingle.loadActiveShifts()
             }
         }
         timer?.start()
