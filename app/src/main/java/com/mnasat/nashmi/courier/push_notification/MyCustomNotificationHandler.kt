@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.push_notification
 
-//import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import android.annotation.SuppressLint
 import android.app.*
 import android.content.Context
@@ -30,7 +29,6 @@ import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderPaidSocketLi
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderPaymentTypeUpdatedSocketListener
 import com.mnasat.nashmi.courier.getNotificationType
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
-import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
@@ -59,9 +57,7 @@ class MyCustomNotificationHandler @Inject constructor(
     private val logoutUtils: CourierLogoutManger,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val runningShiftSingle: RunningShiftSingle,
-    private val assigningSingle: AssigningSingle,
     private val orderCancellation: OrderCancellation,
-//    private val odrdManager: OdrdManager,
     private val ordersQueue: OrdersQueue,
     private val runningOrders: RunningOrders,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
@@ -90,7 +86,12 @@ class MyCustomNotificationHandler @Inject constructor(
         )
 
         //premium shift
-        if (remoteMessage.data["notificationType"] in listOf(NotificationType.ACCEPTED_PREMIUM_SHIFT,NotificationType.UPDATED_PREMIUM_SHIFT)) {
+        if (remoteMessage.data["notificationType"] in listOf(
+                NotificationType.PREMIUM_SHIFT_ACCEPTED,
+                NotificationType.PREMIUM_SHIFT_UPDATED,
+                NotificationType.PREMIUM_SHIFT_SUSPENDED
+            )
+        ) {
             ApproveShiftNotification(context, remoteMessage).sendNotification()
             runningShiftSingle.loadActiveShifts()
             return
