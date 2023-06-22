@@ -22,8 +22,12 @@ object NotificationType {
     const val USER_CHANGE_COURIER = "25"
     const val COURIER_DOCUMENTS_UPDATED = "31"
     const val FORCE_ORDER_REQUESTED = "38"
-    const val ACCEPTED_PREMIUM_SHIFT = "41"
-    const val UPDATED_PREMIUM_SHIFT = "42"
+
+    const val PREMIUM_SHIFT_ACCEPTED = "41"
+    const val PREMIUM_SHIFT_UPDATED = "42"
+    const val PREMIUM_SHIFT_SUSPENDED = "53"
+
+
     const val IS_DEDICATED_COURIER = "47"
     const val RE_ASSIGN_REQUEST_APPROVED = "50"
     const val RE_ASSIGN_REQUEST_REJECTED = "51"
