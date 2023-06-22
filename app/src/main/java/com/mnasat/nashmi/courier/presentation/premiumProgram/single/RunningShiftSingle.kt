@@ -13,6 +13,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -25,7 +26,7 @@ class RunningShiftSingle @Inject constructor(
     forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener) {
 
     private val premiumProgramVM = PremiumProgramVM(repo, this)
-    val runningShiftLD = MutableLiveData<RunningShift?>()
+    var runningShiftLD = MutableLiveData<RunningShift?>()
     val polygonLD = MutableLiveData<Polygon?>()
     private val BEFORE_START_SHIFT_MINUTES = 10
     private var allActiveShifts: List<RunningShift> = emptyList()
@@ -42,7 +43,10 @@ class RunningShiftSingle @Inject constructor(
         shgardiAuthenticate.getOnAuthenticatedAbservable().observeForever {
             if(it.isLoggedIn.not()){
                 allActiveShifts = emptyList()
-                notifyRunningShift()
+                if(runningShiftLD.value != null) {
+                    notifyRunningShift()
+                    runningShiftLD = MutableLiveData<RunningShift?>()
+                }
             }
         }
     }
@@ -83,6 +87,7 @@ class RunningShiftSingle @Inject constructor(
     private fun notifyRunningShift() {
         allActiveShifts.firstOrNull { it.isRunning() }
             .let { runningShift ->
+                Timber.e("notifyRunningShift runningShift $runningShift")
                 runningShiftLD.value = runningShift
             }
     }
