@@ -73,7 +73,7 @@ data class RunningShift(
     }
 
     fun isRunning(): Boolean {
-        return isRunning == true && !isShiftFinished() && isShiftStarted()
+        return isRunning == true && !isShiftFinished() //&& isShiftStarted()
     }
 
 }
