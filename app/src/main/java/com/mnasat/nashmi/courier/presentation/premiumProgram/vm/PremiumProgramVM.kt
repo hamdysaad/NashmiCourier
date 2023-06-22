@@ -27,6 +27,8 @@ import com.shgardi.network.DataLayerError
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.util.Date
 import java.util.Locale
@@ -193,6 +195,22 @@ class PremiumProgramVM @Inject constructor(
 
     fun getZoneDetails() {
         viewModelScope.launch {
+            val res = repo.getZoneDetails()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    res.data?.response?.let {
+                        runningShiftSingle.polygonLD.postValue(it.firstOrNull()?.polygon)
+                    }
+                }
+
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun refreshGetZoneDetails() {
+        CoroutineScope(Dispatchers.Default).launch {
             val res = repo.getZoneDetails()
             when (res.status) {
                 Status.SUCCESS -> {

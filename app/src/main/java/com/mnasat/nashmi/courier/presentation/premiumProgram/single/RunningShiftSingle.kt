@@ -120,7 +120,7 @@ class RunningShiftSingle @Inject constructor(
     }
 
     fun refreshGetZoneDetails() {
-        premiumProgramVM.getZoneDetails()
+        premiumProgramVM.refreshGetZoneDetails()
     }
 
     fun onShiftFinished() {
