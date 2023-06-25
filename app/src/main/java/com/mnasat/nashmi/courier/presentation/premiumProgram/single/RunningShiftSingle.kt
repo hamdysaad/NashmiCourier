@@ -112,7 +112,7 @@ class RunningShiftSingle @Inject constructor(
     }
 
     private fun getNextShift(): RunningShift? {
-        return getUpcomingShifts().minByOrNull { it.getStartTimeAsInt() }
+        return getUpcomingShifts().minByOrNull { it.getStartTime() }
     }
 
     private fun getUpcomingShifts(): List<RunningShift> {

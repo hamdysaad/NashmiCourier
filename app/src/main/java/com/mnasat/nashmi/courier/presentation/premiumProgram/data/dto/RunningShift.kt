@@ -5,6 +5,9 @@ import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Name
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import timber.log.Timber
+import java.util.Date
+import java.util.concurrent.TimeUnit
+import kotlin.math.ceil
 
 data class RunningShift(
     @SerializedName("city")
@@ -22,7 +25,7 @@ data class RunningShift(
     @SerializedName("timeTo")
     var timeTo: String?,
     @SerializedName("timeDateFrom")
-    var timeDateFrom: String? = "",
+    var timeDateFrom: String? = "", //"2023-06-25T23:00:00"
     @SerializedName("timeDateTo")
     var timeDateTo: String?,
     @SerializedName("totalAcceptedOrder")
@@ -41,35 +44,42 @@ data class RunningShift(
     var isRunning: Boolean?
 ) {
     fun isUpcoming(): Boolean {
-        return getStartTimeAsInt() > DateUtils.getCurrentTimeAsInt()
+        val startDate = getStartDate()
+        Timber.e("isUpcoming startDate $startDate")
+        return getStartTime() > getCurrentTime()
     }
 
-    fun getStartTimeAsInt(): Int {
-        return DateUtils.convertTo24Format(timeFrom).replace(":", "").toIntOrNull() ?: 0
+    private fun getCurrentTime() = Date().time
+
+    private fun getStartDate() = DateUtils.convertTimeToDate(timeDateFrom)
+    private fun getEndDate() =  DateUtils.convertTimeToDate(timeDateTo)
+
+    fun getStartTime(): Long {
+        val startDate = getStartDate()
+        return startDate?.time ?: 0
     }
 
-    private fun getEndTimeAsInt(): Int {
-        return DateUtils.convertTo24Format(timeTo).replace(":", "").toIntOrNull() ?: 0
+    private fun getEndTimeAsInt(): Long {
+        return getEndDate()?.time ?: 0
     }
 
     fun getRemainingMinutesToShiftStart(): Long {
-        val currentTime = DateUtils.getCurrentTime24().split(":")
-        val startShiftTime = DateUtils.convertTo24Format(timeFrom).split(":")
-        val remainingHours =
-            (startShiftTime[0].toIntOrNull() ?: 0) - (currentTime[0].toIntOrNull() ?: 0)
-        val remainingMinutes = 60 - (currentTime[1].toIntOrNull() ?: 0)
-        val totalRemainingMinutes = (remainingHours - 1) * 60 + remainingMinutes
-        Timber.d("getRemainingMinutesToShiftStart: remainingHours ${remainingHours.toLong()}")
-        Timber.d("getRemainingMinutesToShiftStart: totalRemainingMinutes ${totalRemainingMinutes.toLong()}")
-        return (totalRemainingMinutes).toLong()
+        val startTime = getStartTime()
+        val currentDate = Date()
+        val currentTime = currentDate.time
+        val diff = startTime - currentTime
+        val diffWithSeconds = TimeUnit.MILLISECONDS.toSeconds(diff)
+        val diffWithMinutes = ceil(diffWithSeconds/60.0).toLong()
+        Timber.e("getRemainingMinutesToShiftStart diffWithSeconds : $diffWithSeconds, diffWithMinutes = $diffWithMinutes")
+        return diffWithMinutes
     }
 
     private fun isShiftFinished(): Boolean {
-        return getEndTimeAsInt() < DateUtils.getCurrentTimeAsInt()
+        return getEndTimeAsInt() < getCurrentTime()
     }
 
     private fun isShiftStarted(): Boolean {
-        return getStartTimeAsInt() <= DateUtils.getCurrentTimeAsInt()
+        return getStartTime() <= getCurrentTime()
     }
 
     fun isRunning(): Boolean {

@@ -411,15 +411,22 @@ object DateUtils {
     }
 
     fun convertTo24Format(inputTime: String?): String {
-        try {
+        return try {
             val displayFormat = SimpleDateFormat("HH:mm:ss", Locale.ENGLISH)
             val parseFormat = SimpleDateFormat("hh:mm a", Locale.ENGLISH)
             val date = parseFormat.parse(inputTime)
-            return displayFormat.format(date)
+            displayFormat.format(date)
         } catch (e: java.lang.Exception) {
-            return "05:00 PM"
+            "05:00 PM"
         }
+    }
 
+    fun convertTimeToDate(inputTime: String?, format : String = "yyyy-MM-dd'T'hh:mm:ss") = try {
+        val parseFormat = SimpleDateFormat(format, Locale.ENGLISH)
+        val date = parseFormat.parse(inputTime)
+        date
+    } catch (e: java.lang.Exception) {
+        null
     }
 
 
@@ -441,9 +448,9 @@ object DateUtils {
 
     fun getCurrentTime24(): String {
         val df = SimpleDateFormat("HH:mm:ss", Locale.ENGLISH)
-        val currentTime = df.format(Calendar.getInstance().time)
-        return currentTime
+        return df.format(Calendar.getInstance().time)
     }
+
 
 
     //TODO to move next part to base module
