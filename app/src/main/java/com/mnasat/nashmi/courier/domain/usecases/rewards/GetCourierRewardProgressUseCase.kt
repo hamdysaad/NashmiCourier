@@ -1,30 +1,43 @@
 package com.mnasat.nashmi.courier.domain.usecases.rewards
 
-import com.shgardi.network.NetworkResource
-import com.shgardi.network.Status
-import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.repositries.FinanceRepository
-import com.mnasat.nashmi.courier.presentation.models.rewards.*
+import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
+import com.mnasat.nashmi.courier.presentation.models.rewards.mapToRewardUiState
 import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
 import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
+import com.shgardi.basecore.data.IoDispatcher
+import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
+import javax.inject.Singleton
 
-class GetCourierRewardProgressUseCase  @Inject constructor(
+@Singleton
+class GetCourierRewardProgressUseCase @Inject constructor(
     private val repository: FinanceRepository,
-    private val rewardPopupVisibilityUseCase: RewardPopupVisibilityUseCase
+    private val rewardPopupVisibilityUseCase: RewardPopupVisibilityUseCase,
+    @IoDispatcher private val dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
 
-    fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.Default): Flow<NetworkResource<CourierRewardItemUiState>> =
-        flow {
-            emit(NetworkResource.loading())
+    val rewardProgressFlowState =
+        MutableStateFlow<NetworkResource<CourierRewardItemUiState>>(NetworkResource.empty())
+
+    init {
+        CoroutineScope(dispatcher).launch {
+            load()
+        }
+    }
+
+    suspend fun load() {
+        withContext(dispatcher) {
+            rewardProgressFlowState.value = NetworkResource.loading()
             val result = repository.getCourierRewardProgress()
-            emit(
+            rewardProgressFlowState.value = try {
                 NetworkResource(
                     status = Status.SUCCESS,
                     data = result.response?.mapToRewardUiState().also {
@@ -35,29 +48,20 @@ class GetCourierRewardProgressUseCase  @Inject constructor(
                             it.showAchievedRewardPopup =
                                 rewardPopupVisibilityUseCase.invoke(result.response, dispatcher)
                         else if (result.response?.welcomedRewardStatus == RewardStatues.ACHIEVED.value)
-                            it?.showAchievedRewardPopup = rewardPopupVisibilityUseCase.invoke(result.response.also { dto->
-                                dto.id = result.response.welcomedRewardId
-                                dto.status = RewardStatues.ACHIEVED.value
-                            }, dispatcher)
-                    },
-                    message = result.getMessageError()
+                            it?.showAchievedRewardPopup =
+                                rewardPopupVisibilityUseCase.invoke(result.response.also { dto ->
+                                    dto.id = result.response.welcomedRewardId
+                                    dto.status = RewardStatues.ACHIEVED.value
+                                }, dispatcher)
+                    }
                 )
-            )
-        }.catch {
-            emit(NetworkResource.error(null))
-        }.flowOn(dispatcher)
+            } catch (e: Exception) {
+                NetworkResource.error(e.localizedMessage)
+            }
+        }
+    }
 
-
-    //// fake reward to test
-    fun getUIStat(): CourierRewardItemUiState = CourierRewardItemUiState(
-        id = "98d6559b-357e-40f7-abd9-0459d93511cdabc",
-        status = RewardStatues.ACHIEVED.value,
-        rewardTitleText = R.string.daily_reward,
-        rewardTitleDrawable = R.drawable.ic_daily_reward_title,
-        rewardFormattedDate = "2022-03-09T03:00:00",
-        amount = 15.0,
-        achievedamount = 5.0,
-        policyTypeId = 1,
-        rewardsDate = "11/12/2022"
-    )
+    suspend fun refresh() {
+        load()
+    }
 }

@@ -11,11 +11,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ProgressFramelayoutItemBinding
 import com.mnasat.nashmi.courier.presentation.finance.MainRewardFragment
-import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerEnum
+import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressTypeEnum
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.fragment.PremiumProgressFragment
 import timber.log.Timber
 
+@Deprecated("")
 class ProgressAdapter(
     private val progressContainerFragment: ProgressContainerFragment?,
     private var items: List<String>? = emptyList(),
@@ -104,8 +105,8 @@ class ProgressAdapter(
 
                 var fragment: Fragment? = null
                 when (item) {
-                    ProgressContainerEnum.PREMIUM.type -> fragment = PremiumProgressFragment()
-                    ProgressContainerEnum.REWARD.type -> fragment = MainRewardFragment()
+                    ProgressTypeEnum.PREMIUM.type -> fragment = PremiumProgressFragment()
+                    ProgressTypeEnum.REWARD.type -> fragment = MainRewardFragment()
                 }
 
                 fragment?.let {

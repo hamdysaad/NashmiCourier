@@ -46,14 +46,14 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
         initAdapter()
         addObservers()
         initSwipeToRefresh()
-        addProgressBarContainerFragment()
+        //addProgressBarContainerFragment()
     }
 
-    private fun addProgressBarContainerFragment() {
+    /*private fun addProgressBarContainerFragment() {
         ProgressContainerFragment.startFragment(
             childFragmentManager, R.id.running_order_progress_container, javaClass.simpleName
         )
-    }
+    }*/
 
 
     private fun initSwipeToRefresh() {
@@ -61,7 +61,7 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
     }
 
     fun refresh() {
-        addProgressBarContainerFragment()
+        //addProgressBarContainerFragment()
         getRunningOrders(true)
     }
 

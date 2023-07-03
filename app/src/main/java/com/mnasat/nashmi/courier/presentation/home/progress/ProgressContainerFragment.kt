@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.databinding.FragmentProgressContainerBinding
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.adapters.ProgressAdapter
+import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressTypeEnum
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
@@ -25,6 +26,7 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
+@Deprecated("")
 @AndroidEntryPoint
 class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContainerBinding>() {
 
@@ -121,10 +123,10 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
             Timber.e("fragments after : ${childFragmentManager.fragments}")
 
             if (isObservePremium)
-                fragmentTypes.add(ProgressContainerEnum.PREMIUM.type)
+                fragmentTypes.add(ProgressTypeEnum.PREMIUM.type)
 
             if (isObserveReward)
-                fragmentTypes.add(ProgressContainerEnum.REWARD.type)
+                fragmentTypes.add(ProgressTypeEnum.REWARD.type)
 
             fragmentTypes.sortBy { it }
             val distinctFragments = fragmentTypes.distinct() // make sure add unique types

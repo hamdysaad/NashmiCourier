@@ -58,14 +58,14 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
     override fun initUI(savedInstanceState: Bundle?) {
         initMap()
-        addProgressBarContainerFragment()
+        //addProgressBarContainerFragment()
     }
 
-    private fun addProgressBarContainerFragment() {
+    /*private fun addProgressBarContainerFragment() {
         ProgressContainerFragment.startFragment(
             childFragmentManager, R.id.heat_map_progress_container, javaClass.simpleName
         )
-    }
+    }*/
 
 
     private fun initMap() {

@@ -58,7 +58,7 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         super.onViewCreated(view, savedInstanceState)
         addListeners()
         bindUI()
-        addProgressBarContainerFragment()
+        //addProgressBarContainerFragment()
         initUiState()
         initSwipeToRefresh()
         initOrdersListRecyclarView()
@@ -200,12 +200,12 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         showLocationError()
     }
 
-    private fun addProgressBarContainerFragment() {
+   /* private fun addProgressBarContainerFragment() {
         ProgressContainerFragment.startFragment(
             childFragmentManager, R.id.order_panel_progress_container, javaClass.simpleName
         )
     }
-
+*/
     private fun bindUI() {
         binding.fragment = this
     }
