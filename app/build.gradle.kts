@@ -174,7 +174,6 @@ dependencies {
     implementation(project(path = Config.LocalModules.baseFeature_photoViewer))
 
 
-
     //=================Android component=====================
     implementation(Libraries.android_core)
     implementation(Libraries.appcompat)
@@ -185,6 +184,7 @@ dependencies {
     //=================Retrieving The ViewModel State With SavedStateHandle=================
     implementation(Libraries.lifecycle_viewmodel)
     implementation(Libraries.lifecycle_livedata)
+    implementation(Libraries.fragment_ktx)
 
     //=================test=================
     testImplementation(Libraries.junit)
@@ -406,7 +406,7 @@ dependencies {
 
     implementation(Libraries.checker)
     implementation(Libraries.joda)
-    implementation ("com.google.guava:guava:31.0.1-android")
+    implementation("com.google.guava:guava:31.0.1-android")
     implementation("com.google.guava:guava:31.1-jre")
     implementation(Libraries.guava)
     implementation(Libraries.datatransport_api)
