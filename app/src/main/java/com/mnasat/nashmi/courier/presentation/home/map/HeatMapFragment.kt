@@ -16,10 +16,7 @@ import com.mnasat.nashmi.courier.visible
 import com.shgardi.basecore.presentation.utils.ClickUtils
 import com.shgardi.network.Status.*
 import com.shgardi.polygons.PolygonsLatLng
-import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
 import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
-import com.shgardi.polygons.usecases.GetPolygonsMapAreaUseCase
-import com.shgardi.polygons.usecases.GetPolygonsUseCase
 import com.shgardi.shgardimap.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
