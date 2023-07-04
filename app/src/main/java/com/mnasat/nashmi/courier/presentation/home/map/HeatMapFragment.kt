@@ -9,7 +9,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
-import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
@@ -37,16 +36,6 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
 
     @Inject
-    lateinit var checkIsInPolygonAreaUseCase: CheckIsInPolygonAreaUseCase
-
-    @Inject
-    lateinit var getPolygonsMapAreaUseCase: GetPolygonsMapAreaUseCase
-
-    @Inject
-    lateinit var getPolygonsUseCase: GetPolygonsUseCase
-
-
-    @Inject
     lateinit var checkLocationOutSidePolygonUseCase: CheckLocationOutSidePolygonUseCase
 
     @Inject
@@ -58,15 +47,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
     override fun initUI(savedInstanceState: Bundle?) {
         initMap()
-        //addProgressBarContainerFragment()
     }
-
-    /*private fun addProgressBarContainerFragment() {
-        ProgressContainerFragment.startFragment(
-            childFragmentManager, R.id.heat_map_progress_container, javaClass.simpleName
-        )
-    }*/
-
 
     private fun initMap() {
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
