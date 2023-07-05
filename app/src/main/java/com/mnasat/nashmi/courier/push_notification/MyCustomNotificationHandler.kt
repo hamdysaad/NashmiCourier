@@ -92,7 +92,7 @@ class MyCustomNotificationHandler @Inject constructor(
                 NotificationType.PREMIUM_SHIFT_SUSPENDED
             )
         ) {
-            ApproveShiftNotification(context, remoteMessage).sendNotification()
+            sendNotification(context, remoteMessage, false)
             runningShiftSingle.loadActiveShifts()
             return
         }
