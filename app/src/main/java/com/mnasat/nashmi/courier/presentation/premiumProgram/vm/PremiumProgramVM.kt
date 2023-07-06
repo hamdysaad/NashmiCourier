@@ -311,7 +311,7 @@ class PremiumProgramVM @Inject constructor(
         val timeFrom = Date().time
         timer?.cancel()
         timer = object :
-            CountDownTimer((timeTo - timeFrom) + (60 * 1000), 1000) {
+            CountDownTimer((timeTo - timeFrom), 1000) {
             override fun onTick(p0: Long) {
                 val millis: Long = p0
                 val hms = String.format(
