@@ -102,8 +102,9 @@ object Config {
 
 
         }
-        const val intro = ":features:Intro"
 
+        const val intro = ":features:Intro"
+        const val feature_talqa = ":features:Talqa"
     }
 
 }

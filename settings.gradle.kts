@@ -31,3 +31,4 @@ include(":BaseModules:baseLibs:donationLib")
 include(":BaseModules:baseLibs:BaseNavigation")
 include(":BaseModules:baseFeatures:PhotoViewer")
 
+include(":features:Talqa")
