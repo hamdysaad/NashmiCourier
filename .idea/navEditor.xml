@@ -389,7 +389,7 @@
                       </LayoutPositions>
                     </value>
                   </entry>
-                  <entry key="faqFragment">
+                  <entry key="loyaltyFaqFragment">
                     <value>
                       <LayoutPositions>
                         <option name="myPosition">
@@ -413,6 +413,11 @@
                         <option name="myPositions">
                           <map>
                             <entry key="action_myPointsFragment_to_badgesFragment">
+                              <value>
+                                <LayoutPositions />
+                              </value>
+                            </entry>
+                            <entry key="action_myPointsFragment_to_faq">
                               <value>
                                 <LayoutPositions />
                               </value>
