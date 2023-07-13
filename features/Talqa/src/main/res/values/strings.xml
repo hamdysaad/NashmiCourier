@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="label_hours_mins">Hours   Mins</string>
+
+    <string name="label_in_zone">In Zone</string>
+    <string name="label_out_of_zone">Out of Zone</string>
+    <string name="label_talqa_program">Talqa Program</string>
+    <string name="label_monthly_salary">Monthly Salary</string>
+    <string name="label_today_income">Today\'s income</string>
+    <string name="label_remaining_time">Remaining time</string>
+    <string name="label_view_program">View Program</string>
+
+</resources>
