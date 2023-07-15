@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="talqa">طلقة</string>
+    <string name="monthly_salary">الراتب الشهرى</string>
+    <string name="starting_date">تاريخ البدء</string>
+    <string name="ending_date">تاريخ الانتهاء</string>
+    <string name="shifts_details">تفاصيل الورديات</string>
+    <string name="contact_customer_service">Contact Customer Service</string>
+    <string name="talqa_shifts">ورديات طلقة</string>
+    <string name="choose_a_period">اختر فترة</string>
+    <string name="shift_dates">تاريخ الورديات</string>
+    <string name="starting_time">يبدا فى</string>
+    <string name="ending_time">ينتهى فى</string>
+</resources>
