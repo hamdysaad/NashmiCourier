@@ -79,7 +79,7 @@
     <color name="battleship_grey">#838383</color>
     <color name="dimgray_opcity">#546c6c6c</color>
     <color name="dimgray_2">#6c6c6c</color>
-    <color name="medium_sea_green">#31af67</color>
+
     <color name="darkjunglegreen_3">#1f1f1f</color>
     <color name="snow_1">#fcfcfc</color>
     <color name="snow_2">#fdfdfd</color>
@@ -174,7 +174,7 @@
     <color name="expired">#ff5a5a</color>
     <color name="platinum_5">#99EDEDED</color>
     <color name="flavescent">#FDE5A9</color>
-    <color name="medium_aquamarine">#31AF67</color>
+    <color name="medium_aquamarine">@color/medium_sea_green</color>
 
     <!-- odrd -->
     <!-- System related colors -->

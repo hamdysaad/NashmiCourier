@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="uiState"
+            type="com.shgardi.courier.talqa.runningshift.uistate.ShiftUiState" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <include
+            uiState="@{uiState}"
+            layout="@layout/layout_before_talqa_shift_start"
+            android:visibility="@{uiState.beforeStartViewVisibility}"
+            tools:visibility="visible"
+            />
+
+
+        <include
+            tools:visibility="gone"
+            uiState="@{uiState}"
+            layout="@layout/layout_talqa_running_shift"
+            android:visibility="@{uiState.runningViewVisibility}" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

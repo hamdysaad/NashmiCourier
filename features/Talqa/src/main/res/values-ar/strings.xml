@@ -11,4 +11,15 @@
     <string name="shift_dates">تاريخ الورديات</string>
     <string name="starting_time">يبدا فى</string>
     <string name="ending_time">ينتهى فى</string>
+
+    <string name="label_hours_mins">ساعة دقيقة</string>
+
+    <string name="label_in_zone">في المنطقة</string>
+    <string name="label_out_of_zone"> خارج المنطقة</string>
+    <string name="label_talqa_program">طلقة</string>
+    <string name="label_monthly_salary">الراتب الشهري</string>
+    <string name="label_today_income"> الراتب اليومي</string>
+    <string name="label_remaining_time">الوقت المتبقي</string>
+    <string name="label_view_program">عرض التفاصيل</string>
+
 </resources>

@@ -22,7 +22,11 @@ class ProgressContainerHandler @Inject constructor(
         runningShiftSingle.runningShiftLD.asFlow(),
         rewardProgressUseCase.rewardProgressFlowState
     ) { runningShift, rewardResult ->
+
         val list = mutableListOf<ProgressTypeEnum>()
+
+        if (isTalqa()) return@combine list
+
         if (runningShift != null)
             list.add(ProgressTypeEnum.PREMIUM)
         if (rewardResult.status == Status.SUCCESS && rewardResult.data != null)
@@ -35,6 +39,12 @@ class ProgressContainerHandler @Inject constructor(
         .combine(getDriverStatusUseCase.driverStatusState.filter { it.status == Status.SUCCESS }) { typesList, driverStatus ->
             typesList.isNotEmpty() && driverStatus.data?.isOn == true
         }
+
+
+    private fun isTalqa(): Boolean{
+        //TODO Talqa check if is Talqa or not
+        return true
+    }
 
 
 }
