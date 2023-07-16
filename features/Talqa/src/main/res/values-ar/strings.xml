@@ -10,5 +10,15 @@
     <string name="label_today_income"> الراتب اليومي</string>
     <string name="label_remaining_time">الوقت المتبقي</string>
     <string name="label_view_program">عرض التفاصيل</string>
+    <string name="shift_statistics">"تفاصيل الوردية "</string>
+    <string name="shift_time">"وقت الوردية "</string>
+    <string name="total_orders">إجمالي الطلبات</string>
+    <string name="delivered_orders">"الطلبات المكتملة "</string>
+    <string name="penalties">"الغرامات "</string>
+    <string name="Acceptance">"نسبة القبول  "</string>
+    <string name="No._of_accepted_orders">"عدد الطلبات المقبولة "</string>
+    <string name="Hours">ساعات</string>
+    <string name="Hour">ساعة</string>
+    <string name="todays_income">"الراتب اليومي "</string>
 
 </resources>
