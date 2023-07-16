@@ -1,17 +1,51 @@
 package com.shgardi.courier.talqa.runningshift
 
 import android.os.Bundle
+import androidx.core.view.isVisible
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.courier.talqa.R
 import com.shgardi.courier.talqa.databinding.FragmentTalqaRunningShiftBinding
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
-class TalqaRunningShiftFragment: BaseFragment<FragmentTalqaRunningShiftBinding>() {
+@AndroidEntryPoint
+class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>() {
 
     override val layoutRes: Int
         get() = R.layout.fragment_talqa_running_shift
 
-    override fun initUI(savedInstanceState: Bundle?) {
+    private val viewModel by viewModels<TalqaRunningShiftViewModel>()
 
+    override fun initUI(savedInstanceState: Bundle?) {
+        observeUiState()
+    }
+
+    private fun observeUiState() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.state().collectLatest {
+                binding.uiState = it
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.loadingState().collectLatest {
+                binding.viewContainer.isVisible = it.not()
+                binding.loading.isVisible = it
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.errorState().collectLatest {
+                toast(it.first ?: getString(it.second))
+            }
+        }
+    }
+
+    companion object {
+        const val TAG = "TalqaRunningShiftFragment"
     }
 
 }
