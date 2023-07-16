@@ -5,7 +5,7 @@
     <string name="starting_date">تاريخ البدء</string>
     <string name="ending_date">تاريخ الانتهاء</string>
     <string name="shifts_details">تفاصيل الورديات</string>
-    <string name="contact_customer_service">Contact Customer Service</string>
+    <string name="contact_customer_service">التواصل مع خدمة العملاء</string>
     <string name="talqa_shifts">ورديات طلقة</string>
     <string name="choose_a_period">اختر فترة</string>
     <string name="shift_dates">تاريخ الورديات</string>
@@ -21,5 +21,14 @@
     <string name="label_today_income"> الراتب اليومي</string>
     <string name="label_remaining_time">الوقت المتبقي</string>
     <string name="label_view_program">عرض التفاصيل</string>
+    <string name="shift_income">الراتب اليومي</string>
+
+    <string name="running_shifts">وردية جارية</string>
+    <string name="has_shift">وردية قادمة</string>
+    <string name="days_off">أجازة</string>
+    <string name="ended_shift">وردية منتهية</string>
+    <string name="you_aren_t_subscribed_to_the_talqa_program">أنت لست مشتركًا في برنامج طلقة</string>
+    <string name="from">من:</string>
+    <string name="to">الي:</string>
 
 </resources>

@@ -50,9 +50,9 @@
                 android:id="@+id/appCompatTextView6"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
                 android:paddingVertical="15dp"
-                android:layout_marginStart="20dp"
                 android:text="@string/choose_a_period"
                 android:textColor="@color/black"
                 android:textSize="16sp"
@@ -61,7 +61,7 @@
                 app:layout_constraintTop_toTopOf="parent" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/constraintLayout3"
+                android:id="@+id/date_picker_view"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
@@ -72,6 +72,76 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/appCompatTextView6">
 
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/appCompatImageView3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/calendar"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5" />
+
+                <TextView
+                    android:id="@+id/tv_from"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="5dp"
+                    android:textSize="12sp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/lato"
+                    android:text="@string/from"
+                    app:layout_constraintBottom_toBottomOf="@+id/appCompatImageView3"
+                    app:layout_constraintStart_toEndOf="@+id/appCompatImageView3"
+                    app:layout_constraintTop_toTopOf="@+id/appCompatImageView3" />
+
+                <TextView
+                    android:id="@+id/tv_time_from"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="12sp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/lato"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_from"
+                    app:layout_constraintStart_toEndOf="@+id/tv_from"
+                    app:layout_constraintTop_toTopOf="@+id/tv_from"
+                    tools:text="15/12" />
+
+                <TextView
+                    android:id="@+id/tv_to"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="5dp"
+                    android:text="@string/to"
+                    android:textSize="12sp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/lato"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_from"
+                    app:layout_constraintStart_toEndOf="@+id/tv_time_from"
+                    app:layout_constraintTop_toTopOf="@+id/tv_from" />
+
+
+                <TextView
+                    android:id="@+id/tv_time_to"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="12sp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/lato"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_from"
+                    app:layout_constraintStart_toEndOf="@+id/tv_to"
+                    app:layout_constraintTop_toTopOf="@+id/tv_from"
+                    tools:text="15/12" />
+
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/two_arrows"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
@@ -87,13 +157,17 @@
                 android:textSize="16sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/constraintLayout3" />
+                app:layout_constraintTop_toBottomOf="@+id/date_picker_view" />
 
             <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_shifts"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
+                android:orientation="vertical"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/appCompatTextView7" />
+                app:layout_constraintTop_toBottomOf="@+id/appCompatTextView7"
+                tools:listitem="@layout/shift_list_item" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

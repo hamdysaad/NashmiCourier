@@ -4,4 +4,7 @@
     <color name="grain_yellow">#ffd15d</color>
     <color name="colorSoftBlue">#707df3</color>
     <color name="honeydew">#e6faee</color>
+    <color name="platinum">#eaeaea</color>
+    <color name="misty_rose">#ffe3e3</color>
+    <color name="subtitle">#6c6c6c</color>
 </resources>

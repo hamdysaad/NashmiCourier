@@ -4,9 +4,11 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="listener"
             type="com.shgardi.courier.talqa.main.TalqaMainListener" />
+
         <variable
             name="uiState"
             type="com.shgardi.courier.talqa.main.TalqaMainUiState" />
@@ -23,8 +25,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:padding="10dp"
             android:onClick="@{()-> listener.onBack()}"
+            android:padding="10dp"
             android:src="@drawable/ic_arrow_back"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -49,6 +51,7 @@
             android:layout_height="0dp"
             android:layout_marginTop="10dp"
             android:background="@color/munsell"
+            android:visibility="visible"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/appCompatTextView">
 
@@ -92,13 +95,13 @@
                         android:textColor="@color/black"
                         android:textSize="48sp"
                         android:textStyle="bold"
-                        tools:text="5000"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="0.498"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintVertical_bias="0.27" />
+                        app:layout_constraintVertical_bias="0.27"
+                        tools:text="5000" />
 
                     <TextView
                         android:id="@+id/textView3"
@@ -150,13 +153,13 @@
                 <androidx.appcompat.widget.AppCompatTextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    tools:text="01 March, 2022"
                     android:text="@{uiState.startingDate}"
                     android:textColor="@color/black"
                     android:textSize="12sp"
                     android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="@+id/appCompatTextView2"
-                    app:layout_constraintTop_toBottomOf="@+id/appCompatTextView2" />
+                    app:layout_constraintTop_toBottomOf="@+id/appCompatTextView2"
+                    tools:text="01 March, 2022" />
 
 
                 <ImageView
@@ -184,14 +187,14 @@
                     android:id="@+id/tv_end_date"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    tools:text="01 March, 2022"
+                    android:layout_marginEnd="3dp"
                     android:text="@{uiState.endingDate}"
                     android:textColor="@color/black"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    android:layout_marginEnd="3dp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/appCompatTextView3" />
+                    app:layout_constraintTop_toBottomOf="@+id/appCompatTextView3"
+                    tools:text="01 March, 2022" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -251,13 +254,34 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="10dp"
-            android:visibility="gone"
             android:background="@color/munsell"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/appCompatTextView">
 
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/appCompatImageView2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/talqa_empty"
+                app:layout_constraintBottom_toTopOf="@+id/constraintLayout4"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.5" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/you_aren_t_subscribed_to_the_talqa_program"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/appCompatImageView2" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraintLayout4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/white"
@@ -271,8 +295,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="55dp"
                     android:layout_margin="15dp"
-                    app:cardCornerRadius="5dp"
                     app:cardBackgroundColor="@color/grain_yellow"
+                    app:cardCornerRadius="5dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="0.5"
@@ -283,6 +307,7 @@
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:layout_gravity="center"
                         android:gravity="center"
                         android:onClick="@{()-> listener.clickContactCustomerService()}"
                         android:paddingVertical="15dp"
@@ -290,7 +315,6 @@
                         android:textColor="@color/black"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:layout_gravity="center"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="0.5"
