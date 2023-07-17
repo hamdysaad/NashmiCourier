@@ -26,28 +26,21 @@
                 android:layout_width="138sp"
                 android:layout_height="138sp"
                 android:layout_marginStart="16sp"
-                android:layout_marginTop="16sp"
-                android:layout_marginEnd="181sp"
                 android:layout_marginBottom="24sp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="1.0"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintVertical_bias="1.0" />
 
             <TextView
                 android:id="@+id/shift_time_text"
-                android:layout_width="53sp"
+                android:layout_width="wrap_content"
                 android:layout_height="14sp"
                 android:layout_marginStart="35sp"
                 android:layout_marginTop="21sp"
-                android:layout_marginEnd="92dp"
                 android:fontFamily="@font/lato_bold"
                 android:text="@string/shift_time"
                 android:textColor="@color/very_dark_grey"
                 android:textSize="12sp"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/arc_progress"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -59,18 +52,16 @@
                 android:layout_height="9sp"
                 android:layout_marginStart="35dp"
                 android:layout_marginTop="6dp"
-                android:layout_marginEnd="16dp"
                 android:progress="100"
                 android:progressBackgroundTint="@color/white_smoke"
                 android:progressDrawable="@drawable/progress_bar_horizontal"
                 android:progressTint="@color/medium_slate_blue"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/arc_progress"
                 app:layout_constraintTop_toBottomOf="@+id/shift_time_text" />
 
             <TextView
                 android:id="@+id/hour_text"
-                android:layout_width="22sp"
+                android:layout_width="wrap_content"
                 android:layout_height="10sp"
                 android:layout_marginStart="35sp"
                 android:layout_marginTop="4sp"
@@ -97,16 +88,14 @@
 
             <TextView
                 android:id="@+id/hours_digtal"
-                android:layout_width="17sp"
+                android:layout_width="wrap_content"
                 android:layout_height="10sp"
                 android:layout_marginStart="72sp"
                 android:layout_marginTop="4sp"
-                android:layout_marginEnd="32sp"
                 android:fontFamily="@font/lato"
                 android:text="@{uiState.hours}"
                 android:textColor="@color/very_dark_grey"
                 android:textSize="8sp"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/hour_text"
                 app:layout_constraintTop_toBottomOf="@+id/shift_time_progress"
                 tools:text="4:55"
@@ -115,31 +104,27 @@
 
             <TextView
                 android:id="@+id/hours_text"
-                android:layout_width="20sp"
+                android:layout_width="wrap_content"
                 android:layout_height="10sp"
                 android:layout_marginStart="0sp"
                 android:layout_marginTop="4sp"
-                android:layout_marginEnd="16sp"
                 android:fontFamily="@font/lato"
                 android:text="@string/Hours"
                 android:textColor="@color/very_dark_grey"
                 android:textSize="8sp"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/hours_digtal"
                 app:layout_constraintTop_toBottomOf="@+id/shift_time_progress" />
 
             <TextView
                 android:id="@+id/acceptance_text"
-                android:layout_width="64sp"
+                android:layout_width="wrap_content"
                 android:layout_height="14sp"
                 android:layout_marginStart="35sp"
                 android:layout_marginTop="8dp"
-                android:layout_marginEnd="82dp"
                 android:fontFamily="@font/lato_bold"
                 android:text="@string/Acceptance"
                 android:textColor="@color/very_dark_grey"
                 android:textSize="12sp"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/arc_progress"
                 app:layout_constraintTop_toBottomOf="@+id/hour_text" />
 
@@ -150,18 +135,16 @@
                 android:layout_height="9sp"
                 android:layout_marginStart="35dp"
                 android:layout_marginTop="6dp"
-                android:layout_marginEnd="16dp"
                 android:progress="70"
                 android:progressBackgroundTint="@color/white_smoke"
                 android:progressDrawable="@drawable/progress_bar_horizontal"
                 android:progressTint="@color/green"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/arc_progress"
                 app:layout_constraintTop_toBottomOf="@+id/acceptance_text" />
 
             <TextView
                 android:id="@+id/no_of_accepted_orders_text"
-                android:layout_width="81sp"
+                android:layout_width="wrap_content"
                 android:layout_height="10sp"
                 android:layout_marginStart="35sp"
                 android:layout_marginTop="4sp"
@@ -178,12 +161,10 @@
                 android:layout_height="10sp"
                 android:layout_marginStart="46sp"
                 android:layout_marginTop="4sp"
-                android:layout_marginEnd="16dp"
                 android:fontFamily="@font/lato"
                 android:text="@{uiState.numberOfAcceptedOrder}"
                 android:textColor="@color/very_dark_grey"
                 android:textSize="8sp"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/no_of_accepted_orders_text"
                 app:layout_constraintTop_toBottomOf="@+id/acceptance_progress"
                 tools:text="9" />
@@ -194,12 +175,10 @@
                 android:layout_height="14sp"
                 android:layout_marginStart="35sp"
                 android:layout_marginTop="6dp"
-                android:layout_marginEnd="96dp"
                 android:fontFamily="@font/lato_bold"
                 android:text="@string/penalties"
                 android:textColor="@color/very_dark_grey"
                 android:textSize="12sp"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/arc_progress"
                 app:layout_constraintTop_toBottomOf="@+id/no_of_accepted_orders_text" />
 
@@ -210,12 +189,10 @@
                 android:layout_height="9sp"
                 android:layout_marginStart="35dp"
                 android:layout_marginTop="6dp"
-                android:layout_marginEnd="16dp"
                 android:progress="30"
                 android:progressBackgroundTint="@color/white_smoke"
                 android:progressDrawable="@drawable/progress_bar_horizontal"
                 android:progressTint="@color/sunset_orange"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/arc_progress"
                 app:layout_constraintTop_toBottomOf="@+id/penalties_text" />
 
