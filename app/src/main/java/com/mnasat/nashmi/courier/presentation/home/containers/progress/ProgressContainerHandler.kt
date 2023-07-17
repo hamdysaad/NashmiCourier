@@ -4,6 +4,7 @@ import androidx.lifecycle.asFlow
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgressUseCase
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.shgardi.courier.talqa.domain.CheckIsTalqaUseCase
 import com.shgardi.network.Status
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -15,7 +16,8 @@ import javax.inject.Singleton
 class ProgressContainerHandler @Inject constructor(
     rewardProgressUseCase: GetCourierRewardProgressUseCase,
     getDriverStatusUseCase: GetDriverStatusUseCase,
-    runningShiftSingle: RunningShiftSingle
+    runningShiftSingle: RunningShiftSingle,
+    checkIsTalqaUseCase: CheckIsTalqaUseCase
 ) {
 
     val progressTypes = combine(
@@ -25,7 +27,7 @@ class ProgressContainerHandler @Inject constructor(
 
         val list = mutableListOf<ProgressTypeEnum>()
 
-        if (isTalqa()) return@combine list
+        if (checkIsTalqaUseCase.invoke()) return@combine list
 
         if (runningShift != null)
             list.add(ProgressTypeEnum.PREMIUM)
@@ -39,12 +41,5 @@ class ProgressContainerHandler @Inject constructor(
         .combine(getDriverStatusUseCase.driverStatusState.filter { it.status == Status.SUCCESS }) { typesList, driverStatus ->
             typesList.isNotEmpty() && driverStatus.data?.isOn == true
         }
-
-
-    private fun isTalqa(): Boolean{
-        //TODO Talqa check if is Talqa or not
-        return true
-    }
-
 
 }

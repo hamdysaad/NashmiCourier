@@ -23,7 +23,9 @@ import com.shgardi.polygons.PolygonsLatLng
 import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import com.shgardi.shgardimap.*
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -48,11 +50,13 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
     override fun initUI(savedInstanceState: Bundle?) {
         initMap()
-        initTalqaContainer()
+        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.Main) {
+            initTalqaContainer()
+        }
     }
 
-    private fun initTalqaContainer() {
-        if (isTalqa()) {
+    private suspend fun initTalqaContainer() {
+        if (vm.isTalqa()) {
             binding.talqaContainer.isVisible = true
             childFragmentManager.commit {
                 setReorderingAllowed(true)
@@ -96,17 +100,14 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
     }
 
-    private fun isTalqa(): Boolean{
-        //TODO Talqa check if courier have talqa program
-        return true
-    }
-
-    private fun initProgramPolygons(iMyMap: IShgardiMap){
-        if (isTalqa()){
-            //TODO Waiting for task to draw polygons differently according to talqa
-        }else{
-            //draw for premium zone for running shift
-            initRunningShift(iMyMap)
+    private fun initProgramPolygons(iMyMap: IShgardiMap) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            if (vm.isTalqa()) {
+                //TODO Waiting for task to draw polygons differently according to talqa
+            } else {
+                //draw for premium zone for running shift
+                initRunningShift(iMyMap)
+            }
         }
     }
 
