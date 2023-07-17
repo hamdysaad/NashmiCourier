@@ -2,7 +2,10 @@ package com.mnasat.nashmi.courier.presentation.home.map
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.add
+import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
@@ -14,12 +17,15 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.visible
 import com.shgardi.basecore.presentation.utils.ClickUtils
+import com.shgardi.courier.talqa.runningshift.TalqaRunningShiftFragment
 import com.shgardi.network.Status.*
 import com.shgardi.polygons.PolygonsLatLng
 import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import com.shgardi.shgardimap.*
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -44,10 +50,36 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
     override fun initUI(savedInstanceState: Bundle?) {
         initMap()
+        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.Main) {
+            initTalqaContainer()
+        }
+    }
+
+    private suspend fun initTalqaContainer() {
+        if (vm.isTalqa()) {
+            binding.talqaContainer.isVisible = true
+            childFragmentManager.commit {
+                setReorderingAllowed(true)
+                add<TalqaRunningShiftFragment>(
+                    R.id.talqaContainer,
+                    tag = TalqaRunningShiftFragment.TAG
+                )
+            }
+        } else {
+            childFragmentManager.commit {
+                setReorderingAllowed(true)
+                childFragmentManager.findFragmentByTag(TalqaRunningShiftFragment.TAG)
+                    ?.let { fragment ->
+                        remove(fragment)
+                    }
+            }
+            binding.talqaContainer.isVisible = false
+        }
     }
 
     private fun initMap() {
-        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
+        val mapFragment =
+            childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 initOnMapReady(iMyMap)
@@ -63,9 +95,20 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
             initDetectCurrentLocation(iMyMap)
             initHeadMap(iMyMap)
             initPolygons(iMyMap)
-            initRunningShift(iMyMap)
+            initProgramPolygons(iMyMap)
         }
 
+    }
+
+    private fun initProgramPolygons(iMyMap: IShgardiMap) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            if (vm.isTalqa()) {
+                //TODO Waiting for task to draw polygons differently according to talqa
+            } else {
+                //draw for premium zone for running shift
+                initRunningShift(iMyMap)
+            }
+        }
     }
 
     private fun initRunningShift(iMyMap: IShgardiMap) {
@@ -111,6 +154,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
                         mapMarkersModel.polygons = it.data
                         updateMap(iMyMap)
                     }
+
                     else -> {}
                 }
             }
@@ -151,9 +195,10 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
                     hideLoading()
                     val shgardiLatLng = it.data ?: return@getCurrentLocation
                     mapMarkersModel.courierLocation = shgardiLatLng
-                    getHeatPoint(ShgardiMapLatLng(shgardiLatLng.latitude , shgardiLatLng.longitude))
+                    getHeatPoint(ShgardiMapLatLng(shgardiLatLng.latitude, shgardiLatLng.longitude))
                     updateMap(map)
                 }
+
                 else -> {
                     hideLoading()
                     showLocationError()

@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.domain.usecases.orders.socket.AddToHitMapSocket
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import com.shgardi.courier.talqa.domain.CheckIsTalqaUseCase
 import com.shgardi.network.APICallResult
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.toErrorMessage
@@ -29,10 +30,10 @@ import javax.inject.Inject
 @HiltViewModel
 class MapOrderDetailsViewModel @Inject constructor(
     private val repo: HitMapRepository,
-    private val courierSignalRService: CourierSocket,
     private val getPolygonsUseCase: GetPolygonsUseCase,
     private val getPolygonsMapAreaUseCase: GetPolygonsMapAreaUseCase,
-    private val addToHitMapSocketListener: AddToHitMapSocketListener
+    private val addToHitMapSocketListener: AddToHitMapSocketListener,
+    private val checkIsTalqaUseCase: CheckIsTalqaUseCase
 ) : ViewModel() {
 
     var orderModel: OrderModel? = null
@@ -81,4 +82,6 @@ class MapOrderDetailsViewModel @Inject constructor(
     fun getOrderDetails(id: String) {
         orderDetailsLD.value = id
     }
+
+    suspend fun isTalqa(): Boolean = checkIsTalqaUseCase.invoke()
 }

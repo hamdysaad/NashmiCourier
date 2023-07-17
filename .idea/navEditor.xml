@@ -389,7 +389,7 @@
                       </LayoutPositions>
                     </value>
                   </entry>
-                  <entry key="faqFragment">
+                  <entry key="loyaltyFaqFragment">
                     <value>
                       <LayoutPositions>
                         <option name="myPosition">
@@ -413,6 +413,11 @@
                         <option name="myPositions">
                           <map>
                             <entry key="action_myPointsFragment_to_badgesFragment">
+                              <value>
+                                <LayoutPositions />
+                              </value>
+                            </entry>
+                            <entry key="action_myPointsFragment_to_faq">
                               <value>
                                 <LayoutPositions />
                               </value>
@@ -761,6 +766,49 @@
                               </value>
                             </entry>
                           </map>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </LayoutPositions>
+          </value>
+        </entry>
+        <entry key="talqa_nav_graph.xml">
+          <value>
+            <LayoutPositions>
+              <option name="myPositions">
+                <map>
+                  <entry key="talqaMainFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="12" />
+                            <option name="y" value="12" />
+                          </Point>
+                        </option>
+                        <option name="myPositions">
+                          <map>
+                            <entry key="action_talqaMainFragment_to_talqaShiftsListFragment">
+                              <value>
+                                <LayoutPositions />
+                              </value>
+                            </entry>
+                          </map>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
+                  <entry key="talqaShiftsListFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="256" />
+                            <option name="y" value="12" />
+                          </Point>
                         </option>
                       </LayoutPositions>
                     </value>

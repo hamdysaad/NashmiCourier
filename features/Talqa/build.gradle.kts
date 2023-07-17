@@ -67,4 +67,6 @@ dependencies {
 
     implementation ("com.github.Triggertrap:SeekArc:v1.1")
     implementation ("com.github.MackHartley:RoundedProgressBar:1.0")
+
+    implementation(Libraries.shimmer)
 }

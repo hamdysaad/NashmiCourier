@@ -31,6 +31,7 @@ import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.complaint.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
+import com.shgardi.courier.talqa.TalqaProgramActivity
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.review.UserReviewsActivity
 import dagger.hilt.android.AndroidEntryPoint
@@ -360,6 +361,14 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
         binding.flFrag.tvContact.setOnClickListener {
             callUs()
         }
+
+        binding.flFrag.clTalqaProgram.setOnClickListener {
+            navigateToTalqaProgram()
+        }
+    }
+
+    private fun navigateToTalqaProgram() {
+        startActivity(Intent(this.requireContext() ,TalqaProgramActivity::class.java))
     }
 
     private fun getGeneralConfigModel() = homeViewModel.getGeneralConfigModel()

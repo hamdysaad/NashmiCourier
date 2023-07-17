@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="talqa">طلقة</string>
+    <string name="monthly_salary">الراتب الشهرى</string>
+    <string name="starting_date">تاريخ البدء</string>
+    <string name="ending_date">تاريخ الانتهاء</string>
+    <string name="shifts_details">تفاصيل الورديات</string>
+    <string name="contact_customer_service">التواصل مع خدمة العملاء</string>
+    <string name="talqa_shifts">ورديات طلقة</string>
+    <string name="choose_a_period">اختر فترة</string>
+    <string name="shift_dates">تاريخ الورديات</string>
+    <string name="starting_time">يبدا فى</string>
+    <string name="ending_time">ينتهى فى</string>
 
     <string name="label_hours_mins">ساعة دقيقة</string>
 
@@ -20,5 +31,14 @@
     <string name="Hours">ساعات</string>
     <string name="Hour">ساعة</string>
     <string name="todays_income">"الراتب اليومي "</string>
+    <string name="shift_income">الراتب اليومي</string>
+
+    <string name="running_shifts">وردية جارية</string>
+    <string name="has_shift">وردية قادمة</string>
+    <string name="days_off">أجازة</string>
+    <string name="ended_shift">وردية منتهية</string>
+    <string name="you_aren_t_subscribed_to_the_talqa_program">أنت لست مشتركًا في برنامج طلقة</string>
+    <string name="from">من:</string>
+    <string name="to">الي:</string>
 
 </resources>

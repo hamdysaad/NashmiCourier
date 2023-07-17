@@ -1,5 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="talqa">Talqa</string>
+    <string name="monthly_salary">Monthly Salary</string>
+    <string name="starting_date">Starting Date</string>
+    <string name="ending_date">Ending Date</string>
+    <string name="shifts_details">Shifts Details</string>
+    <string name="contact_customer_service">Contact customer service</string>
+    <string name="talqa_shifts">Talqa Shifts</string>
+    <string name="choose_a_period">Choose a period</string>
+    <string name="shift_dates">Shift Dates</string>
+    <string name="starting_time">Starting time</string>
+    <string name="ending_time">Ending time</string>
 
     <string name="label_hours_mins">Hours   Mins</string>
 
@@ -10,6 +22,15 @@
     <string name="label_today_income">Today\'s income</string>
     <string name="label_remaining_time">Remaining time</string>
     <string name="label_view_program">View Program</string>
+    <string name="shift_income">Shift income</string>
+
+    <string name="running_shifts">The running shift</string>
+    <string name="has_shift">Has shift</string>
+    <string name="days_off">The days off</string>
+    <string name="ended_shift">The ended shift</string>
+    <string name="you_aren_t_subscribed_to_the_talqa_program">You aren’t subscribed to the Talqa program</string>
+    <string name="from">From:</string>
+    <string name="to">to:</string>
 
     <string name="shift_statistics">Shift Statistics</string>
     <string name="shift_time">Shift time</string>

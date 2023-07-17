@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
+    <color name="munsell">#f2f2f7</color>
+    <color name="grain_yellow">#ffd15d</color>
     <color name="colorSoftBlue">#707df3</color>
     <color name="munsell">#f2f2f7</color>
     <color name="ultramarine_blue">#454bec</color>
@@ -12,4 +13,8 @@
     <color name="stil_de_grain_yellow">#ffd15d</color>
     <color name="white_smoke">#f7f7f7</color>
     <color name="white">#ffffff</color>
+    <color name="honeydew">#e6faee</color>
+    <color name="platinum">#eaeaea</color>
+    <color name="misty_rose">#ffe3e3</color>
+    <color name="subtitle">#6c6c6c</color>
 </resources>
