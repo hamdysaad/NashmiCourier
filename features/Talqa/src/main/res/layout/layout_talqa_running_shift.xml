@@ -8,7 +8,7 @@
 
         <variable
             name="uiState"
-            type="values.runningshift.uistate.ShiftUiState" />
+            type="com.shgardi.courier.talqa.runningshift.uistate.ShiftUiState" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

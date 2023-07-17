@@ -64,4 +64,7 @@ dependencies {
     //=================Base module=================
     implementation(project("path" to Config.LocalModules.baseNetwork))
     implementation(project("path" to Config.LocalModules.baseCore))
+
+    implementation ("com.github.Triggertrap:SeekArc:v1.1")
+    implementation ("com.github.MackHartley:RoundedProgressBar:1.0")
 }

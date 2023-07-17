@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Larger blue circle -->
+    <item>
+        <shape android:shape="oval">
+            <padding
+                android:bottom="1sp"
+                android:left="1sp"
+                android:right="1sp"
+                android:top="1sp" />
+            <size
+                android:width="11sp"
+                android:height="11sp" />
+            <stroke
+                android:width="8sp"
+                android:color="@color/white" />
+        </shape>
+    </item>
+    <!-- Smaller red circle at front -->
+    <item>
+        <shape android:shape="oval">
+            <size
+                android:width="6sp"
+                android:height="6sp" />
+            <solid android:color="@color/stil_de_grain_yellow" />
+        </shape>
+    </item>
+</layer-list>
