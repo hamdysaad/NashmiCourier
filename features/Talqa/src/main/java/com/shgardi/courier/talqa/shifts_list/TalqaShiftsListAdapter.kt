@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.shgardi.courier.talqa.databinding.ShiftListItemBinding
 
 class TalqaShiftsListAdapter :
-    ListAdapter<TalqaShiftsListUiState, TalqaShiftsListAdapter.ViewHolder>(DIFF_UTILS) {
+    ListAdapter<ShiftItem, TalqaShiftsListAdapter.ViewHolder>(DIFF_UTILS) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
@@ -29,16 +29,16 @@ class TalqaShiftsListAdapter :
     }
 
     companion object {
-        private val DIFF_UTILS = object : DiffUtil.ItemCallback<TalqaShiftsListUiState>() {
+        private val DIFF_UTILS = object : DiffUtil.ItemCallback<ShiftItem>() {
             override fun areItemsTheSame(
-                oldItem: TalqaShiftsListUiState,
-                newItem: TalqaShiftsListUiState
+                oldItem: ShiftItem,
+                newItem: ShiftItem
             ): Boolean =
                 oldItem == newItem
 
             override fun areContentsTheSame(
-                oldItem: TalqaShiftsListUiState,
-                newItem: TalqaShiftsListUiState
+                oldItem: ShiftItem,
+                newItem: ShiftItem
             ): Boolean =
                 oldItem == newItem
         }

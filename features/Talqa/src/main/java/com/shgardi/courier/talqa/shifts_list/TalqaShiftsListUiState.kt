@@ -6,13 +6,18 @@ import androidx.core.content.ContextCompat
 import com.shgardi.courier.talqa.R
 
 data class TalqaShiftsListUiState(
+    var startingDate: String,
+    var endingDate: String,
+    var shiftsList: List<ShiftItem>
+    )
+
+data class ShiftItem(
     var shiftStatus: Int,
-    var date: String,
     var startingTime: String,
     var endingTime: String,
     var shiftIncome: String,
-
-    ) {
+    var date: String
+){
 
     fun getShiftItemIncome(): String {
         return shiftIncome
