@@ -64,6 +64,6 @@ dependencies {
     //=================Base module=================
     implementation(project("path" to Config.LocalModules.baseNetwork))
     implementation(project("path" to Config.LocalModules.baseCore))
-
+    implementation(project("path" to Config.LocalModules.baseNavigation))
     implementation(Libraries.shimmer)
 }

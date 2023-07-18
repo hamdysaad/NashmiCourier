@@ -13,6 +13,7 @@
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/shift_item"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="15dp"
@@ -83,7 +84,6 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/lato_bold"
             android:paddingVertical="3dp"
-            android:text="@{uiState.startingTime}"
             android:textColor="@color/black"
             android:textSize="12sp"
             android:textStyle="bold"
@@ -110,7 +110,6 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/lato_bold"
             android:paddingVertical="3dp"
-            android:text="@{uiState.endingTime}"
             android:textColor="@color/black"
             android:textSize="12sp"
             android:textStyle="bold"

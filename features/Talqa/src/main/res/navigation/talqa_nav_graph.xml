@@ -22,5 +22,7 @@
         android:id="@+id/talqaShiftsListFragment"
         tools:layout="@layout/fragment_talqa_shifts_list"
         android:name="com.shgardi.courier.talqa.shifts_list.TalqaShiftsListFragment"
-        android:label="TalqaShiftsListFragment" />
+        android:label="TalqaShiftsListFragment">
+        <argument android:name="programId" app:argType="integer" app:nullable="false"/>
+    </fragment>
 </navigation>
