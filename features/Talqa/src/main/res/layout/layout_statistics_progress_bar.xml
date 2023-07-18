@@ -10,14 +10,14 @@
         </data>
 
     <androidx.cardview.widget.CardView
-        android:layout_width="335sp"
-        android:layout_height="178sp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:background="@color/white"
         app:cardCornerRadius="6sp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="335sp"
-            android:layout_height="178sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:background="@color/white">
 
             <include
@@ -26,22 +26,23 @@
                 android:layout_width="138sp"
                 android:layout_height="138sp"
                 android:layout_marginStart="16sp"
-                android:layout_marginBottom="24sp"
+                android:layout_marginTop="-5dp"
+                android:layout_marginBottom="24dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintVertical_bias="1.0" />
+                app:layout_constraintTop_toTopOf="@+id/shift_time_text" />
 
             <TextView
                 android:id="@+id/shift_time_text"
                 android:layout_width="wrap_content"
                 android:layout_height="14sp"
-                android:layout_marginStart="35sp"
+                android:layout_marginStart="35dp"
                 android:layout_marginTop="21sp"
                 android:fontFamily="@font/lato_bold"
                 android:text="@string/shift_time"
                 android:textColor="@color/very_dark_grey"
                 android:textSize="12sp"
-                app:layout_constraintStart_toEndOf="@id/arc_progress"
+                app:layout_constraintStart_toEndOf="@+id/arc_progress"
                 app:layout_constraintTop_toTopOf="parent" />
 
 
@@ -50,26 +51,26 @@
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="130sp"
                 android:layout_height="9sp"
-                android:layout_marginStart="35dp"
                 android:layout_marginTop="6dp"
+                android:layout_marginEnd="16dp"
                 android:progress="100"
                 android:progressBackgroundTint="@color/white_smoke"
                 android:progressDrawable="@drawable/progress_bar_horizontal"
                 android:progressTint="@color/medium_slate_blue"
-                app:layout_constraintStart_toEndOf="@id/arc_progress"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/shift_time_text"
                 app:layout_constraintTop_toBottomOf="@+id/shift_time_text" />
 
             <TextView
                 android:id="@+id/hour_text"
                 android:layout_width="wrap_content"
                 android:layout_height="10sp"
-                android:layout_marginStart="35sp"
                 android:layout_marginTop="4sp"
                 android:fontFamily="@font/lato"
                 android:text="@string/Hour"
                 android:textColor="@color/very_dark_grey"
                 android:textSize="8sp"
-                app:layout_constraintStart_toEndOf="@id/arc_progress"
+                app:layout_constraintStart_toStartOf="@+id/shift_time_progress"
                 app:layout_constraintTop_toBottomOf="@+id/shift_time_progress" />
 
             <androidx.constraintlayout.widget.Guideline
@@ -119,13 +120,12 @@
                 android:id="@+id/acceptance_text"
                 android:layout_width="wrap_content"
                 android:layout_height="14sp"
-                android:layout_marginStart="35sp"
                 android:layout_marginTop="8dp"
                 android:fontFamily="@font/lato_bold"
                 android:text="@string/Acceptance"
                 android:textColor="@color/very_dark_grey"
                 android:textSize="12sp"
-                app:layout_constraintStart_toEndOf="@id/arc_progress"
+                app:layout_constraintStart_toStartOf="@+id/hour_text"
                 app:layout_constraintTop_toBottomOf="@+id/hour_text" />
 
             <ProgressBar
@@ -133,39 +133,38 @@
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="130sp"
                 android:layout_height="9sp"
-                android:layout_marginStart="35dp"
                 android:layout_marginTop="6dp"
                 android:progress="70"
                 android:progressBackgroundTint="@color/white_smoke"
                 android:progressDrawable="@drawable/progress_bar_horizontal"
                 android:progressTint="@color/green"
-                app:layout_constraintStart_toEndOf="@id/arc_progress"
+                app:layout_constraintStart_toStartOf="@+id/acceptance_text"
                 app:layout_constraintTop_toBottomOf="@+id/acceptance_text" />
 
             <TextView
                 android:id="@+id/no_of_accepted_orders_text"
                 android:layout_width="wrap_content"
-                android:layout_height="10sp"
-                android:layout_marginStart="35sp"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
                 android:layout_marginTop="4sp"
                 android:fontFamily="@font/lato"
                 android:text="@string/No._of_accepted_orders"
                 android:textColor="@color/very_dark_grey"
                 android:textSize="8sp"
-                app:layout_constraintStart_toEndOf="@id/arc_progress"
+                app:layout_constraintStart_toStartOf="@+id/acceptance_progress"
                 app:layout_constraintTop_toBottomOf="@+id/acceptance_progress" />
 
             <TextView
                 android:id="@+id/no_of_accepted_orders_text_digit"
                 android:layout_width="5sp"
                 android:layout_height="10sp"
-                android:layout_marginStart="46sp"
                 android:layout_marginTop="4sp"
+                android:layout_marginEnd="16dp"
                 android:fontFamily="@font/lato"
                 android:text="@{uiState.numberOfAcceptedOrder}"
                 android:textColor="@color/very_dark_grey"
                 android:textSize="8sp"
-                app:layout_constraintStart_toEndOf="@id/no_of_accepted_orders_text"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/acceptance_progress"
                 tools:text="9" />
 
@@ -173,13 +172,12 @@
                 android:id="@+id/penalties_text"
                 android:layout_width="50sp"
                 android:layout_height="14sp"
-                android:layout_marginStart="35sp"
                 android:layout_marginTop="6dp"
                 android:fontFamily="@font/lato_bold"
                 android:text="@string/penalties"
                 android:textColor="@color/very_dark_grey"
                 android:textSize="12sp"
-                app:layout_constraintStart_toEndOf="@id/arc_progress"
+                app:layout_constraintStart_toStartOf="@+id/no_of_accepted_orders_text"
                 app:layout_constraintTop_toBottomOf="@+id/no_of_accepted_orders_text" />
 
             <ProgressBar
@@ -187,13 +185,14 @@
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="130sp"
                 android:layout_height="9sp"
-                android:layout_marginStart="35dp"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="4dp"
                 android:progress="30"
                 android:progressBackgroundTint="@color/white_smoke"
                 android:progressDrawable="@drawable/progress_bar_horizontal"
                 android:progressTint="@color/sunset_orange"
-                app:layout_constraintStart_toEndOf="@id/arc_progress"
+                app:layout_constraintBottom_toBottomOf="@id/arc_progress"
+                app:layout_constraintStart_toStartOf="@+id/penalties_text"
                 app:layout_constraintTop_toBottomOf="@+id/penalties_text" />
 
 

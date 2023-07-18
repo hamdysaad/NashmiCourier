@@ -27,18 +27,13 @@
 
         <TextView
             android:id="@+id/data"
-            android:layout_width="match_parent"
-            android:layout_height="19sp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="80dp"
-            android:layout_marginEnd="265dp"
-            android:layout_marginBottom="722dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
             android:text="@{uiState.date}"
             android:textColor="@color/black"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/header"
+            app:layout_constraintStart_toStartOf="@+id/statistics_Progress_bar"
+            app:layout_constraintTop_toBottomOf="@+id/header"
             tools:text="Mar 02 , 2023" />
 
         <include
@@ -46,7 +41,7 @@
             layout="@layout/layout_statistics_progress_bar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-         android:layout_marginTop="12sp"
+            android:layout_marginTop="12sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/data" />
@@ -58,8 +53,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/statistics_Progress_bar"
+            app:layout_constraintStart_toStartOf="@+id/statistics_Progress_bar"
             app:layout_constraintTop_toBottomOf="@+id/statistics_Progress_bar" />
 
         <include
@@ -67,9 +62,9 @@
             layout="@layout/layout_shift_breakdown"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="8dp"
+            app:layout_constraintEnd_toEndOf="@+id/layout_statstics_card"
+            app:layout_constraintStart_toStartOf="@+id/layout_statstics_card"
             app:layout_constraintTop_toBottomOf="@+id/layout_statstics_card" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

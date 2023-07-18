@@ -12,12 +12,12 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:background="@color/white"
-        android:layout_width="138sp"
-        android:layout_height="138sp">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
         <com.triggertrap.seekarc.SeekArc
             android:id="@+id/seek_arc"
-            android:layout_width="138sp"
+            android:layout_width="wrap_content"
             android:layout_height="138sp"
             android:layout_centerInParent="true"
             android:layout_gravity="center"
