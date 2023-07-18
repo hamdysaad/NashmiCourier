@@ -17,13 +17,13 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.visible
 import com.shgardi.basecore.presentation.utils.ClickUtils
+import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.courier.talqa.runningshift.TalqaRunningShiftFragment
 import com.shgardi.network.Status.*
 import com.shgardi.polygons.PolygonsLatLng
 import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import com.shgardi.shgardimap.*
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -45,35 +45,40 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     lateinit var runningShiftSingle: RunningShiftSingle
     private val mapMarkersModel = MapMarkersModel()
 
+    @Inject
+    lateinit var talqaHandler: TalqaRunningShiftHandler
+
     override val layoutRes: Int
         get() = R.layout.fragment_heat_map
 
     override fun initUI(savedInstanceState: Bundle?) {
         initMap()
-        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.Main) {
-            initTalqaContainer()
-        }
+        initTalqaContainer()
     }
 
-    private suspend fun initTalqaContainer() {
-        if (vm.isTalqa()) {
-            binding.talqaContainer.isVisible = true
-            childFragmentManager.commit {
-                setReorderingAllowed(true)
-                add<TalqaRunningShiftFragment>(
-                    R.id.talqaContainer,
-                    tag = TalqaRunningShiftFragment.TAG
-                )
-            }
-        } else {
-            childFragmentManager.commit {
-                setReorderingAllowed(true)
-                childFragmentManager.findFragmentByTag(TalqaRunningShiftFragment.TAG)
-                    ?.let { fragment ->
-                        remove(fragment)
+    private fun initTalqaContainer() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            talqaHandler.talqaRunningShiftState.collectLatest {
+                if (it?.response != null) {
+                    binding.talqaContainer.isVisible = true
+                    childFragmentManager.commit {
+                        setReorderingAllowed(true)
+                        add<TalqaRunningShiftFragment>(
+                            R.id.talqaContainer,
+                            tag = TalqaRunningShiftFragment.TAG
+                        )
                     }
+                } else {
+                    childFragmentManager.commit {
+                        setReorderingAllowed(true)
+                        childFragmentManager.findFragmentByTag(TalqaRunningShiftFragment.TAG)
+                            ?.let { fragment ->
+                                remove(fragment)
+                            }
+                    }
+                    binding.talqaContainer.isVisible = false
+                }
             }
-            binding.talqaContainer.isVisible = false
         }
     }
 
@@ -102,7 +107,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
 
     private fun initProgramPolygons(iMyMap: IShgardiMap) {
         viewLifecycleOwner.lifecycleScope.launch {
-            if (vm.isTalqa()) {
+            if (talqaHandler.isTalqa()) {
                 //TODO Waiting for task to draw polygons differently according to talqa
             } else {
                 //draw for premium zone for running shift

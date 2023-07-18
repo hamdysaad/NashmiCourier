@@ -6,7 +6,7 @@ class CheckIsTalqaUseCase @Inject constructor(
 
 ) {
 
-    suspend fun invoke(): Boolean{
+    fun invoke(): Boolean{
         //TODO Talqa
         return true
     }
