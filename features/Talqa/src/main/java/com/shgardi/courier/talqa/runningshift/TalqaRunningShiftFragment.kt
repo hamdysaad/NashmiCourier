@@ -6,6 +6,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.courier.talqa.R
+import com.shgardi.courier.talqa.data.models.TalqaRunningShiftResponse
 import com.shgardi.courier.talqa.databinding.FragmentTalqaRunningShiftBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
@@ -40,6 +41,18 @@ class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.errorState().collectLatest {
                 toast(it.first ?: getString(it.second))
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.toEndTimeState.collectLatest {
+                binding.runningView.timeToEnd = it
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.toStartTimeState.collectLatest {
+                binding.beforeView.timeToStart = it
             }
         }
     }

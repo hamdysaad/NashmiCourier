@@ -2,22 +2,23 @@ package com.shgardi.courier.talqa.runningshift.uistate
 
 import android.view.View
 import com.shgardi.basecore.presentation.bases.BaseUiState
+import java.util.Locale
 
 internal data class ShiftUiState(
-    val zone: ZoneUiState,
+    val zoneName: String,
     val isRunning: Boolean,
-    val remainingTimeToStart: String,
-    val monthlySalary: Double,//TODO Talqa, check if it will be casted to int or not
-    val todayIncome: Double,//TODO Talqa, check if it will be casted to int or not
-    val remainingTimeToEnd: String,
+    private val monthlySalary: Double,
+    private val todayIncome: Double,
+    private val timeFrom: String,
+    private val timeTo: String
 ): BaseUiState() {
 
-    val monthlySalaryStr = monthlySalary.toString()
-    val todayIncomeStr = todayIncome.toString()
+    val monthlySalaryStr = String.format(Locale.ENGLISH,"%.2f",monthlySalary)
+    val todayIncomeStr = String.format(Locale.ENGLISH,"%.2f",todayIncome)
 
-    //TODO Talqa don't forget
+
     fun getFromToText(): String {
-        return "9:500 PM - 9:00 PM"
+        return "$timeFrom - $timeTo"
     }
 
     fun getBeforeStartViewVisibility(): Int {

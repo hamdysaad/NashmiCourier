@@ -5,10 +5,11 @@ import com.shgardi.courier.talqa.data.models.TalqaMainResponse
 import com.shgardi.courier.talqa.data.models.TalqaRunningShiftResponse
 import com.shgardi.courier.talqa.data.models.TalqaShiftsResponse
 import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
-internal class TalqaProgramRepositoryImpl(
+class TalqaProgramRepositoryImpl(
     private val dataSource: TalqaProgramDataSource,
     private val dispatcher: CoroutineDispatcher
 ) : TalqaProgramRepository {
@@ -21,7 +22,13 @@ internal class TalqaProgramRepositoryImpl(
 
     override suspend fun getRunningShift(): NetworkResource<TalqaRunningShiftResponse> {
         return withContext(dispatcher) {
-            dataSource.getRunningShift().map { it!! }
+            val result = dataSource.getRunningShift().map { it!! }
+            return@withContext if (result.status == Status.SUCCESS &&
+                result.data != null &&
+                //Check if the there is program id or not
+                result.data?.response?.shiftId != null) {
+                result
+            } else NetworkResource.error()
         }
     }
 
