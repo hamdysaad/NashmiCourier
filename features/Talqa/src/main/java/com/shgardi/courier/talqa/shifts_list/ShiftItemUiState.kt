@@ -6,7 +6,12 @@ import androidx.core.content.ContextCompat
 import com.shgardi.basecore.data.utils.datetime.DateUtils
 import com.shgardi.basecore.data.utils.datetime.DateUtils.convertLongToDate
 import com.shgardi.basecore.data.utils.datetime.DateUtils.convertLongToTime
+import com.shgardi.basecore.utils.toLocalTime
+import com.shgardi.basecore.utils.toLocalizedDate
 import com.shgardi.courier.talqa.R
+import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.DD_MONTH_YY
+import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.TIME_HM_12
+import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils.format
 
 
 data class TalqaShiftsListUiState(
@@ -36,15 +41,15 @@ data class ShiftItemUiState(
     }
 
     fun getStartTime(): String{
-        return convertLongToTime(startingTime)
+        return format(startingTime , TIME_HM_12)
     }
 
     fun getEndTime(): String{
-        return convertLongToTime(endingTime)
+        return format(endingTime , TIME_HM_12)
     }
 
     fun getShiftDate(): String {
-        return convertLongToDate(startingTime)
+        return format(startingTime , DD_MONTH_YY)
     }
 
     fun getShiftStatusString(context: Context): String {
