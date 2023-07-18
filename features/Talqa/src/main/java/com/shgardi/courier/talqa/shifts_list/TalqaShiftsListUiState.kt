@@ -9,14 +9,14 @@ data class TalqaShiftsListUiState(
     var startingDate: String,
     var endingDate: String,
     var shiftsList: List<ShiftItem>
-    )
-
+)
 data class ShiftItem(
     var shiftStatus: Int,
-    var startingTime: String,
-    var endingTime: String,
+    var startingTime: Long,
+    var endingTime: Long,
     var shiftIncome: String,
-    var date: String
+    var date: String,
+    var shiftId: Int
 ){
 
     fun getShiftItemIncome(): String {

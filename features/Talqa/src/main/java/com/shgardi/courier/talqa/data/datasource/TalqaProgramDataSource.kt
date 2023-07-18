@@ -1,5 +1,6 @@
 package com.shgardi.courier.talqa.data.datasource
 
+import com.shgardi.courier.talqa.data.models.TalqaMainResponse
 import com.shgardi.basecore.data.IoDispatcher
 import com.shgardi.courier.talqa.data.models.TalqaRunningShiftResponse
 import com.shgardi.courier.talqa.data.models.TalqaShiftsResponse
@@ -22,6 +23,13 @@ class TalqaProgramDataSource @Inject constructor(
         return withContext(dispatchers){
             remoteDataLayerOf {
                 apiService.getTalqaShifts(programId)
+            }.run()
+        }
+    }
+    suspend fun getTalqaRunningProgram(): NetworkResource<TalqaMainResponse?>{
+        return withContext(dispatchers){
+            remoteDataLayerOf {
+                apiService.getTalqaRunningProgram()
             }.run()
         }
     }

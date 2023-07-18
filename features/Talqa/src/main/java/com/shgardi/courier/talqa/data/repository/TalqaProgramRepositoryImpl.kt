@@ -1,6 +1,7 @@
 package com.shgardi.courier.talqa.data.repository
 
 import com.shgardi.courier.talqa.data.datasource.TalqaProgramDataSource
+import com.shgardi.courier.talqa.data.models.TalqaMainResponse
 import com.shgardi.courier.talqa.data.models.TalqaRunningShiftResponse
 import com.shgardi.courier.talqa.data.models.TalqaShiftsResponse
 import com.shgardi.network.NetworkResource
@@ -28,6 +29,12 @@ class TalqaProgramRepositoryImpl(
                 result.data?.response?.shiftId != null) {
                 result
             } else NetworkResource.error()
+        }
+    }
+
+    override suspend fun getTalqaRunningProgram(): NetworkResource<TalqaMainResponse?>{
+        return withContext(dispatcher){
+            dataSource.getTalqaRunningProgram()
         }
     }
 }

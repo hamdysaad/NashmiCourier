@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.shgardi.courier.talqa.databinding.ShiftListItemBinding
 
-class TalqaShiftsListAdapter :
+class TalqaShiftsListAdapter(private val listener: ShiftsListListener) :
     ListAdapter<ShiftItem, TalqaShiftsListAdapter.ViewHolder>(DIFF_UTILS) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -24,6 +24,9 @@ class TalqaShiftsListAdapter :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(position: Int) {
             binding.uiState = getItem(position)
+            binding.shiftItem.setOnClickListener {
+                listener.onShiftClicked(getItem(position).shiftId)
+            }
             binding.executePendingBindings()
         }
     }
