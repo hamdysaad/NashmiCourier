@@ -39,7 +39,7 @@
         <include
             android:id="@+id/statistics_Progress_bar"
             layout="@layout/layout_statistics_progress_bar"
-            android:layout_width="wrap_content"
+            android:layout_width="335dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="12sp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -50,7 +50,7 @@
         <include
             android:id="@+id/layout_statstics_card"
             layout="@layout/layout_statstics_card"
-            android:layout_width="wrap_content"
+            android:layout_width="335dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="12sp"
             app:layout_constraintEnd_toEndOf="@+id/statistics_Progress_bar"
@@ -60,12 +60,19 @@
         <include
             android:id="@+id/shift_breakdown"
             layout="@layout/layout_shift_breakdown"
-            android:layout_width="wrap_content"
+            android:layout_width="335dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             app:layout_constraintEnd_toEndOf="@+id/layout_statstics_card"
             app:layout_constraintStart_toStartOf="@+id/layout_statstics_card"
             app:layout_constraintTop_toBottomOf="@+id/layout_statstics_card" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline7"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="373dp" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
