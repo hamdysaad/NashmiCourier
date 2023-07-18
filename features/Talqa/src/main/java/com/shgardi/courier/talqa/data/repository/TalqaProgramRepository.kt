@@ -1,6 +1,7 @@
 package com.shgardi.courier.talqa.data.repository
 
 import com.shgardi.courier.talqa.data.datasource.TalqaProgramDataSource
+import com.shgardi.courier.talqa.data.models.TalqaMainResponse
 import com.shgardi.courier.talqa.data.models.TalqaShiftsResponse
 import com.shgardi.network.NetworkResource
 import kotlinx.coroutines.CoroutineDispatcher
@@ -14,6 +15,11 @@ class TalqaProgramRepository @Inject constructor(
     suspend fun getTalqaProgramShifts(programId: String): NetworkResource<TalqaShiftsResponse?>{
         return withContext(dispatcher){
             dataSource.getTalqaProgramShifts(programId)
+        }
+    }
+    suspend fun getTalqaRunningProgram(): NetworkResource<TalqaMainResponse?>{
+        return withContext(dispatcher){
+            dataSource.getTalqaRunningProgram()
         }
     }
 }
