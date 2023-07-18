@@ -1,20 +1,23 @@
 package com.shgardi.courier.talqa.runningshift.uistate
 
+import android.content.Context
 import android.view.View
+import androidx.core.content.ContextCompat
 import com.shgardi.basecore.presentation.bases.BaseUiState
+import com.shgardi.courier.talqa.R
 import java.util.Locale
 
 internal data class ShiftUiState(
-    val zoneName: String,
+    val zone: ZoneUiState,
     val isRunning: Boolean,
     private val monthlySalary: Double,
     private val todayIncome: Double,
     private val timeFrom: String,
     private val timeTo: String
-): BaseUiState() {
+) : BaseUiState() {
 
-    val monthlySalaryStr = String.format(Locale.ENGLISH,"%.2f",monthlySalary)
-    val todayIncomeStr = String.format(Locale.ENGLISH,"%.2f",todayIncome)
+    val monthlySalaryStr = String.format(Locale.ENGLISH, "%.2f", monthlySalary)
+    val todayIncomeStr = String.format(Locale.ENGLISH, "%.2f", todayIncome)
 
 
     fun getFromToText(): String {
@@ -28,5 +31,28 @@ internal data class ShiftUiState(
     fun getRunningViewVisibility(): Int {
         return if (isRunning) View.VISIBLE else View.GONE
     }
+
+    data class ZoneUiState(
+        val isInZone: Boolean = false,
+        val zoneName: String,
+        val isLoading: Boolean = false
+    ) {
+
+        fun getZoneStatusVisibility(): Int {
+            return if (isLoading) View.INVISIBLE else View.VISIBLE
+        }
+
+        fun getZoneStatus(context: Context): String {
+            return if (isInZone) context.getString(R.string.label_in_zone) else context.getString(R.string.label_out_of_zone)
+        }
+
+        fun getZoneStatusColor(context: Context): Int {
+            return ContextCompat.getColor(
+                context,
+                if (isInZone) R.color.medium_sea_green else R.color.sun_set
+            )
+        }
+    }
+
 
 }

@@ -19,19 +19,18 @@
         android:layout_height="wrap_content"
         android:paddingBottom="29dp">
 
-        <!--TODO Talqa in zone bg -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/zoneDetectorView"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_running_shift_status_top_corner"
+            android:backgroundTint="@{uiState.zone.getZoneStatusColor(context)}"
             android:padding="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:background="@color/medium_sea_green">
 
-            <!--TODO Talqa in zone -->
             <TextView
                 android:id="@+id/tvZoneStatus"
                 android:layout_width="wrap_content"
@@ -39,6 +38,8 @@
                 android:fontFamily="@font/lato_bold"
                 android:textColor="@color/white"
                 android:textSize="12sp"
+                android:visibility="@{uiState.zone.zoneStatusVisibility}"
+                android:text="@{uiState.zone.getZoneStatus(context)}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -71,7 +72,7 @@
             android:fontFamily="@font/lato_bold"
             android:gravity="center"
             android:padding="8dp"
-            android:text="@{uiState.zoneName}"
+            android:text="@{uiState.zone.zoneName}"
             android:textSize="14sp"
             app:drawableStartCompat="@drawable/ic_location_icon"
             app:layout_constraintStart_toStartOf="@+id/textView"
