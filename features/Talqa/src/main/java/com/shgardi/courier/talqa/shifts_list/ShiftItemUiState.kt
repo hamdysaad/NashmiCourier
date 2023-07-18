@@ -3,19 +3,23 @@ package com.shgardi.courier.talqa.shifts_list
 import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
+import com.shgardi.basecore.data.utils.datetime.DateUtils
+import com.shgardi.basecore.data.utils.datetime.DateUtils.convertLongToDate
+import com.shgardi.basecore.data.utils.datetime.DateUtils.convertLongToTime
 import com.shgardi.courier.talqa.R
 
+
 data class TalqaShiftsListUiState(
-    var startingDate: String,
-    var endingDate: String,
-    var shiftsList: List<ShiftItem>
+    var startingDate: Long?,
+    var endingDate: Long?,
+    var shiftsList: List<ShiftItemUiState>
 )
-data class ShiftItem(
+
+data class ShiftItemUiState(
     var shiftStatus: Int,
     var startingTime: Long,
     var endingTime: Long,
     var shiftIncome: String,
-    var date: String,
     var shiftId: Int
 ){
 
@@ -29,6 +33,18 @@ data class ShiftItem(
 
     fun isShiftRunning(): Boolean {
         return shiftStatus == TalqaShiftStatusEnum.SHIFT_RUNNING.shiftState
+    }
+
+    fun getStartTime(): String{
+        return convertLongToTime(startingTime)
+    }
+
+    fun getEndTime(): String{
+        return convertLongToTime(endingTime)
+    }
+
+    fun getShiftDate(): String {
+        return convertLongToDate(startingTime)
     }
 
     fun getShiftStatusString(context: Context): String {
