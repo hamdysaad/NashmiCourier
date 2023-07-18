@@ -40,5 +40,9 @@
     <string name="you_aren_t_subscribed_to_the_talqa_program">أنت لست مشتركًا في برنامج طلقة</string>
     <string name="from">من:</string>
     <string name="to">الي:</string>
+    <string name="delivery_fee">رسوم التوصيل</string>
+    <string name="bonuses">المكافآت</string>
+    <string name="total_detuctions">اجمالى الخصومات</string>
+    <string name="rejected_orders">الطلبات المرفوضة</string>
 
 </resources>
