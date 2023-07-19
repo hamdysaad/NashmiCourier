@@ -33,7 +33,14 @@ object NotificationType {
     const val RE_ASSIGN_REQUEST_REJECTED = "51"
     const val ORDER_MANUALLY_ASSIGNED = "52"
 
-    
+    //=======Talqa====
+//    const val SupportUpdateTalqaProgram = "56"  //Not used for now
+//    const val SupportAcceptTalqaProgram = "57"  //Not used for now
+//    const val SupportRejectTalqaProgram = "58"  //Not used for now
+//    const val SupportSuspendTalqaProgram = "59" //Not used for now
+    const val InComingTalqaShift = "60"
+
+
     // store
     const val ORDER_CANCELED = "4"
     const val ORDER_Completed = "6"
