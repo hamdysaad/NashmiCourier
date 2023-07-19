@@ -1,10 +1,7 @@
 package com.shgardi.courier.talqa.domain
 
-import android.location.Location
 import com.shgardi.courier.talqa.data.models.TalqaRunningShiftResponse
 import com.shgardi.network.NetworkResource
-import com.shgardi.polygons.PolygonsLatLng
-import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,8 +13,7 @@ import javax.inject.Singleton
 @Singleton
 class TalqaRunningShiftHandler @Inject constructor(
     private val isTalqaUseCase: CheckIsTalqaUseCase,
-    private val talqaRunningShiftUseCase: GetTalqaRunningShiftUseCase,
-    private val checkLocationOutSidePolygonUseCase: CheckLocationOutSidePolygonUseCase
+    private val talqaRunningShiftUseCase: GetTalqaRunningShiftUseCase
 ) {
 
     private val _talqaRunningShiftState = MutableStateFlow<TalqaRunningShiftResponse?>(null)
@@ -47,19 +43,9 @@ class TalqaRunningShiftHandler @Inject constructor(
         }
     }
 
-    fun onNewLocation(location: Location) {
+    fun updateIsInZone(inZone: Boolean) {
         if (_talqaRunningShiftState.value == null) return
-        _talqaRunningShiftState.value?.response?.polygonReversed?.let { list ->
-            val polygonList = list.map {
-                PolygonsLatLng(it[0], it[1])
-            }
-            _inZone.value = NetworkResource.success(
-                checkLocationOutSidePolygonUseCase.isLocationInArea(
-                    location.latitude,
-                    location.longitude,
-                    polygonList
-                )
-            )
-        }
+        _inZone.value = NetworkResource.success(inZone)
     }
+
 }

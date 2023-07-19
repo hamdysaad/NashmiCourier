@@ -31,10 +31,12 @@ data class Polygon(
     }
 
     companion object{
-        fun create(polygons: List<List<Double>>): Polygon{
+
+        //Create reversed
+        fun createForTalqa(polygons: List<List<Double>>): Polygon{
             return Polygon(
                 geometry = Geometries(
-                    coordinates = listOf(polygons)
+                    coordinates = listOf(polygons.map { it.reversed() })
                 )
             )
         }

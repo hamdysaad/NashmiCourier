@@ -16,8 +16,6 @@ import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.ForceDriverAcceptedOrderSocketListener
 import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
-import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.network.NetworkResource
 import com.shgardi.socket.SocketMethodObserver
 import dagger.hilt.android.lifecycle.HiltViewModel

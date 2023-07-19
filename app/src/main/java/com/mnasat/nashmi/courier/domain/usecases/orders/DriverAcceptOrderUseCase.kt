@@ -5,7 +5,7 @@ import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.domain.usecases.orders.accept_order.AcceptOrderState
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
 import com.shgardi.socket.SocketStatus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

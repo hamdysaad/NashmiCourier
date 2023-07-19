@@ -6,11 +6,9 @@ import android.location.Location
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.View
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPremiumProgressBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
@@ -20,16 +18,12 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Premium
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import com.shgardi.polygons.PolygonsLatLng
-import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
 import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 

@@ -43,7 +43,7 @@ import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAd
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.images.imageIdentityURL

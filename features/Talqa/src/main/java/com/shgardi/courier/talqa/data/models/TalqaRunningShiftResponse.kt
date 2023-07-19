@@ -6,11 +6,11 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class TalqaRunningShiftResponse(
-    val response: RunningShiftResponse?
+    val response: Shift?
 ) : AppBaseResponse(), Parcelable {
 
     @Parcelize
-    data class RunningShiftResponse(
+    data class Shift(
         val shiftId: Long,
         val monthlySalary: Double,
         val dayPrice: Double,

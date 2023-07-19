@@ -14,7 +14,7 @@ import com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelEmptyU
 import com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelItemUiState
 import com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelNotConnectedUiState
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
 import com.shgardi.network.NetworkResource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

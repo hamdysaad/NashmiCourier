@@ -14,7 +14,7 @@ import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.visible
 import com.shgardi.basecore.presentation.utils.ClickUtils
 import com.shgardi.courier.talqa.data.models.TalqaRunningShiftResponse
@@ -117,10 +117,10 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
         }
     }
 
-    private fun updateTalqaPolygon(response: TalqaRunningShiftResponse.RunningShiftResponse) {
+    private fun updateTalqaPolygon(response: TalqaRunningShiftResponse.Shift) {
         map ?: return
         clearPremiumZone(map!!)
-        val polygon = Polygon.create(response.polygonReversed.map { it.reversed() })
+        val polygon = Polygon.createForTalqa(response.polygonReversed)
         mapMarkersModel.mPolygon = polygon
         val currentLocation = mapMarkersModel.courierLocation
         currentLocation ?: return
