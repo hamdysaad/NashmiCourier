@@ -8,7 +8,6 @@ import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -22,7 +21,7 @@ class TalqaRunningShiftHandler @Inject constructor(
 ) {
 
     private val _talqaRunningShiftState = MutableStateFlow<TalqaRunningShiftResponse?>(null)
-    val talqaRunningShiftState: StateFlow<TalqaRunningShiftResponse?> = _talqaRunningShiftState
+    val talqaRunningShiftState = _talqaRunningShiftState.asStateFlow()
 
     private val _inZone = MutableStateFlow<NetworkResource<Boolean>>(NetworkResource.loading())
     val inZone = _inZone.asStateFlow()
