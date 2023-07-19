@@ -29,7 +29,8 @@
     <string name="days_off">The days off</string>
     <string name="ended_shift">The ended shift</string>
     <string name="you_aren_t_subscribed_to_the_talqa_program">You aren’t subscribed to the Talqa program</string>
-    <string name="from">From:</string>
-    <string name="to">to:</string>
+    <string name="from">From</string>
+    <string name="to">to</string>
+    <string name="date_not_valid">Date Not Valid</string>
 
 </resources>

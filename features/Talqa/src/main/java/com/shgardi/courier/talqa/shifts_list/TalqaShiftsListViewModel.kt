@@ -2,13 +2,15 @@ package com.shgardi.courier.talqa.shifts_list
 
 import androidx.lifecycle.viewModelScope
 import com.shgardi.basecore.presentation.bases.BaseViewModel
+import com.shgardi.courier.talqa.dateTimeUtils.DateFormats
+import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils
 import com.shgardi.courier.talqa.domain.GetDriverShiftsListUseCase
-import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -19,11 +21,21 @@ class TalqaShiftsListViewModel @Inject constructor(
 ) : BaseViewModel<TalqaShiftsListUiState>() {
 
     val dateFilterState = MutableStateFlow(DateFilterUIState())
-    var shiftsList = listOf<ShiftItemUiState>()
-
 
     override fun state(): Flow<TalqaShiftsListUiState> {
-        return state.filterIsInstance()
+        return state.filterIsInstance<TalqaShiftsListUiState>()
+            .combine(dateFilterState) { state, date ->
+                if (date.to == null || date.from == null) state
+                else {
+                    val filteredList = state.copy(
+                        shiftsList = state.shiftsList.filter {
+                            (DateTimeUtils.convertUtcToDeviceTimeZone(it.startingTime) >= date.from)
+                                    && (DateTimeUtils.convertUtcToDeviceTimeZone(it.endingTime) <= (date.to + DateFormats.DAY_TIMESTAMP))
+                        }
+                    )
+                    filteredList
+                }
+            }
     }
 
     fun getShiftsList(programId: String) {
@@ -32,15 +44,16 @@ class TalqaShiftsListViewModel @Inject constructor(
                 when (it.status) {
                     Status.LOADING -> triggerLoadingState()
                     Status.SUCCESS -> {
-                        triggerUiState(TalqaShiftsListUiState(
-                            startingDate = it.data?.response?.startDate,
-                            endingDate = it.data?.response?.endDate,
-                            shiftsList = it.data?.response?.talqaDriverProgramShifts?.map { item ->
-                                ShiftItemUiState(
+                        triggerUiState(
+                            TalqaShiftsListUiState(
+                                startingDate = it.data?.response?.startDate,
+                                endingDate = it.data?.response?.endDate,
+                                shiftsList = it.data?.response?.talqaDriverProgramShifts?.map { item ->
+                                    ShiftItemUiState(
                                     shiftStatus = item.programShiftStatus,
                                     startingTime = item.timeFrom,
                                     endingTime = item.timeTo,
-                                    shiftIncome = item.actualAchievementInDay.toString(),
+                                    shiftIncome = (item.actualAchievementInDay ?: 0.0).toString(),
                                     shiftId = item.shiftId,
                                 )
                             } ?: emptyList()
@@ -52,10 +65,6 @@ class TalqaShiftsListViewModel @Inject constructor(
                 }
             }
         }
-    }
-
-    fun updateDate(first: Long?, second: Long?) {
-        dateFilterState.value = DateFilterUIState(first, second)
     }
 
     data class DateFilterUIState(

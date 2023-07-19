@@ -73,7 +73,7 @@ data class ShiftItemUiState(
         return when (shiftStatus) {
             TalqaShiftStatusEnum.SHIFT_ENDED.shiftState ->ContextCompat.getColor(context,R.color.subtitle)
             TalqaShiftStatusEnum.DAYS_OFF.shiftState -> ContextCompat.getColor(context,R.color.sun_set)
-            else  ->  ContextCompat.getColor(context,R.color.green)
+            else  ->  ContextCompat.getColor(context,R.color.medium_sea_green)
         }
     }
 }

@@ -28,7 +28,7 @@
     <string name="days_off">أجازة</string>
     <string name="ended_shift">وردية منتهية</string>
     <string name="you_aren_t_subscribed_to_the_talqa_program">أنت لست مشتركًا في برنامج طلقة</string>
-    <string name="from">من:</string>
-    <string name="to">الي:</string>
-
+    <string name="from">من</string>
+    <string name="to">الي</string>
+    <string name="date_not_valid">التاريخ غير صحيح</string>
 </resources>

@@ -1,7 +1,7 @@
 package com.shgardi.courier.talqa.shifts_list
 
 import android.os.Bundle
-import androidx.core.util.Pair
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -14,12 +14,11 @@ import com.google.android.material.datepicker.MaterialDatePicker
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.courier.talqa.R
 import com.shgardi.courier.talqa.databinding.FragmentTalqaShiftsListBinding
-import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.DAY_TIMESTAMP
 import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.DD_MM_YY
-import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils.convertUtcToDeviceTimeZone
 import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils.format
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -30,22 +29,41 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
     val adapter = TalqaShiftsListAdapter(this)
     private val navArgs: TalqaShiftsListFragmentArgs by navArgs()
 
+    private val isScrolled = false
+
     val viewModel: TalqaShiftsListViewModel by viewModels()
-    lateinit var dateRangePicker: MaterialDatePicker<Pair<Long, Long>>
+    private lateinit var dateRangePicker: MaterialDatePicker<Long>
 
     override fun initUI(savedInstanceState: Bundle?) {
         binding.listener = this
         initAdapter()
         observeUiState()
-        observeDateChange()
+        observeDate()
         viewModel.getShiftsList(navArgs.programId.toString())
     }
 
-    private fun observeDateChange() {
+    private fun observeDate() {
         lifecycleScope.launch {
-            viewModel.dateFilterState.collect {
-                updateDate(it.from, it.to)
-                updateAdapterList(it.from, it.to)
+            viewModel.dateFilterState.collectLatest {
+                if (it.to == null && it.from == null) return@collectLatest
+                binding.pickerTo.background =
+                    if (it.to == null) AppCompatResources.getDrawable(
+                        this@TalqaShiftsListFragment.requireContext(),
+                        R.drawable.bg_white_border_red_5
+                    )
+                    else AppCompatResources.getDrawable(
+                        this@TalqaShiftsListFragment.requireContext(),
+                        R.drawable.bg_white_5
+                    )
+                binding.pickerFrom.background = if (it.from == null)
+                    AppCompatResources.getDrawable(
+                        this@TalqaShiftsListFragment.requireContext(),
+                        R.drawable.bg_white_border_red_5
+                    )
+                else AppCompatResources.getDrawable(
+                    this@TalqaShiftsListFragment.requireContext(),
+                    R.drawable.bg_white_5
+                )
             }
         }
     }
@@ -69,26 +87,59 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state().collect {
-                    viewModel.shiftsList = it.shiftsList
-                    initDatePicker(
-                        it.startingDate, it.endingDate
-                    )
+                    updateAdapterList(it.shiftsList)
+                    if (!isScrolled) {
+                        handleScroll(it.shiftsList)
+                        initDatePicker(
+                            it.startingDate, it.endingDate
+                        )
+                    }
                 }
             }
         }
     }
 
-    private fun updateAdapterList(from: Long?, to: Long?) {
-        adapter.submitList(if (from == null || to == null) viewModel.shiftsList
-        else viewModel.shiftsList.filter {
-            (convertUtcToDeviceTimeZone(it.startingTime) >= from)
-                    && (convertUtcToDeviceTimeZone(it.endingTime) <= (to + DAY_TIMESTAMP))
-        })
+    private fun handleScroll(shiftsList: List<ShiftItemUiState>) {
+        val itemIndex =
+            shiftsList.indexOf(shiftsList.find {
+                (it.shiftStatus == TalqaShiftStatusEnum.SHIFT_RUNNING.shiftState
+                        || it.shiftStatus == TalqaShiftStatusEnum.HAS_SHIFT.shiftState)
+            })
+        scrollToPosition(itemIndex)
     }
 
-    private fun updateDate(from: Long?, to: Long?) {
-        binding.tvTimeFrom.text = from?.let { format(it, DD_MM_YY) }
-        binding.tvTimeTo.text = to?.let { format(it, DD_MM_YY) }
+    private fun scrollToPosition(position: Int) {
+        binding.rvShifts.scrollToPosition(position)
+    }
+
+    private fun updateAdapterList(shiftsList: List<ShiftItemUiState>) {
+        adapter.submitList(shiftsList)
+    }
+
+    private fun updateFromDate(from: Long?) {
+        viewModel.dateFilterState.value.to.let {
+            if (it == null || from!! < it) {
+                binding.tvFrom.text = from?.let { it1 -> format(it1, DD_MM_YY) }
+                viewModel.dateFilterState.update {
+                    it.copy(from = from)
+                }
+            } else {
+                showErrorMsgDialog(context?.getString(R.string.date_not_valid))
+            }
+        }
+    }
+
+    private fun updateToDate(to: Long?) {
+        viewModel.dateFilterState.value.from.let {
+            if (it == null || to!! > it) {
+                binding.tvTo.text = to?.let { it1 -> format(it1, DD_MM_YY) }
+                viewModel.dateFilterState.update {
+                    it.copy(to = to)
+                }
+            } else {
+                showErrorMsgDialog(context?.getString(R.string.date_not_valid))
+            }
+        }
     }
 
 
@@ -104,30 +155,44 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
         toast(shiftId.toString())
     }
 
-    override fun onDatePickerClicked() {
-        onOpenDatePicker()
+    override fun onFromClick() {
+        onOpenDatePickerFrom()
     }
 
-    private fun onOpenDatePicker() {
+    override fun onToClick() {
+        openDatePickerTo()
+    }
+
+    private fun openDatePickerTo() {
         dateRangePicker.show(
             this@TalqaShiftsListFragment.requireActivity().supportFragmentManager, "datePicker"
         )
         dateRangePicker.addOnPositiveButtonClickListener {
-            viewModel.updateDate(it.first, it.second)
+            updateToDate(it)
+        }
+        dateRangePicker.addOnDismissListener {
+            dateRangePicker.clearOnPositiveButtonClickListeners()
+        }
+    }
+
+    private fun onOpenDatePickerFrom() {
+        dateRangePicker.show(
+            this@TalqaShiftsListFragment.requireActivity().supportFragmentManager, "datePicker"
+        )
+        dateRangePicker.addOnPositiveButtonClickListener {
+            updateFromDate(it)
+        }
+        dateRangePicker.addOnDismissListener {
+            dateRangePicker.clearOnPositiveButtonClickListeners()
         }
     }
 
     private fun initDatePicker(from: Long?, to: Long?) {
         val constraintsBuilder = CalendarConstraints.Builder().setStart(from!!).setEnd(to!!)
         dateRangePicker =
-            MaterialDatePicker.Builder.dateRangePicker().setSelection(
-                Pair(
-                    from, to
-                )
-            ).setCalendarConstraints(
+            MaterialDatePicker.Builder.datePicker().setCalendarConstraints(
                 constraintsBuilder.build()
             ).build()
-        viewModel.updateDate(from, to)
     }
 
 
