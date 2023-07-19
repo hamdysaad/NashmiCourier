@@ -32,12 +32,14 @@ class TalqaRunningShiftHandler @Inject constructor(
     }
 
     fun init() {
-        if (isTalqa()) {
-            loadTalqaRunningShift()
+        CoroutineScope(Dispatchers.IO).launch {
+            if (isTalqa()) {
+                loadTalqaRunningShift()
+            }
         }
     }
 
-    fun isTalqa() = isTalqaUseCase.invoke()
+    suspend fun isTalqa() = isTalqaUseCase.invoke()
 
     fun loadTalqaRunningShift() {
         CoroutineScope(Dispatchers.IO).launch {

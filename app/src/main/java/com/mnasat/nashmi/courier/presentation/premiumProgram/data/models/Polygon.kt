@@ -29,6 +29,16 @@ data class Polygon(
     fun getGeometries(): List<Geometries> {
         return geometry?.let { listOf(it) } ?: emptyList()
     }
+
+    companion object{
+        fun create(polygons: List<List<Double>>): Polygon{
+            return Polygon(
+                geometry = Geometries(
+                    coordinates = listOf(polygons)
+                )
+            )
+        }
+    }
 }
 
 

@@ -37,6 +37,7 @@ import com.shgardi.network.Status
 import com.shgardi.rating.presentation.review.UserReviewsActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import shgardi.finance.wallet.presentation.WalletCourierActivity
 import shgardi.finance.wallet.presentation.bankaccounts.BankAccountsActivity
 import timber.log.Timber
@@ -243,13 +244,16 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
                 clPoints.isVisible = config.courierLoyaltyPoints?: false
 
                 //Init premium programs
-                if (talqaHandler.isTalqa()){
-                    clPremiumProgram.isVisible = false
-                    clTalqaProgram.isVisible = true
-                }else{
-                    clPremiumProgram.isVisible = config.isPremiumProgramAvailable()
-                    clTalqaProgram.isVisible = false
+                viewLifecycleOwner.lifecycleScope.launch {
+                    if (talqaHandler.isTalqa()){
+                        clPremiumProgram.isVisible = false
+                        clTalqaProgram.isVisible = true
+                    }else{
+                        clPremiumProgram.isVisible = config.isPremiumProgramAvailable()
+                        clTalqaProgram.isVisible = false
+                    }
                 }
+
             }
         }
         if (isFinanceCollapsed.not()) {
