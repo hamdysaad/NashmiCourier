@@ -45,7 +45,7 @@ object DateTimeUtils {
     fun formatCountDownTimerHMS(time: Long): String {
         val h = TimeUnit.MILLISECONDS.toHours(time)
         val m = TimeUnit.MILLISECONDS.toMinutes(time) - TimeUnit.HOURS.toMinutes(h)
-        val s = TimeUnit.MILLISECONDS.toSeconds(time) - TimeUnit.MINUTES.toSeconds(m)
+        val s = TimeUnit.MILLISECONDS.toSeconds(time) - (TimeUnit.MINUTES.toSeconds(m) + TimeUnit.HOURS.toSeconds(h))
         return String.format(Locale.ENGLISH, "%02d:%02d:%02d", h, m, s)
     }
 

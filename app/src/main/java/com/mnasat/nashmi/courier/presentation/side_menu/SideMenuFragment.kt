@@ -32,10 +32,12 @@ import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.complaint.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
 import com.shgardi.courier.talqa.TalqaProgramActivity
+import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.review.UserReviewsActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import shgardi.finance.wallet.presentation.WalletCourierActivity
 import shgardi.finance.wallet.presentation.bankaccounts.BankAccountsActivity
 import timber.log.Timber
@@ -53,6 +55,9 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
 
     @Inject
     lateinit var profilePref: ProfilePref
+
+    @Inject
+    lateinit var talqaHandler: TalqaRunningShiftHandler
 
     //change lang
     private val settingViewModel: SettingViewModel by activityViewModels()
@@ -233,11 +238,22 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
                 tvSideRequest.isVisible = config.isCompensationFeature()
                 sideContact.isVisible = config.isHotlineAppearance()
                 tvContact.isVisible = config.isHotlineAppearance()
-                clPremiumProgram.isVisible = config.isPremiumProgramAvailable()
-                clVideo.isVisible = config.videoTutorial() && !config.getVideoTutorialUrl().isNullOrEmpty()
+                clVideo.isVisible = config.videoTutorial() && !config.getVideoTutorialUrl().isEmpty()
                 // shgardi pouch visibility
                 clPouch.isVisible = config.isPouchEnabled()
                 clPoints.isVisible = config.courierLoyaltyPoints?: false
+
+                //Init premium programs
+                viewLifecycleOwner.lifecycleScope.launch {
+                    if (talqaHandler.isTalqa()){
+                        clPremiumProgram.isVisible = false
+                        clTalqaProgram.isVisible = true
+                    }else{
+                        clPremiumProgram.isVisible = config.isPremiumProgramAvailable()
+                        clTalqaProgram.isVisible = false
+                    }
+                }
+
             }
         }
         if (isFinanceCollapsed.not()) {

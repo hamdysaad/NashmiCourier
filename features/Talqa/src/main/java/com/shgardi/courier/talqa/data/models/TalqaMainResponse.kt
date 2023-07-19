@@ -1,6 +1,5 @@
 package com.shgardi.courier.talqa.data.models
 
-import com.shgardi.courier.talqa.main.TalqaMainUiState
 import com.shgardi.network.AppBaseResponse
 
 data class TalqaMainResponse(

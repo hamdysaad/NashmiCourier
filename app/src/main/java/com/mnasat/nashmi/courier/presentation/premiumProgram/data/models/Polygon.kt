@@ -29,6 +29,18 @@ data class Polygon(
     fun getGeometries(): List<Geometries> {
         return geometry?.let { listOf(it) } ?: emptyList()
     }
+
+    companion object{
+
+        //Create reversed
+        fun createForTalqa(polygons: List<List<Double>>): Polygon{
+            return Polygon(
+                geometry = Geometries(
+                    coordinates = listOf(polygons.map { it.reversed() })
+                )
+            )
+        }
+    }
 }
 
 
