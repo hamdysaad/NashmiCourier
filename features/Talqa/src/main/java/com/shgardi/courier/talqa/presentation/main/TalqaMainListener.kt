@@ -1,4 +1,4 @@
-package com.shgardi.courier.talqa.main
+package com.shgardi.courier.talqa.presentation.main
 
 interface TalqaMainListener {
     fun onBack()

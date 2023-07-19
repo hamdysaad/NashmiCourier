@@ -7,14 +7,14 @@
 
         <variable
             name="listener"
-            type="com.shgardi.courier.talqa.shifts_list.ShiftsListListener" />
+            type="com.shgardi.courier.talqa.presentation.shifts_list.ShiftsListListener" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/white"
-        tools:context=".shifts_list.TalqaShiftsListFragment">
+        tools:context=".presentation.shifts_list.TalqaShiftsListFragment">
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/appCompatImageView"

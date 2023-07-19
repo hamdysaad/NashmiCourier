@@ -1,4 +1,4 @@
-package com.shgardi.courier.talqa.runningshift
+package com.shgardi.courier.talqa.presentation.runningshift
 
 interface TalqaRunningShiftInterface {
 

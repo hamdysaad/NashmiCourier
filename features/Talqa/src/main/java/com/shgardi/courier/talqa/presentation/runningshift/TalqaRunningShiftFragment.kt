@@ -1,4 +1,4 @@
-package com.shgardi.courier.talqa.runningshift
+package com.shgardi.courier.talqa.presentation.runningshift
 
 import android.os.Bundle
 import androidx.core.view.isVisible
@@ -12,7 +12,8 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>(),TalqaRunningShiftInterface {
+class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>(),
+    TalqaRunningShiftInterface {
 
     override val layoutRes: Int
         get() = R.layout.fragment_talqa_running_shift

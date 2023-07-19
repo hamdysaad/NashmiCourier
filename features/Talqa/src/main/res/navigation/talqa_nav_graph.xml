@@ -8,7 +8,7 @@
     <fragment
         android:id="@+id/talqaMainFragment"
         tools:layout="@layout/fragment_talqa_main"
-        android:name="com.shgardi.courier.talqa.main.TalqaMainFragment"
+        android:name="com.shgardi.courier.talqa.presentation.main.TalqaMainFragment"
         android:label="TalqaMainFragment" >
         <action
             android:id="@+id/action_talqaMainFragment_to_talqaShiftsListFragment"
@@ -21,7 +21,7 @@
     <fragment
         android:id="@+id/talqaShiftsListFragment"
         tools:layout="@layout/fragment_talqa_shifts_list"
-        android:name="com.shgardi.courier.talqa.shifts_list.TalqaShiftsListFragment"
+        android:name="com.shgardi.courier.talqa.presentation.shifts_list.TalqaShiftsListFragment"
         android:label="TalqaShiftsListFragment">
         <argument android:name="programId" app:argType="integer" app:nullable="false"/>
     </fragment>

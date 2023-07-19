@@ -1,4 +1,4 @@
-package com.shgardi.courier.talqa.main
+package com.shgardi.courier.talqa.presentation.main
 
 import androidx.lifecycle.viewModelScope
 import com.shgardi.basecore.presentation.bases.BaseViewModel

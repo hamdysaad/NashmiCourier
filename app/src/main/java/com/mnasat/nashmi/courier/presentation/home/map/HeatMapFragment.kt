@@ -19,7 +19,7 @@ import com.mnasat.nashmi.courier.visible
 import com.shgardi.basecore.presentation.utils.ClickUtils
 import com.shgardi.courier.talqa.data.models.TalqaRunningShiftResponse
 import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
-import com.shgardi.courier.talqa.runningshift.TalqaRunningShiftFragment
+import com.shgardi.courier.talqa.presentation.runningshift.TalqaRunningShiftFragment
 import com.shgardi.network.Status.*
 import com.shgardi.polygons.PolygonsLatLng
 import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase

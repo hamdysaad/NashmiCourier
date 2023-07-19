@@ -7,11 +7,11 @@
 
         <variable
             name="listener"
-            type="com.shgardi.courier.talqa.main.TalqaMainListener" />
+            type="com.shgardi.courier.talqa.presentation.main.TalqaMainListener" />
 
         <variable
             name="uiState"
-            type="com.shgardi.courier.talqa.main.TalqaMainUiState" />
+            type="com.shgardi.courier.talqa.presentation.main.TalqaMainUiState" />
 
         <import type="android.view.View" />
     </data>
@@ -20,7 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/white"
-        tools:context=".main.TalqaMainFragment">
+        tools:context=".presentation.main.TalqaMainFragment">
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/appCompatImageView"

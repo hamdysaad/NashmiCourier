@@ -1,11 +1,11 @@
-package com.shgardi.courier.talqa.runningshift
+package com.shgardi.courier.talqa.presentation.runningshift
 
 import android.os.CountDownTimer
 import com.shgardi.basecore.presentation.bases.BaseViewModel
 import com.shgardi.courier.talqa.dateTimeUtils.DateFormats
 import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils
 import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
-import com.shgardi.courier.talqa.runningshift.uistate.ShiftUiState
+import com.shgardi.courier.talqa.presentation.runningshift.uistate.ShiftUiState
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow

@@ -1,14 +1,9 @@
-package com.shgardi.courier.talqa.shifts_list
+package com.shgardi.courier.talqa.presentation.shifts_list
 
 import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
-import com.shgardi.basecore.data.utils.datetime.DateUtils
-import com.shgardi.basecore.data.utils.datetime.DateUtils.convertLongToDate
-import com.shgardi.basecore.data.utils.datetime.DateUtils.convertLongToTime
 import com.shgardi.basecore.presentation.bases.BaseUiState
-import com.shgardi.basecore.utils.toLocalTime
-import com.shgardi.basecore.utils.toLocalizedDate
 import com.shgardi.courier.talqa.R
 import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.DD_MONTH_YY
 import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.TIME_HM_12

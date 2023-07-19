@@ -1,4 +1,4 @@
-package com.shgardi.courier.talqa.runningshift.uistate
+package com.shgardi.courier.talqa.presentation.runningshift.uistate
 
 import android.content.Context
 import android.view.View

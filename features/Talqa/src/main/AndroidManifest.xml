@@ -3,7 +3,7 @@
 
     <application>
         <activity
-            android:name=".TalqaProgramActivity"
+            android:name=".presentation.TalqaProgramActivity"
             android:exported="false" />
     </application>
 

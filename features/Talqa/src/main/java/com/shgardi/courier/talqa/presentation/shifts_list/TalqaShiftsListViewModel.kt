@@ -1,4 +1,4 @@
-package com.shgardi.courier.talqa.shifts_list
+package com.shgardi.courier.talqa.presentation.shifts_list
 
 import androidx.lifecycle.viewModelScope
 import com.shgardi.basecore.presentation.bases.BaseViewModel

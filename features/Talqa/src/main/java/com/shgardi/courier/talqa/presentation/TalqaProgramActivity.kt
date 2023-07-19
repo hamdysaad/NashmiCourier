@@ -1,8 +1,8 @@
-package com.shgardi.courier.talqa
+package com.shgardi.courier.talqa.presentation
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.shgardi.basecore.presentation.bases.BaseActivity
+import com.shgardi.courier.talqa.R
 import com.shgardi.courier.talqa.databinding.ActivityTalqaProgramBinding
 import dagger.hilt.android.AndroidEntryPoint
 

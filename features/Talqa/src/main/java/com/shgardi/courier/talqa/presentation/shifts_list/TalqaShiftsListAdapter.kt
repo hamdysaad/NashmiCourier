@@ -1,4 +1,4 @@
-package com.shgardi.courier.talqa.shifts_list
+package com.shgardi.courier.talqa.presentation.shifts_list
 
 import android.view.LayoutInflater
 import android.view.ViewGroup

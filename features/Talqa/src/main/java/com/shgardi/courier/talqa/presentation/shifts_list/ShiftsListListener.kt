@@ -1,4 +1,4 @@
-package com.shgardi.courier.talqa.shifts_list
+package com.shgardi.courier.talqa.presentation.shifts_list
 
 interface ShiftsListListener {
     fun onPressBack()
