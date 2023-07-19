@@ -7,7 +7,7 @@ data class TalqaShiftsResponse(
 ): AppBaseResponse()
 
 data class TalqaResponse(
-    val endDate: Int,
-    val startDate: Int,
+    val endDate: Long,
+    val startDate: Long,
     val talqaDriverProgramShifts: List<TalqaDriverProgramShift>
 )

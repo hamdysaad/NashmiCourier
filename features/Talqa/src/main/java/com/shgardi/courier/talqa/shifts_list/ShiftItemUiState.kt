@@ -3,19 +3,28 @@ package com.shgardi.courier.talqa.shifts_list
 import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
+import com.shgardi.basecore.data.utils.datetime.DateUtils
+import com.shgardi.basecore.data.utils.datetime.DateUtils.convertLongToDate
+import com.shgardi.basecore.data.utils.datetime.DateUtils.convertLongToTime
+import com.shgardi.basecore.utils.toLocalTime
+import com.shgardi.basecore.utils.toLocalizedDate
 import com.shgardi.courier.talqa.R
+import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.DD_MONTH_YY
+import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.TIME_HM_12
+import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils.format
+
 
 data class TalqaShiftsListUiState(
-    var startingDate: String,
-    var endingDate: String,
-    var shiftsList: List<ShiftItem>
+    var startingDate: Long?,
+    var endingDate: Long?,
+    var shiftsList: List<ShiftItemUiState>
 )
-data class ShiftItem(
+
+data class ShiftItemUiState(
     var shiftStatus: Int,
     var startingTime: Long,
     var endingTime: Long,
     var shiftIncome: String,
-    var date: String,
     var shiftId: Int
 ){
 
@@ -29,6 +38,18 @@ data class ShiftItem(
 
     fun isShiftRunning(): Boolean {
         return shiftStatus == TalqaShiftStatusEnum.SHIFT_RUNNING.shiftState
+    }
+
+    fun getStartTime(): String{
+        return format(startingTime , TIME_HM_12)
+    }
+
+    fun getEndTime(): String{
+        return format(endingTime , TIME_HM_12)
+    }
+
+    fun getShiftDate(): String {
+        return format(startingTime , DD_MONTH_YY)
     }
 
     fun getShiftStatusString(context: Context): String {

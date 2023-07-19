@@ -9,7 +9,7 @@
 
         <variable
             name="uiState"
-            type="com.shgardi.courier.talqa.shifts_list.ShiftItem" />
+            type="com.shgardi.courier.talqa.shifts_list.ShiftItemUiState" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -30,7 +30,7 @@
             android:layout_marginStart="10dp"
             android:fontFamily="@font/lato_bold"
             android:paddingVertical="10dp"
-            android:text="@{uiState.date}"
+            android:text="@{uiState.getShiftDate()}"
             android:textColor="@color/black"
             android:textSize="16sp"
             android:textStyle="bold"
@@ -84,6 +84,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/lato_bold"
             android:paddingVertical="3dp"
+            android:text="@{uiState.getStartTime()}"
             android:textColor="@color/black"
             android:textSize="12sp"
             android:textStyle="bold"
@@ -110,6 +111,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/lato_bold"
             android:paddingVertical="3dp"
+            android:text="@{uiState.getEndTime()}"
             android:textColor="@color/black"
             android:textSize="12sp"
             android:textStyle="bold"

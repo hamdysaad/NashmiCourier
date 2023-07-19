@@ -34,8 +34,8 @@ class TalqaMainViewModel @Inject constructor(
                 programId = it?.response?.programId
                 TalqaMainUiState(
                     programId = it?.response?.programId,
-                    startingDate = convertLongToDate(it?.response?.startDate?.toLong()),
-                    endingDate = convertLongToDate(it?.response?.endDate?.toLong()),
+                    startingDate = convertLongToDate(it?.response?.startDate),
+                    endingDate = convertLongToDate(it?.response?.endDate),
                     totalProgramSalary = it?.response?.totalProgramSalary!!,
                     monthlySalary = it.response.monthlySalary.toString(),
                     isHasProgram = it.response.programId != null

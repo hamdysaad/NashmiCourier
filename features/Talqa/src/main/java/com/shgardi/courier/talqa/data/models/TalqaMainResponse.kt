@@ -8,9 +8,9 @@ data class TalqaMainResponse(
 ): AppBaseResponse()
 
 data class TalqaMain(
-    val endDate: Int,
+    val endDate: Long,
     val monthlySalary: Int,
     val programId: Int?,
-    val startDate: Int,
+    val startDate: Long,
     val totalProgramSalary: Int
 )
