@@ -1,5 +1,7 @@
 package com.shgardi.courier.talqa.main
 
+import com.shgardi.basecore.presentation.bases.BaseUiState
+
 data class TalqaMainUiState(
     var programId: Int?,
     var monthlySalary: String,
@@ -7,4 +9,4 @@ data class TalqaMainUiState(
     var endingDate: String,
     val totalProgramSalary: Int,
     var isHasProgram: Boolean = false
-)
+): BaseUiState()

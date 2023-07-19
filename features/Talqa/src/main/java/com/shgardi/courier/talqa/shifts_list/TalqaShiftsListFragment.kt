@@ -2,8 +2,11 @@ package com.shgardi.courier.talqa.shifts_list
 
 import android.os.Bundle
 import androidx.core.util.Pair
+import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.google.android.material.datepicker.CalendarConstraints
@@ -11,12 +14,12 @@ import com.google.android.material.datepicker.MaterialDatePicker
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.courier.talqa.R
 import com.shgardi.courier.talqa.databinding.FragmentTalqaShiftsListBinding
+import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.DAY_TIMESTAMP
 import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.DD_MM_YY
-import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils.convertDeviceTimeZoneToUtc
 import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils.convertUtcToDeviceTimeZone
 import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils.format
-import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -48,22 +51,28 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
     }
 
     private fun observeUiState() {
-        lifecycleScope.launch {
-            viewModel.getShiftListResponseUiState.collect {
-                when (it.status) {
-                    Status.LOADING -> showDialogLoading()
-                    Status.SUCCESS -> {
-                        hideDialogLoading()
-                        viewModel.shiftsList = it.data?.shiftsList ?: emptyList()
-                        initDatePicker(
-                            it.data?.startingDate, it.data?.endingDate
-                        )
-                    }
-
-                    else -> {
-                        hideDialogLoading()
-                        showErrorMsgDialog(it.message)
-                    }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.errorUiState().collectLatest {
+                    showErrorMsgDialog(it)
+                }
+            }
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.loadingState().collectLatest {
+                    binding.rvShifts.isVisible = it.not()
+                    binding.loading.isVisible = it
+                }
+            }
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state().collect {
+                    viewModel.shiftsList = it.shiftsList
+                    initDatePicker(
+                        it.startingDate, it.endingDate
+                    )
                 }
             }
         }
@@ -73,7 +82,7 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
         adapter.submitList(if (from == null || to == null) viewModel.shiftsList
         else viewModel.shiftsList.filter {
             (convertUtcToDeviceTimeZone(it.startingTime) >= from)
-                    && (convertUtcToDeviceTimeZone(it.endingTime) <= to)
+                    && (convertUtcToDeviceTimeZone(it.endingTime) <= (to + DAY_TIMESTAMP))
         })
     }
 

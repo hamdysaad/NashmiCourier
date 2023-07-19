@@ -9,7 +9,7 @@ data class TalqaMainResponse(
 
 data class TalqaMain(
     val endDate: Long,
-    val monthlySalary: Int,
+    val monthlySalary: Double,
     val programId: Int?,
     val startDate: Long,
     val totalProgramSalary: Int

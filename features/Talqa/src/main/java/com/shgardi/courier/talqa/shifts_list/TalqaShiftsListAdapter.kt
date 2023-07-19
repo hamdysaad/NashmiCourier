@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.shgardi.basecore.presentation.utils.setSafeClickListener
 import com.shgardi.courier.talqa.databinding.ShiftListItemBinding
 
 class TalqaShiftsListAdapter(private val listener: ShiftsListListener) :
@@ -24,7 +25,7 @@ class TalqaShiftsListAdapter(private val listener: ShiftsListListener) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(position: Int) {
             binding.uiState = getItem(position)
-            binding.shiftItem.setOnClickListener {
+            binding.shiftItem.setSafeClickListener {
                 listener.onShiftClicked(getItem(position).shiftId)
             }
             binding.executePendingBindings()

@@ -1,15 +1,18 @@
 package com.shgardi.courier.talqa.main
 
 import android.os.Bundle
+import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.basenavigation.ChatNavigator
 import com.shgardi.courier.talqa.R
 import com.shgardi.courier.talqa.databinding.FragmentTalqaMainBinding
-import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -29,19 +32,25 @@ class TalqaMainFragment : BaseFragment<FragmentTalqaMainBinding>(), TalqaMainLis
     }
 
     private fun observeUiState() {
-        lifecycleScope.launch {
-            viewModel.uiState.collect {
-                when (it.status) {
-                    Status.LOADING -> showDialogLoading()
-                    Status.SUCCESS -> {
-                        hideDialogLoading()
-                        binding.uiState = it.data
-                    }
-
-                    else -> {
-                        hideDialogLoading()
-                        showErrorMsgDialog(it.message)
-                    }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.errorUiState().collectLatest {
+                    showErrorMsgDialog(it)
+                }
+            }
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.loadingState().collectLatest {
+                    binding.viewContainer.isVisible = it.not()
+                    binding.loading.isVisible = it
+                }
+            }
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state().collect {
+                    binding.uiState = it
                 }
             }
         }
@@ -52,10 +61,10 @@ class TalqaMainFragment : BaseFragment<FragmentTalqaMainBinding>(), TalqaMainLis
     }
 
     override fun openShiftDetails() {
-        if (viewModel.programId != null)
+        if (viewModel.getProgramId() != null)
             findNavController().navigate(
                 TalqaMainFragmentDirections.actionTalqaMainFragmentToTalqaShiftsListFragment(
-                    viewModel.programId!!
+                    viewModel.getProgramId()!!
                 )
             )
     }

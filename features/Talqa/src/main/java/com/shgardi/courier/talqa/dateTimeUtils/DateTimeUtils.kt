@@ -62,4 +62,5 @@ object DateFormats{
     const val TIME_HM_12 = "hh:mm a"
     const val DD_MONTH_YY = "dd MMMM, yyyy"
     const val DD_MM_YY = "dd-MM-yyyy"
+    const val DAY_TIMESTAMP = 86340000
 }

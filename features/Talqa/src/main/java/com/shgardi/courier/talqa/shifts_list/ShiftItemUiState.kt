@@ -6,6 +6,7 @@ import androidx.core.content.ContextCompat
 import com.shgardi.basecore.data.utils.datetime.DateUtils
 import com.shgardi.basecore.data.utils.datetime.DateUtils.convertLongToDate
 import com.shgardi.basecore.data.utils.datetime.DateUtils.convertLongToTime
+import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.basecore.utils.toLocalTime
 import com.shgardi.basecore.utils.toLocalizedDate
 import com.shgardi.courier.talqa.R
@@ -18,7 +19,7 @@ data class TalqaShiftsListUiState(
     var startingDate: Long?,
     var endingDate: Long?,
     var shiftsList: List<ShiftItemUiState>
-)
+):BaseUiState()
 
 data class ShiftItemUiState(
     var shiftStatus: Int,
