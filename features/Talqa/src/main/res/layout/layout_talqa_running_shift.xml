@@ -11,6 +11,10 @@
             type="com.shgardi.courier.talqa.runningshift.uistate.ShiftUiState" />
 
         <variable
+            name="viewInterface"
+            type="com.shgardi.courier.talqa.runningshift.TalqaRunningShiftInterface" />
+
+        <variable
             name="timeToEnd"
             type="String" />
     </data>
@@ -143,20 +147,20 @@
 
 
         <TextView
-            android:textSize="12sp"
-            tools:drawableEnd="@drawable/ic_arrow_left_circled"
-            android:textColor="@color/very_dark_grey"
-            android:layout_marginTop="16dp"
             android:id="@+id/btnViewProgram"
-            android:drawablePadding="16dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:drawablePadding="16dp"
+            safeClick="@{() -> viewInterface.onViewProgramBtnClicked()}"
             android:text="@string/label_view_program"
+            android:textColor="@color/very_dark_grey"
+            android:textSize="12sp"
+            app:drawableEndCompat="@drawable/ic_arrow_left_circled"
             app:layout_constraintEnd_toEndOf="@+id/linearLayoutCompat"
             app:layout_constraintStart_toStartOf="@+id/linearLayoutCompat"
             app:layout_constraintTop_toBottomOf="@+id/linearLayoutCompat"
-            app:drawableEndCompat="@drawable/ic_arrow_left_circled" />
-
+            tools:drawableEnd="@drawable/ic_arrow_left_circled" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

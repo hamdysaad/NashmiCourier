@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>() {
+class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>(),TalqaRunningShiftInterface {
 
     override val layoutRes: Int
         get() = R.layout.fragment_talqa_running_shift
@@ -54,6 +54,10 @@ class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>
                 binding.beforeView.timeToStart = it
             }
         }
+    }
+
+    override fun onViewProgramBtnClicked() {
+        //TODO
     }
 
     companion object {
