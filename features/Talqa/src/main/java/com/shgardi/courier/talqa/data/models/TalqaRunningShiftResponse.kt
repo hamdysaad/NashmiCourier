@@ -18,7 +18,7 @@ data class TalqaRunningShiftResponse(
         val timeTo: Long,
         val zoneId: Long,
         val zoneName: String,
-        val polygon: List<List<List<Double>>>
+        val polygonReversed: List<List<Double>>
     ) : Parcelable
 
 }

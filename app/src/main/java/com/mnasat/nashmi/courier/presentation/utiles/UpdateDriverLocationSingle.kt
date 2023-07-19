@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNot
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.shgardi.basecore.data.BasePreferenceStorage
 import com.shgardi.basecore.pref.ShgardiAuthenticate
+import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.polygons.PolygonsLatLng
@@ -50,7 +51,8 @@ class UpdateDriverLocationSingle @Inject constructor(
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     @ApplicationContext context: Context,
     private val checkLocationOutSidePolygonUseCase: CheckLocationOutSidePolygonUseCase,
-    private val generalConfigSingle: GeneralConfigSingle
+    private val generalConfigSingle: GeneralConfigSingle,
+    private val talqaRunningShiftHandler: TalqaRunningShiftHandler
 ) : BasePreferenceStorage(context) {
 
     private var refreshLocationJop: Job? = null
@@ -278,6 +280,7 @@ class UpdateDriverLocationSingle @Inject constructor(
                 callback?.invoke(location)
                 lastLocation = location
                 updatedLocationLD.emit(location)
+                talqaRunningShiftHandler.onNewLocation(location)
             }
         } catch (e: IllegalArgumentException) {
             e.printStackTrace()
