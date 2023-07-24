@@ -22,6 +22,7 @@ class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>
     private val viewModel by viewModels<TalqaRunningShiftViewModel>()
 
     override fun initUI(savedInstanceState: Bundle?) {
+        binding.viewInterface = this
         observeUiState()
     }
 
