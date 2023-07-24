@@ -13,12 +13,7 @@ data class TalqaMainUiState(
         private var monthlySalary: Double,
         var startingDate: String,
         var endingDate: String,
-        private val totalProgramSalary: Double,
     ){
-
-        fun getTotalProgramSalary(): String{
-            return totalProgramSalary.toDecimalPoints()
-        }
 
         fun getMonthlySalary(): String{
             return monthlySalary.toDecimalPoints()

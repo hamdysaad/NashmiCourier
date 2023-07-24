@@ -41,7 +41,6 @@ class TalqaMainViewModel @Inject constructor(
                                     programId = programId,
                                     startingDate = format(response.startDate, DD_MONTH_YY),
                                     endingDate = format(response.endDate, DD_MONTH_YY),
-                                    totalProgramSalary = response.totalProgramSalary,
                                     monthlySalary = response.monthlySalary,
                                 ),
                                 isHasProgram = true
