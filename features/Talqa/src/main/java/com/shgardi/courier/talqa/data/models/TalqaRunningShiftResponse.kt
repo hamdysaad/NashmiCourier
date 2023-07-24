@@ -11,6 +11,7 @@ data class TalqaRunningShiftResponse(
 
     @Parcelize
     data class Shift(
+        val programId: Long,
         val shiftId: Long,
         val monthlySalary: Double,
         val dayPrice: Double,

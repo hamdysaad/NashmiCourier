@@ -11,14 +11,13 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
-import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
 class TalqaMainViewModel @Inject constructor(
     private val getTalqaRunningProgramUseCase: GetTalqaRunningProgramUseCase
 ) : BaseViewModel<TalqaMainUiState>() {
-    private var programId: Int? = null
+    private var programId: Long? = null
 
     init {
         getTalqaProgram()
@@ -30,19 +29,22 @@ class TalqaMainViewModel @Inject constructor(
                 when (it.status) {
                     Status.LOADING -> triggerLoadingState()
                     Status.SUCCESS -> {
-                        programId = it.data?.response?.programId
+                        if (it.data?.response == null) {
+                            triggerUiState(TalqaMainUiState(isHasProgram = false))
+                            return@collectLatest
+                        }
+                        val response = it.data!!.response!!
+                        programId = response.programId
                         triggerUiState(
                             TalqaMainUiState(
-                                programId = it.data?.response?.programId,
-                                startingDate = format(it.data?.response?.startDate!!, DD_MONTH_YY),
-                                endingDate = format(it.data?.response?.endDate!!, DD_MONTH_YY),
-                                totalProgramSalary = it.data?.response?.totalProgramSalary!!,
-                                monthlySalary = String.format(
-                                    Locale.ENGLISH,
-                                    "%.2f",
-                                    it.data?.response!!.monthlySalary
+                                program = TalqaMainUiState.Program(
+                                    programId = programId,
+                                    startingDate = format(response.startDate, DD_MONTH_YY),
+                                    endingDate = format(response.endDate, DD_MONTH_YY),
+                                    totalProgramSalary = response.totalProgramSalary,
+                                    monthlySalary = response.monthlySalary,
                                 ),
-                                isHasProgram = it.data?.response!!.programId != null
+                                isHasProgram = true
                             )
                         )
                     }
@@ -53,7 +55,7 @@ class TalqaMainViewModel @Inject constructor(
         }
     }
 
-    fun getProgramId(): Int? {
+    fun getProgramId(): Long? {
         return programId
     }
 

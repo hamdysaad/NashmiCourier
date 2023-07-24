@@ -7,6 +7,7 @@ import androidx.lifecycle.lifecycleScope
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.courier.talqa.R
 import com.shgardi.courier.talqa.databinding.FragmentTalqaRunningShiftBinding
+import com.shgardi.courier.talqa.presentation.TalqaProgramActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -58,7 +59,9 @@ class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>
     }
 
     override fun onViewProgramBtnClicked() {
-        //TODO
+        viewModel.getProgramId()?.let {
+            TalqaProgramActivity.start(requireContext())
+        }
     }
 
     companion object {

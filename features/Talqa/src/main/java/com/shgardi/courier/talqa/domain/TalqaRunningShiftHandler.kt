@@ -22,11 +22,6 @@ class TalqaRunningShiftHandler @Inject constructor(
     private val _inZone = MutableStateFlow<NetworkResource<Boolean>>(NetworkResource.loading())
     val inZone = _inZone.asStateFlow()
 
-
-    init {
-        init()
-    }
-
     fun init() {
         CoroutineScope(Dispatchers.IO).launch {
             if (isTalqa()) {

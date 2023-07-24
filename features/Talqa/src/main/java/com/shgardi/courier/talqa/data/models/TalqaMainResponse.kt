@@ -3,13 +3,16 @@ package com.shgardi.courier.talqa.data.models
 import com.shgardi.network.AppBaseResponse
 
 data class TalqaMainResponse(
-    val response: TalqaMain
-): AppBaseResponse()
+    val response: Response?
+): AppBaseResponse(){
 
-data class TalqaMain(
-    val endDate: Long,
-    val monthlySalary: Double,
-    val programId: Int?,
-    val startDate: Long,
-    val totalProgramSalary: Int
-)
+    data class Response(
+        val endDate: Long,
+        val monthlySalary: Double,
+        val programId: Long?,
+        val startDate: Long,
+        val totalProgramSalary: Double
+    )
+
+}
+

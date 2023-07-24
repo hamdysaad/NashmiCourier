@@ -8,6 +8,7 @@ import com.shgardi.courier.talqa.R
 import java.util.Locale
 
 internal data class ShiftUiState(
+    val programId: Long,
     val zone: ZoneUiState,
     val isRunning: Boolean,
     private val monthlySalary: Double,

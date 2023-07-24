@@ -67,6 +67,7 @@ internal class TalqaRunningShiftViewModel @Inject constructor(
 
                     triggerUiState(
                         ShiftUiState(
+                            programId = shift.programId,
                             zone = ShiftUiState.ZoneUiState(zoneName = shift.zoneName, isInZone =  isInZone, isLoading = isLoadingZone),
                             isRunning = isRunning,
                             monthlySalary = shift.monthlySalary,
@@ -122,6 +123,10 @@ internal class TalqaRunningShiftViewModel @Inject constructor(
     override fun onCleared() {
         super.onCleared()
         cancelAllTimers()
+    }
+
+    fun getProgramId(): Long?{
+        return (state.value as? ShiftUiState)?.programId
     }
 
 }

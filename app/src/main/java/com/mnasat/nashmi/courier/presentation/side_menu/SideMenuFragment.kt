@@ -30,6 +30,7 @@ import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
+import com.shgardi.basecore.utils.setSafeOnClickListener
 import com.shgardi.complaint.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
 import com.shgardi.courier.talqa.presentation.TalqaProgramActivity
 import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
@@ -378,13 +379,13 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
             callUs()
         }
 
-        binding.flFrag.clTalqaProgram.setOnClickListener {
+        binding.flFrag.clTalqaProgram.setSafeOnClickListener {
             navigateToTalqaProgram()
         }
     }
 
     private fun navigateToTalqaProgram() {
-        startActivity(Intent(this.requireContext() , TalqaProgramActivity::class.java))
+        TalqaProgramActivity.start(requireContext())
     }
 
     private fun getGeneralConfigModel() = homeViewModel.getGeneralConfigModel()

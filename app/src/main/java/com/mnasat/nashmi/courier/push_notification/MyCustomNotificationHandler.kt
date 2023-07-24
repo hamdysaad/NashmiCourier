@@ -370,7 +370,7 @@ class MyCustomNotificationHandler @Inject constructor(
             runningOrders.refresh()
         }
 
-        if (notificationType == NotificationType.InComingTalqaShift){
+        if (notificationType in NotificationType.talqaNotificationTypes){
             talqaRunningShiftHandler.loadTalqaRunningShift()
         }
 
