@@ -1,6 +1,4 @@
 <resources>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="talqa">Talqa</string>
     <string name="monthly_salary">Monthly Salary</string>
     <string name="starting_date">Starting Date</string>
