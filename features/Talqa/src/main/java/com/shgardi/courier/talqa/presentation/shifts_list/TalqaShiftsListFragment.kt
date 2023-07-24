@@ -10,6 +10,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.google.android.material.datepicker.CalendarConstraints
+import com.google.android.material.datepicker.CompositeDateValidator
+import com.google.android.material.datepicker.DateValidatorPointBackward
+import com.google.android.material.datepicker.DateValidatorPointForward
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.courier.talqa.R
@@ -91,7 +94,7 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
                     if (!isScrolled) {
                         handleScroll(it.shiftsList)
                         initDatePicker(
-                            it.startingDate, it.endingDate
+                            it.startingDate ?: return@collect, it.endingDate ?: return@collect
                         )
                     }
                 }
@@ -187,11 +190,14 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
         }
     }
 
-    private fun initDatePicker(from: Long?, to: Long?) {
-        val constraintsBuilder = CalendarConstraints.Builder().setStart(from!!).setEnd(to!!)
+    private fun initDatePicker(from: Long, to: Long) {
+        val dateValidatorFrom = DateValidatorPointForward.from(from)
+        val dateValidatorTo = DateValidatorPointBackward.before(to)
+        val validator = CompositeDateValidator.allOf(listOf(dateValidatorFrom, dateValidatorTo))
+        val constraintsBuilder = CalendarConstraints.Builder().setValidator(validator).build()
         dateRangePicker =
             MaterialDatePicker.Builder.datePicker().setCalendarConstraints(
-                constraintsBuilder.build()
+                constraintsBuilder
             ).build()
     }
 
