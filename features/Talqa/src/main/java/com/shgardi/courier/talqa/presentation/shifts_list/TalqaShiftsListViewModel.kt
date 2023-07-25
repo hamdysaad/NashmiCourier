@@ -1,8 +1,8 @@
 package com.shgardi.courier.talqa.presentation.shifts_list
 
 import androidx.lifecycle.viewModelScope
+import com.shgardi.base.utils.datetime.DateTimeUtils
 import com.shgardi.basecore.presentation.bases.BaseViewModel
-import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils
 import com.shgardi.courier.talqa.domain.GetDriverShiftsListUseCase
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel

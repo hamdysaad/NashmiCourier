@@ -3,12 +3,10 @@ package com.shgardi.courier.talqa.presentation.shifts_list
 import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
+import com.shgardi.base.utils.datetime.DateFormats
+import com.shgardi.base.utils.datetime.DateTimeUtils
 import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.courier.talqa.R
-import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.DD_MONTH_YY
-import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.TIME_HM_12
-import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils.format
-
 
 data class TalqaShiftsListUiState(
     var startingDate: Long?,
@@ -37,15 +35,15 @@ data class ShiftItemUiState(
     }
 
     fun getStartTime(): String{
-        return format(startingTime , TIME_HM_12)
+        return DateTimeUtils.format(startingTime , DateFormats.TIME_HM_12)
     }
 
     fun getEndTime(): String{
-        return format(endingTime , TIME_HM_12)
+        return DateTimeUtils.format(endingTime , DateFormats.TIME_HM_12)
     }
 
     fun getShiftDate(): String {
-        return format(startingTime , DD_MONTH_YY)
+        return DateTimeUtils.format(startingTime , DateFormats.DD_MONTH_YY)
     }
 
     fun getShiftStatusString(context: Context): String {

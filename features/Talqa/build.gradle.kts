@@ -67,6 +67,7 @@ dependencies {
     implementation(project("path" to Config.LocalModules.baseNavigation))
     implementation(project("path" to Config.LocalModules.basePolygons))
     implementation(project("path" to Config.LocalModules.baseAuth))
+    implementation(project("path" to Config.LocalModules.utils_lib))
 
     implementation(Libraries.shimmer)
 }

@@ -14,11 +14,11 @@ import com.google.android.material.datepicker.CompositeDateValidator
 import com.google.android.material.datepicker.DateValidatorPointBackward
 import com.google.android.material.datepicker.DateValidatorPointForward
 import com.google.android.material.datepicker.MaterialDatePicker
+import com.shgardi.base.utils.datetime.DateFormats
+import com.shgardi.base.utils.datetime.DateTimeUtils
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.courier.talqa.R
 import com.shgardi.courier.talqa.databinding.FragmentTalqaShiftsListBinding
-import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.DD_MM_YY
-import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils.format
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
@@ -122,7 +122,8 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
     private fun updateFromDate(from: Long?) {
         viewModel.dateFilterState.value.to.let {
             if (it == null || from!! < it) {
-                binding.tvFrom.text = from?.let { it1 -> format(it1, DD_MM_YY) }
+                binding.tvFrom.text =
+                    from?.let { it1 -> DateTimeUtils.format(it1, DateFormats.DD_MM_YY) }
                 viewModel.dateFilterState.update {
                     it.copy(from = from)
                 }
@@ -135,7 +136,8 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
     private fun updateToDate(to: Long?) {
         viewModel.dateFilterState.value.from.let {
             if (it == null || to!! > it) {
-                binding.tvTo.text = to?.let { it1 -> format(it1, DD_MM_YY) }
+                binding.tvTo.text =
+                    to?.let { it1 -> DateTimeUtils.format(it1, DateFormats.DD_MM_YY) }
                 viewModel.dateFilterState.update {
                     it.copy(to = to)
                 }

@@ -1,7 +1,7 @@
 package com.shgardi.courier.talqa.presentation.main
 
+import com.shgardi.base.utils.exts.toDecimalPoints
 import com.shgardi.basecore.presentation.bases.BaseUiState
-import com.shgardi.courier.talqa.dateTimeUtils.toDecimalPoints
 
 data class TalqaMainUiState(
     val program: Program? = null,
@@ -13,9 +13,9 @@ data class TalqaMainUiState(
         private var monthlySalary: Double,
         var startingDate: String,
         var endingDate: String,
-    ){
+    ) {
 
-        fun getMonthlySalary(): String{
+        fun getMonthlySalary(): String {
             return monthlySalary.toDecimalPoints()
         }
 

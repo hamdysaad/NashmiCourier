@@ -3,10 +3,9 @@ package com.shgardi.courier.talqa.presentation.runningshift.uistate
 import android.content.Context
 import android.view.View
 import androidx.core.content.ContextCompat
+import com.shgardi.base.utils.exts.toDecimalPoints
 import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.courier.talqa.R
-import com.shgardi.courier.talqa.dateTimeUtils.toDecimalPoints
-import java.util.Locale
 
 internal data class ShiftUiState(
     val programId: Long,

@@ -1,9 +1,9 @@
 package com.shgardi.courier.talqa.presentation.main
 
 import androidx.lifecycle.viewModelScope
+import com.shgardi.base.utils.datetime.DateFormats
+import com.shgardi.base.utils.datetime.DateTimeUtils
 import com.shgardi.basecore.presentation.bases.BaseViewModel
-import com.shgardi.courier.talqa.dateTimeUtils.DateFormats.DD_MONTH_YY
-import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils.format
 import com.shgardi.courier.talqa.domain.GetTalqaRunningProgramUseCase
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -39,8 +39,8 @@ class TalqaMainViewModel @Inject constructor(
                             TalqaMainUiState(
                                 program = TalqaMainUiState.Program(
                                     programId = programId,
-                                    startingDate = format(response.startDate, DD_MONTH_YY),
-                                    endingDate = format(response.endDate, DD_MONTH_YY),
+                                    startingDate = DateTimeUtils.format(response.startDate, DateFormats.DD_MONTH_YY),
+                                    endingDate = DateTimeUtils.format(response.endDate, DateFormats.DD_MONTH_YY),
                                     monthlySalary = response.monthlySalary,
                                 ),
                                 isHasProgram = true

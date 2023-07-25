@@ -1,9 +1,9 @@
 package com.shgardi.courier.talqa.presentation.runningshift
 
 import android.os.CountDownTimer
+import com.shgardi.base.utils.datetime.DateFormats
+import com.shgardi.base.utils.datetime.DateTimeUtils
 import com.shgardi.basecore.presentation.bases.BaseViewModel
-import com.shgardi.courier.talqa.dateTimeUtils.DateFormats
-import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils
 import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.courier.talqa.presentation.runningshift.uistate.ShiftUiState
 import com.shgardi.network.Status

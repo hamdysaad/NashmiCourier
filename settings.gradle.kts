@@ -32,4 +32,4 @@ include(":BaseModules:baseLibs:BaseNavigation")
 include(":BaseModules:baseFeatures:PhotoViewer")
 
 include(":features:Talqa")
-include(":basemodules:baselibs:utils")
+include(":BaseModules:baseLibs:Utils")
