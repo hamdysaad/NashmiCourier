@@ -9,8 +9,6 @@ import java.util.concurrent.TimeUnit
 object DateTimeUtils {
 
     private const val TAG = "DateTimeUtils"
-
-
     /**
      * Converting UTC timestamp(Milliseconds) to device timeZone(Milliseconds) timeStamp
      */
@@ -45,7 +43,10 @@ object DateTimeUtils {
     fun formatCountDownTimerHMS(time: Long): String {
         val h = TimeUnit.MILLISECONDS.toHours(time)
         val m = TimeUnit.MILLISECONDS.toMinutes(time) - TimeUnit.HOURS.toMinutes(h)
-        val s = TimeUnit.MILLISECONDS.toSeconds(time) - (TimeUnit.MINUTES.toSeconds(m) + TimeUnit.HOURS.toSeconds(h))
+        val s =
+            TimeUnit.MILLISECONDS.toSeconds(time) - (TimeUnit.MINUTES.toSeconds(m) + TimeUnit.HOURS.toSeconds(
+                h
+            ))
         return String.format(Locale.ENGLISH, "%02d:%02d:%02d", h, m, s)
     }
 
@@ -55,12 +56,27 @@ object DateTimeUtils {
         return String.format(Locale.ENGLISH, "%02d : %02d", h, m)
     }
 
+
+    fun addDay(date: Long): Long {
+        return date + TimeUnit.DAYS.toMillis(1)
+    }
+
+    fun removeDay(date: Long): Long {
+        return date - TimeUnit.DAYS.toMillis(1)
+    }
+
+    fun addMinute(date: Long): Long {
+        return date + TimeUnit.MINUTES.toMillis(1)
+    }
+
+    fun removeMinute(date: Long): Long {
+        return date - TimeUnit.MINUTES.toMillis(1)
+    }
+
 }
 
-
-object DateFormats{
+object DateFormats {
     const val TIME_HM_12 = "hh:mm a"
     const val DD_MONTH_YY = "dd MMMM, yyyy"
     const val DD_MM_YY = "dd-MM-yyyy"
-    const val DAY_TIMESTAMP = 86340000
 }

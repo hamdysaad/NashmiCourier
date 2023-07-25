@@ -2,7 +2,6 @@ package com.shgardi.courier.talqa.presentation.shifts_list
 
 import androidx.lifecycle.viewModelScope
 import com.shgardi.basecore.presentation.bases.BaseViewModel
-import com.shgardi.courier.talqa.dateTimeUtils.DateFormats
 import com.shgardi.courier.talqa.dateTimeUtils.DateTimeUtils
 import com.shgardi.courier.talqa.domain.GetDriverShiftsListUseCase
 import com.shgardi.network.Status
@@ -30,12 +29,16 @@ class TalqaShiftsListViewModel @Inject constructor(
                     val filteredList = state.copy(
                         shiftsList = state.shiftsList.filter {
                             (DateTimeUtils.convertUtcToDeviceTimeZone(it.startingTime) >= date.from)
-                                    && (DateTimeUtils.convertUtcToDeviceTimeZone(it.endingTime) <= (date.to + DateFormats.DAY_TIMESTAMP))
+                                    && (DateTimeUtils.convertUtcToDeviceTimeZone(it.endingTime) <= getTheEndOfTheDay(date.to))
                         }
                     )
                     filteredList
                 }
             }
+    }
+
+    private fun getTheEndOfTheDay(date: Long): Long {
+        return DateTimeUtils.removeMinute(DateTimeUtils.addDay(date))
     }
 
     fun getShiftsList(programId: String) {
@@ -50,16 +53,18 @@ class TalqaShiftsListViewModel @Inject constructor(
                                 endingDate = it.data?.response?.endDate,
                                 shiftsList = it.data?.response?.talqaDriverProgramShifts?.map { item ->
                                     ShiftItemUiState(
-                                    shiftStatus = item.programShiftStatus,
-                                    startingTime = item.timeFrom,
-                                    endingTime = item.timeTo,
-                                    shiftIncome = (item.actualAchievementInDay ?: 0.0).toString(),
-                                    shiftId = item.shiftId,
-                                )
-                            } ?: emptyList()
-                        ))
+                                        shiftStatus = item.programShiftStatus,
+                                        startingTime = item.timeFrom,
+                                        endingTime = item.timeTo,
+                                        shiftIncome = (item.actualAchievementInDay
+                                            ?: 0.0).toString(),
+                                        shiftId = item.shiftId,
+                                    )
+                                } ?: emptyList()
+                            ))
                     }
-                    else ->{
+
+                    else -> {
                         triggerErrorState(it.message)
                     }
                 }
