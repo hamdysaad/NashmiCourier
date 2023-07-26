@@ -374,6 +374,10 @@ class MyCustomNotificationHandler @Inject constructor(
             talqaRunningShiftHandler.loadTalqaRunningShift()
         }
 
+        if (notificationType == NotificationType.SupportSuspendTalqaProgram){
+            talqaRunningShiftHandler.programSuspended()
+        }
+
         Timber.d("Message body : %s", remoteMessage.body)
         sendNotification(context, remoteMessage)
 

@@ -36,8 +36,8 @@ object NotificationType {
     //=======Talqa====
 //    const val SupportUpdateTalqaProgram = "56"  //Not used for now
 //    const val SupportRejectTalqaProgram = "58"  //Not used for now
-//    const val SupportSuspendTalqaProgram = "59"
 
+    const val SupportSuspendTalqaProgram = "59"
     const val SupportAcceptTalqaProgram = "57"
     const val InComingTalqaShift = "60"
     val talqaNotificationTypes = arrayOf(InComingTalqaShift, SupportAcceptTalqaProgram)

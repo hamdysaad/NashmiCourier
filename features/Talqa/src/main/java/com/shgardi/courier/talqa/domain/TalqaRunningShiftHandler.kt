@@ -43,4 +43,8 @@ class TalqaRunningShiftHandler @Inject constructor(
         _inZone.value = NetworkResource.success(inZone)
     }
 
+    fun programSuspended() {
+        _talqaRunningShiftState.value = null
+    }
+
 }
