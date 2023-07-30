@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
+import com.shgardi.basecore.data.StackHolderFeature
+
 object NotificationType {
 
     const val CHAT_MESSAGE = "0"
@@ -40,6 +42,7 @@ object NotificationType {
     const val SupportSuspendTalqaProgram = "59"
     const val SupportAcceptTalqaProgram = "57"
     const val InComingTalqaShift = "60"
+    const val StackHolderFeature = "61"
     val talqaNotificationTypes = arrayOf(InComingTalqaShift, SupportAcceptTalqaProgram)
 
 

@@ -34,7 +34,6 @@ import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShiftNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
@@ -78,6 +77,7 @@ class MyCustomNotificationHandler @Inject constructor(
     ) {
 
         Timber.e("NEWNOTIFICATION - data ${shgardiRemoteMessages.data}")
+        Timber.e("NEWNOTIFICATION - body ${shgardiRemoteMessages.body}")
         var remoteMessage = shgardiRemoteMessages
         AssigningLog.e(remoteMessage.data)
         NotificationsActivity.sendRefreshUnreadCountBroadCast(
@@ -230,6 +230,21 @@ class MyCustomNotificationHandler @Inject constructor(
                 e.printStackTrace()
             }
 
+            return
+        }
+
+        // stackHolder feature
+        if (notificationType == NotificationType.StackHolderFeature) {
+            if (remoteMessage.body == null) return
+            try {
+                sendNotification(context, remoteMessage)
+                talqaRunningShiftHandler.setStackHolderFeature(
+                    remoteMessage.data["IsActive"].toBoolean(),
+                    remoteMessage.data["StakeholdersFeature"]?.toInt() ?: 0
+                )
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
             return
         }
 
