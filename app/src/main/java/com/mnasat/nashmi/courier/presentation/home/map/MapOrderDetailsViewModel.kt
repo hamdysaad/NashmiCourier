@@ -7,9 +7,6 @@ import com.mnasat.nashmi.courier.data.repositories.repositries.HitMapRepository
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.AddToHitMapSocketListener
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
-import com.shgardi.courier.talqa.data.models.TalqaRunningShiftResponse
-import com.shgardi.courier.talqa.domain.CheckIsTalqaUseCase
-import com.shgardi.courier.talqa.domain.GetTalqaRunningShiftUseCase
 import com.shgardi.network.NetworkResource
 import com.shgardi.polygons.PolygonsLatLng
 import com.shgardi.polygons.usecases.GetPolygonsMapAreaUseCase

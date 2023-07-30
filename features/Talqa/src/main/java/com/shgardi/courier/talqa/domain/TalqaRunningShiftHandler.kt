@@ -1,6 +1,5 @@
 package com.shgardi.courier.talqa.domain
 
-import com.shgardi.auth.domain.profile.GetLocaleUserUseCase
 import com.shgardi.courier.talqa.data.models.TalqaRunningShiftResponse
 import com.shgardi.network.NetworkResource
 import kotlinx.coroutines.CoroutineScope
@@ -14,9 +13,8 @@ import javax.inject.Singleton
 
 @Singleton
 class TalqaRunningShiftHandler @Inject constructor(
-    private val isTalqaUseCase: CheckIsTalqaUseCase,
+    private val isTalqaUseCase: StackHolderUseCase,
     private val talqaRunningShiftUseCase: GetTalqaRunningShiftUseCase,
-    private val userProfileUseCase: GetLocaleUserUseCase,
 ) {
 
     private val _talqaRunningShiftState = MutableStateFlow<TalqaRunningShiftResponse?>(null)
@@ -33,7 +31,7 @@ class TalqaRunningShiftHandler @Inject constructor(
         }
     }
 
-    suspend fun isTalqa() = isTalqaUseCase.invoke()
+    suspend fun isTalqa() = isTalqaUseCase.isTalqa()
 
     fun loadTalqaRunningShift() {
         CoroutineScope(Dispatchers.IO).launch {
@@ -61,7 +59,7 @@ class TalqaRunningShiftHandler @Inject constructor(
 
     private suspend fun setUserProfileStackHolder(stackHolder: Int) {
         withContext(Dispatchers.Default) {
-            userProfileUseCase.updateUserStackHolder(stackHolder)
+            isTalqaUseCase.updateStackHolder(stackHolder)
         }
     }
 
