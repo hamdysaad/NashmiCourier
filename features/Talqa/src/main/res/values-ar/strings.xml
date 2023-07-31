@@ -12,7 +12,7 @@
     <string name="starting_time">يبدا فى</string>
     <string name="ending_time">ينتهى فى</string>
 
-    <string name="label_hours_mins">ساعة دقيقة</string>
+    <string name="label_hours_mins">"ساعة   دقيقة"</string>
 
     <string name="label_in_zone">في المنطقة</string>
     <string name="label_out_of_zone"> خارج المنطقة</string>
