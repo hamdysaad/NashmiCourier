@@ -36,6 +36,7 @@ import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressC
 import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressContainerLogger
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import com.shgardi.basecore.data.StackHolderFeature
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.presentation.utils.ClickUtils
 import com.shgardi.notifications.AbstractNotificationsActivity
@@ -266,6 +267,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         profileViewModel.profileDataLiveData.observe(viewLifecycleOwner) {
             toolbarBinging.profileImageUrl = imageIdentityURL + it.data?.profilePictureUrl
             Timber.d("MainFragment profileImageUrl/ ${imageIdentityURL + it.data?.profilePictureUrl}")
+            toolbarBinging.ibReward.isVisible = it.data?.stakeholdersFeature  != StackHolderFeature.TALQA.id
         }
 
         toolbarBinging.ibNotification.setOnClickListener {
