@@ -11,7 +11,7 @@
     <string name="starting_time">Starting time</string>
     <string name="ending_time">Ending time</string>
 
-    <string name="label_hours_mins">Hours   Mins</string>
+    <string name="label_hours_mins">"Hours   Mins"</string>
 
     <string name="label_in_zone">In Zone</string>
     <string name="label_out_of_zone">Out of Zone</string>
