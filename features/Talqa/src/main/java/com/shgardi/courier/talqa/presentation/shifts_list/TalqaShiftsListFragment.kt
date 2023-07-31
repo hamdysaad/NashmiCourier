@@ -193,7 +193,7 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
     }
 
     private fun initDatePicker(from: Long, to: Long) {
-        val dateValidatorFrom = DateValidatorPointForward.from(from)
+        val dateValidatorFrom = DateValidatorPointForward.from(DateTimeUtils.removeDay(from))
         val dateValidatorTo = DateValidatorPointBackward.before(to)
         val validator = CompositeDateValidator.allOf(listOf(dateValidatorFrom, dateValidatorTo))
         val constraintsBuilder = CalendarConstraints.Builder().setValidator(validator).build()
