@@ -1,4 +1,4 @@
-package com.shgardi.courier.talqa.shifts_list
+package com.shgardi.courier.talqa.presentation.shifts_list
 
 enum class TalqaShiftStatusEnum(val shiftState: Int) {
     SHIFT_ENDED(1),

@@ -34,15 +34,16 @@ import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShiftNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
+import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils.playOrderIsCancelledSound
 import com.shgardi.basecore.App
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.basecore.push_notification.ShgardiRemoteMessages
+import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.intercom.handlePush
 import kotlinx.android.parcel.Parcelize
 import shgardi.finance.wallet.presentation.WalletCourierActivity
@@ -63,7 +64,8 @@ class MyCustomNotificationHandler @Inject constructor(
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     private val orderPaidListenerUseCase: OrderPaidSocketListener,
     private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
-    private val app: App
+    private val app: App,
+    private val talqaRunningShiftHandler: TalqaRunningShiftHandler
 ) {
 
     private var mNotificationId = 0
@@ -73,7 +75,9 @@ class MyCustomNotificationHandler @Inject constructor(
     fun handleNotification(
         context: Context, shgardiRemoteMessages: ShgardiRemoteMessages
     ) {
+
         Timber.e("NEWNOTIFICATION - data ${shgardiRemoteMessages.data}")
+        Timber.e("NEWNOTIFICATION - body ${shgardiRemoteMessages.body}")
         var remoteMessage = shgardiRemoteMessages
         AssigningLog.e(remoteMessage.data)
         NotificationsActivity.sendRefreshUnreadCountBroadCast(
@@ -85,8 +89,10 @@ class MyCustomNotificationHandler @Inject constructor(
             (NashmiApplication.context) as Application, shgardiRemoteMessages.data
         )
 
+        val notificationType = remoteMessage.data["notificationType"]
+
         //premium shift
-        if (remoteMessage.data["notificationType"] in listOf(
+        if (notificationType in listOf(
                 NotificationType.PREMIUM_SHIFT_ACCEPTED,
                 NotificationType.PREMIUM_SHIFT_UPDATED,
                 NotificationType.PREMIUM_SHIFT_SUSPENDED
@@ -98,7 +104,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         //NEW ORDER
-        if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
+        if (notificationType == NotificationType.NEW_ORDER) {
 
             try {
 
@@ -129,7 +135,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         //ForceOrderRequested
-        if (remoteMessage.data["notificationType"] == NotificationType.FORCE_ORDER_REQUESTED) {
+        if (notificationType == NotificationType.FORCE_ORDER_REQUESTED) {
 
             if (auth.isLoggedIn().not()) return
             if (profilePref.getUserInfo().isSuspended == true) return
@@ -162,7 +168,7 @@ class MyCustomNotificationHandler @Inject constructor(
             return
         }
 
-        if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
+        if (notificationType == NotificationType.COMPENSATION_REQUEST) {
             val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
             NotificationPrefs.setNotificationType(NotificationType.COMPENSATION_REQUEST)
             NotificationPrefs.setParameter(NOTIFICATION_COMPENSATION_ID, compensationId)
@@ -170,13 +176,13 @@ class MyCustomNotificationHandler @Inject constructor(
             return
         }
 
-        if (remoteMessage.data["notificationType"] == NotificationType.USER_CHANGE_COURIER) {
+        if (notificationType == NotificationType.USER_CHANGE_COURIER) {
             sendNotification(context, remoteMessage)
             userChangeCourier(remoteMessage)
             return
         }
 
-        if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
+        if (notificationType == NotificationType.CHAT_MESSAGE) {
             val currentActivity = (context as? NashmiApplication)?.mCurrentActivity
             try {
                 NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
@@ -214,7 +220,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         //order canceled by system
-        if (remoteMessage.data["notificationType"] == NotificationType.ORDER_CANCELED_BY_SYSTEM) {
+        if (notificationType == NotificationType.ORDER_CANCELED_BY_SYSTEM) {
             try {
                 playOrderIsCancelledSound()
                 doHandlerToast(context, context.getString(R.string.order_canceled_by_support))
@@ -227,9 +233,24 @@ class MyCustomNotificationHandler @Inject constructor(
             return
         }
 
+        // stackHolder feature
+        if (notificationType == NotificationType.StackHolderFeature) {
+            if (remoteMessage.body == null) return
+            try {
+                sendNotification(context, remoteMessage)
+                talqaRunningShiftHandler.setStackHolderFeature(
+                    remoteMessage.data["IsActive"].toBoolean(),
+                    remoteMessage.data["StakeholdersFeature"]?.toInt() ?: 0
+                )
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            return
+        }
+
 
         //order canceled
-        if (remoteMessage.data["notificationType"] == NotificationType.ORDER_CANCELED) {
+        if (notificationType == NotificationType.ORDER_CANCELED) {
             try {
                 playOrderIsCancelledSound()
                 doHandlerToast(context, context.getString(R.string.order_canceled))
@@ -256,7 +277,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
 
         //Courier SUSPENDED
-        if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
+        if (notificationType == NotificationType.USER_SUSPENDED) {
             try {
 
                 updateDriverLocationSingle.refreshGetCurrentLocation()
@@ -271,21 +292,21 @@ class MyCustomNotificationHandler @Inject constructor(
 
 
         //USER ACTIVATED
-        if (remoteMessage.data["notificationType"] == NotificationType.USER_ACTIVATED) {
+        if (notificationType == NotificationType.USER_ACTIVATED) {
             handleUserActivation(context, remoteMessage)
             return
         }
 
 
         //Is dedicated
-        if (remoteMessage.data["notificationType"] == NotificationType.IS_DEDICATED_COURIER && remoteMessage.isHasNotification.not()) {
+        if (notificationType == NotificationType.IS_DEDICATED_COURIER && remoteMessage.isHasNotification.not()) {
             val isDedicated = remoteMessage.data["IsDedicatedCourier"].toBoolean()
             updateDriverLocationSingle.setIsDedicated(isDedicated)
         }
 
 
         //PAYMENT
-        if (remoteMessage.data["notificationType"] == NotificationType.PAYMENT) {
+        if (notificationType == NotificationType.PAYMENT) {
             try {
                 onWalletUpdated()
                 sendNotification(context, remoteMessage)
@@ -296,7 +317,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         /*Order recieve Confirmed  D/FCM Service: Message data : {orderId=cd862bda-ff76-445e-9570-f8d73e965ee6, notificationType=18} */
-        if (remoteMessage.data["notificationType"] == NotificationType.USER_ORDER_DELIVERED_CONFIRMATION) {
+        if (notificationType == NotificationType.USER_ORDER_DELIVERED_CONFIRMATION) {
             try {
 
                 onUserOrderRecieveConfirmation(remoteMessage.data["orderId"])
@@ -309,7 +330,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
 
         /*USER_ORDER__PAID_CONFIRMATION*/
-        if (remoteMessage.data["notificationType"] == NotificationType.USER_ORDER__PAID_CONFIRMATION) {
+        if (notificationType == NotificationType.USER_ORDER__PAID_CONFIRMATION) {
             try {
                 val orderId = remoteMessage.data["orderId"]
                 orderPaidListenerUseCase.notify(orderId ?: return)
@@ -321,7 +342,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         /*USER ORDER PAID METHOS */
-        if (remoteMessage.data["notificationType"] == NotificationType.ORDER_PAYMENT_METHOD) {
+        if (notificationType == NotificationType.ORDER_PAYMENT_METHOD) {
             try {
                 val orderId = remoteMessage.data["orderId"]
                 onOrderPaymentTypeUpdated(orderId)
@@ -333,7 +354,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         /*ChangeProfileRequestReviewed */
-        if (remoteMessage.data["notificationType"] == NotificationType.COURIER_DOCUMENTS_UPDATED) {
+        if (notificationType == NotificationType.COURIER_DOCUMENTS_UPDATED) {
             try {
                 sendActionToDocumentsScreen(context)
                 sendNotification(context, remoteMessage)
@@ -344,7 +365,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         //Order manually assigned
-        if (remoteMessage.data["notificationType"] == NotificationType.ORDER_MANUALLY_ASSIGNED) {
+        if (notificationType == NotificationType.ORDER_MANUALLY_ASSIGNED) {
             try {
                 ordersQueue.refresh()
                 runningOrders.refresh()
@@ -355,13 +376,21 @@ class MyCustomNotificationHandler @Inject constructor(
             return
         }
 
-        if (remoteMessage.data["notificationType"] in listOf(
+        if (notificationType in listOf(
                 NotificationType.RE_ASSIGN_REQUEST_APPROVED,
                 NotificationType.RE_ASSIGN_REQUEST_REJECTED
             )
         ) {
             ordersQueue.refresh()
             runningOrders.refresh()
+        }
+
+        if (notificationType in NotificationType.talqaNotificationTypes){
+            talqaRunningShiftHandler.loadTalqaRunningShift()
+        }
+
+        if (notificationType == NotificationType.SupportSuspendTalqaProgram){
+            talqaRunningShiftHandler.programSuspended()
         }
 
         Timber.d("Message body : %s", remoteMessage.body)
@@ -531,11 +560,13 @@ class MyCustomNotificationHandler @Inject constructor(
 
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
 
+        val notificationType = remoteMessage.data["notificationType"]
+
         intent.putExtra(orderId, remoteMessage.data["orderId"])
-        intent.putExtra("notificationType", remoteMessage.data["notificationType"])
+        intent.putExtra("notificationType", notificationType)
 
         val pendingIntent: PendingIntent
-        if (remoteMessage.data["notificationType"] == NotificationType.PAYMENT) {
+        if (notificationType == NotificationType.PAYMENT) {
             val walletIntent = Intent(context, WalletCourierActivity::class.java)
             pendingIntent = PendingIntent.getActivity(
                 context, 0, walletIntent, getPendingIntentFlag()
@@ -547,7 +578,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         /*ON NEW ORDER NOTIFICATION*/
-        if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
+        if (notificationType == NotificationType.NEW_ORDER) {
 
             try {
                 withSound = remoteMessage.sound != null

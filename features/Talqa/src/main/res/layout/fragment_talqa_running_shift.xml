@@ -7,7 +7,11 @@
 
         <variable
             name="uiState"
-            type="com.shgardi.courier.talqa.runningshift.uistate.ShiftUiState" />
+            type="com.shgardi.courier.talqa.presentation.runningshift.uistate.ShiftUiState" />
+
+        <variable
+            name="viewInterface"
+            type="com.shgardi.courier.talqa.presentation.runningshift.TalqaRunningShiftInterface" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -36,6 +40,7 @@
                 android:id="@+id/runningView"
                 layout="@layout/layout_talqa_running_shift"
                 uiState="@{uiState}"
+                viewInterface="@{viewInterface}"
                 android:visibility="@{uiState.runningViewVisibility}"
                 tools:visibility="gone" />
 

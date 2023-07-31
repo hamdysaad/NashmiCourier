@@ -44,5 +44,6 @@
     <string name="bonuses">المكافآت</string>
     <string name="total_detuctions">اجمالى الخصومات</string>
     <string name="rejected_orders">الطلبات المرفوضة</string>
+    <string name="date_not_valid">التاريخ غير صحيح</string>
 
 </resources>

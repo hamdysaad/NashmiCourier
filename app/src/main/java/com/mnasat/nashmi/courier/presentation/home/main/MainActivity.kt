@@ -68,6 +68,7 @@ import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.basecore.utils.AskNotificationPermission
+import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.gms_hms_location.base.DialogToOpenSetting
 import com.shgardi.intercom.initIntercomUserData
 import com.shgardi.intercom.logoutFromIntercom
@@ -112,6 +113,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     @Inject lateinit var assigningSingle: AssigningSingle
     @Inject lateinit var generalConfigSingle: GeneralConfigSingle
     @Inject lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
+    @Inject lateinit var talqaRunningShift: TalqaRunningShiftHandler
 
 //    @Inject
 //    lateinit var odrdManager: OdrdManager
@@ -169,6 +171,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         startFloatingMesageViewService()
         addScreenOnFlag()
         startSocketService()
+        getTalqaRunningShift()
+    }
+
+    private fun getTalqaRunningShift() {
+        talqaRunningShift.init()
     }
 
     private fun startSocketService() {

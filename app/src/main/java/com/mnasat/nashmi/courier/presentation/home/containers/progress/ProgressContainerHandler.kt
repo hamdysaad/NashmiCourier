@@ -4,7 +4,7 @@ import androidx.lifecycle.asFlow
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgressUseCase
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.shgardi.courier.talqa.domain.CheckIsTalqaUseCase
+import com.shgardi.courier.talqa.domain.StackHolderUseCase
 import com.shgardi.network.Status
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -17,7 +17,7 @@ class ProgressContainerHandler @Inject constructor(
     rewardProgressUseCase: GetCourierRewardProgressUseCase,
     getDriverStatusUseCase: GetDriverStatusUseCase,
     runningShiftSingle: RunningShiftSingle,
-    checkIsTalqaUseCase: CheckIsTalqaUseCase
+    checkIsTalqaUseCase: StackHolderUseCase
 ) {
 
     val progressTypes = combine(
@@ -27,7 +27,7 @@ class ProgressContainerHandler @Inject constructor(
 
         val list = mutableListOf<ProgressTypeEnum>()
 
-        if (checkIsTalqaUseCase.invoke()) return@combine list
+        if (checkIsTalqaUseCase.isTalqa()) return@combine list
 
         if (runningShift != null)
             list.add(ProgressTypeEnum.PREMIUM)

@@ -1,4 +1,4 @@
-package com.shgardi.courier.talqa.runningshift
+package com.shgardi.courier.talqa.presentation.runningshift
 
 import android.os.Bundle
 import androidx.core.view.isVisible
@@ -7,12 +7,14 @@ import androidx.lifecycle.lifecycleScope
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.courier.talqa.R
 import com.shgardi.courier.talqa.databinding.FragmentTalqaRunningShiftBinding
+import com.shgardi.courier.talqa.presentation.TalqaProgramActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>() {
+class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>(),
+    TalqaRunningShiftInterface {
 
     override val layoutRes: Int
         get() = R.layout.fragment_talqa_running_shift
@@ -20,6 +22,7 @@ class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>
     private val viewModel by viewModels<TalqaRunningShiftViewModel>()
 
     override fun initUI(savedInstanceState: Bundle?) {
+        binding.viewInterface = this
         observeUiState()
     }
 
@@ -41,6 +44,24 @@ class TalqaRunningShiftFragment : BaseFragment<FragmentTalqaRunningShiftBinding>
             viewModel.errorState().collectLatest {
                 toast(it.first ?: getString(it.second))
             }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.toEndTimeState.collectLatest {
+                binding.runningView.timeToEnd = it
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.toStartTimeState.collectLatest {
+                binding.beforeView.timeToStart = it
+            }
+        }
+    }
+
+    override fun onViewProgramBtnClicked() {
+        viewModel.getProgramId()?.let {
+            TalqaProgramActivity.start(requireContext())
         }
     }
 

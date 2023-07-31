@@ -1,22 +1,25 @@
-package com.shgardi.courier.talqa.shifts_list
+package com.shgardi.courier.talqa.presentation.shifts_list
 
 import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
+import com.shgardi.base.utils.datetime.DateFormats
+import com.shgardi.base.utils.datetime.DateTimeUtils
+import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.courier.talqa.R
 
 data class TalqaShiftsListUiState(
-    var startingDate: String,
-    var endingDate: String,
-    var shiftsList: List<ShiftItem>
-    )
+    var startingDate: Long?,
+    var endingDate: Long?,
+    var shiftsList: List<ShiftItemUiState>
+):BaseUiState()
 
-data class ShiftItem(
+data class ShiftItemUiState(
     var shiftStatus: Int,
-    var startingTime: String,
-    var endingTime: String,
+    var startingTime: Long,
+    var endingTime: Long,
     var shiftIncome: String,
-    var date: String
+    var shiftId: Int
 ){
 
     fun getShiftItemIncome(): String {
@@ -29,6 +32,18 @@ data class ShiftItem(
 
     fun isShiftRunning(): Boolean {
         return shiftStatus == TalqaShiftStatusEnum.SHIFT_RUNNING.shiftState
+    }
+
+    fun getStartTime(): String{
+        return DateTimeUtils.format(startingTime , DateFormats.TIME_HM_12)
+    }
+
+    fun getEndTime(): String{
+        return DateTimeUtils.format(endingTime , DateFormats.TIME_HM_12)
+    }
+
+    fun getShiftDate(): String {
+        return DateTimeUtils.format(startingTime , DateFormats.DD_MONTH_YY)
     }
 
     fun getShiftStatusString(context: Context): String {
@@ -51,7 +66,7 @@ data class ShiftItem(
         return when (shiftStatus) {
             TalqaShiftStatusEnum.SHIFT_ENDED.shiftState ->ContextCompat.getColor(context,R.color.subtitle)
             TalqaShiftStatusEnum.DAYS_OFF.shiftState -> ContextCompat.getColor(context,R.color.sun_set)
-            else  ->  ContextCompat.getColor(context,R.color.green)
+            else  ->  ContextCompat.getColor(context,R.color.medium_sea_green)
         }
     }
 }

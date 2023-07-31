@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
+import com.shgardi.basecore.data.StackHolderFeature
+
 object NotificationType {
 
     const val CHAT_MESSAGE = "0"
@@ -33,7 +35,17 @@ object NotificationType {
     const val RE_ASSIGN_REQUEST_REJECTED = "51"
     const val ORDER_MANUALLY_ASSIGNED = "52"
 
-    
+    //=======Talqa====
+//    const val SupportUpdateTalqaProgram = "56"  //Not used for now
+//    const val SupportRejectTalqaProgram = "58"  //Not used for now
+
+    const val SupportSuspendTalqaProgram = "59"
+    const val SupportAcceptTalqaProgram = "57"
+    const val InComingTalqaShift = "60"
+    const val StackHolderFeature = "61"
+    val talqaNotificationTypes = arrayOf(InComingTalqaShift, SupportAcceptTalqaProgram)
+
+
     // store
     const val ORDER_CANCELED = "4"
     const val ORDER_Completed = "6"

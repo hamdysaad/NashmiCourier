@@ -13,16 +13,18 @@ import dagger.Provides
 import dagger.Reusable
 import dagger.hilt.InstallIn
 import dagger.hilt.android.components.ViewModelComponent
+import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineDispatcher
 
 @Module
-@InstallIn(ViewModelComponent::class)
+@InstallIn(SingletonComponent::class)
 object TalqaDi {
 
     @Provides
     @Reusable
     fun provideIntroRepository(
-        dataSource: TalqaProgramDataSource, @IoDispatcher dispatcher: CoroutineDispatcher
+        dataSource: TalqaProgramDataSource,
+        @IoDispatcher dispatcher: CoroutineDispatcher
     ): TalqaProgramRepository {
         return TalqaProgramRepositoryImpl(
             dataSource, dispatcher

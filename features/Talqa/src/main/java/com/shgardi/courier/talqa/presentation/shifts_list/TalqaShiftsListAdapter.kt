@@ -1,14 +1,15 @@
-package com.shgardi.courier.talqa.shifts_list
+package com.shgardi.courier.talqa.presentation.shifts_list
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.shgardi.basecore.presentation.utils.setSafeClickListener
 import com.shgardi.courier.talqa.databinding.ShiftListItemBinding
 
-class TalqaShiftsListAdapter :
-    ListAdapter<ShiftItem, TalqaShiftsListAdapter.ViewHolder>(DIFF_UTILS) {
+class TalqaShiftsListAdapter(private val listener: ShiftsListListener) :
+    ListAdapter<ShiftItemUiState, TalqaShiftsListAdapter.ViewHolder>(DIFF_UTILS) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
@@ -24,21 +25,24 @@ class TalqaShiftsListAdapter :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(position: Int) {
             binding.uiState = getItem(position)
+            binding.shiftItem.setSafeClickListener {
+                listener.onShiftClicked(getItem(position).shiftId)
+            }
             binding.executePendingBindings()
         }
     }
 
     companion object {
-        private val DIFF_UTILS = object : DiffUtil.ItemCallback<ShiftItem>() {
+        private val DIFF_UTILS = object : DiffUtil.ItemCallback<ShiftItemUiState>() {
             override fun areItemsTheSame(
-                oldItem: ShiftItem,
-                newItem: ShiftItem
+                oldItem: ShiftItemUiState,
+                newItem: ShiftItemUiState
             ): Boolean =
                 oldItem == newItem
 
             override fun areContentsTheSame(
-                oldItem: ShiftItem,
-                newItem: ShiftItem
+                oldItem: ShiftItemUiState,
+                newItem: ShiftItemUiState
             ): Boolean =
                 oldItem == newItem
         }

@@ -1,23 +1,25 @@
 package com.shgardi.courier.talqa.data.models
 
+import android.os.Parcelable
 import com.shgardi.network.AppBaseResponse
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
 data class TalqaRunningShiftResponse(
-    val response: Response?
-) : AppBaseResponse() {
+    val response: Shift?
+) : AppBaseResponse(), Parcelable {
 
-    data class Response(
+    @Parcelize
+    data class Shift(
         val programId: Long,
+        val shiftId: Long,
         val monthlySalary: Double,
-        val talqaDriverProgramShift: RunningShift
-    )
-
-    data class RunningShift(
         val dayPrice: Double,
-        val shiftHours: Int,
         val timeFrom: Long,
         val timeTo: Long,
         val zoneId: Long,
-        val zoneName: Long,
-    )
+        val zoneName: String,
+        val polygonReversed: List<List<Double>>
+    ) : Parcelable
+
 }
