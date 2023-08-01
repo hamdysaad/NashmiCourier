@@ -7,72 +7,100 @@
 
         <variable
             name="uiState"
-            type="com.shgardi.courier.talqa.details.TalqaStatisticsUiState" />
+            type="com.shgardi.courier.talqa.presentation.statistics.TalqaStatisticsUiState" />
     </data>
+
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/munsell"
-        tools:context=".details.TalqaShiftStatisticsFragment">
+        android:background="@color/white"
+        tools:context=".presentation.shifts_list.TalqaShiftsListFragment">
 
-        <include
-            android:id="@+id/header"
-            layout="@layout/layout_shift_statstics_header"
-            android:layout_width="match_parent"
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/backBotton"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_arrow_back"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/data"
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/appCompatTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@{uiState.date}"
+            android:padding="10dp"
+            android:text="@string/shift_statistics"
             android:textColor="@color/black"
-            app:layout_constraintStart_toStartOf="@+id/statistics_Progress_bar"
-            app:layout_constraintTop_toBottomOf="@+id/header"
-            tools:text="Mar 02 , 2023" />
-
-        <include
-            android:id="@+id/statistics_Progress_bar"
-            layout="@layout/layout_statistics_progress_bar"
-            android:layout_width="335dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12sp"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/backBotton"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/data" />
+            app:layout_constraintTop_toTopOf="@+id/backBotton" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/appCompatTextView">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/munsell"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="parent">
+
+                <TextView
+                    android:id="@+id/data"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@{uiState.date}"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="@+id/statistics_Progress"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="Mar 02 , 2023" />
+
+                <include
+                    android:id="@+id/statistics_Progress"
+                    layout="@layout/layout_statistics_progress_bar"
+                    android:layout_width="335dp"
+                    android:layout_height="178dp"
+                    android:layout_marginTop="12dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/data" />
 
 
-        <include
-            android:id="@+id/layout_statstics_card"
-            layout="@layout/layout_statstics_card"
-            android:layout_width="335dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12sp"
-            app:layout_constraintEnd_toEndOf="@+id/statistics_Progress_bar"
-            app:layout_constraintStart_toStartOf="@+id/statistics_Progress_bar"
-            app:layout_constraintTop_toBottomOf="@+id/statistics_Progress_bar" />
+                <include
+                    android:id="@+id/layout_statstics_card"
+                    layout="@layout/layout_statstics_card"
+                    android:layout_width="335dp"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="12sp"
+                    app:layout_constraintEnd_toEndOf="@+id/statistics_Progress"
+                    app:layout_constraintStart_toStartOf="@+id/statistics_Progress"
+                    app:layout_constraintTop_toBottomOf="@+id/statistics_Progress" />
 
-        <include
-            android:id="@+id/shift_breakdown"
-            layout="@layout/layout_shift_breakdown"
-            android:layout_width="335dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:layout_constraintEnd_toEndOf="@+id/layout_statstics_card"
-            app:layout_constraintStart_toStartOf="@+id/layout_statstics_card"
-            app:layout_constraintTop_toBottomOf="@+id/layout_statstics_card" />
+                <include
+                    android:id="@+id/shift_breakdown"
+                    layout="@layout/layout_shift_breakdown"
+                    android:layout_width="335dp"
+                    android:layout_height="414dp"
+                    android:layout_marginTop="8dp"
+                    app:layout_constraintEnd_toEndOf="@+id/layout_statstics_card"
+                    app:layout_constraintStart_toStartOf="@+id/layout_statstics_card"
+                    app:layout_constraintTop_toBottomOf="@+id/layout_statstics_card" />
 
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline7"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_begin="373dp" />
 
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </ScrollView>
     </androidx.constraintlayout.widget.ConstraintLayout>
+
 </layout>

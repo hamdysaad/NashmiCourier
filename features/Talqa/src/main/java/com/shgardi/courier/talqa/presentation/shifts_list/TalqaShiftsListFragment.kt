@@ -157,7 +157,7 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
     }
 
     override fun onShiftClicked(shiftId: Int) {
-        toast(shiftId.toString())
+        findNavController().navigate(TalqaShiftsListFragmentDirections.actionTalqaShiftsListFragmentToTalqaStatisticsFragment(shiftId))
     }
 
     override fun onFromClick() {

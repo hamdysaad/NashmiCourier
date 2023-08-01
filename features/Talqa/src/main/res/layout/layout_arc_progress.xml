@@ -1,34 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:seekarc="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:seekarc="http://schemas.android.com/tools"
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="uiState"
-            type="com.shgardi.courier.talqa.details.TalqaStatisticsUiState" />
+            type="com.shgardi.courier.talqa.presentation.statistics.TalqaStatisticsUiState" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="138dp"
+        android:layout_height="138dp"
         android:background="@color/white"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        app:layout_constraintEnd_toEndOf="@+id/earned_today_number"
+        app:layout_constraintStart_toEndOf="@+id/earned_today_number">
+
 
         <com.triggertrap.seekarc.SeekArc
-            android:id="@+id/seek_arc"
-            android:layout_width="wrap_content"
-            android:layout_height="138sp"
+            android:id="@+id/earned_today_progres"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
             android:layout_centerInParent="true"
             android:layout_gravity="center"
             android:padding="16dp"
             app:arcWidth="10sp"
             app:clockwise="true"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:progress="70"
+            app:layout_constraintVertical_bias="0.0"
+            app:max="@{uiState.dayPrice}"
+            app:progress="@{uiState.earnToday}"
             app:progressWidth="10sp"
             app:roundEdges="true"
             app:thumb="@drawable/thumb_circle"
@@ -39,27 +44,37 @@
             seekarc:rotation="90"
             seekarc:startAngle="31"
             seekarc:sweepAngle="300"
-            seekarc:touchInside="false" />
-
+            seekarc:touchInside="false"
+            tools:progress="60" />
 
         <TextView
-            android:id="@+id/sar"
-            android:layout_width="wrap_content"
+            android:id="@+id/earned_today_number"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="37sp"
-            android:layout_marginTop="51sp"
-            android:layout_marginEnd="39sp"
-            android:layout_marginBottom="68sp"
+            android:layout_marginStart="37dp"
+            android:layout_marginTop="51dp"
             android:fontFamily="@font/lato_bold"
-            android:text="192 SAR"
-            android:textColor="@color/very_dark_grey"
+            android:text="@{uiState.earnToday}"
+            android:textColor="@color/text_color_1"
             android:textSize="16sp"
             android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/sar"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <TextView
+            android:id="@+id/sar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="39dp"
+            android:fontFamily="@font/lato_bold"
+            android:text="@string/sar"
+            android:textColor="@color/text_color_1"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintBaseline_toBaselineOf="@+id/earned_today_number"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/earned_today_number" />
 
         <TextView
             android:id="@+id/earned_today_text"
@@ -67,26 +82,16 @@
             android:layout_height="wrap_content"
             android:layout_below="@id/sar"
             android:layout_centerHorizontal="true"
-            android:layout_marginStart="39sp"
-            android:layout_marginTop="4sp"
-            android:layout_marginEnd="40sp"
-            android:layout_marginBottom="52sp"
+            android:layout_marginBottom="52dp"
             android:fontFamily="@font/lato"
             android:text="Earned today"
             android:textColor="@color/dark_gray"
             android:textSize="10sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/sar" />
-
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline4"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            app:layout_constraintGuide_begin="126dp" />
+            app:layout_constraintEnd_toEndOf="@+id/sar"
+            app:layout_constraintStart_toStartOf="@+id/earned_today_number"
+            app:layout_constraintTop_toBottomOf="@+id/sar" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

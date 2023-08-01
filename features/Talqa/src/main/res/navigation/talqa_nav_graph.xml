@@ -24,5 +24,17 @@
         android:name="com.shgardi.courier.talqa.presentation.shifts_list.TalqaShiftsListFragment"
         android:label="TalqaShiftsListFragment">
         <argument android:name="programId" app:argType="long" app:nullable="false"/>
+        <action
+            android:id="@+id/action_talqaShiftsListFragment_to_talqaStatisticsFragment"
+            app:destination="@id/talqaStatisticsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/talqaStatisticsFragment"
+        android:name="com.shgardi.courier.talqa.presentation.statistics.TalqaStatisticsFragment"
+        android:label="TalqaStatisticsFragment"
+        tools:layout="@layout/fragment_talqa_shift_statistics">
+
+        <argument android:name="shiftId" app:argType="integer"/>
+
     </fragment>
 </navigation>

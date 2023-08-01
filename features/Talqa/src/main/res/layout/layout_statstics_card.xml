@@ -7,7 +7,7 @@
 
         <variable
             name="uiState"
-            type="com.shgardi.courier.talqa.details.TalqaStatisticsUiState" />
+            type="com.shgardi.courier.talqa.presentation.statistics.TalqaStatisticsUiState" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -36,7 +36,7 @@
                     android:fontFamily="@font/lato_bold"
                     android:gravity="center"
                     android:text="@string/total_orders"
-                    android:textColor="@color/very_dark_grey"
+                    android:textColor="@color/text_color_1"
                     android:textSize="12sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -48,7 +48,7 @@
                     android:layout_marginTop="6dp"
                     android:fontFamily="@font/lato_bold"
                     android:text="@{uiState.totalOrders}"
-                    android:textColor="@color/very_dark_grey"
+                    android:textColor="@color/text_color_1"
                     android:textSize="20sp"
                     app:layout_constraintEnd_toEndOf="@+id/total_order_text"
                     app:layout_constraintStart_toStartOf="@+id/total_order_text"
@@ -81,7 +81,7 @@
                     android:fontFamily="@font/lato_bold"
                     android:gravity="center"
                     android:text="@string/delivered_orders"
-                    android:textColor="@color/very_dark_grey"
+                    android:textColor="@color/text_color_1"
                     android:textSize="12sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -125,7 +125,7 @@
                     android:fontFamily="@font/lato_bold"
                     android:gravity="center"
                     android:text="Number of Penalties"
-                    android:textColor="@color/very_dark_grey"
+                    android:textColor="@color/text_color_1"
                     android:textSize="12sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -136,7 +136,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:fontFamily="@font/lato_bold"
-                    android:text="@{uiState.numberOfPenalties}"
                     android:textColor="@color/sunset_orange"
                     android:textSize="20sp"
                     app:layout_constraintEnd_toEndOf="@+id/number_of_penalties_text"
