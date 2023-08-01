@@ -121,7 +121,7 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
 
     private fun updateFromDate(from: Long?) {
         viewModel.dateFilterState.value.to.let {
-            if (it == null || from!! < it) {
+            if (it == null || from!! <= it) {
                 binding.tvFrom.text =
                     from?.let { it1 -> DateTimeUtils.format(it1, DateFormats.DD_MM_YY) }
                 viewModel.dateFilterState.update {
@@ -135,7 +135,7 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
 
     private fun updateToDate(to: Long?) {
         viewModel.dateFilterState.value.from.let {
-            if (it == null || to!! > it) {
+            if (it == null || to!! >= it) {
                 binding.tvTo.text =
                     to?.let { it1 -> DateTimeUtils.format(it1, DateFormats.DD_MM_YY) }
                 viewModel.dateFilterState.update {
