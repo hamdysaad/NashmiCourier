@@ -36,9 +36,9 @@ import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressC
 import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressContainerLogger
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
-import com.shgardi.basecore.data.StackHolderFeature
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.presentation.utils.ClickUtils
+import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.notifications.AbstractNotificationsActivity
 import com.shgardi.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_POSITION
 import com.shgardi.notifications.NotificationsPagerAdapter.Companion.NOTIFICATIONS_TAB_POSITION
@@ -62,6 +62,9 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
     @Inject
     lateinit var progressContainerHandler: ProgressContainerHandler
+
+    @Inject
+    lateinit var talqaHandler: TalqaRunningShiftHandler
 
     //We adding this flag here, as we need to reset every time the main fragment will be created
     private var lastUnreadInboxCount: Int = 0
@@ -208,25 +211,26 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
     private fun initProgressContainerHandle() {
         viewLifecycleOwner.lifecycleScope.launch {
-            progressContainerHandler.progressContainerVisibility.distinctUntilChanged().collectLatest {
-                ProgressContainerLogger.i("Update visibility $it")
-                binding.progressContainer.isVisible = it
-                if (it)
-                    childFragmentManager.commit {
-                        setReorderingAllowed(true)
-                        add<HomeProgressContainerFragment>(
-                            R.id.progressContainer,
-                            tag = HomeProgressContainerFragment.TAG
-                        )
-                    }
-                else childFragmentManager.commit {
-                    setReorderingAllowed(true)
-                    childFragmentManager.findFragmentByTag(HomeProgressContainerFragment.TAG)
-                        ?.let { fragment ->
-                            remove(fragment)
+            progressContainerHandler.progressContainerVisibility.distinctUntilChanged()
+                .collectLatest {
+                    ProgressContainerLogger.i("Update visibility $it")
+                    binding.progressContainer.isVisible = it
+                    if (it)
+                        childFragmentManager.commit {
+                            setReorderingAllowed(true)
+                            add<HomeProgressContainerFragment>(
+                                R.id.progressContainer,
+                                tag = HomeProgressContainerFragment.TAG
+                            )
                         }
+                    else childFragmentManager.commit {
+                        setReorderingAllowed(true)
+                        childFragmentManager.findFragmentByTag(HomeProgressContainerFragment.TAG)
+                            ?.let { fragment ->
+                                remove(fragment)
+                            }
+                    }
                 }
-            }
         }
     }
 
@@ -267,7 +271,11 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         profileViewModel.profileDataLiveData.observe(viewLifecycleOwner) {
             toolbarBinging.profileImageUrl = imageIdentityURL + it.data?.profilePictureUrl
             Timber.d("MainFragment profileImageUrl/ ${imageIdentityURL + it.data?.profilePictureUrl}")
-            toolbarBinging.ibReward.isVisible = it.data?.stakeholdersFeature  != StackHolderFeature.TALQA.id
+
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            toolbarBinging.ibReward.isVisible = talqaHandler.isTalqa().not()
         }
 
         toolbarBinging.ibNotification.setOnClickListener {
