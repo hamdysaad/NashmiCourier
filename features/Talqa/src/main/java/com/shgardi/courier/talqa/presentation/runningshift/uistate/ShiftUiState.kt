@@ -5,6 +5,7 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import com.shgardi.base.utils.exts.toDecimalPoints
 import com.shgardi.basecore.presentation.bases.BaseUiState
+import com.shgardi.basecore.utils.formatDecimal
 import com.shgardi.courier.talqa.R
 
 internal data class ShiftUiState(
@@ -17,7 +18,7 @@ internal data class ShiftUiState(
     private val timeTo: String
 ) : BaseUiState() {
 
-    val monthlySalaryStr = monthlySalary.toDecimalPoints()
+    val monthlySalaryStr = monthlySalary.formatDecimal()
     val todayIncomeStr = todayIncome.toDecimalPoints()
 
 

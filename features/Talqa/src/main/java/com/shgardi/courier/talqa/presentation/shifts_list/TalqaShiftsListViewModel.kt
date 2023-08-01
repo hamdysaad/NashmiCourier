@@ -3,6 +3,7 @@ package com.shgardi.courier.talqa.presentation.shifts_list
 import androidx.lifecycle.viewModelScope
 import com.shgardi.base.utils.datetime.DateTimeUtils
 import com.shgardi.basecore.presentation.bases.BaseViewModel
+import com.shgardi.basecore.utils.formatDecimal
 import com.shgardi.courier.talqa.domain.GetDriverShiftsListUseCase
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -56,7 +57,7 @@ class TalqaShiftsListViewModel @Inject constructor(
                                         shiftStatus = item.programShiftStatus,
                                         startingTime = item.timeFrom,
                                         endingTime = item.timeTo,
-                                        shiftIncome = (item.actualAchievementInDay
+                                        shiftIncome = (item.actualAchievementInDay?.formatDecimal()
                                             ?: 0.0).toString(),
                                         shiftId = item.shiftId,
                                     )
