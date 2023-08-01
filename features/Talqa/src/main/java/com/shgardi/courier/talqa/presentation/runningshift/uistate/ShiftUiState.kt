@@ -43,6 +43,10 @@ internal data class ShiftUiState(
             return if (isLoading) View.INVISIBLE else View.VISIBLE
         }
 
+        fun getProgressBarVisibility(): Int {
+            return if (!isLoading) View.INVISIBLE else View.VISIBLE
+        }
+
         fun getZoneStatus(context: Context): String {
             return if (isInZone) context.getString(R.string.label_in_zone) else context.getString(R.string.label_out_of_zone)
         }
