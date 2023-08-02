@@ -8,16 +8,16 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class GetTalqaStatisticsUseCase @Inject constructor(
     private val repository: TalqaProgramRepository,
     @IoDispatcher private val dispatcher: CoroutineDispatcher
 ) {
-    suspend operator fun invoke(shiftId: Int): Flow<NetworkResource<TalqaStatisticsResponse?>> {
-        return flow {
-                emit(NetworkResource.loading())
-                emit(repository.getTalqaStatistics(shiftId))
-            }.flowOn(dispatcher)
+    suspend operator fun invoke(shiftId: Int): NetworkResource<TalqaStatisticsResponse?> {
+        return withContext(dispatcher){
+                repository.getTalqaStatistics(shiftId)
+            }
         }
     }

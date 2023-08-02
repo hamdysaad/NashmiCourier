@@ -30,19 +30,20 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            seekarc:arcColor="@color/white_smoke"
-            seekarc:arcWidth="10sp"
-            seekarc:clockwise="true"
-            seekarc:progress="@{uiState.earnedTodayBersantage}"
-            seekarc:progressColor="@color/stil_de_grain_yellow"
-            seekarc:progressWidth="10sp"
-            seekarc:rotation="90"
-            seekarc:roundEdges="true"
-            seekarc:startAngle="31"
-            seekarc:sweepAngle="300"
-            seekarc:thumb="@drawable/thumb_circle"
-            seekarc:thumbOffset="0sp"
-            seekarc:touchInside="false" />
+            app:arcColor="@color/white_smoke"
+            app:arcWidth="10sp"
+            app:clockwise="true"
+            app:progress="@{uiState.earnedTodayBersantage}"
+            app:progressColor="@color/stil_de_grain_yellow"
+            app:progressWidth="10sp"
+            app:rotation="180"
+            app:roundEdges="true"
+            app:startAngle="31"
+            app:sweepAngle="300"
+            app:thumb="@drawable/thumb_circle"
+            app:thumbOffset="0sp"
+            app:touchInside="false" />
+
 
 
         <TextView
@@ -80,6 +81,7 @@
             app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toStartOf="@+id/sar"
             app:layout_constraintTop_toBottomOf="@+id/sar" />
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

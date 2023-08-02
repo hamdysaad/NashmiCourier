@@ -7,7 +7,7 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 class TalqaStatisticsResponse(
-    val response: Statistics
+    val response: Statistics?
 ) : AppBaseResponse(), Parcelable {
 
     @Parcelize
@@ -22,8 +22,10 @@ class TalqaStatisticsResponse(
         val rejectedOrderDeduction: Double,
         val stayInTimeDeduction: Double,
         val timeFrom: Long,
-        val totalOrder: Int
+        val totalOrder: Int,
+        val penaltiesCount: Int,
+        val penaltiesAmount: Double,
+        val penaltiesPercentage: Double
     ) : Parcelable
 }
-
 

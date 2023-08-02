@@ -64,12 +64,12 @@
                     android:text="@{uiState.date}"
                     android:textColor="@color/black"
                     app:layout_constraintStart_toStartOf="@+id/statistics_Progress"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:text="Mar 02 , 2023" />
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <include
                     android:id="@+id/statistics_Progress"
                     layout="@layout/layout_statistics_progress_bar"
+                    uiState="@{uiState}"
                     android:layout_width="335dp"
                     android:layout_height="178dp"
                     android:layout_marginTop="12dp"
@@ -81,6 +81,7 @@
                 <include
                     android:id="@+id/layout_statstics_card"
                     layout="@layout/layout_statstics_card"
+                    uiState="@{uiState}"
                     android:layout_width="335dp"
                     android:layout_height="100dp"
                     android:layout_marginTop="12sp"
@@ -91,9 +92,11 @@
                 <include
                     android:id="@+id/shift_breakdown"
                     layout="@layout/layout_shift_breakdown"
-                    android:layout_width="335dp"
-                    android:layout_height="414dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
+                    android:layout_marginBottom="60dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/layout_statstics_card"
                     app:layout_constraintStart_toStartOf="@+id/layout_statstics_card"
                     app:layout_constraintTop_toBottomOf="@+id/layout_statstics_card" />

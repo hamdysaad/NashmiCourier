@@ -94,13 +94,11 @@
                 android:layout_marginStart="72sp"
                 android:layout_marginTop="4sp"
                 android:fontFamily="@font/lato"
-                android:text="@{uiState.hoursByNumbers}"
+                android:text="@{uiState.getHoursByNumber}"
                 android:textColor="@color/text_color_1"
                 android:textSize="8sp"
                 app:layout_constraintStart_toEndOf="@id/hour_text"
                 app:layout_constraintTop_toBottomOf="@+id/shift_time_progress"
-                tools:text="4:55"
-
                 />
 
             <TextView
@@ -162,7 +160,7 @@
                 android:layout_marginTop="4sp"
                 android:layout_marginEnd="16dp"
                 android:fontFamily="@font/lato"
-                android:text="@{uiState.numberOfAcceptedOrder}"
+                android:text="@{uiState.getNoOfAcceptedOrder}"
                 android:textColor="@color/text_color_1"
                 android:textSize="8sp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -188,7 +186,7 @@
                 android:layout_height="9sp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="4dp"
-                android:progress="30"
+                android:progress="@{uiState.penaltiesPercentage}"
                 android:progressBackgroundTint="@color/white_smoke"
                 android:progressDrawable="@drawable/progress_bar_horizontal"
                 android:progressTint="@color/sunset_orange"

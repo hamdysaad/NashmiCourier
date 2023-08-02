@@ -25,6 +25,6 @@ interface TalqaApiService {
         const val GET_TALQA_SHIFTS_LISTS = "logistics/api/1/TalqaDriverProgram/GetTalqaDriverProgramDetails"
         const val GET_RUNNING_SHIFT = "logistics/api/1/TalqaDriverProgram/GetRuningTalqaProgramSHift"
         const val GET_RUNNING_PROGRAM = "logistics/api/1/TalqaDriverProgram/GetRuningTalqaProgramForDriver"
-        const val GET_SHIFT_STATISTICS = "/api/1/TalqaDriverProgram/GetTalqaProgramShiftStatistics"
+        const val GET_SHIFT_STATISTICS = "logistics/api/1/TalqaDriverProgram/GetTalqaProgramShiftStatistics"
     }
 }

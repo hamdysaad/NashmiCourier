@@ -12,38 +12,29 @@ data class TalqaStatisticsUiState(
     val dayPrice: Int,
     val hoursByNumbers: Int,
     val hoursByBersntage: Int,
-    val bonus: Double,
+    val bonus: String,
     val numberOfAcceptedOrder: Int,
-    val totalOrders:Int,
+    val totalOrders: Int,
     val deliveredOrders: Int,
-    val shiftCap:Double,
-    val deliveryFee:Double,
-    val rejectedOrders: Double,
-    val openingDeduction: Double,
-) : BaseUiState(){
+    val shiftCap: String,
+    val deliveryFee: String,
+    val rejectedOrders: String,
+    val openingDeduction: String,
+    val penaltiesCount: String,
+    val penaltiesAmount: String,
+    val penaltiesPercentage: Int
+) : BaseUiState() {
 
-    fun getOpeningDeductionStr(context: Context): String{
-        return context.getString(R.string.sar_value,openingDeduction)
-    }
-
-    fun getShiftCap(context: Context):String{
-        return context.getString(R.string.sar_value,shiftCap)
-    }
-
-    fun getDeleviryFee(context: Context):String{
-        return context.getString(R.string.sar_value,deliveryFee)
-    }
-
-    fun getBonuses(context: Context):String{
-        return context.getString(R.string.sar_value,bonus)
-    }
-    fun getRejectedOrder(context: Context):String{
-        return context.getString(R.string.sar_value,rejectedOrders)
-    }
 
     fun getEarnToday(context: Context):String{
         return context.getString(R.string.sar_value,earnToday)
     }
 
     var earnedTodayBersantage= ((earnToday/dayPrice)*100).toInt()
+    fun getNoOfAcceptedOrder(): String = numberOfAcceptedOrder.toString()
+    fun getHoursByNumber(): String = hoursByNumbers.toString()
+    fun getTotalOrder(): String =totalOrders.toString()
+
+    fun gtDeliveredOrder(): String = deliveredOrders.toString()
+
 }
