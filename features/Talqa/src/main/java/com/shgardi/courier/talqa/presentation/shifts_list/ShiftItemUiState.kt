@@ -19,7 +19,8 @@ data class ShiftItemUiState(
     var startingTime: Long,
     var endingTime: Long,
     var shiftIncome: String,
-    var shiftId: Int
+    var shiftId: Int,
+    val hasStatistics: Boolean
 ){
 
     fun getShiftItemIncome(): String {
