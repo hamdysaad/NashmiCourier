@@ -29,6 +29,6 @@
     <string name="you_aren_t_subscribed_to_the_talqa_program">You aren’t subscribed to the Talqa program</string>
     <string name="from">From</string>
     <string name="to">to</string>
-    <string name="date_not_valid">Date Not Valid</string>
+    <string name="date_not_valid">Please enter a valid date</string>
 
 </resources>
