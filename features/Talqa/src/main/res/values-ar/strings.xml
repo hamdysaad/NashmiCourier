@@ -50,5 +50,6 @@
     <string name="opening_deduction">"خصم عدم التواجد "</string>
 
     <string name="sar_value">%1$d ريال</string>
+    <string name="earned_today">تم اكتسابها اليوم</string>
 
 </resources>

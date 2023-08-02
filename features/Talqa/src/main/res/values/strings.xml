@@ -54,5 +54,6 @@
     <string name="opening_deduction">Opening Deduction</string>
 
     <string name="sar_value">%1$d SAR</string>
+    <string name="earned_today">Earned today</string>
 
 </resources>

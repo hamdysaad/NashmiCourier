@@ -32,7 +32,7 @@
         android:id="@+id/talqaStatisticsFragment"
         android:name="com.shgardi.courier.talqa.presentation.statistics.TalqaStatisticsFragment"
         android:label="TalqaStatisticsFragment"
-        tools:layout="@layout/fragment_talqa_shift_statistics">
+        tools:layout="@layout/fragment_talqa_statistics">
 
         <argument android:name="shiftId" app:argType="integer"/>
 

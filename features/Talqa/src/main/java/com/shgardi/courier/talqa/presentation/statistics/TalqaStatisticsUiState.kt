@@ -1,15 +1,17 @@
 package com.shgardi.courier.talqa.presentation.statistics
 
 import android.content.Context
+import androidx.databinding.BindingAdapter
 import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.courier.talqa.R
+import com.triggertrap.seekarc.SeekArc
 
 data class TalqaStatisticsUiState(
     val date: String,
     val earnToday: Int,
-    val dayPrice: Double,
-    val hoursByNumbers: Double,
-    val hoursByBersntage: Double,
+    val dayPrice: Int,
+    val hoursByNumbers: Int,
+    val hoursByBersntage: Int,
     val bonus: Double,
     val numberOfAcceptedOrder: Int,
     val totalOrders:Int,
@@ -39,4 +41,9 @@ data class TalqaStatisticsUiState(
         return context.getString(R.string.sar_value,rejectedOrders)
     }
 
+    fun getEarnToday(context: Context):String{
+        return context.getString(R.string.sar_value,earnToday)
+    }
+
+    var earnedTodayBersantage= ((earnToday/dayPrice)*100).toInt()
 }

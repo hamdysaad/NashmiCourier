@@ -6,10 +6,12 @@ import com.shgardi.base.utils.datetime.DateTimeUtils
 import com.shgardi.basecore.presentation.bases.BaseViewModel
 import com.shgardi.courier.talqa.domain.GetTalqaStatisticsUseCase
 import com.shgardi.network.Status
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@HiltViewModel
 class TalqaStatisticsViewModel @Inject constructor(
     private val getTalqaStatisticsUseCase: GetTalqaStatisticsUseCase
 ) : BaseViewModel<TalqaStatisticsUiState>() {
@@ -22,19 +24,19 @@ class TalqaStatisticsViewModel @Inject constructor(
      fun getStatistics(shiftId: Int) {
         viewModelScope.launch {
             getTalqaStatisticsUseCase.invoke(shiftId).collect {
-                val response = it.data!!.response!!
+                val response = it.data!!.response
                 when (it.status) {
                     Status.LOADING -> triggerLoadingState()
                     Status.SUCCESS -> {
                         triggerUiState(
                             TalqaStatisticsUiState(
                                 date = DateTimeUtils.format(
-                                    response.timeFrom, DateFormats.DD_MONTH_YY
+                                    response.timeFrom, DateFormats.MMM_dd_yyyy
                                 ),
                                 earnToday = response.actualAchievementInDay.toInt(),
-                                hoursByNumbers = response.actualStayInTimeHours,
-                                dayPrice =response.dayPrice,
-                                hoursByBersntage = response.percentageOfStainingTime,
+                                hoursByNumbers = response.actualStayInTimeHours.toInt(),
+                                dayPrice =response.dayPrice.toInt(),
+                                hoursByBersntage = response.percentageOfStainingTime.toInt(),
                                 bonus =response.bonus,
                                 numberOfAcceptedOrder = response.acceptedOrders,
                                 totalOrders = response.totalOrder,
