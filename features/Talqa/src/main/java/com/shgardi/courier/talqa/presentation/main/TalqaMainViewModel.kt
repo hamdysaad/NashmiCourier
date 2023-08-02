@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.shgardi.base.utils.datetime.DateFormats
 import com.shgardi.base.utils.datetime.DateTimeUtils
 import com.shgardi.basecore.presentation.bases.BaseViewModel
+import com.shgardi.basecore.utils.formatDecimal
 import com.shgardi.courier.talqa.domain.GetTalqaRunningProgramUseCase
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -41,7 +42,7 @@ class TalqaMainViewModel @Inject constructor(
                                     programId = programId,
                                     startingDate = DateTimeUtils.format(response.startDate, DateFormats.DD_MONTH_YY),
                                     endingDate = DateTimeUtils.format(response.endDate, DateFormats.DD_MONTH_YY),
-                                    monthlySalary = response.monthlySalary,
+                                    monthlySalary = response.monthlySalary.formatDecimal(),
                                 ),
                                 isHasProgram = true
                             )

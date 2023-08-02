@@ -8,6 +8,7 @@ import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.courier.talqa.presentation.runningshift.uistate.ShiftUiState
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -37,13 +38,15 @@ internal class TalqaRunningShiftViewModel @Inject constructor(
     private var toStartTimer: CountDownTimer? = null
     private var toEndTimer: CountDownTimer? = null
 
+    var job: Job? = null
+
     init {
         observeRunningShift()
     }
 
     private fun observeRunningShift() {
         triggerLoadingState()
-        launchInViewModelScope {
+        job = launchInViewModelScope {
             talqaHandler.talqaRunningShiftState
                 .filterNotNull()
                 .map { it.response }
@@ -89,10 +92,8 @@ internal class TalqaRunningShiftViewModel @Inject constructor(
             }
 
             override fun onFinish() {
-                val shiftState = state.value as? ShiftUiState
-                if (shiftState != null) {
-                    triggerUiState(shiftState.copy(isRunning = true))
-                }
+                job?.cancel()
+                observeRunningShift()
             }
 
         }
@@ -122,6 +123,7 @@ internal class TalqaRunningShiftViewModel @Inject constructor(
 
     override fun onCleared() {
         super.onCleared()
+        job?.cancel()
         cancelAllTimers()
     }
 
