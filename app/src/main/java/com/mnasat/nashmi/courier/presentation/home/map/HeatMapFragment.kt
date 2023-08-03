@@ -6,7 +6,10 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.add
 import androidx.fragment.app.commit
+import androidx.fragment.app.replace
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
@@ -61,16 +64,16 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
             talqaHandler.talqaRunningShiftState.collectLatest {
                 if (it?.response != null) {
                     binding.talqaContainer.isVisible = true
-                    childFragmentManager.commit {
+                    childFragmentManager.commit(allowStateLoss = true) {
                         setReorderingAllowed(true)
-                        add<TalqaRunningShiftFragment>(
+                        replace<TalqaRunningShiftFragment>(
                             R.id.talqaContainer,
                             tag = TalqaRunningShiftFragment.TAG
                         )
                     }
-                    updateTalqaPolygon(it!!.response!!)
+                    updateTalqaPolygon(it.response!!)
                 } else {
-                    childFragmentManager.commit {
+                    childFragmentManager.commit(allowStateLoss = true) {
                         setReorderingAllowed(true)
                         childFragmentManager.findFragmentByTag(TalqaRunningShiftFragment.TAG)
                             ?.let { fragment ->

@@ -26,6 +26,7 @@ class TalqaShiftsListAdapter(private val listener: ShiftsListListener) :
         fun bind(position: Int) {
             binding.uiState = getItem(position)
             binding.shiftItem.setSafeClickListener {
+                if (!getItem(position).hasStatistics) return@setSafeClickListener
                 listener.onShiftClicked(getItem(position).shiftId)
             }
             binding.executePendingBindings()

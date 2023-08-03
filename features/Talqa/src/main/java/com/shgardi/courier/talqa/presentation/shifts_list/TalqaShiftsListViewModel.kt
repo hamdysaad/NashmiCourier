@@ -60,6 +60,7 @@ class TalqaShiftsListViewModel @Inject constructor(
                                         shiftIncome = (item.actualAchievementInDay?.formatDecimal()
                                             ?: 0.0).toString(),
                                         shiftId = item.shiftId,
+                                        hasStatistics = item.isStatisticsCalculated
                                     )
                                 } ?: emptyList()
                             ))

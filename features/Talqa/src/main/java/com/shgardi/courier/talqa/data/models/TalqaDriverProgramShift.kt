@@ -5,5 +5,6 @@ data class TalqaDriverProgramShift(
     val actualAchievementInDay: Double?,
     val programShiftStatus: Int,
     val timeFrom: Long,
-    val timeTo: Long
+    val timeTo: Long,
+    val isStatisticsCalculated: Boolean
 )
