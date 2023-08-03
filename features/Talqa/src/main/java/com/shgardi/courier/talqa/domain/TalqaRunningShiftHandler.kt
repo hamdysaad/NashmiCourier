@@ -1,5 +1,6 @@
 package com.shgardi.courier.talqa.domain
 
+import com.shgardi.basecore.data.StackHolderFeature
 import com.shgardi.courier.talqa.data.models.TalqaRunningShiftResponse
 import com.shgardi.network.NetworkResource
 import kotlinx.coroutines.CoroutineScope
@@ -50,10 +51,11 @@ class TalqaRunningShiftHandler @Inject constructor(
 
     fun setStackHolderFeature(isActive: Boolean, stackHolder: Int) {
         CoroutineScope(Dispatchers.IO).launch {
-            setUserProfileStackHolder(stackHolder)
             if (isActive) {
+                setUserProfileStackHolder(stackHolder)
                 loadTalqaRunningShift()
             }
+            else setUserProfileStackHolder(StackHolderFeature.NONE.id)
         }
     }
 
