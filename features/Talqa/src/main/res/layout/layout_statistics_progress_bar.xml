@@ -16,13 +16,14 @@
         app:cardCornerRadius="6sp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/white">
 
             <include
                 android:id="@+id/earned_today_progres"
                 layout="@layout/layout_arc_progress"
+                uiState="@{uiState}"
                 android:layout_width="138sp"
                 android:layout_height="138sp"
                 android:layout_marginStart="16sp"
@@ -36,13 +37,12 @@
                 android:id="@+id/shift_time_text"
                 android:layout_width="wrap_content"
                 android:layout_height="14sp"
-                android:layout_marginStart="35dp"
                 android:layout_marginTop="21sp"
                 android:fontFamily="@font/lato_bold"
                 android:text="@string/shift_time"
                 android:textColor="@color/text_color_1"
                 android:textSize="12sp"
-                app:layout_constraintStart_toEndOf="@+id/earned_today_progres"
+                app:layout_constraintStart_toStartOf="@+id/shift_time_progress"
                 app:layout_constraintTop_toTopOf="parent" />
 
 
@@ -58,7 +58,6 @@
                 android:progressDrawable="@drawable/progress_bar_horizontal"
                 android:progressTint="@color/medium_slate_blue"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="@+id/shift_time_text"
                 app:layout_constraintTop_toBottomOf="@+id/shift_time_text" />
 
             <TextView
@@ -78,40 +77,39 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_begin="319dp" />
+                app:layout_constraintGuide_begin="343dp" />
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_begin="189dp" />
+                app:layout_constraintGuide_begin="197dp" />
 
             <TextView
                 android:id="@+id/hours_digtal"
                 android:layout_width="wrap_content"
                 android:layout_height="10sp"
-                android:layout_marginStart="72sp"
                 android:layout_marginTop="4sp"
+                android:layout_marginEnd="1dp"
                 android:fontFamily="@font/lato"
                 android:text="@{uiState.getHoursByNumber}"
                 android:textColor="@color/text_color_1"
                 android:textSize="8sp"
-                app:layout_constraintStart_toEndOf="@id/hour_text"
-                app:layout_constraintTop_toBottomOf="@+id/shift_time_progress"
-                />
+                app:layout_constraintBottom_toBottomOf="@+id/hours_text"
+                app:layout_constraintEnd_toStartOf="@+id/hours_text"
+                app:layout_constraintTop_toBottomOf="@+id/shift_time_progress" />
 
             <TextView
                 android:id="@+id/hours_text"
                 android:layout_width="wrap_content"
                 android:layout_height="10sp"
-                android:layout_marginStart="1dp"
                 android:layout_marginTop="4sp"
                 android:fontFamily="@font/lato"
                 android:text="@string/Hours"
                 android:textColor="@color/text_color_1"
                 android:textSize="8sp"
-                app:layout_constraintStart_toEndOf="@id/hours_digtal"
+                app:layout_constraintEnd_toEndOf="@+id/shift_time_progress"
                 app:layout_constraintTop_toBottomOf="@+id/shift_time_progress" />
 
             <TextView
@@ -132,8 +130,8 @@
                 android:layout_width="130sp"
                 android:layout_height="9sp"
                 android:layout_marginTop="6dp"
-                android:progress="@{uiState.numberOfAcceptedOrder}"
-                android:max="@{uiState.totalOrders}"
+                android:max="@{uiState.totalOrdersInt}"
+                android:progress="@{uiState.numberOfAcceptedOrderProgres}"
                 android:progressBackgroundTint="@color/white_smoke"
                 android:progressDrawable="@drawable/progress_bar_horizontal"
                 android:progressTint="@color/green"
@@ -158,13 +156,14 @@
                 android:layout_width="5sp"
                 android:layout_height="10sp"
                 android:layout_marginTop="4sp"
-                android:layout_marginEnd="16dp"
                 android:fontFamily="@font/lato"
-                android:text="@{uiState.getNoOfAcceptedOrder}"
+                android:text="@{uiState.numberOfAcceptedOrder}"
                 android:textColor="@color/text_color_1"
                 android:textSize="8sp"
-                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="@+id/no_of_accepted_orders_text"
+                app:layout_constraintEnd_toEndOf="@+id/acceptance_progress"
                 app:layout_constraintTop_toBottomOf="@+id/acceptance_progress"
+                app:layout_constraintVertical_bias="1.0"
                 tools:text="9" />
 
             <TextView

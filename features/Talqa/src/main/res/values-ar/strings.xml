@@ -25,7 +25,9 @@
     <string name="shift_time">"وقت الوردية "</string>
     <string name="total_orders">إجمالي الطلبات</string>
     <string name="delivered_orders">"الطلبات المكتملة "</string>
-    <string name="penalties">"الغرامات "</string>
+    <string name="penalties">"جزاءات "</string>
+    <string name="number_of_penalties">"عدد الجزاءات "</string>
+
     <string name="Acceptance">"نسبة القبول  "</string>
     <string name="No._of_accepted_orders">"عدد الطلبات المقبولة "</string>
     <string name="Hours">ساعات</string>

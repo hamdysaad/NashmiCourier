@@ -42,8 +42,8 @@
     <string name="No._of_accepted_orders">No. of accepted orders</string>
     <string name="Hours">Hours</string>
     <string name="Hour">Hour</string>
-    <string name="dashedLineSeparator" translatable="false">-----------------------------------------------------------------------</string>
-    <string name="dashedLineSeparatorHeader" translatable="false">--------------------------------------------------------------------------------</string>
+    <string name="dashedLineSeparator" translatable="false">------------------------------------------------------</string>
+    <string name="dashedLineSeparatorHeader" translatable="false">-----------------------------------------------------</string>
     <string name="shift_breakdown">Shift Breakdown</string>
     <string name="shift_cap">Shift Cap</string>
     <string name="delivery_fee">Delivery Fee</string>
@@ -54,5 +54,6 @@
 
     <string name="sar_value">%1$d SAR</string>
     <string name="earned_today">Earned today</string>
+    <string name="number_of_penalties">Number of Penalties</string>
 
 </resources>

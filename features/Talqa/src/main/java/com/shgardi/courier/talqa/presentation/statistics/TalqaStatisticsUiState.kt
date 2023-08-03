@@ -9,32 +9,23 @@ import com.triggertrap.seekarc.SeekArc
 data class TalqaStatisticsUiState(
     val date: String,
     val earnToday: Int,
-    val dayPrice: Int,
     val hoursByNumbers: Int,
     val hoursByBersntage: Int,
     val bonus: String,
-    val numberOfAcceptedOrder: Int,
-    val totalOrders: Int,
-    val deliveredOrders: Int,
+    val numberOfAcceptedOrder: String,
+    val numberOfAcceptedOrderProgres: Int ,
+    val totalOrders: String,
+    val deliveredOrders: String,
     val shiftCap: String,
     val deliveryFee: String,
     val rejectedOrders: String,
     val openingDeduction: String,
     val penaltiesCount: String,
     val penaltiesAmount: String,
-    val penaltiesPercentage: Int
+    val penaltiesPercentage: Int,
+    val totalOrdersInt: Int,
+    val earnedTodayBersantage: Int
 ) : BaseUiState() {
-
-
-    fun getEarnToday(context: Context):String{
-        return context.getString(R.string.sar_value,earnToday)
-    }
-
-    var earnedTodayBersantage= ((earnToday/dayPrice)*100).toInt()
-    fun getNoOfAcceptedOrder(): String = numberOfAcceptedOrder.toString()
+    fun earnTodayString(context: Context) = context.getString(R.string.sar_value,earnToday)
     fun getHoursByNumber(): String = hoursByNumbers.toString()
-    fun getTotalOrder(): String =totalOrders.toString()
-
-    fun gtDeliveredOrder(): String = deliveredOrders.toString()
-
 }
