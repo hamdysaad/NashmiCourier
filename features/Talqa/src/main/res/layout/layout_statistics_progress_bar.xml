@@ -50,10 +50,10 @@
                 android:id="@+id/shift_time_progress"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="130sp"
-                android:layout_height="9sp"
+                android:layout_height="9dp"
                 android:layout_marginTop="6dp"
                 android:layout_marginEnd="16dp"
-                android:progress="@{uiState.hoursByBersntage}"
+                android:progress="@{uiState.hoursByPercentage}"
                 android:progressBackgroundTint="@color/white_smoke"
                 android:progressDrawable="@drawable/progress_bar_horizontal"
                 android:progressTint="@color/medium_slate_blue"
@@ -63,7 +63,7 @@
             <TextView
                 android:id="@+id/hour_text"
                 android:layout_width="wrap_content"
-                android:layout_height="10sp"
+                android:layout_height="10dp"
                 android:layout_marginTop="4sp"
                 android:fontFamily="@font/lato"
                 android:text="@string/Hour"
@@ -89,21 +89,21 @@
             <TextView
                 android:id="@+id/hours_digtal"
                 android:layout_width="wrap_content"
-                android:layout_height="10sp"
-                android:layout_marginTop="4sp"
+                android:layout_height="wrap_content"
                 android:layout_marginEnd="1dp"
                 android:fontFamily="@font/lato"
-                android:text="@{uiState.getHoursByNumber}"
+                android:text="@{uiState.getHoursStr()}"
                 android:textColor="@color/text_color_1"
                 android:textSize="8sp"
                 app:layout_constraintBottom_toBottomOf="@+id/hours_text"
                 app:layout_constraintEnd_toStartOf="@+id/hours_text"
-                app:layout_constraintTop_toBottomOf="@+id/shift_time_progress" />
+                app:layout_constraintTop_toTopOf="@+id/hours_text"
+                tools:text="5:55" />
 
             <TextView
                 android:id="@+id/hours_text"
                 android:layout_width="wrap_content"
-                android:layout_height="10sp"
+                android:layout_height="10dp"
                 android:layout_marginTop="4sp"
                 android:fontFamily="@font/lato"
                 android:text="@string/Hours"
@@ -121,21 +121,22 @@
                 android:text="@string/Acceptance"
                 android:textColor="@color/text_color_1"
                 android:textSize="12sp"
-                app:layout_constraintStart_toStartOf="@+id/hour_text"
+                app:layout_constraintStart_toStartOf="@+id/acceptance_progress"
                 app:layout_constraintTop_toBottomOf="@+id/hour_text" />
 
             <ProgressBar
                 android:id="@+id/acceptance_progress"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="130sp"
-                android:layout_height="9sp"
+                android:layout_height="9dp"
                 android:layout_marginTop="6dp"
+                android:layout_marginEnd="16dp"
                 android:max="@{uiState.totalOrdersInt}"
                 android:progress="@{uiState.numberOfAcceptedOrderProgres}"
                 android:progressBackgroundTint="@color/white_smoke"
                 android:progressDrawable="@drawable/progress_bar_horizontal"
                 android:progressTint="@color/green"
-                app:layout_constraintStart_toStartOf="@+id/acceptance_text"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/acceptance_text" />
 
             <TextView
@@ -154,7 +155,7 @@
             <TextView
                 android:id="@+id/no_of_accepted_orders_text_digit"
                 android:layout_width="5sp"
-                android:layout_height="10sp"
+                android:layout_height="10dp"
                 android:layout_marginTop="4sp"
                 android:fontFamily="@font/lato"
                 android:text="@{uiState.numberOfAcceptedOrder}"
@@ -175,22 +176,23 @@
                 android:text="@string/penalties"
                 android:textColor="@color/text_color_1"
                 android:textSize="12sp"
-                app:layout_constraintStart_toStartOf="@+id/no_of_accepted_orders_text"
+                app:layout_constraintStart_toStartOf="@+id/penalties_progress"
                 app:layout_constraintTop_toBottomOf="@+id/no_of_accepted_orders_text" />
 
             <ProgressBar
                 android:id="@+id/penalties_progress"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="130sp"
-                android:layout_height="9sp"
+                android:layout_height="9dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="4dp"
+                android:layout_marginEnd="16dp"
                 android:progress="@{uiState.penaltiesPercentage}"
                 android:progressBackgroundTint="@color/white_smoke"
                 android:progressDrawable="@drawable/progress_bar_horizontal"
                 android:progressTint="@color/sunset_orange"
                 app:layout_constraintBottom_toBottomOf="@id/earned_today_progres"
-                app:layout_constraintStart_toStartOf="@+id/penalties_text"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/penalties_text" />
 
 

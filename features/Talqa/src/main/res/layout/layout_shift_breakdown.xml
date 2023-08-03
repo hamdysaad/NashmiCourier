@@ -18,71 +18,80 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/white">
+            android:background="@color/white"
+            android:padding="15dp">
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/textView22"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/dashedLineSeparator"
-                android:textColor="#F1E3DDDD"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/textView21"
-                app:layout_constraintStart_toStartOf="@+id/textView21"
-                app:layout_constraintTop_toBottomOf="@+id/rejected_orders" />
+                android:layout_width="50dp"
+                android:layout_height="5dp"
+                android:src="@drawable/dark_dotted_line"
+                app:layout_constraintBottom_toBottomOf="@+id/rejected_orders"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/rejected_orders" />
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="50dp"
+                android:layout_height="5dp"
+                android:src="@drawable/dark_dotted_line"
+                app:layout_constraintBottom_toBottomOf="@+id/penalties_text"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/penalties_text" />
+
+            <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/textView21"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/dashedLineSeparator"
-                android:textColor="#F1E3DDDD"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/textView20"
-                app:layout_constraintStart_toStartOf="@+id/textView20"
-                app:layout_constraintTop_toBottomOf="@+id/bonuses_text" />
+                android:layout_width="50dp"
+                android:layout_height="5dp"
+                android:src="@drawable/dark_dotted_line"
+                app:layout_constraintBottom_toBottomOf="@+id/bonuses_text"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/bonuses_text" />
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/textView20"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/dashedLineSeparator"
-                android:textColor="#F1E3DDDD"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/textView19"
-                app:layout_constraintStart_toStartOf="@+id/textView19"
-                app:layout_constraintTop_toBottomOf="@+id/delivery_fee_text" />
+                android:layout_width="50dp"
+                android:layout_height="5dp"
+                android:src="@drawable/dark_dotted_line"
+                app:layout_constraintBottom_toBottomOf="@+id/delivery_fee_text"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/delivery_fee_text" />
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/textView19"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/dashedLineSeparator"
-                android:textColor="#F1E3DDDD"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/textView18"
-                app:layout_constraintStart_toStartOf="@+id/textView18"
-                app:layout_constraintTop_toBottomOf="@+id/shift_cap_text" />
+                android:layout_width="50dp"
+                android:layout_height="5dp"
+                android:src="@drawable/dark_dotted_line"
+                app:layout_constraintBottom_toBottomOf="@+id/shift_cap_text"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/shift_cap_text" />
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/textView18"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/dashedLineSeparatorHeader"
-                android:textColor="#F1E3DDDD"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/shift_cap"
-                app:layout_constraintStart_toStartOf="@+id/shift_breakdown_text"
+                android:layout_width="match_parent"
+                android:layout_height="5dp"
+                android:layout_marginTop="10dp"
+                android:src="@drawable/dotted_line"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/shift_breakdown_text" />
 
             <TextView
                 android:id="@+id/shift_breakdown_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="24dp"
                 android:fontFamily="@font/lato_bold"
+                android:paddingVertical="10dp"
                 android:text="@string/shift_breakdown"
                 android:textColor="@color/text_color_1"
                 android:textSize="20sp"
@@ -93,21 +102,19 @@
                 android:id="@+id/shift_cap_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="40dp"
+                android:layout_marginTop="15dp"
                 android:fontFamily="@font/lato_bold"
                 android:text="@string/shift_cap"
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/shift_breakdown_text" />
+                app:layout_constraintTop_toBottomOf="@+id/textView18" />
 
             <TextView
                 android:id="@+id/shift_cap"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
                 android:fontFamily="@font/lato_bold"
                 android:text="@string/sar"
                 android:textColor="@color/text_color_1"
@@ -120,8 +127,8 @@
                 android:id="@+id/shift_cap_num"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="1dp"
                 android:fontFamily="@font/lato_bold"
+                android:padding="2dp"
                 android:text="@{uiState.shiftCap}"
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
@@ -140,27 +147,27 @@
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/shift_cap_text"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/shift_cap_text" />
 
             <TextView
                 android:id="@+id/delivery_fee"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
                 android:fontFamily="@font/lato_bold"
                 android:text="@string/sar"
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/shift_cap"
-                app:layout_constraintTop_toBottomOf="@+id/shift_cap" />
+                app:layout_constraintBottom_toBottomOf="@+id/delivery_fee_text"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/delivery_fee_text" />
 
             <TextView
                 android:id="@+id/delivery_fee_num"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="1dp"
                 android:fontFamily="@font/lato_bold"
+                android:padding="2dp"
                 android:text="@{uiState.deliveryFee}"
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
@@ -180,30 +187,31 @@
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/delivery_fee_text"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/delivery_fee_text" />
 
             <TextView
                 android:id="@+id/bonuses"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
                 android:fontFamily="@font/lato_bold"
                 android:text="@string/sar"
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/delivery_fee"
-                app:layout_constraintTop_toBottomOf="@+id/delivery_fee" />
+                app:layout_constraintBottom_toBottomOf="@+id/bonuses_text"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/bonuses_text" />
 
             <TextView
                 android:id="@+id/bonuses_num"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="1dp"
                 android:fontFamily="@font/lato_bold"
+                android:padding="2dp"
                 android:text="@{uiState.bonus}"
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
+                app:layout_constraintBottom_toBottomOf="@+id/bonuses"
                 app:layout_constraintEnd_toStartOf="@+id/bonuses"
                 app:layout_constraintTop_toTopOf="@+id/bonuses"
                 tools:text="85" />
@@ -219,7 +227,7 @@
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/bonuses_text"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/bonuses_text" />
 
             <TextView
@@ -231,15 +239,15 @@
                 android:text="@string/sar"
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/bonuses"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/bonuses" />
 
             <TextView
                 android:id="@+id/rejected_orders_num"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="1dp"
                 android:fontFamily="@font/lato_bold"
+                android:padding="2dp"
                 android:text="@{uiState.rejectedOrders}"
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
@@ -260,35 +268,33 @@
                 android:textSize="14sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="@+id/rejected_orders"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/rejected_orders" />
 
             <TextView
                 android:id="@+id/penalties"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
                 android:fontFamily="@font/lato_bold"
                 android:text="@string/sar"
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
                 app:layout_constraintBottom_toBottomOf="@+id/penalties_text"
-                app:layout_constraintEnd_toEndOf="@+id/rejected_orders_sar"
-                app:layout_constraintTop_toBottomOf="@+id/rejected_orders_sar" />
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/penalties_text" />
 
             <TextView
                 android:id="@+id/penalties_num"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="1dp"
                 android:fontFamily="@font/lato_bold"
+                android:padding="2dp"
                 android:text="@{uiState.penaltiesAmount}"
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
                 app:layout_constraintBottom_toBottomOf="@+id/penalties"
                 app:layout_constraintEnd_toStartOf="@+id/penalties"
                 app:layout_constraintTop_toTopOf="@+id/penalties"
-                app:layout_constraintVertical_bias="1.0"
                 tools:text="63" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>

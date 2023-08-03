@@ -14,6 +14,7 @@ class StackHolderUseCase @Inject constructor(
     @IoDispatcher private val dispatcher: CoroutineDispatcher
 ) {
 
+
     suspend fun invoke(): StackHolderFeature {
         return withContext(dispatcher) {
             StackHolderFeature.fromId(userProfileUseCase.invoke().stakeholdersFeature)

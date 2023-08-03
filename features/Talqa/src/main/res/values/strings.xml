@@ -42,7 +42,7 @@
     <string name="No._of_accepted_orders">No. of accepted orders</string>
     <string name="Hours">Hours</string>
     <string name="Hour">Hour</string>
-    <string name="dashedLineSeparator" translatable="false">------------------------------------------------------</string>
+    <string name="dashedLineSeparator" translatable="false">------------</string>
     <string name="dashedLineSeparatorHeader" translatable="false">-----------------------------------------------------</string>
     <string name="shift_breakdown">Shift Breakdown</string>
     <string name="shift_cap">Shift Cap</string>

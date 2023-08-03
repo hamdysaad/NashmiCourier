@@ -54,8 +54,7 @@
                 android:layout_marginTop="10dp"
                 android:background="@color/munsell"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintTop_toBottomOf="parent"
-              >
+                app:layout_constraintTop_toBottomOf="parent">
 
                 <TextView
                     android:id="@+id/data"
@@ -66,7 +65,7 @@
                     android:textColor="@color/black"
                     app:layout_constraintStart_toStartOf="@+id/statistics_Progress"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:text="Mar 02 , 2023"/>
+                    tools:text="Mar 02 , 2023" />
 
                 <include
                     android:id="@+id/statistics_Progress"

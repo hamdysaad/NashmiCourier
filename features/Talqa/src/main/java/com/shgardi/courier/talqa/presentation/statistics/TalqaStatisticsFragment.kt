@@ -10,6 +10,7 @@ import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.courier.talqa.R
 import com.shgardi.courier.talqa.databinding.FragmentTalqaStatisticsBinding
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -35,7 +36,7 @@ class TalqaStatisticsFragment : BaseFragment<FragmentTalqaStatisticsBinding>() {
                 binding.uiState = it
             }
         }
-       viewLifecycleOwner.lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             viewModel.loadingState().collectLatest {
                 if (it) showDialogLoading()
                 else hideDialogLoading()
