@@ -1,4 +1,5 @@
 <resources>
+
     <string name="talqa">Talqa</string>
     <string name="monthly_salary">Monthly Salary</string>
     <string name="starting_date">Starting Date</string>
@@ -30,5 +31,29 @@
     <string name="from">From</string>
     <string name="to">to</string>
     <string name="date_not_valid">Please enter a valid date</string>
+
+    <string name="shift_statistics">Shift Statistics</string>
+    <string name="shift_time">Shift time</string>
+    <string name="todays_income">Today\'s Income</string>
+    <string name="total_orders">Total orders</string>
+    <string name="delivered_orders">Delivered orders</string>
+    <string name="penalties">Penalties</string>
+    <string name="Acceptance">Acceptance</string>
+    <string name="No._of_accepted_orders">No. of accepted orders</string>
+    <string name="Hours">Hours</string>
+    <string name="Hour">Hour</string>
+    <string name="dashedLineSeparator" translatable="false">------------</string>
+    <string name="dashedLineSeparatorHeader" translatable="false">-----------------------------------------------------</string>
+    <string name="shift_breakdown">Shift Breakdown</string>
+    <string name="shift_cap">Shift Cap</string>
+    <string name="delivery_fee">Delivery Fee</string>
+    <string name="bonuses">Bonuses</string>
+    <string name="total_detuctions">Total Detuctions</string>
+    <string name="rejected_orders">Rejected Orders</string>
+    <string name="opening_deduction">Opening Deduction</string>
+
+    <string name="sar_value">%1$d SAR</string>
+    <string name="earned_today">Earned today</string>
+    <string name="number_of_penalties">Number of Penalties</string>
 
 </resources>

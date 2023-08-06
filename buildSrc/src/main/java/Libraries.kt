@@ -249,6 +249,11 @@ object Libraries {
     const val MoyasarSDK =
         "com.moyasar:android-sdk:${Versions.MoyasarSDK}"
 
+    const val SeekArc =
+        "com.github.Triggertrap:SeekArc:v1.1"
+    const val RoundedProgressBar =
+        "com.github.MackHartley:RoundedProgressBar:1.0"
+
     object HyperPay {
         const val shgardiHyperpaySDK =
             "com.github.Shgardi.HyperpaySDKDependency:shgardiHyperpaySDK:${Versions.hyperSdkVersion}"

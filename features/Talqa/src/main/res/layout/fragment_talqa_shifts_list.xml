@@ -17,7 +17,7 @@
         tools:context=".presentation.shifts_list.TalqaShiftsListFragment">
 
         <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/appCompatImageView"
+            android:id="@+id/backBotton"
             safeClick="@{()-> listener.onPressBack()}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -36,11 +36,11 @@
             android:textColor="@color/black"
             android:textSize="18sp"
             android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@+id/appCompatImageView"
+            app:layout_constraintBottom_toBottomOf="@+id/backBotton"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/appCompatImageView" />
+            app:layout_constraintTop_toTopOf="@+id/backBotton" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"

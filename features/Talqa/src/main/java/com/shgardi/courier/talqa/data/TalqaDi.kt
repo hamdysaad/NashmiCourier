@@ -39,4 +39,5 @@ object TalqaDi {
         return ApiServiceFactory.getService(TalqaApiConfig(app))
     }
 
+
 }

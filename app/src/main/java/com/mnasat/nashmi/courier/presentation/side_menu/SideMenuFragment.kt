@@ -26,12 +26,14 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
 import com.mnasat.nashmi.courier.presentation.side_menu.listeners.SideMenuListeners
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.basecore.data.StackHolderFeature
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.basecore.utils.setSafeOnClickListener
 import com.shgardi.complaint.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
+import com.shgardi.courier.talqa.domain.StackHolderUseCase
 import com.shgardi.courier.talqa.presentation.TalqaProgramActivity
 import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.network.Status
@@ -58,7 +60,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
     lateinit var profilePref: ProfilePref
 
     @Inject
-    lateinit var talqaHandler: TalqaRunningShiftHandler
+    lateinit var stackHolderUseCase : StackHolderUseCase
+
 
     //change lang
     private val settingViewModel: SettingViewModel by activityViewModels()
@@ -246,12 +249,15 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
 
                 //Init premium programs
                 viewLifecycleOwner.lifecycleScope.launch {
-                    if (talqaHandler.isTalqa()){
-                        clPremiumProgram.isVisible = false
-                        clTalqaProgram.isVisible = true
-                    }else{
-                        clPremiumProgram.isVisible = config.isPremiumProgramAvailable()
-                        clTalqaProgram.isVisible = false
+                    stackHolderUseCase.stackHolderObservable.collectLatest {
+                        if (it == StackHolderFeature.TALQA.id){
+                            clPremiumProgram.isVisible = false
+                            clTalqaProgram.isVisible = true
+                        }
+                        else {
+                            clPremiumProgram.isVisible = config.isPremiumProgramAvailable()
+                            clTalqaProgram.isVisible = false
+                        }
                     }
                 }
 

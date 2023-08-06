@@ -21,6 +21,18 @@
     <string name="label_today_income"> الراتب اليومي</string>
     <string name="label_remaining_time">الوقت المتبقي</string>
     <string name="label_view_program">عرض التفاصيل</string>
+    <string name="shift_statistics">"تفاصيل الوردية "</string>
+    <string name="shift_time">"وقت الوردية "</string>
+    <string name="total_orders">إجمالي الطلبات</string>
+    <string name="delivered_orders">"الطلبات المكتملة "</string>
+    <string name="penalties">"جزاءات "</string>
+    <string name="number_of_penalties">"عدد الجزاءات "</string>
+
+    <string name="Acceptance">"نسبة القبول  "</string>
+    <string name="No._of_accepted_orders">"عدد الطلبات المقبولة "</string>
+    <string name="Hours">ساعات</string>
+    <string name="Hour">ساعة</string>
+    <string name="todays_income">"الراتب اليومي "</string>
     <string name="shift_income">الراتب اليومي</string>
 
     <string name="running_shifts">وردية جارية</string>
@@ -30,5 +42,16 @@
     <string name="you_aren_t_subscribed_to_the_talqa_program">أنت لست مشتركًا في برنامج طلقة</string>
     <string name="from">من</string>
     <string name="to">الي</string>
+    <string name="shift_breakdown">"تفصيلة الوردية "</string>
+    <string name="shift_cap">أجمالى الوردية</string>
+    <string name="delivery_fee">رسوم التوصيل</string>
+    <string name="bonuses">المكافآت</string>
+    <string name="total_detuctions">اجمالى الخصومات</string>
+    <string name="rejected_orders">الطلبات المرفوضة</string>
     <string name="date_not_valid">الرجاء إدخال تاريخ صالح</string>
+    <string name="opening_deduction">"خصم عدم التواجد "</string>
+
+    <string name="sar_value">%1$d ريال</string>
+    <string name="earned_today">تم اكتسابها اليوم</string>
+
 </resources>

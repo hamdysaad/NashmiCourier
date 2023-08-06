@@ -69,5 +69,9 @@ dependencies {
     implementation(project("path" to Config.LocalModules.baseAuth))
     implementation(project("path" to Config.LocalModules.utils_lib))
 
+    //==================progressBar==============
+    implementation (Libraries.SeekArc)
+    implementation (Libraries.RoundedProgressBar)
+
     implementation(Libraries.shimmer)
 }

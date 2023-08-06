@@ -3,6 +3,15 @@
     <color name="munsell">#f2f2f7</color>
     <color name="grain_yellow">#ffd15d</color>
     <color name="colorSoftBlue">#707df3</color>
+    <color name="ultramarine_blue">#454bec</color>
+    <color name="sunset_orange">#ff5a5a</color>
+    <color name="medium_slate_blue">#707df3</color>
+    <color name="taupe_gray">#8b8b8b</color>
+    <color name="green">#31af67</color>
+    <color name="dark_gray">#a3a3a3</color>
+    <color name="stil_de_grain_yellow">#ffd15d</color>
+    <color name="white_smoke">#f7f7f7</color>
+    <color name="white">#ffffff</color>
     <color name="honeydew">#e6faee</color>
     <color name="platinum">#eaeaea</color>
     <color name="misty_rose">#ffe3e3</color>
