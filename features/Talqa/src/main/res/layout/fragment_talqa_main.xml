@@ -122,9 +122,11 @@
                             android:layout_height="wrap_content"
                             android:padding="5dp"
                             android:text="@string/sar"
+                            android:layout_marginBottom="20dp"
                             android:textColor="@color/black"
                             android:textSize="36sp"
                             android:textStyle="bold"
+                            app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/textView2"
                             app:layout_constraintStart_toStartOf="@+id/textView2"
                             app:layout_constraintTop_toBottomOf="@+id/textView2" />
