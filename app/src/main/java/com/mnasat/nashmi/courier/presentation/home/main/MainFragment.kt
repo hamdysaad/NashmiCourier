@@ -36,8 +36,10 @@ import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressC
 import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressContainerLogger
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import com.shgardi.basecore.data.StackHolderFeature
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.presentation.utils.ClickUtils
+import com.shgardi.courier.talqa.domain.StackHolderUseCase
 import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.notifications.AbstractNotificationsActivity
 import com.shgardi.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_POSITION
@@ -64,7 +66,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     lateinit var progressContainerHandler: ProgressContainerHandler
 
     @Inject
-    lateinit var talqaHandler: TalqaRunningShiftHandler
+    lateinit var stackHolderUseCase : StackHolderUseCase
 
     //We adding this flag here, as we need to reset every time the main fragment will be created
     private var lastUnreadInboxCount: Int = 0
@@ -268,14 +270,16 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             }
         }
 
+        lifecycleScope.launch {
+            stackHolderUseCase.stackHolderObservable.collectLatest {
+                toolbarBinging.ibReward.isVisible = it == StackHolderFeature.NONE.id
+            }
+        }
+
         profileViewModel.profileDataLiveData.observe(viewLifecycleOwner) {
             toolbarBinging.profileImageUrl = imageIdentityURL + it.data?.profilePictureUrl
             Timber.d("MainFragment profileImageUrl/ ${imageIdentityURL + it.data?.profilePictureUrl}")
 
-        }
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            toolbarBinging.ibReward.isVisible = talqaHandler.isTalqa().not()
         }
 
         toolbarBinging.ibNotification.setOnClickListener {

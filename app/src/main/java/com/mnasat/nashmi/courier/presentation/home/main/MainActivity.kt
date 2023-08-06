@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.presentation.home.main
 
 
 //import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
-import android.Manifest
 import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -68,6 +67,7 @@ import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.basecore.utils.AskNotificationPermission
+import com.shgardi.courier.talqa.domain.StackHolderUseCase
 import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.gms_hms_location.base.DialogToOpenSetting
 import com.shgardi.intercom.initIntercomUserData
@@ -114,6 +114,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     @Inject lateinit var generalConfigSingle: GeneralConfigSingle
     @Inject lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
     @Inject lateinit var talqaRunningShift: TalqaRunningShiftHandler
+    @Inject lateinit var stackHolderUseCase: StackHolderUseCase
 
 //    @Inject
 //    lateinit var odrdManager: OdrdManager
@@ -143,6 +144,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         super.initUI(savedInstanceState)
 //        checkIfShouldShowAnyDialogs()
         initUserInfo()
+        initStackHolder()
         initIntercom(user)
         initNavContriller()
         loadInitialAPI()
@@ -188,6 +190,12 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun initUserInfo() {
         user = profilePref.getUserInfo()
+    }
+
+    private fun initStackHolder() {
+        lifecycleScope.launch {
+            stackHolderUseCase.updateStackHolder(user.stakeholdersFeature)
+        }
     }
 
     private fun initNavContriller() {
