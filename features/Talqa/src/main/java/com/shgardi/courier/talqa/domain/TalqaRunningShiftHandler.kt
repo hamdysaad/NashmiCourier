@@ -32,7 +32,7 @@ class TalqaRunningShiftHandler @Inject constructor(
         }
     }
 
-    suspend fun isTalqa() = isTalqaUseCase.isTalqa()
+    fun isTalqa() = isTalqaUseCase.getStackHolder() == StackHolderFeature.TALQA
 
     fun loadTalqaRunningShift() {
         CoroutineScope(Dispatchers.IO).launch {
