@@ -7,6 +7,7 @@ import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemRedeemedPointBinding
 import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.points_history.PointHistoryItemModel
+import com.mnasat.nashmi.courier.domain.finance.loyalty.entity.redeempoint.RedeemOptionsType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 
 class UsedPointsItemUiState(val pointHistoryItemModel: PointHistoryItemModel) : BaseUiState(),
@@ -32,4 +33,6 @@ class UsedPointsItemUiState(val pointHistoryItemModel: PointHistoryItemModel) : 
         DateUtils.extractDateWithLang(
             currentDate = pointHistoryItemModel.createdAt ?: ""
         )
+    fun redeemType(context: Context): String =
+        if (pointHistoryItemModel.redeemType == RedeemOptionsType.CASH) context.getString(R.string.cash) else context.getString(R.string.copoun)
 }
