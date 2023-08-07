@@ -9,14 +9,16 @@ import kotlinx.android.parcel.Parcelize
 data class ClaimResponse(
     val name: String = "",
     val id: String? = "",
-    private val commission: Double? = 0.0,
-    private val commissionVat: Double? = 0.0,
-    private val finalCommission: Double? = 0.0,
-    private val maxAmountAllowed: Double? = 0.0,
-    private val minAmountAllowed: Double? = 0.0,
+     val commission: Double? = 0.0,
+     val commissionVat: Double? = 0.0,
+     val finalCommission: Double? = 0.0,
+     val maxAmountAllowed: Double? = 0.0,
+     val minAmountAllowed: Double? = 0.0,
+     val isPrecentage: Boolean? = false,
     val isAvailable: Boolean = false
 ) :Parcelable {
-    fun getFinalCommission() = finalCommission
+   // fun getFinalCommission() = finalCommission
     fun getMinTransaction() = minAmountAllowed
     fun getMaxTransaction() = maxAmountAllowed
+    fun getIsPercentage() = isPrecentage
 }

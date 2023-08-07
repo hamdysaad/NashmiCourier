@@ -79,7 +79,7 @@ class WithDrawAvailableServicesDialog(val activity: Activity) {
             if (radioButtonStc?.isChecked == true) {
                 intent.putExtra("destination", "StcFragment")
             }
-            intent.putExtra("finalCommission", stc?.getFinalCommission())
+            intent.putExtra("ClaimResponse", stc)
             intent.putExtra("minTransaction", stc?.getMinTransaction())
             intent.putExtra("maxTransaction", stc?.getMaxTransaction())
             intent.putExtra("walletValue", walletValue)
@@ -103,9 +103,10 @@ class WithDrawAvailableServicesDialog(val activity: Activity) {
         this.ncb = ncb
         this.stc = stc
 
+
         textVat?.text = String.format(
             context?.getString(R.string.transaction_fee).orEmpty(),
-            stc?.getFinalCommission()?.toString()?.plus("%")
+            stc?.commission?.toString()?.plus(" ").plus(if (stc?.isPrecentage == true) "%" else activity.getString(R.string.sar))
         )
         this.walletValue = walletValue
         if (dialog?.isShowing == true) return

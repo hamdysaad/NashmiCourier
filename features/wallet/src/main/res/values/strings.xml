@@ -41,6 +41,7 @@
     <string name="confirm_withdrawal">Confirm withdrawal</string>
     <string name="stc_wallet_no">Stc Wallet number</string>
     <string name="transaction_fees">Transaction Fees (%s)</string>
+    <string name="included_vat">Included Vat</string>
     <string name="total">Total</string>
     <string name="total_included_vat">(Included of fees)</string>
     <string name="cancel">Cancel</string>
