@@ -4,24 +4,34 @@ import android.os.CountDownTimer
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.map
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.map
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftSort
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.City
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.DayShiftDetails
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Government
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeShift
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShift
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ShiftDetailsUiState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Zone
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.shgardi.network.DataLayerError
 import com.shgardi.network.NetworkResource
+import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import java.util.*
+import java.util.Date
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -29,7 +39,7 @@ import javax.inject.Inject
 class PremiumProgramVM @Inject constructor(
     val repo: PremiumProgramRepo,
     private val runningShiftSingle: RunningShiftSingle
-    ) : ViewModel() {
+) : ViewModel() {
 
     val guaranteesConfigs = MutableLiveData<List<String>>()
     val errorMsgLD = MutableLiveData<DataLayerError?>()
@@ -38,8 +48,8 @@ class PremiumProgramVM @Inject constructor(
     val timerValue = _timerFlow
     private val _premiumProgressVisible = MutableLiveData(false)
     val premiumProgressVisible = _premiumProgressVisible
-    val isFirstShowTimer = MutableLiveData(true)
 
+    var timer: CountDownTimer? = null
 
     fun getGovernment(callback: (List<Government>) -> Unit) {
         viewModelScope.launch {
@@ -48,6 +58,7 @@ class PremiumProgramVM @Inject constructor(
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: emptyList())
                 }
+
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
                 }
             }
@@ -61,6 +72,7 @@ class PremiumProgramVM @Inject constructor(
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: emptyList())
                 }
+
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
                 }
             }
@@ -74,6 +86,7 @@ class PremiumProgramVM @Inject constructor(
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: emptyList())
                 }
+
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
                 }
             }
@@ -88,6 +101,7 @@ class PremiumProgramVM @Inject constructor(
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: emptyList())
                 }
+
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
                 }
             }
@@ -102,9 +116,11 @@ class PremiumProgramVM @Inject constructor(
                 Status.SUCCESS -> {
                     callback.invoke(true)
                 }
+
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)
                 }
+
                 Status.LOADING, Status.EMPTY -> {
                 }
             }
@@ -119,9 +135,11 @@ class PremiumProgramVM @Inject constructor(
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: 0.0)
                 }
+
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)
                 }
+
                 Status.LOADING, Status.EMPTY -> {
                 }
             }
@@ -135,12 +153,15 @@ class PremiumProgramVM @Inject constructor(
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: emptyList())
                 }
+
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)
                 }
+
                 Status.EMPTY -> {
                     emptyShiftsLD.postValue(true)
                 }
+
                 Status.LOADING -> {
                 }
             }
@@ -158,11 +179,14 @@ class PremiumProgramVM @Inject constructor(
                     callback.invoke(res.data?.response ?: DayShiftDetails())
                     // callback.invoke(DayShiftDetails())
                 }
+
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)
                 }
+
                 Status.EMPTY -> {
                 }
+
                 Status.LOADING -> {
                 }
             }
@@ -178,6 +202,23 @@ class PremiumProgramVM @Inject constructor(
                         runningShiftSingle.polygonLD.postValue(it.firstOrNull()?.polygon)
                     }
                 }
+
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun refreshGetZoneDetails() {
+        CoroutineScope(Dispatchers.Default).launch {
+            val res = repo.getZoneDetails()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    res.data?.response?.let {
+                        runningShiftSingle.polygonLD.postValue(it.firstOrNull()?.polygon)
+                    }
+                }
+
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
                 }
             }
@@ -187,32 +228,6 @@ class PremiumProgramVM @Inject constructor(
     fun getGuaranteeConfiguration(callback: (NetworkResource<Any>) -> Unit) {
         viewModelScope.launch {
             callback.invoke(repo.getGuaranteeConfiguration())
-        }
-    }
-
-    @JvmName("getRunningShift1")
-    fun getRunningShift(callback: (PremiumProgressUiState?) -> Unit) {
-        viewModelScope.launch {
-            val res = repo.getRunningShift()
-            when (res.status) {
-                Status.SUCCESS -> {
-                    if (res.data?.response != null) {
-                        premiumProgressVisible.value = true
-                        res.data?.response?.let {
-                            callback.invoke(it.toPremiumProgressUiState())
-                            runningShiftSingle.runningShiftLD.postValue(it)
-                        }
-                    } else {
-                        premiumProgressVisible.value = false
-                    }
-                }
-                Status.ERROR -> {
-                    errorMsgLD.postValue(res.dataLayerError)
-                    premiumProgressVisible.value = false
-                }
-                Status.LOADING, Status.EMPTY -> {
-                }
-            }
         }
     }
 
@@ -231,11 +246,13 @@ class PremiumProgramVM @Inject constructor(
                         premiumProgressVisible.value = false
                     }
                 }
+
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)
                     callback.invoke(emptyList())
                     premiumProgressVisible.value = false
                 }
+
                 Status.LOADING, Status.EMPTY -> {
                 }
             }
@@ -249,12 +266,15 @@ class PremiumProgramVM @Inject constructor(
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response?.map())
                 }
+
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)
                 }
+
                 Status.EMPTY -> {
                     emptyShiftsLD.postValue(true)
                 }
+
                 Status.LOADING -> {
                 }
             }
@@ -286,9 +306,12 @@ class PremiumProgramVM @Inject constructor(
     }
 
     fun calcShiftProgressTimer(end: String?) {
-        val currentTime = DateUtils.getCurrentTime24()
-        val timer = object :
-            CountDownTimer(DateUtils.getDiffTowTimes(currentTime, end) + (60 * 1000), 1000) {
+        end ?: return
+        val timeTo = DateUtils.parseDateTime(end, DateUtils.SERVER_FORMAT)
+        val timeFrom = Date().time
+        timer?.cancel()
+        timer = object :
+            CountDownTimer((timeTo - timeFrom), 1000) {
             override fun onTick(p0: Long) {
                 val millis: Long = p0
                 val hms = String.format(
@@ -306,23 +329,22 @@ class PremiumProgramVM @Inject constructor(
                     ))
                 )
 
-                println("PremiumTimerText : $hms")
-                println("PremiumTimerDigits : $millis")
+                //println("PremiumTimerText : $hms")
+                //println("PremiumTimerDigits : $millis")
                 _timerFlow.value = hms
 
                 if (hms == "00:00:00") {
                     cancel()
                     runningShiftSingle.refreshActiveShifts()
-                    isFirstShowTimer.value = true
-                    println("PremiumTimer Time up")
-
+                    //println("PremiumTimer Time up")
                 }
             }
 
             override fun onFinish() {
                 _timerFlow.value = "Done"
+                runningShiftSingle.onShiftFinished()
             }
         }
-        timer.start()
+        timer?.start()
     }
 }

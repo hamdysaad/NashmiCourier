@@ -46,7 +46,7 @@ class ShiftNotificationWorker @AssistedInject constructor(
     companion object {
         private const val WORK_TAG: String = "ShiftNotificationWorker"
         fun schedule(initialDelay: Long) {
-            AssigningLog.str("schedule after ${initialDelay / 1000} second")
+            AssigningLog.str("schedule after ShiftNotificationWorker ${initialDelay / 1000} second")
             if (initialDelay < 0)
                 return
 

@@ -145,7 +145,7 @@ object Versions {
     const val slf4j_simple = "1.7.30"
     const val akexorcist = "1.1.1"
     const val trail_android = "v1.51"
-    const val signalr = "5.0.17"
+    const val signalr = "7.0.8"
 
 
     const val intercom_android = "10.1.1"

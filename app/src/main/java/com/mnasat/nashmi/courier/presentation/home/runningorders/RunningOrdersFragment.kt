@@ -9,7 +9,6 @@ import android.view.View
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
-import androidx.lifecycle.asLiveData
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -18,9 +17,7 @@ import com.mnasat.nashmi.courier.databinding.FragmentRunningOrdersBinding
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.goToWhatsappIfNotInContacts
 import com.mnasat.nashmi.courier.presentation.utiles.makeCall
 import com.shgardi.network.Status
@@ -46,22 +43,13 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
         initAdapter()
         addObservers()
         initSwipeToRefresh()
-        addProgressBarContainerFragment()
     }
-
-    private fun addProgressBarContainerFragment() {
-        ProgressContainerFragment.startFragment(
-            childFragmentManager, R.id.running_order_progress_container, javaClass.simpleName
-        )
-    }
-
 
     private fun initSwipeToRefresh() {
         binding.swipeRefreshLayout.setOnRefreshListener { refresh() }
     }
 
     fun refresh() {
-        addProgressBarContainerFragment()
         getRunningOrders(true)
     }
 
@@ -107,18 +95,19 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
 //        })
 
 
-        runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner) {
             when (it.status) {
                 Status.LOADING -> binding.swipeRefreshLayout.isRefreshing = true
                 Status.SUCCESS -> {
                     binding.swipeRefreshLayout.isRefreshing = false
                     setupOrderItems(it.data)
                 }
+
                 else -> {
                     binding.swipeRefreshLayout.isRefreshing = false
                 }
             }
-        })
+        }
     }
 
 
@@ -148,7 +137,7 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
             val rvRecent = binding.rvRunningOrders
             rvRecent.adapter = adapter
         } catch (e: Exception) {
-
+            //Ignore
         }
     }
 

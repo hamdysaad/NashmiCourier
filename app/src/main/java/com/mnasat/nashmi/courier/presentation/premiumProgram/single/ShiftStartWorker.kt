@@ -28,6 +28,8 @@ class ShiftStartWorker @AssistedInject constructor(
         AssigningLog.str("doWork()")
         CoroutineScope(Dispatchers.IO).launch {
             runningShiftSingle.refreshActiveShifts()
+            delay(1000)
+            runningShiftSingle.refreshGetZoneDetails()
             delay(3000)
             runningShiftSingle.runningShiftLD.value?.let {
                 ShiftStartNotification.withShift(it).push()

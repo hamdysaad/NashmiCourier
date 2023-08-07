@@ -19,7 +19,6 @@ import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
-import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.orders.OrderItemUiState
 import com.mnasat.nashmi.courier.presentation.orders.orderpanel.OrderPanelItemUiState
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
@@ -58,7 +57,6 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         super.onViewCreated(view, savedInstanceState)
         addListeners()
         bindUI()
-        addProgressBarContainerFragment()
         initUiState()
         initSwipeToRefresh()
         initOrdersListRecyclarView()
@@ -107,10 +105,6 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
                 }
             }
         }
-    }
-
-    private fun setDriverStatusLoading() {
-        showDialogLoading()
     }
 
     private fun onDriverStatusChanged(driverStatus: DriverStatusUiState.DriverStatus?) {
@@ -200,11 +194,6 @@ class OrderPanelFragment : CourierLocationBaseFragment<FragmentOrderPanelBinding
         showLocationError()
     }
 
-    private fun addProgressBarContainerFragment() {
-        ProgressContainerFragment.startFragment(
-            childFragmentManager, R.id.order_panel_progress_container, javaClass.simpleName
-        )
-    }
 
     private fun bindUI() {
         binding.fragment = this

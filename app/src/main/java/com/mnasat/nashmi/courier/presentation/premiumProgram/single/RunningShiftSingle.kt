@@ -8,10 +8,12 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShi
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
+import com.shgardi.basecore.pref.ShgardiAuthenticate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -19,12 +21,12 @@ import javax.inject.Singleton
 class RunningShiftSingle @Inject constructor(
     private val preferenceData: RunningShiftDataSource,
     val repo: PremiumProgramRepo,
+    private val shgardiAuthenticate: ShgardiAuthenticate,
     private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
-    private val forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener,
-    ) {
+    forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener) {
 
     private val premiumProgramVM = PremiumProgramVM(repo, this)
-    val runningShiftLD = MutableLiveData<RunningShift?>()
+    var runningShiftLD = MutableLiveData<RunningShift?>()
     val polygonLD = MutableLiveData<Polygon?>()
     private val BEFORE_START_SHIFT_MINUTES = 10
     private var allActiveShifts: List<RunningShift> = emptyList()
@@ -33,6 +35,19 @@ class RunningShiftSingle @Inject constructor(
         addSocketObservers()
         forceDriverAcceptedOrderSocketListener.subscribe{
             refreshActiveShifts()
+        }
+        initAuthObserver()
+    }
+
+    private fun initAuthObserver() {
+        shgardiAuthenticate.getOnAuthenticatedAbservable().observeForever {
+            if(it.isLoggedIn.not()){
+                allActiveShifts = emptyList()
+                if(runningShiftLD.value != null) {
+                    notifyRunningShift()
+                    runningShiftLD = MutableLiveData<RunningShift?>()
+                }
+            }
         }
     }
 
@@ -56,8 +71,10 @@ class RunningShiftSingle @Inject constructor(
     }
 
     private fun getZoneDetails() {
-        if (runningShiftLD.value == null)
+        if (runningShiftLD.value == null) {
+            polygonLD.value = null
             return
+        }
 
         premiumProgramVM.getZoneDetails()
     }
@@ -68,8 +85,9 @@ class RunningShiftSingle @Inject constructor(
     }
 
     private fun notifyRunningShift() {
-        allActiveShifts.firstOrNull { it.isRunning == true }
+        allActiveShifts.firstOrNull { it.isRunning() }
             .let { runningShift ->
+                Timber.e("notifyRunningShift runningShift $runningShift")
                 runningShiftLD.value = runningShift
             }
     }
@@ -94,13 +112,20 @@ class RunningShiftSingle @Inject constructor(
     }
 
     private fun getNextShift(): RunningShift? {
-        return getUpcomingShifts().minByOrNull { it.getStartTimeAsInt() }
+        return getUpcomingShifts().minByOrNull { it.getStartTime() }
     }
 
     private fun getUpcomingShifts(): List<RunningShift> {
         return allActiveShifts.filter { it.isUpcoming() }
-
     }
 
+    fun refreshGetZoneDetails() {
+        premiumProgramVM.refreshGetZoneDetails()
+    }
 
+    fun onShiftFinished() {
+        runningShiftLD.value = null
+    }
 }
+
+

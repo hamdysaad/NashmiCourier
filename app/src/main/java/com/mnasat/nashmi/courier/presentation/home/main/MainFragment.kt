@@ -11,13 +11,18 @@ import android.os.Looper
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatTextView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.add
+import androidx.fragment.app.commit
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.Navigation
 import androidx.viewpager2.widget.ViewPager2
+import com.amalbit.trail.util.Util.convertDpToPixel
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.mnasat.nashmi.courier.R
@@ -26,6 +31,9 @@ import com.mnasat.nashmi.courier.databinding.FragmentMainBinding
 import com.mnasat.nashmi.courier.databinding.MainToolbarBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseTitleToolbarFragment
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
+import com.mnasat.nashmi.courier.presentation.home.containers.progress.HomeProgressContainerFragment
+import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressContainerHandler
+import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressContainerLogger
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
@@ -35,8 +43,10 @@ import com.shgardi.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_P
 import com.shgardi.notifications.NotificationsPagerAdapter.Companion.NOTIFICATIONS_TAB_POSITION
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
@@ -49,6 +59,8 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     private val mainFragmentViewModel by activityViewModels<MainFragmentViewModel>()
     private val homeViewModel by activityViewModels<HomeViewModel>()
 
+    @Inject
+    lateinit var progressContainerHandler: ProgressContainerHandler
 
     //We adding this flag here, as we need to reset every time the main fragment will be created
     private var lastUnreadInboxCount: Int = 0
@@ -85,17 +97,18 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         setUpTabsWithViewPager2()
         initTabSelected()
         initNavigateToMap()
+        initProgressContainerHandle()
     }
 
-    private fun initNavigateToMap(){
+    private fun initNavigateToMap() {
         homeViewModel.navigateToMapLiveData.observe(viewLifecycleOwner) {
             navigateToMap()
         }
     }
 
-    private fun initTabSelected(){
+    private fun initTabSelected() {
         lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.RESUMED){
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 mainFragmentViewModel.startTabPos.collectLatest {
                     Timber.e("startTabPos $it")
                     binding.tabLayout.getTabAt(it)?.select()
@@ -151,9 +164,11 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
                 0 -> {
                     tab.customView = orderPanelTab?.root
                 }
+
                 1 -> {
                     tab.customView = runningOrdersTab?.root
                 }
+
                 2 -> {
                     tab.customView = mapTab?.root
                 }
@@ -165,6 +180,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 Timber.e("onTabSelected ${tab?.position}")
                 this@MainFragment.onTabSelected(tab?.position ?: 0)
+                handleProgressContainerMargin(tab?.position ?: 0)
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab?) {}
@@ -187,6 +203,37 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 //                onTabSelected(position)
             }
         })
+    }
+
+    private fun initProgressContainerHandle() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            progressContainerHandler.progressContainerVisibility.distinctUntilChanged().collectLatest {
+                ProgressContainerLogger.i("Update visibility $it")
+                binding.progressContainer.isVisible = it
+                if (it)
+                    childFragmentManager.commit {
+                        setReorderingAllowed(true)
+                        add<HomeProgressContainerFragment>(
+                            R.id.progressContainer,
+                            tag = HomeProgressContainerFragment.TAG
+                        )
+                    }
+                else childFragmentManager.commit {
+                    setReorderingAllowed(true)
+                    childFragmentManager.findFragmentByTag(HomeProgressContainerFragment.TAG)
+                        ?.let { fragment ->
+                            remove(fragment)
+                        }
+                }
+            }
+        }
+    }
+
+    private fun handleProgressContainerMargin(tabPosition: Int) {
+        binding.progressContainer.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            val margins = if (tabPosition == 0) 80F else 16F
+            bottomMargin = convertDpToPixel(margins, requireContext()).toInt()
+        }
     }
 
     private fun onTabSelected(position: Int) {
@@ -317,7 +364,6 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
     override val layoutRes: Int
         get() = R.layout.fragment_main
-
 
 
     companion object {

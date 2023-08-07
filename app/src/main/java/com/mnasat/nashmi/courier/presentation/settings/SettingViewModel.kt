@@ -10,6 +10,8 @@ import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.basecore.presentation.bases.BaseViewModel2
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -22,19 +24,11 @@ class SettingViewModel @Inject constructor(
 ) : BaseViewModel2<BaseUiState, SettingsEvent>() {
 
     fun changeServerLanguage(context: Context) {
-        viewModelScope.launch {
-            LocalizationUtils.changeAppLang(context)
-            changeLanguageUseCase.invoke(getAppLanguage()).collectLatest {
-                when (it.status) {
-                    Status.LOADING -> triggerLoadingState()
-                    Status.SUCCESS -> {
-                        triggerInitialState()
-                        triggerEvent(SettingsEvent.RestartTheApp)
-                    }
-                    else -> triggerErrorState(it.message)
-                }
-            }
+        CoroutineScope(Dispatchers.Default).launch {
+            changeLanguageUseCase.invoke(getAppLanguage())
         }
+        LocalizationUtils.changeAppLang(context)
+        triggerEvent(SettingsEvent.RestartTheApp)
     }
 
     override fun state(): Flow<BaseUiState> {
