@@ -6,7 +6,12 @@ import com.shgardi.basecore.data.IoDispatcher
 import com.shgardi.basecore.data.StackHolderFeature
 import dagger.Reusable
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
@@ -17,22 +22,33 @@ class StackHolderUseCase @Inject constructor(
     @IoDispatcher private val dispatcher: CoroutineDispatcher
 ) {
 
-    val stackHolderObservable = MutableStateFlow(StackHolderFeature.NONE.id)
+    private val _stackHolderObservable = MutableStateFlow(StackHolderFeature.NONE)
+    val stackHolderObservable: StateFlow<StackHolderFeature> = _stackHolderObservable.asStateFlow()
 
-    suspend fun invoke(): StackHolderFeature {
-        return withContext(dispatcher) {
-            StackHolderFeature.fromId(userProfileUseCase.invoke().stakeholdersFeature)
+    init {
+        CoroutineScope(Dispatchers.IO).launch {
+            invoke()
         }
     }
 
-    suspend fun isTalqa(): Boolean {
-        return invoke() == StackHolderFeature.TALQA
+    private suspend fun invoke() {
+        return withContext(dispatcher) {
+            updateStackHolderObservable(userProfileUseCase.invoke().stakeholdersFeature)
+        }
+    }
+
+    fun getStackHolder(): StackHolderFeature {
+        return _stackHolderObservable.value
+    }
+
+    private fun updateStackHolderObservable(stackHolder: Int) {
+        _stackHolderObservable.value = StackHolderFeature.fromId(stackHolder)
     }
 
     suspend fun updateStackHolder(stackHolder: Int) {
         withContext(dispatcher) {
             updateLocaleUserProfileUseCase.updateStackHolder(stackHolder)
-            stackHolderObservable.value = stackHolder
+            updateStackHolderObservable(stackHolder)
         }
     }
 

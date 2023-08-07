@@ -250,7 +250,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
                 //Init premium programs
                 viewLifecycleOwner.lifecycleScope.launch {
                     stackHolderUseCase.stackHolderObservable.collectLatest {
-                        if (it == StackHolderFeature.TALQA.id){
+                        if (it == StackHolderFeature.TALQA){
                             clPremiumProgram.isVisible = false
                             clTalqaProgram.isVisible = true
                         }

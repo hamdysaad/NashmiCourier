@@ -4,6 +4,7 @@ import androidx.lifecycle.asFlow
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgressUseCase
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.shgardi.basecore.data.StackHolderFeature
 import com.shgardi.courier.talqa.domain.StackHolderUseCase
 import com.shgardi.network.Status
 import kotlinx.coroutines.flow.combine
@@ -24,12 +25,13 @@ class ProgressContainerHandler @Inject constructor(
 
     val progressTypes = combine(
         runningShiftSingle.runningShiftLD.asFlow(),
-        rewardProgressUseCase.rewardProgressFlowState
-    ) { runningShift, rewardResult ->
+        rewardProgressUseCase.rewardProgressFlowState,
+        checkIsTalqaUseCase.stackHolderObservable
+    ) { runningShift, rewardResult, stackHolder ->
 
         val list = mutableListOf<ProgressTypeEnum>()
 
-        if (checkIsTalqaUseCase.isTalqa()) return@combine list
+        if (stackHolder == StackHolderFeature.TALQA) return@combine list
 
         if (runningShift != null)
             list.add(ProgressTypeEnum.PREMIUM)

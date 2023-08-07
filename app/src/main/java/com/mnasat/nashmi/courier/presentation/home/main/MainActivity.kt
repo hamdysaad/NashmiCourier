@@ -144,7 +144,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         super.initUI(savedInstanceState)
 //        checkIfShouldShowAnyDialogs()
         initUserInfo()
-        initStackHolder()
         initIntercom(user)
         initNavContriller()
         loadInitialAPI()
@@ -190,12 +189,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun initUserInfo() {
         user = profilePref.getUserInfo()
-    }
-
-    private fun initStackHolder() {
-        lifecycleScope.launch {
-            stackHolderUseCase.updateStackHolder(user.stakeholdersFeature)
-        }
     }
 
     private fun initNavContriller() {

@@ -272,7 +272,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
         lifecycleScope.launch {
             stackHolderUseCase.stackHolderObservable.collectLatest {
-                toolbarBinging.ibReward.isVisible = it == StackHolderFeature.NONE.id
+                toolbarBinging.ibReward.isVisible = it == StackHolderFeature.NONE
             }
         }
 
