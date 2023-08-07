@@ -745,5 +745,7 @@ Ask the customer to confirm receiving the order</string>
         <item> 5 </item>
         <item> 6 </item>
     </string-array>
+    <string name="method">Method:</string>
+    <string name="copoun">Coupon</string>
 </resources>
 
