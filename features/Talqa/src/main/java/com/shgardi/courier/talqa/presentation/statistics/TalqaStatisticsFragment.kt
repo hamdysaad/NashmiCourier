@@ -7,10 +7,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.shgardi.basecore.presentation.bases.BaseFragment
+import com.shgardi.basecore.utils.setSafeOnClickListener
 import com.shgardi.courier.talqa.R
 import com.shgardi.courier.talqa.databinding.FragmentTalqaStatisticsBinding
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -26,7 +26,7 @@ class TalqaStatisticsFragment : BaseFragment<FragmentTalqaStatisticsBinding>() {
     override fun initUI(savedInstanceState: Bundle?) {
         observeUiState()
         viewModel.getStatistics(args.shiftId)
-        onPressBack()
+        initBackButtonClicks()
     }
 
 
@@ -44,14 +44,14 @@ class TalqaStatisticsFragment : BaseFragment<FragmentTalqaStatisticsBinding>() {
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
-            viewModel.errorState().collectLatest {
-                toast(it.first ?: getString(it.second))
+            viewModel.errorUiState().collectLatest {
+                showErrorMsgDialog(it)
             }
         }
     }
 
-    private fun onPressBack() {
-        binding.backBotton.setOnClickListener {
+    private fun initBackButtonClicks() {
+        binding.backBotton.setSafeOnClickListener {
             findNavController().popBackStack()
         }
     }
