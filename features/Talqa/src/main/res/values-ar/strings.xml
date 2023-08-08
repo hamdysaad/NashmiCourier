@@ -28,6 +28,7 @@
     <string name="penalties">"جزاءات "</string>
     <string name="number_of_penalties">"عدد الجزاءات "</string>
 
+    <string name="remaining_income">الدخل المتبقي</string>
     <string name="Acceptance">"نسبة القبول  "</string>
     <string name="No._of_accepted_orders">"عدد الطلبات المقبولة "</string>
     <string name="Hours">ساعات</string>

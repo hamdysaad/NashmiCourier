@@ -61,7 +61,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="192" />
+            tools:text="192 SAR" />
 
         <TextView
             android:id="@+id/earned_today_text"
