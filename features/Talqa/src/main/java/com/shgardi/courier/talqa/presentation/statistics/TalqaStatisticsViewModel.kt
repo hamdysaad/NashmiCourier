@@ -52,10 +52,7 @@ class TalqaStatisticsViewModel @Inject constructor(
                             .toString(),
                         penaltiesCount = decimalFormat.format(response?.penaltiesCount).toString(),
                         penaltiesPercentage = response?.penaltiesPercentage?.toInt() ?: 0,
-                        numberOfAcceptedOrderProgres = if (response?.acceptedOrders != 0) response?.acceptedOrders?.div(
-                            response.totalOrder
-                        )
-                            ?.times(100) ?: 0 else 0,
+                        numberOfAcceptedOrderProgres = if (response?.acceptedOrders != 0) response?.acceptedOrders ?: 0 else 0,
                         totalOrdersInt = response?.totalOrder ?: 0,
                         earnedTodayPercentage = if (response?.actualAchievementInDay != 0.0) response?.actualAchievementInDay?.div(
                             response.dayPrice
