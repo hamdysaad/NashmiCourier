@@ -23,9 +23,12 @@ data class TalqaStatisticsUiState(
     val penaltiesAmount: String,
     val penaltiesPercentage: Int,
     val totalOrdersInt: Int,
-    val earnedTodayPercentage: Int
+    val earnedTodayPercentage: Int,
+    val remainingAmountToTransfer : Int,
 ) : BaseUiState() {
     fun earnTodayString(context: Context) = context.getString(R.string.sar_value, earnToday)
+
+    fun remainingAmountToTransferSAR(context: Context)=context.getString(R.string.sar_value, remainingAmountToTransfer)
     fun getHoursByNumber(): String = hoursByNumbers.toString()
     fun getHoursStr(): String {
         val minutesPercent = (((hoursByNumbers.times(100).rem(100)) * 60) / 100).toInt()

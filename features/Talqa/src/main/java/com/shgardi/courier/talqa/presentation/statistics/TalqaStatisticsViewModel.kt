@@ -54,6 +54,7 @@ class TalqaStatisticsViewModel @Inject constructor(
                         penaltiesPercentage = response?.penaltiesPercentage?.toInt() ?: 0,
                         numberOfAcceptedOrderProgres = response?.acceptedOrders ?: 0,
                         totalOrdersInt = response?.totalOrder ?: 0,
+                        remainingAmountToTransfer = response?.remainingAmountToTransfer?.toInt() ?:0,
                         earnedTodayPercentage = if (response?.dayPrice != 0.0) response?.actualAchievementInDay?.div(
                             response.dayPrice
                         )?.times(100)?.toInt() ?: 0 else 0

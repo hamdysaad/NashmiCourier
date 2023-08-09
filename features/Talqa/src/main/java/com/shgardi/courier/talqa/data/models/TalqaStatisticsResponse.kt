@@ -25,7 +25,8 @@ class TalqaStatisticsResponse(
         val totalOrder: Int,
         val penaltiesCount: Int,
         val penaltiesAmount: Double,
-        val penaltiesPercentage: Double
+        val penaltiesPercentage: Double,
+        val remainingAmountToTransfer : Double
     ) : Parcelable
 }
 

@@ -38,6 +38,7 @@
     <string name="total_orders">Total orders</string>
     <string name="delivered_orders">Delivered orders</string>
     <string name="penalties">Penalties</string>
+    <string name="remaining_income">Remaining income</string>
     <string name="Acceptance">Acceptance</string>
     <string name="No._of_accepted_orders">No. of accepted orders</string>
     <string name="Hours">Hours</string>
