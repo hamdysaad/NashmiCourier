@@ -64,8 +64,8 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
     }
 
     private fun showBottomDialogWithdraw() {
-        availableServicesDialog = WithDrawAvailableServicesDialog(this)
-        if (availableServicesDialog?.dialog?.isShowing == true) return
+//        availableServicesDialog = WithDrawAvailableServicesDialog(this)
+//        if (availableServicesDialog?.dialog?.isShowing == true) return
         withDrawViewModel.getAvailableClaims()
     }
 
@@ -132,7 +132,11 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
                             showNotAvailableDialog()
                             return@collect
                         }
-                        availableServicesDialog?.showDialog(ncb, stc,binding.tvWalletAmount.text.toString().toDouble())
+                      //  availableServicesDialog?.showDialog(ncb, stc,binding.tvWalletAmount.text.toString().toDouble())
+                        WithDrawAvailableServicesDialog.showDialog(supportFragmentManager,
+                            it.data?.response!!, binding.tvWalletAmount.text.toString().toDouble()
+                        )
+
                     }
                     else -> {}
                 }
