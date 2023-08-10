@@ -23,6 +23,7 @@ import shgardi.finance.wallet.presentation.dialogs.ChargeWalletSuccessDialog
 import shgardi.finance.wallet.presentation.dialogs.WithDrawAvailableServicesDialog
 import shgardi.finance.wallet.presentation.dialogs.WithDrawServiceNotAvailableDialog
 import shgardi.finance.wallet.presentation.view_model.WalletViewModel
+import shgardi.finance.wallet.presentation.withdraw.bankaccount.ClaimType
 import shgardi.finance.wallet_transactions.presentation.WalletTransactionActivity
 import shgardi.lib.wallet.WalletLibraryViewModel
 
@@ -126,8 +127,8 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
                             showNotAvailableDialog()
                             return@collect
                         }
-                        ncb = it.data?.response?.firstOrNull { it.name == getString(R.string.NCB) }
-                        stc = it.data?.response?.firstOrNull { it.name == getString(R.string.STC) }
+                        ncb = it.data?.response?.firstOrNull { it.claimType == ClaimType.NCBBank.value }
+                        stc = it.data?.response?.firstOrNull {  it.claimType == ClaimType. STCPay.value }
                         if (stc?.isAvailable == false && ncb?.isAvailable == false) {
                             showNotAvailableDialog()
                             return@collect
