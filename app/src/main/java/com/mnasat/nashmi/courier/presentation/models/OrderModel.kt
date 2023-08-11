@@ -526,7 +526,7 @@ open class OrderModel(
         return false
     }
 
-    open fun hideCancelOrder() = orderStatus ?: 0 >= OrderStateEnum.PICKUP.status || isPaid
+    open fun hideCancelOrder() = (orderStatus ?: 0) >= OrderStateEnum.PICKUP.status
 
 
     open fun getNextOrderStep(orderStatues: Int): Int? {
