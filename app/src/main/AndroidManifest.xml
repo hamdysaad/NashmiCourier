@@ -72,6 +72,9 @@
     <uses-feature
         android:name="android.hardware.camera"
         android:required="true" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
 
     <application
         android:name=".clean.domain.useCases.base.NashmiApplication"
@@ -205,26 +208,18 @@
             android:theme="@style/Theme.App.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
-
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="nashmi.page.link"
-                    android:scheme="https" />
-                <data
-                    android:host="nashmi.page.link"
-                    android:scheme="http" />
-
-                <data
-                    android:host="shgardi.app"
-                    android:scheme="https" />
+                <data android:scheme="https" />
+                <data android:host="get.shgardi.app"/>
+                <data android:pathPrefix="/courier"/>
             </intent-filter>
+
         </activity>
         <activity
             android:name=".presentation.generalwebview.WebViewActivity"
