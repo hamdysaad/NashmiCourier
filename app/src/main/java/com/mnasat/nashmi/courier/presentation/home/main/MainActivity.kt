@@ -172,7 +172,14 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         startFloatingMesageViewService()
         addScreenOnFlag()
         startSocketService()
+        initStackHolder()
         getTalqaRunningShift()
+    }
+
+    private fun initStackHolder() {
+        lifecycleScope.launch {
+            stackHolderUseCase.invoke()
+        }
     }
 
     private fun getTalqaRunningShift() {

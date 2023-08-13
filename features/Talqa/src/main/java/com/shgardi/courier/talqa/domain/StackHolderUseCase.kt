@@ -25,13 +25,7 @@ class StackHolderUseCase @Inject constructor(
     private val _stackHolderObservable = MutableStateFlow(StackHolderFeature.NONE)
     val stackHolderObservable: StateFlow<StackHolderFeature> = _stackHolderObservable.asStateFlow()
 
-    init {
-        CoroutineScope(Dispatchers.IO).launch {
-            invoke()
-        }
-    }
-
-    private suspend fun invoke() {
+    suspend fun invoke() {
         return withContext(dispatcher) {
             updateStackHolderObservable(userProfileUseCase.invoke().stakeholdersFeature)
         }
