@@ -766,5 +766,6 @@
         <item> 5 </item>
         <item> 6 </item>
     </string-array>
-
+    <string name="method">نوع الاسترداد:</string>
+    <string name="copoun">coupon</string>
 </resources>

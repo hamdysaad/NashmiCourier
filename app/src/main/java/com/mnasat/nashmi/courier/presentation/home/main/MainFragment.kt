@@ -128,6 +128,8 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         val adapter = MainViewPagerAdapter(childFragmentManager, lifecycle)
         binding.viewPagerMain.adapter = adapter
 
+        binding.viewPagerMain.postDelayed({ binding.viewPagerMain.currentItem = 0 },100)
+
         val tab_layout = binding.tabLayout
         binding.viewPagerMain.offscreenPageLimit = 3
 
