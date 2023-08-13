@@ -1,8 +1,12 @@
 package shgardi.finance.wallet.data.dto
 
+import android.annotation.SuppressLint
+import android.content.Context
 import android.os.Parcelable
 import androidx.annotation.Keep
 import kotlinx.android.parcel.Parcelize
+import shgardi.finance.wallet.R
+import shgardi.finance.wallet.presentation.withdraw.bankaccount.ClaimType
 
 @Keep
 @Parcelize
@@ -22,4 +26,12 @@ data class ClaimResponse(
     fun getMinTransaction() = minAmountAllowed
     fun getMaxTransaction() = maxAmountAllowed
     fun getIsPercentage() = isPrecentage
+    fun getTypeTips(context: Context): String =
+        if (ClaimType.NCBBank.value == claimType) context.getString(R.string.no_transaction_fee) else String.format(
+            context.getString(R.string.transaction_fee),
+           commission?.toString()?.plus("%"))
+
+    @SuppressLint("UseCompatLoadingForDrawables")
+    fun getBankImage(context: Context) = if (ClaimType.NCBBank.value == claimType) context.getDrawable(R.drawable.bank_withdraw) else
+        context.getDrawable(R.drawable.ic_stc_withdraw)
 }
