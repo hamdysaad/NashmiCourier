@@ -2,6 +2,7 @@ package shgardi.finance.wallet.presentation
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -33,11 +34,6 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
     private val withDrawViewModel: WalletViewModel by viewModels()
     private var chargeWalletResult: ActivityResultLauncher<Intent>? = null
 
-    private var availableServicesDialog: WithDrawAvailableServicesDialog? = null
-    private var ncb: ClaimResponse? = null
-    private var stc: ClaimResponse? = null
-
-
     override val layoutRes: Int
         get() = R.layout.activity_wallet_module
 
@@ -51,11 +47,7 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
                     val walletValue =
                         chargedAmount?.plus(binding.tvWalletAmount.text.toString().toFloat())
                     binding.tvWalletAmount.text =
-                            walletValue?.toDouble()?.to2DigitString().toString()
-//                    ChargeWalletSuccessDialog().showDialog(this, chargedAmount) {
-//                        binding.tvWalletAmount.text =
-//                            walletValue?.toDouble()?.to2DigitString().toString()
-//                    }
+                        walletValue?.toDouble()?.to2DigitString().toString()
                 }
             }
 
@@ -65,8 +57,6 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
     }
 
     private fun showBottomDialogWithdraw() {
-//        availableServicesDialog = WithDrawAvailableServicesDialog(this)
-//        if (availableServicesDialog?.dialog?.isShowing == true) return
         withDrawViewModel.getAvailableClaims()
     }
 
@@ -101,12 +91,15 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
                         showErrorMsgDialog(it.message ?: getString(R.string.anErrorOccured))
                         binding.walletAmountProgress.visibility = View.GONE
                     }
+
                     Status.SUCCESS -> {
                         hideDialogLoading()
                         binding.walletAmountProgress.visibility = View.GONE
-                        binding.tvWalletAmount.text = it.data?.toDouble()?.to2DigitString().toString()
+                        binding.tvWalletAmount.text =
+                            it.data?.toDouble()?.to2DigitString().toString()
                     }
-                    Status.LOADING-> showDialogLoading()
+
+                    Status.LOADING -> showDialogLoading()
                     else -> {}
                 }
             }
@@ -117,27 +110,27 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
                     Status.LOADING -> {
                         showDialogLoading()
                     }
+
                     Status.ERROR -> {
                         showErrorMsgDialog(it.message ?: getString(R.string.anErrorOccured))
                         hideDialogLoading()
                     }
+
                     Status.SUCCESS -> {
                         hideDialogLoading()
                         if (it.data?.response == null) {
                             showNotAvailableDialog()
                             return@collect
                         }
-                        ncb = it.data?.response?.firstOrNull { it.claimType == ClaimType.NCBBank.value }
-                        stc = it.data?.response?.firstOrNull {  it.claimType == ClaimType. STCPay.value }
-                        if (stc?.isAvailable == false && ncb?.isAvailable == false) {
+                        val availableClaims = it.data?.response!!.filter { it.isAvailable }
+                        if (availableClaims.isNullOrEmpty()) {
                             showNotAvailableDialog()
                             return@collect
                         }
-                      //  availableServicesDialog?.showDialog(ncb, stc,binding.tvWalletAmount.text.toString().toDouble())
-                        WithDrawAvailableServicesDialog.showDialog(supportFragmentManager,
-                            it.data?.response!!, binding.tvWalletAmount.text.toString().toDouble()
+                        WithDrawAvailableServicesDialog.showDialog(
+                            supportFragmentManager,
+                            availableClaims, binding.tvWalletAmount.text.toString().toDouble()
                         )
-
                     }
                     else -> {}
                 }
@@ -166,6 +159,10 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
 
 
     override fun chargeWalletWithOnLinePayment() {
-        ChargeWalletActivity.startActivityForResult(this,chargeWalletResult, UserType.DRIVER.typeId,)
+        ChargeWalletActivity.startActivityForResult(
+            this,
+            chargeWalletResult,
+            UserType.DRIVER.typeId,
+        )
     }
 }
