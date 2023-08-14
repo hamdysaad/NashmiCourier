@@ -55,6 +55,32 @@
             app:layout_constraintTop_toTopOf="@+id/tv_redeem"
             tools:text="1000 PTS" />
 
+        <TextView
+            android:id="@+id/tv_method"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_marginBottom="@dimen/_3sdp"
+            android:text="@string/method"
+            android:textColor="@color/taupe_4"
+            android:textStyle="bold"
+            android:textAlignment="viewStart"
+            app:layout_constraintStart_toStartOf="@+id/tv_redeem"
+            app:layout_constraintTop_toBottomOf="@+id/tv_redeem"
+            app:layout_constraintBottom_toTopOf="@+id/tv_order_date"/>
+
+        <TextView
+            android:id="@+id/tv_redeem_type"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_4sdp"
+            android:textAlignment="viewStart"
+            app:layout_constraintStart_toEndOf="@+id/tv_method"
+            app:layout_constraintTop_toTopOf="@+id/tv_method"
+            app:layout_constraintEnd_toEndOf="@+id/guideline"
+            android:text="@{uiState.redeemType(context)}"
+            android:textColor="@color/grain_yellow"/>
+
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tv_order_date"
