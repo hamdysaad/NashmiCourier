@@ -68,19 +68,16 @@ class WithDrawAvailableServicesDialog: BottomSheetDialogFragment() {
 
     private fun initConfirmBtn(){
         binding.btnConfirmService.setOnClickListener {
-
             val intent = Intent(context, WithDrawActivity::class.java)
-            Log.d("userSelectedClaimType", userSelectedClaimType.toString())
+            intent.putExtra("walletValue", walletValue)
+            intent.putExtra("ClaimResponse", userSelectedClaimType)
+            intent.putExtra("minTransaction", userSelectedClaimType?.getMinTransaction())
+            intent.putExtra("maxTransaction", userSelectedClaimType?.getMaxTransaction())
             if (userSelectedClaimType?.claimType == ClaimType.STCPay.value){
                 intent.putExtra("destination",  "StcFragment")
-                intent.putExtra("ClaimResponse", userSelectedClaimType)
-                intent.putExtra("minTransaction", userSelectedClaimType?.getMinTransaction())
-                intent.putExtra("maxTransaction", userSelectedClaimType?.getMaxTransaction())
             }else {
                 intent.putExtra("destination", "accounts")
             }
-            intent.putExtra("walletValue", walletValue)
-
             startActivity(intent)
             dialog?.dismiss()
         }
