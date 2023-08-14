@@ -1,13 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.models
 
-import android.app.Activity
 import android.content.Context
-import android.location.Location
 import android.os.Parcelable
-import android.view.View
-import android.widget.TextView
 import androidx.annotation.Keep
-import app.shgardi.generalconfig.GeneralConfig
 import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.google.gson.Gson
@@ -16,9 +11,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeA
-import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeB
-import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeC
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
 import java.io.Serializable
@@ -227,9 +219,6 @@ open class OrderModel(
 
     val distanceTimesR: Double? get() = distance?.roundDecimal()
 
-    fun calculateDeliveryFee(): CharSequence? {
-        return ((deliveryFeeR ?: 0.0) + (extraFeeR ?: 0.0)).toString()
-    }
 
     open fun getStepOrderStatues(): Int {
         return orderStatus ?: 0
@@ -294,6 +283,7 @@ open class OrderModel(
                 }
                 return false
             }
+
             else -> return false
         }
     }
@@ -302,50 +292,14 @@ open class OrderModel(
         return 4
     }
 
-    fun setupDeliveryFee(context: Context?, tvDeliveryFee: TextView?, tvSar: TextView?) {
-
-        if (orderType == OrderType.MERCHANT && deliveryFee == 0.0 && distanceTimesR == 0.0) {
-            tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
-            tvSar?.visibility = View.GONE
-        } else {
-            tvDeliveryFee?.text = ((deliveryFeeR?.toFloat() ?: 0f) + (extraFeeR?.toFloat()
-                ?: 0f) + (extraStoreFeeR?.toFloat() ?: 0f)).toString()
-            //tvDeliveryFee?.textSize = 26f
-            tvSar?.visibility = View.VISIBLE
-        }
-    }
-
-    fun getOrderFoodFees(): String? {
-
-        return if ((orderType == com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD.type) && (paymentType in listOf(
-                PaymentType.NWallet, PaymentType.Online
-            ))
-        ) ((deliveryFeeR?.toFloat() ?: 0f) + (extraFeeR?.toFloat()
-            ?: 0f) + (extraStoreFeeR?.toFloat() ?: 0f)).toString()
-        else finalTotalR?.toString()
-
-    }
-
-    fun getFinalTotal(mContext: Context?): String? {
-        return if (orderType in listOf(
-                OrderType.SYSTEM_INTEGRATION,
-                OrderType.SYSTEM_INTEGRATION_CASH,
-                OrderType.SYSTEM_INTEGRATION_SILENT,
-                OrderType.SYSTEM_INTEGRATION_CASH_SILENT
-            ) && (finalTotalR == null || finalTotalR == 0.0) || (orderType == com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD.type) && (paymentType in listOf(
-                PaymentType.NWallet, PaymentType.Online
-            ))
-        ) {
-
-//           if(finalTotal == 0.0){
-            mContext?.getString(R.string.paid)
-//           }else
-//               finalTotal?.toString()
-        } else finalTotalR?.toString().plus(" ").plus(mContext?.getString(R.string.sar))
-    }
 
     fun hasStorePoint(): Boolean {
-        return orderType in listOf(OrderType.FOOD, OrderType.NORMAL, OrderType.PACKAGE)
+        return orderType in listOf(
+            OrderType.FOOD,
+            com.shgardi.basecore.data.OrderType.Logistic,
+            OrderType.NORMAL,
+            OrderType.PACKAGE
+        )
     }
 
     fun canReassign(): Boolean {
@@ -354,84 +308,11 @@ open class OrderModel(
         return (orderStatus ?: 0) <= OrderStatus.PICKING_UP
     }
 
-    fun shouldShowPaid(): Boolean {
-        return (orderType in listOf(
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type,
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH.type,
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type,
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_SILENT.type
-        )) && (((price ?: 0.0) <= 0.0) && paymentType in listOf(
-            PaymentType.NWallet,
-            PaymentType.Online
-        ))
-    }
-
-    fun isOrderSysInteg(): Boolean {
-        return orderType in listOf(
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type,
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH.type,
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type,
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_SILENT.type
-        )
-    }
-
-    fun needEstimatePrice(): Boolean? = orderType in listOf(
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type,
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type,
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type
-    )
-
-    fun extractOrderPriceRange(context: Context?): String? {
-        return when (estimatingOrderPrice) {
-            RangeA -> context?.getString(R.string.less_than_100_sar)
-            RangeB -> context?.getString(R.string._100_200_sar)
-            RangeC -> context?.getString(R.string._200_400_sar)
-            else -> context?.getString(R.string.more_than_400_sar)
-        }
-    }
-
-    fun getCourierPayToStore(context: Context?): String? {
-        return if (paymentType == PaymentType.Cash) context?.getText(R.string.you_have_to_pay)
-            .toString() + finalTotal.toString() + " " + context?.getText(R.string.SAR) + " " + context?.getText(
-            R.string.paid_cash_to_store
-        )?.toString()
-        else context?.getText(R.string.you_not_pay_to_store).toString()
-    }
-
-    fun showGoogleMapPickupToDropOff(activity: Activity) {
-
-        try {
-            loadNavigationView(
-                "" + pickupLocation?.latitude,
-                "" + pickupLocation?.longitude,
-                "" + dropOffLocation?.latitude,
-                "" + dropOffLocation?.longitude,
-                activity
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
-    fun showCurrentToPickup(activity: Activity, currentLocation: Location?) {
-
-        try {
-            loadNavigationView(
-                "" + currentLocation?.latitude,
-                "" + currentLocation?.longitude,
-                "" + "" + pickupLocation?.latitude,
-                "" + pickupLocation?.longitude,
-                activity
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
     open fun getOrderTitle(mContext: Context): String? {
         return when (orderType) {
             OrderType.FOOD -> mContext.getText(R.string.shgardi_partner).toString().plus("-")
                 .plus(pickupLocationDetails)
+
             OrderType.PHARMACY -> mContext.getText(R.string.nearest_pharmacy).toString()
             OrderType.GROCERY -> mContext.getText(R.string.nearest_supermarket).toString()
             OrderType.SERVE -> mContext.getText(R.string.serve_you).toString()
@@ -487,8 +368,6 @@ open class OrderModel(
     open fun shouldStoreConfirmPickup() =
         orderType == OrderType.FOOD && shouldStoreConfirm == true && orderStatus == OrderStatus.PICKING_UP
 
-    open fun isStoreConfirmPickup() =
-        orderType == OrderType.FOOD && isStoreConfirmedPickup == true && orderStatus == OrderStatus.PICKING_UP
 
     open fun getOrderStepBtnText(context: Context?): String? {
         if (needInvoice()) {
@@ -539,19 +418,6 @@ open class OrderModel(
 
     override fun toString(): String {
         return Gson().toJson(this)
-    }
-
-    companion object {
-
-        fun toOrderModel(string: String?): OrderModel? {
-
-            return try {
-                Gson().fromJson(string, OrderModel::class.java)
-            } catch (ex: Exception) {
-                ex.printStackTrace()
-                null
-            }
-        }
     }
 
     @JvmName("getOrderPaymentInfo1")
