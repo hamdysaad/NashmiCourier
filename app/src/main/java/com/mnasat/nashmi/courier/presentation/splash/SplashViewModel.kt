@@ -77,7 +77,7 @@ class SplashViewModel @Inject constructor(
     }
 
 
-    fun checkCourierSession() {
+    private fun checkCourierSession() {
         viewModelScope.launch(exceptionHandler) {
             checkSessionUseCase.invoke().collectLatest {
                 when (it.status) {
