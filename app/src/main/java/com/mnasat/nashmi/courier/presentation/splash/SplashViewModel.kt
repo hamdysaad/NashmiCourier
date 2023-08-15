@@ -37,6 +37,11 @@ class SplashViewModel @Inject constructor(
     }
     private val appVersion = context.getVersionName().toDoubleOrNull() ?: 0.0
 
+    init {
+        generalConfigSingle.init()
+    }
+
+
     fun start() {
         checkForUpdates()
     }
