@@ -37,8 +37,10 @@ class TalqaRunningShiftHandler @Inject constructor(
         _inZone.value = NetworkResource.success(inZone)
     }
 
-    fun programSuspended() {
-        _talqaRunningShiftState.value = null
+    fun programSuspended(programId: Long) {
+        val runningProgramId = _talqaRunningShiftState.value?.response?.programId
+        if (runningProgramId == programId)
+            _talqaRunningShiftState.value = null
     }
 
     fun setStackHolderFeature(isActive: Boolean, stackHolder: Int) {
@@ -46,8 +48,7 @@ class TalqaRunningShiftHandler @Inject constructor(
             if (isActive) {
                 setUserProfileStackHolder(stackHolder)
                 loadTalqaRunningShift()
-            }
-            else setUserProfileStackHolder(StackHolderFeature.NONE.id)
+            } else setUserProfileStackHolder(StackHolderFeature.NONE.id)
         }
     }
 
