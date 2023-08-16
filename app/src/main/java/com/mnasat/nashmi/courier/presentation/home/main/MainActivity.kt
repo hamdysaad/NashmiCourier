@@ -53,11 +53,11 @@ import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
+import com.mnasat.nashmi.courier.presentation.updatelocation.ProgramShiftAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
@@ -67,8 +67,6 @@ import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.basecore.utils.AskNotificationPermission
-import com.shgardi.courier.talqa.domain.StackHolderUseCase
-import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.gms_hms_location.base.DialogToOpenSetting
 import com.shgardi.intercom.initIntercomUserData
 import com.shgardi.intercom.logoutFromIntercom
@@ -108,18 +106,26 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private val runningOrderVM by viewModels<RunningOrderViewModel>()
     lateinit var navController: NavController
 
-    @Inject lateinit var profilePref: ProfilePref
-    @Inject lateinit var runningShiftSingle: RunningShiftSingle
-    @Inject lateinit var assigningSingle: AssigningSingle
-    @Inject lateinit var generalConfigSingle: GeneralConfigSingle
-    @Inject lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
-    @Inject lateinit var talqaRunningShift: TalqaRunningShiftHandler
-    @Inject lateinit var stackHolderUseCase: StackHolderUseCase
+    @Inject
+    lateinit var profilePref: ProfilePref
+
+    @Inject
+    lateinit var assigningSingle: AssigningSingle
+
+    @Inject
+    lateinit var generalConfigSingle: GeneralConfigSingle
+
+    @Inject
+    lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
+
+    @Inject
+    lateinit var programShiftAdapter: ProgramShiftAdapter
 
 //    @Inject
 //    lateinit var odrdManager: OdrdManager
 
-    @Inject lateinit var orderProcessLauncher: OrderProcessLauncher
+    @Inject
+    lateinit var orderProcessLauncher: OrderProcessLauncher
 
     var user: User = User()
     lateinit var navOptions: NavOptions
@@ -142,13 +148,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     @RequiresApi(Build.VERSION_CODES.M)
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
-//        checkIfShouldShowAnyDialogs()
         initUserInfo()
         initIntercom(user)
         initNavContriller()
         loadInitialAPI()
-//        checkIfUserActivated()
-        //intercom
         changeLangIntercom()
         initUpdateLocation()
         initDriverStatus()
@@ -173,17 +176,12 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         addScreenOnFlag()
         startSocketService()
         initStackHolder()
-        getTalqaRunningShift()
     }
 
     private fun initStackHolder() {
         lifecycleScope.launch {
-            stackHolderUseCase.invoke()
+            programShiftAdapter.init()
         }
-    }
-
-    private fun getTalqaRunningShift() {
-        talqaRunningShift.init()
     }
 
     private fun startSocketService() {
@@ -229,16 +227,17 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     @SuppressLint("BatteryLife")
-    private fun initAskBatteryOptimizationPermission(){
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
+    private fun initAskBatteryOptimizationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             val powerManager = getSystemService(POWER_SERVICE) as PowerManager
             val isOptimized = powerManager.isIgnoringBatteryOptimizations(packageName).not()
-            if (isOptimized) DialogToOpenSetting.getInstance().showDialogToDisableBatteryOptimization(this){
-                val batteryIntent = Intent()
-                batteryIntent.action = Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
-                batteryIntent.data = Uri.parse("package:$packageName")
-                startActivity(batteryIntent)
-            }
+            if (isOptimized) DialogToOpenSetting.getInstance()
+                .showDialogToDisableBatteryOptimization(this) {
+                    val batteryIntent = Intent()
+                    batteryIntent.action = Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+                    batteryIntent.data = Uri.parse("package:$packageName")
+                    startActivity(batteryIntent)
+                }
         }
     }
 
@@ -250,7 +249,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                 Timber.e("initAskNotificationPermission $it")
                 if (it?.data != null) {
                     askNotificationPermission?.checkAskNotificationPermission()
-                    askNotificationPermission?.setOnRequestPermissionFinished{
+                    askNotificationPermission?.setOnRequestPermissionFinished {
                         Timber.e("initAskNotificationPermission approved")
                         initAskBatteryOptimizationPermission()
                     }
@@ -455,7 +454,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun callActivePremiumShifts() {
         assigningSingle.initObservers()
-        runningShiftSingle.loadActiveShifts()
     }
 
     private fun initCallUs() {
@@ -760,7 +758,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         MyPrefs.setMainState(0)
 //        odrdManager.clear()
     }
-
 
 
     private fun saveLocale(it: ProfileResponse) {

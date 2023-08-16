@@ -14,8 +14,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+import javax.inject.Singleton
 
-@Reusable
+@Singleton
 class StackHolderUseCase @Inject constructor(
     private val userProfileUseCase: GetLocaleUserUseCase,
     private val updateLocaleUserProfileUseCase: UpdateLocaleUserProfileUseCase,

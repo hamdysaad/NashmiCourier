@@ -50,7 +50,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     @ApplicationContext context: Context,
     private val checkLocationOutSidePolygonUseCase: CheckLocationOutSidePolygonUseCase,
     private val generalConfigSingle: GeneralConfigSingle,
-    private val programShiftHandler: ProgramShiftHandler
+    private val programShiftHandler: ProgramShiftAdapter
 ) : BasePreferenceStorage(context) {
 
     private var refreshLocationJop: Job? = null

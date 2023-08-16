@@ -4,12 +4,9 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.add
 import androidx.fragment.app.commit
 import androidx.fragment.app.replace
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
@@ -45,9 +42,12 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     @Inject
     lateinit var checkLocationOutSidePolygonUseCase: CheckLocationOutSidePolygonUseCase
 
+    private val mapMarkersModel = MapMarkersModel()
+
+
+    //TODO (Refactor shift handler) We should replace RunningShiftSingle and TalqaRunningShiftHandler by ProgramShiftAdapter
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
-    private val mapMarkersModel = MapMarkersModel()
 
     @Inject
     lateinit var talqaHandler: TalqaRunningShiftHandler
