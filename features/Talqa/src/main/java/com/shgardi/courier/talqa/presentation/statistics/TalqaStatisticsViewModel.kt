@@ -3,13 +3,16 @@ package com.shgardi.courier.talqa.presentation.statistics
 import androidx.lifecycle.viewModelScope
 import com.shgardi.base.utils.datetime.DateFormats
 import com.shgardi.base.utils.datetime.DateTimeUtils
+import com.shgardi.base.utils.datetime.DateTimeUtils.format
 import com.shgardi.basecore.presentation.bases.BaseViewModel
+import com.shgardi.basecore.utils.formatDecimal
 import com.shgardi.courier.talqa.domain.GetTalqaStatisticsUseCase
 import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
 import java.text.DecimalFormat
+import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
@@ -27,30 +30,29 @@ class TalqaStatisticsViewModel @Inject constructor(
             triggerLoadingState()
             val apiResponse = getTalqaStatisticsUseCase.invoke(shiftId)
             if (apiResponse.status == Status.SUCCESS) {
-                val decimalFormat = DecimalFormat("#.#")
                 val response = apiResponse.data?.response
                 triggerUiState(
                     TalqaStatisticsUiState(
-                        date = DateTimeUtils.format(
+                        date = format(
                             response?.timeFrom ?: 0, DateFormats.MMM_dd_yyyy
                         ),
                         earnToday = response?.actualAchievementInDay?.toInt() ?: 0,
                         hoursByNumbers = response?.actualStayInTimeHours ?: 0.0,
                         hoursByPercentage = response?.percentageOfStainingTime?.toInt()
                             ?: 0,
-                        bonus = decimalFormat.format(response?.bonus).toString(),
+                        bonus = response?.bonus?.formatDecimal().toString(),
                         numberOfAcceptedOrder = response?.acceptedOrders.toString(),
-                        totalOrders = decimalFormat.format(response?.totalOrder).toString(),
-                        deliveredOrders = decimalFormat.format(response?.acceptedOrders).toString(),
-                        shiftCap = decimalFormat.format(response?.dayPrice).toString(),
-                        deliveryFee = decimalFormat.format(response?.deliveryFees).toString(),
-                        rejectedOrders = decimalFormat.format(response?.rejectedOrderDeduction)
+                        totalOrders = response?.totalOrder.toString(),
+                        deliveredOrders = response?.acceptedOrders.toString(),
+                        shiftCap = response?.dayPrice?.formatDecimal().toString(),
+                        deliveryFee = response?.deliveryFees?.formatDecimal().toString(),
+                        rejectedOrders = response?.rejectedOrderDeduction?.formatDecimal()
                             .toString(),
-                        openingDeduction = decimalFormat.format(response?.stayInTimeDeduction)
+                        openingDeduction = response?.stayInTimeDeduction?.formatDecimal()
                             .toString(),
-                        penaltiesAmount = decimalFormat.format(response?.penaltiesAmount)
+                        penaltiesAmount = response?.penaltiesAmount?.formatDecimal()
                             .toString(),
-                        penaltiesCount = decimalFormat.format(response?.penaltiesCount).toString(),
+                        penaltiesCount = response?.penaltiesCount.toString(),
                         penaltiesPercentage = response?.penaltiesPercentage?.toInt() ?: 0,
                         numberOfAcceptedOrderProgres = response?.acceptedOrders ?: 0,
                         totalOrdersInt = response?.totalOrder ?: 0,
