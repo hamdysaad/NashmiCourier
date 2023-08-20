@@ -567,6 +567,7 @@ open class OrderModel(
             cashFromCustomer,
             cashToStore,
             showPaymentStatues,
+            storeExtraFee = extraStoreFee ?: 0.0
         )
     }
 

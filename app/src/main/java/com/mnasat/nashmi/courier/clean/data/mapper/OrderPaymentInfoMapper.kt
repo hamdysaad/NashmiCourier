@@ -19,7 +19,8 @@ object OrderPaymentInfoMapper {
             cashToStore = type?.cashToStore,
             estimatingOrderPrice = type?.estimatingOrderPrice,
             isOrderRunning = type?.orderStatus != OrderStatus.SUBMITTED,
-            deliveryType = DeliveryType.ByShgardi.value
+            deliveryType = DeliveryType.ByShgardi.value,
+            storeExtraFee = type?.extraStoreFee ?: 0.0
         )
     }
 }
