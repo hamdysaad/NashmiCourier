@@ -11,6 +11,7 @@ import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import shgardi.finance.wallet.R
+import shgardi.finance.wallet.data.dto.ClaimResponse
 import shgardi.finance.wallet.databinding.FragmentStcWithdrawBinding
 import shgardi.finance.wallet.presentation.withdraw.stc.ui_state.WithDrawStcUiState
 import shgardi.finance.wallet.presentation.withdraw.stc.view_model.WithDrawViewModel
@@ -29,11 +30,14 @@ class StcWithDrawFragment : NavigationBaseFragment<FragmentStcWithdrawBinding>()
 
     override fun getFragmentArguments() {
         val intent = requireActivity().intent
+        val claimRequest = intent?.getParcelableExtra<ClaimResponse>("ClaimResponse")
         withDrawViewModel.withDrawStcUiState.setupUiState(
-            commission = intent?.getDoubleExtra("finalCommission", 0.0) ?: 0.0,
+            commission = claimRequest?.commission ?: 0.0,
             walletValue = intent?.getDoubleExtra("walletValue", 0.0) ?: 0.0,
-            minTransaction = intent?.getDoubleExtra("minTransaction", 0.0) ?: 0.0,
-            maxTransaction = intent?.getDoubleExtra("maxTransaction", 0.0) ?: 0.0,
+            minTransaction = claimRequest?.minAmountAllowed ?: 0.0,
+            maxTransaction = claimRequest?.maxAmountAllowed ?: 0.0,
+            isPercentage = claimRequest?.isPrecentage ?: false,
+            commissionVat = claimRequest?.commissionVat ?: 0.0
         )
         binding.uiState = withDrawViewModel.withDrawStcUiState
 
@@ -71,6 +75,7 @@ class StcWithDrawFragment : NavigationBaseFragment<FragmentStcWithdrawBinding>()
                     Status.LOADING -> {
                         showDialogLoading()
                     }
+
                     Status.ERROR -> {
                         hideDialogLoading()
                         showClaimDialogStatus(
@@ -78,10 +83,12 @@ class StcWithDrawFragment : NavigationBaseFragment<FragmentStcWithdrawBinding>()
                             it.message ?: getString(R.string.check_account_number)
                         )
                     }
+
                     Status.SUCCESS -> {
                         hideDialogLoading()
                         showClaimDialogStatus(Status.SUCCESS.ordinal, "")
                     }
+
                     else -> {}
                 }
             }
