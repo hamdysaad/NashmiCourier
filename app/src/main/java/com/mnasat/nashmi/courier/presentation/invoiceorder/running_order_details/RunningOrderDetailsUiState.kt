@@ -4,8 +4,8 @@ import android.content.Context
 import android.view.View
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges
+import com.shgardi.basecore.data.OrderType
 import com.shgardi.basecore.presentation.bases.BaseUiState
 import kotlin.math.absoluteValue
 
@@ -30,7 +30,7 @@ data class RunningOrderDetailsUiState(var order: OrderModel?) : BaseUiState() {
 
     init {
         when (orderType) {
-            OrderType.FOOD.type -> {
+            OrderType.FOOD, OrderType.Logistic -> {
                 if (isCash == false) {
                     cashFromCustomerRes = R.string.nothing
                     cashToStoreRes = R.string.nothing
@@ -38,7 +38,8 @@ data class RunningOrderDetailsUiState(var order: OrderModel?) : BaseUiState() {
                     cashFromCustomer = order?.cashFromCustomer.toString()
                 }
             }
-            OrderType.NORMAL.type, OrderType.PHARMACY.type, OrderType.GROCERY.type -> {
+
+            OrderType.NORMAL, OrderType.PHARMACY, OrderType.GROCERY -> {
                 if (isCash == true) {
                     if (order?.isInvoiceIssued() == true) cashFromCustomer =
                         order?.cashFromCustomer.toString()
@@ -47,7 +48,8 @@ data class RunningOrderDetailsUiState(var order: OrderModel?) : BaseUiState() {
                     cashFromCustomerRes = R.string.nothing
                 }
             }
-            OrderType.SERVE.type, OrderType.PACKAGE.type -> {
+
+            OrderType.SERVE, OrderType.PACKAGE -> {
                 cashFromCustomer = order?.cashFromCustomer.toString()
                 cashToStoreRes = R.string.nothing
             }
@@ -55,31 +57,34 @@ data class RunningOrderDetailsUiState(var order: OrderModel?) : BaseUiState() {
     }
 
     fun getWalletAction() = walletAction
-    fun getCashToStore(context: Context) =
-        if (order?.orderType == OrderType.FOOD.type && order?.cashToStore == 0F) {
-            context.getString(R.string.nothing)
-        } else if (order?.orderType == OrderType.FOOD.type) { // if order is food read from cashToStore value
-            cashToStore?.plus(" ${context.getString(R.string.sar)}") ?: cashToStoreRes?.let {
-                context.getString(
-                    it
-                )
+
+    fun getCashToStore(context: Context): String {
+       return when (orderType) {
+            OrderType.FOOD, OrderType.Logistic -> {
+                if ((order?.cashToStore
+                        ?: 0F) > 0
+                ) "${order?.cashToStore} ${context.getString(R.string.sar)}"
+                else context.getString(R.string.nothing)
             }
-        } else { //if order not food read from price value
-            price?.plus(" ${context.getString(R.string.sar)}") ?: cashToStoreRes?.let {
-                context.getString(
-                    it
-                )
-            } ?: getOrdercashToStoreRange(context)
+
+            else -> {
+                price?.plus(" ${context.getString(R.string.sar)}") ?: cashToStoreRes?.let {
+                    context.getString(
+                        it
+                    )
+                } ?: getOrdercashToStoreRange(context)
+            }
         }
+    }
 
     fun getCashFromCustomer(context: Context): String {
-        return try{
+        return try {
             if (cashFromCustomer.isNullOrEmpty() || (cashFromCustomer?.toFloat() ?: 0F) == 0F)
-                context.getString(cashFromCustomerRes?: R.string.nothing)
+                context.getString(cashFromCustomerRes ?: R.string.nothing)
             else cashFromCustomer!!.plus(context.getString(R.string.sar))
-        }catch (e: Exception){
+        } catch (e: Exception) {
             e.printStackTrace()
-            context.getString(cashFromCustomerRes?: R.string.nothing)
+            context.getString(cashFromCustomerRes ?: R.string.nothing)
         }
     }
 
