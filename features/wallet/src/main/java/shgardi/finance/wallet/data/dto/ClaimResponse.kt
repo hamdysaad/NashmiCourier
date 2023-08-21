@@ -13,21 +13,23 @@ import shgardi.finance.wallet.presentation.withdraw.bankaccount.ClaimType
 data class ClaimResponse(
     val name: String = "",
     val id: String? = "",
-    private val commission: Double? = 0.0,
-    private val commissionVat: Double? = 0.0,
-    private val finalCommission: Double? = 0.0,
-    private val maxAmountAllowed: Double? = 0.0,
-    private val minAmountAllowed: Double? = 0.0,
-    val isAvailable: Boolean = false,
-    val claimType: Int = 0
-) :Parcelable {
-    fun getFinalCommission() = finalCommission
+    val commission: Double? = 0.0,
+    val claimType: Int?=0,
+    val commissionVat: Double? = 0.0,
+    val finalCommission: Double? = 0.0,
+    val maxAmountAllowed: Double? = 0.0,
+    val minAmountAllowed: Double? = 0.0,
+    val isPrecentage: Boolean? = false,
+    val isAvailable: Boolean = false
+) : Parcelable {
+    // fun getFinalCommission() = finalCommission
     fun getMinTransaction() = minAmountAllowed
     fun getMaxTransaction() = maxAmountAllowed
+    fun getIsPercentage() = isPrecentage
     fun getTypeTips(context: Context): String =
         if (ClaimType.NCBBank.value == claimType) context.getString(R.string.no_transaction_fee) else String.format(
-            context?.getString(R.string.transaction_fee).orEmpty(),
-           getFinalCommission()?.toString()?.plus("%"))
+            context.getString(R.string.transaction_fee),
+           commission?.toString()?.plus("%"))
 
     @SuppressLint("UseCompatLoadingForDrawables")
     fun getBankImage(context: Context) = if (ClaimType.NCBBank.value == claimType) context.getDrawable(R.drawable.bank_withdraw) else

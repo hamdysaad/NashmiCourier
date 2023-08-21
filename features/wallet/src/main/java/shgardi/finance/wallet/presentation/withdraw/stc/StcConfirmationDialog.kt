@@ -25,7 +25,7 @@ class StcConfirmationDialog : BaseDialogNew<StcConfirmationDialogBinding>() {
 
         binding.tvTransactionVat.text = String.format(
             context?.getString(R.string.transaction_fees).orEmpty(),
-            args.transactionFees.toString().plus("%")
+            context?.getString(R.string.included_vat)
         )
 
         binding.tvFinalWithdrawalAmount.text =

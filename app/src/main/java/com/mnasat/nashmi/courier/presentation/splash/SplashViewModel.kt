@@ -37,6 +37,11 @@ class SplashViewModel @Inject constructor(
     }
     private val appVersion = context.getVersionName().toDoubleOrNull() ?: 0.0
 
+    init {
+        generalConfigSingle.init()
+    }
+
+
     fun start() {
         checkForUpdates()
     }
@@ -77,7 +82,7 @@ class SplashViewModel @Inject constructor(
     }
 
 
-    fun checkCourierSession() {
+    private fun checkCourierSession() {
         viewModelScope.launch(exceptionHandler) {
             checkSessionUseCase.invoke().collectLatest {
                 when (it.status) {

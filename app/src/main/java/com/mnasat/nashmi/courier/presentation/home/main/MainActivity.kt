@@ -42,6 +42,7 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.Navig
 import com.mnasat.nashmi.courier.databinding.CourierActivityMainBinding
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
+import com.mnasat.nashmi.courier.domain.notifyArriving.ArrivalNotifierSingle
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentication.CourierActivatedDialog
@@ -112,7 +113,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     @Inject lateinit var assigningSingle: AssigningSingle
     @Inject lateinit var generalConfigSingle: GeneralConfigSingle
     @Inject lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
-
+    @Inject lateinit var arrivalNotifierSingle: ArrivalNotifierSingle
 //    @Inject
 //    lateinit var odrdManager: OdrdManager
 
@@ -169,6 +170,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         startFloatingMesageViewService()
         addScreenOnFlag()
         startSocketService()
+        initArrivalNotifierSingle()
+    }
+
+    private fun initArrivalNotifierSingle() {
+        arrivalNotifierSingle.init()
     }
 
     private fun startSocketService() {

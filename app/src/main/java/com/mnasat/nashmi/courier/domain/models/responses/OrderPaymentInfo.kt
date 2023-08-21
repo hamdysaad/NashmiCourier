@@ -31,6 +31,7 @@ class OrderPaymentInfo(
     var isOrderRunning: Boolean = false,
     var orderStatus: Int? = OrderStatus.ASSIGNING_DRIVER,
     val deliveryType: Int? = DeliveryType.ByShgardi.value,
+    val storeExtraFee: Double = 0.0
 
     ) : Parcelable {
 
@@ -41,7 +42,7 @@ class OrderPaymentInfo(
         return if (isOrderRunning)
             deliverFee?.toString().toString()
         else
-            deliverFee?.plus(userTips).toString()
+            deliverFee?.plus(userTips)?.plus(storeExtraFee.toFloat()).toString()
     }
 
 
