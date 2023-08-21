@@ -42,7 +42,7 @@ class OrderPaymentInfo(
         return if (isOrderRunning)
             deliverFee?.toString().toString()
         else
-            deliverFee?.plus(userTips)?.plus(storeExtraFee).toString()
+            deliverFee?.plus(userTips)?.plus(storeExtraFee.toFloat()).toString()
     }
 
 
