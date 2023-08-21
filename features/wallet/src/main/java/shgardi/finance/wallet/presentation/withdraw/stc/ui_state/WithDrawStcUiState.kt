@@ -133,6 +133,7 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
         if (s.isNotEmpty()) {
             validateNumber(s.toString(), "phone")
         }
+        updateEnableSubmit()
     }
 
     fun onTextConfirmNumberChanged(s: CharSequence, start: Int, before: Int, count: Int) {
@@ -140,6 +141,7 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
         if (s.isNotEmpty()) {
             validateNumber(s.toString(), "confirm")
         }
+        updateEnableSubmit()
     }
 
     private fun validateNumber(phone: String, type: String) {
