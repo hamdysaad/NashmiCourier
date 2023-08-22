@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONObject
 import retrofit2.Response
+import timber.log.Timber
 import javax.inject.Inject
 import kotlin.collections.set
 
@@ -73,6 +74,7 @@ class OrderDetailsViewModel @Inject constructor(
     }
 
     private fun onOrderAccepted(it: String) {
+        Timber.e("onOrderAccepted id = $it")
         viewModelScope.launch {
             acceptOrderJop?.cancel()
             _driverAcceptOrderState.value = AcceptOrderState.AcceptOrderSuccess(it)

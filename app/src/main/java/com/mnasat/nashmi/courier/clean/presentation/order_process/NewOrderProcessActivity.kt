@@ -267,6 +267,7 @@ open class NewOrderProcessActivity :
 
 
     private fun finishOrder() {
+        Timber.e("finishOrder")
         hideDialogLoading()
         finish()
         goToRateUserScreen()
@@ -274,6 +275,7 @@ open class NewOrderProcessActivity :
     }
 
     private fun goToRateUserScreen() {
+        Timber.e("goToRateUserScreen")
         orderModel?.run {
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
             OrderMapper.mapOrderModelToUnratedOrderModel(orderModel!!)?.let {
@@ -296,6 +298,7 @@ open class NewOrderProcessActivity :
     }
 
     private fun goToMainActivity() {
+        Timber.e("goToMainActivity")
 //        MainActivity.start(this)
         finish()
     }
