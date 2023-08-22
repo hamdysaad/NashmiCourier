@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.splash
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -26,6 +27,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.FCM_NOTIFICATION_TYPE
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.push_notification.Suspend
 import com.shgardi.authentication.presentation.AuthScreenName
+import com.shgardi.authentication.presentation.AuthenticationActivity
+import com.shgardi.basecore.App
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.presentation.utils.openExternalBrowser
@@ -33,12 +36,14 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import shgardi.order.chat.support.presentation.chat_support.ChatSupportActivity
+import timber.log.Timber
 import javax.inject.Inject
 
 @SuppressLint("CustomSplashScreen")
 @AndroidEntryPoint
 class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
+    private var currentActivity: Activity? = null
     private val viewModel: SplashViewModel by viewModels()
 
     @Inject
@@ -50,6 +55,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+        currentActivity = (applicationContext as? App)?.getCurrentActivity()
+        Timber.e("onCreate currentActivity $currentActivity")
         super.onCreate(savedInstanceState)
     }
 
@@ -58,6 +65,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         get() = R.layout.activity_splash
 
     override fun initUI(savedInstanceState: Bundle?) {
+        if(currentActivity != null && currentActivity !is AuthenticationActivity<*>) {
+            openHomeActivity()
+            finish()
+            return
+        }
         binding.slogan = CommonPrefs.getSlogan()
         getConfigThenPrepareApp()
         observeUiState()
