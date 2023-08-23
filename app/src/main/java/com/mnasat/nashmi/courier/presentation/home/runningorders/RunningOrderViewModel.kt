@@ -165,7 +165,6 @@ class RunningOrderViewModel @Inject constructor(
                     deliverFee = it.deliveryFee,
                     userTips = it.extraFee ?: 0f,
                     isPaid = it.isPaid!!,
-                    orderTotal = it.finalTotal?.toFloat(),
                     cashFromCustomer = it.cashFromCustomer,
                     cashToStore = it.cashToStore,
                     orderStatus = it.orderStatus,

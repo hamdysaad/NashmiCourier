@@ -114,8 +114,7 @@ class OrderDetailsViewModel @Inject constructor(
                 orderDetailsResult.postValue(NetworkResource.success(data = order))
             }
 
-            override fun onError(messageError: DataLayerError) {
-            }
+            override fun onError(messageError: DataLayerError) {}
 
             override fun onFetchErrorFromBody(errorBody: String?): String? {
                 // Log.d("errorBody", errorBody.toString())

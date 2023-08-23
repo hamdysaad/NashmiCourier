@@ -207,9 +207,9 @@ open class OrderModel(
 
     ) : Serializable, Parcelable {
 
-    val deliveryFeeR: Double? get() = deliveryFee?.roundDecimal()
+    val deliveryFeeR: Double? get() = deliveryFee
     val distanceR: Double? get() = distance?.roundDecimal()
-    val priceR: Double? get() = price?.roundDecimal()
+    val priceR: Double? get() = price
     val deliveryFeeAfterDiscountR: Double? get() = deliveryFeeAfterDiscount?.roundDecimal()
     val extraFeeR: Double? get() = extraFee.roundDecimal()
     val storeDiscountR: Double? get() = storeDiscount?.roundDecimal()
@@ -431,7 +431,6 @@ open class OrderModel(
             isPaid,
             finalTotal?.toFloat(),
             cashFromCustomer,
-            cashToStore,
             showPaymentStatues,
             storeExtraFee = extraStoreFee ?: 0.0
         )

@@ -12,11 +12,13 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import base.shgardi.basestructure.data_layer.BasePushNotificationType
+import base.shgardi.basestructure.data_layer.BasePushNotificationType.CHAT_SUPPORT_MESSAGE
 import base.shgardi.basestructure.presentation.dialogs.ForceUpdateDialog
 import base.shgardi.basestructure.presentation.dialogs.SimpleErrorWithRetryDialog
 import com.google.android.libraries.places.api.Places
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
@@ -46,26 +48,24 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     private var currentActivity: Activity? = null
     private val viewModel: SplashViewModel by viewModels()
 
-    @Inject
-    lateinit var profilePref: ProfilePref
-
-    @Inject
-    lateinit var logoutManger: CourierLogoutManger
+    @Inject lateinit var profilePref: ProfilePref
+    @Inject lateinit var logoutManger: CourierLogoutManger
+    @Inject lateinit var app: App
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-        currentActivity = (applicationContext as? App)?.getCurrentActivity()
+        val app = applicationContext as? NashmiApplication
+        currentActivity = app?.currentActivityv2
         Timber.e("onCreate currentActivity $currentActivity")
         super.onCreate(savedInstanceState)
     }
-
 
     override val layoutRes: Int
         get() = R.layout.activity_splash
 
     override fun initUI(savedInstanceState: Bundle?) {
-        if(currentActivity != null && currentActivity !is AuthenticationActivity<*>) {
+        if(currentActivity != null && isLoggedIn()) {
             openHomeActivity()
             finish()
             return
@@ -75,6 +75,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         observeUiState()
         observeEvents()
         initGooglePlaces()
+    }
+
+    private fun isLoggedIn(): Boolean {
+       return viewModel.isLoggedIn()
     }
 
     private fun initGooglePlaces() {
@@ -189,31 +193,19 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     private fun openHomeActivity() {
         val mainActivityIntent = Intent(this, MainActivity::class.java)
         var otherActivityIntent: Intent? = null
-
-        when (val notificationType = intent.getStringExtra(FCM_NOTIFICATION_TYPE)) {
-            BasePushNotificationType.CHAT_SUPPORT_MESSAGE -> {
+        when (intent.getStringExtra(FCM_NOTIFICATION_TYPE)) {
+            CHAT_SUPPORT_MESSAGE -> {
                 val sessionId = intent.getStringExtra("chatSessionId")
-                sessionId?.let {
-                    otherActivityIntent =
-                        ChatSupportActivity.getIntent(this, it)
-                }
+                sessionId?.let { otherActivityIntent = ChatSupportActivity.getIntent(this, it) }
             }
-
-            else -> {
-                val orderId = intent.getStringExtra("orderId")
-                mainActivityIntent.apply {
-                    putExtra(FCM_NOTIFICATION_TYPE, notificationType)
-                    orderId?.let {
-                        putExtra("orderId", orderId)
-                    }
-                }
-            }
+            else -> {}
         }
-
+        intent.extras?.let {
+            Timber.e("intent.extras $it")
+            mainActivityIntent.putExtras(it)
+        }
         startActivity(mainActivityIntent)
-        otherActivityIntent?.let {
-            startActivity(it)
-        }
+        otherActivityIntent?.let { startActivity(it) }
         finish()
     }
 

@@ -24,7 +24,6 @@ class OrderPaymentInfo(
     var deliverFee: Float?,
     var userTips: Float = 0f,
     var isPaid: Boolean,
-    var orderTotal: Float?,
     var cashFromCustomer: Float? = 0f,
     var cashToStore: Float? = 0f,
     var showPaymentStatues: Boolean = true,
@@ -38,7 +37,6 @@ class OrderPaymentInfo(
     fun getDeliveryFee(context: Context): String {
         if (deliverFee == null || deliverFee!! <= 0.0)
             return context.getString(R.string.to_be_determined)
-
         return if (isOrderRunning)
             deliverFee?.toString().toString()
         else

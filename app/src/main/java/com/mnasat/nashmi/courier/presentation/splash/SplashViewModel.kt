@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.shgardi.auth.domain.CheckSessionUseCase
 import com.shgardi.auth.domain.GetUserStatusUseCase
 import com.shgardi.basecore.data.UserType
+import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.basecore.presentation.bases.BaseViewModel2
 import com.shgardi.network.Status
@@ -28,7 +29,8 @@ class SplashViewModel @Inject constructor(
     private val checkSessionUseCase: CheckSessionUseCase,
     private val checkStatusUseCase: GetUserStatusUseCase,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
-    private val generalConfigSingle: GeneralConfigSingle
+    private val generalConfigSingle: GeneralConfigSingle,
+    private val shgardiAuthenticate: ShgardiAuthenticate
 ) : BaseViewModel2<BaseUiState, SplashEvents>() {
 
 
@@ -138,6 +140,9 @@ class SplashViewModel @Inject constructor(
         }
 
     }
+
+    fun isLoggedIn() = shgardiAuthenticate.isLoggedIn()
+
 //
 //    override val loadingUiState: BaseUiState
 //        get() = BaseUiState(isLoading = true)
