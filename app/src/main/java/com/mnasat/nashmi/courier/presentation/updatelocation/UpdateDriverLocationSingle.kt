@@ -243,11 +243,12 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     private fun invokeUpdateLocation(location: Location? = lastLocation, forceInvoke: Boolean) {
-        if (forceInvoke && invokeUpdateLocationMutex.isLocked) invokeUpdateLocationMutex.unlock(this)
-        if (invokeUpdateLocationMutex.isLocked.not()) {
+        try {
             invokeUpdateLocationScope.launch {
                 invokeUpdateLocation(location)
             }
+        } catch (ex: Exception) {
+            ex.printStackTrace()
         }
     }
 

@@ -115,26 +115,12 @@ class NewOrderProcessViewModel @Inject constructor(
     private val orderStatusUpdateObserver = SocketMethodObserver<OrderModel?> {
         it ?: return@SocketMethodObserver
         Timber.e("NewOrderProcessViewModel fired orderStatusUpdated")
-
         if (!isSameOrder(it.id)) return@SocketMethodObserver
-
         job?.cancel()
-
         handleLoading(false)
-
-        if (it.orderUpdateBySupport) it.orderUpdateBySupport = false
-
-        if (it.isOrderCompleted()) {
-            channel.value = OrderProcessEvent.OrderFinished
-
-            return@SocketMethodObserver
-        }
-//        viewModelScope.launch {
-//        courierSignalRService.orderStatusUpdated.emit(it)
-//        }
-
+        if (it.orderUpdateBySupport)
+            it.orderUpdateBySupport = false
         handleOrderStatusUpdateSuccess()
-
     }
 
     private val storeNotConfirmedObserver = SocketMethodObserver<String?> {
@@ -255,6 +241,15 @@ class NewOrderProcessViewModel @Inject constructor(
                 return@launch
             }
 
+
+            //Check Order finished
+            val orderStatus = getNextOrderStep()
+            Timber.e("getOrderDetails orderStatus:  $orderStatus")
+            if (orderStatus >= OrderStatus.DELIVERED) {
+                channel.value = OrderProcessEvent.OrderFinished
+                return@launch
+            }
+
             orderModelLD.value = order
             callback?.invoke(order)
             updateUnreadMessagesCount()
@@ -352,17 +347,11 @@ class NewOrderProcessViewModel @Inject constructor(
     }
 
 
-    private fun getNextOrderStep(): Int? {
-        if ((orderModelLD.value?.orderStatus
-                ?: 0) in OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERING
-        ) {
-            return (orderModelLD.value?.orderStatus ?: 0) + 1
-        }
-        return null
+    private fun getNextOrderStep(): Int {
+        return orderModelLD.value?.orderStatus ?: 0
     }
 
     fun invokeOrderUpdateStatus() {
-
         job = updateOrderStatusTimerJob.launch {
             delay(10000)
             handleLoading(false)
@@ -382,15 +371,9 @@ class NewOrderProcessViewModel @Inject constructor(
                 }
             }
         }
-
     }
 
     private fun handleOrderStatusUpdateSuccess() {
-
-        if (getNextOrderStep() == OrderStatus.DELIVERED) {
-            channel.value = OrderProcessEvent.OrderFinished
-            return
-        }
         getOrderDetails(orderModelLD.value?.id)
     }
 

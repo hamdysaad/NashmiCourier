@@ -7,8 +7,8 @@ import com.shgardi.auth.AuthenticationValidator
 import com.shgardi.basecore.pref.COUNTRY_CODE_SAUDI
 import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.basecore.utils.to2DigitDouble
-import shgardi.finance.wallet.R
 import shgardi.finance.wallet.BR
+import shgardi.finance.wallet.R
 
 class WithDrawStcUiState(val context: Context) : BaseUiState() {
 
@@ -23,6 +23,8 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
     var minTransaction: Double = 0.0
     var maxTransaction: Double = 0.0
     var commission: Double = 0.0
+    var isPercentage: Boolean = false
+    var commissionVat :Double  = 0.0
     var commissionValue: Double = 0.0
     val transactionValueError = ObservableField<String>()
 
@@ -51,6 +53,8 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
     fun setupUiState(
         walletValue: Double,
         commission: Double,
+        isPercentage :Boolean,
+        commissionVat: Double,
         minTransaction: Double,
         maxTransaction: Double
     ) {
@@ -58,7 +62,8 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
         this.commission = commission
         this.minTransaction = minTransaction
         this.maxTransaction = maxTransaction
-
+        this.isPercentage = isPercentage
+        this.commissionVat = commissionVat
         setUpAmountFees()
     }
 
@@ -77,15 +82,18 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
     private fun calculateFees(amount: Double) {
         checkTransactionValue(amount)
 
-        val x = amount.times(commission).div(100)
+        val commissionFees: Double =
+            if (this.isPercentage) ((commission * amount) / 100) else commission
+        val commissionFeesVat: Double = commissionVat * commissionFees / 100
+        val totalFees: Double = commissionFees + commissionFeesVat
         transactionsAmountFees =
             "(".plus(
                 String.format(
                     context.getString(R.string.the_transaction_fee_amount_is_1_15),
-                    x.to2DigitDouble()
-                ).plus(" ${context.getString(R.string.currency_unit)} )")
-            )
-        commissionValue = x
+                    totalFees.to2DigitDouble()
+                ).plus(" ").plus(if (this.isPercentage) "%" else context.getString(R.string.sar))
+            ).plus(")")
+        commissionValue = totalFees
     }
 
     private fun checkTransactionValue(amount: Double) {
@@ -114,8 +122,8 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
         transactionsAmountFees = "(".plus(
             String.format(
                 context.getString(R.string.withdrawal_fee), commission.toString()
-            ).plus(" % )")
-        )
+            ).plus(" ").plus(if (this.isPercentage) "%" else context.getString(R.string.sar))
+        ).plus(")")
     }
 
     //=========== start phone number operations =================
@@ -125,6 +133,7 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
         if (s.isNotEmpty()) {
             validateNumber(s.toString(), "phone")
         }
+        updateEnableSubmit()
     }
 
     fun onTextConfirmNumberChanged(s: CharSequence, start: Int, before: Int, count: Int) {
@@ -132,6 +141,7 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
         if (s.isNotEmpty()) {
             validateNumber(s.toString(), "confirm")
         }
+        updateEnableSubmit()
     }
 
     private fun validateNumber(phone: String, type: String) {

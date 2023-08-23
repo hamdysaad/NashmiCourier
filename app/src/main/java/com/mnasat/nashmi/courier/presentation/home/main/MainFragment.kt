@@ -214,7 +214,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     }
 
     private fun initProgressContainerHandle() {
-        viewLifecycleOwner.lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launchWhenResumed {
             progressContainerHandler.progressContainerVisibility.distinctUntilChanged()
                 .collectLatest {
                     ProgressContainerLogger.i("Update visibility $it")

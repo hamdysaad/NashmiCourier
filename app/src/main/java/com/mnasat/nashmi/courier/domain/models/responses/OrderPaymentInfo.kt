@@ -24,24 +24,23 @@ class OrderPaymentInfo(
     var deliverFee: Float?,
     var userTips: Float = 0f,
     var isPaid: Boolean,
-    var orderTotal: Float?,
     var cashFromCustomer: Float? = 0f,
     var cashToStore: Float? = 0f,
     var showPaymentStatues: Boolean = true,
     var isOrderRunning: Boolean = false,
     var orderStatus: Int? = OrderStatus.ASSIGNING_DRIVER,
     val deliveryType: Int? = DeliveryType.ByShgardi.value,
+    val storeExtraFee: Double = 0.0
 
     ) : Parcelable {
 
     fun getDeliveryFee(context: Context): String {
         if (deliverFee == null || deliverFee!! <= 0.0)
             return context.getString(R.string.to_be_determined)
-
         return if (isOrderRunning)
             deliverFee?.toString().toString()
         else
-            deliverFee?.plus(userTips).toString()
+            deliverFee?.plus(userTips)?.plus(storeExtraFee.toFloat()).toString()
     }
 
 

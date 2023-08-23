@@ -14,12 +14,12 @@ object OrderPaymentInfoMapper {
             userTips = type?.extraFee?.toFloat() ?: 0f,
             deliverFee = type?.deliveryFeeR?.toFloat(),
             isPaid = type?.isPaid ?: false,
-            orderTotal = type?.priceR?.toFloat(),
             cashFromCustomer = type?.cashFromCustomer,
             cashToStore = type?.cashToStore,
             estimatingOrderPrice = type?.estimatingOrderPrice,
             isOrderRunning = type?.orderStatus != OrderStatus.SUBMITTED,
-            deliveryType = DeliveryType.ByShgardi.value
+            deliveryType = DeliveryType.ByShgardi.value,
+            storeExtraFee = type?.extraStoreFee ?: 0.0
         )
     }
 }
