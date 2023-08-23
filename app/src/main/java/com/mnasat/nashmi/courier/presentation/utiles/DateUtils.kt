@@ -377,12 +377,12 @@ object DateUtils {
         if (getAppLanguage() == "ar" || getAppLanguage() == "ar-SA") {
             inputFormat = SimpleDateFormat(
                 "HH:mm",
-                Locale("ar")
+                Locale.ENGLISH
             )
 
             outputFormat = SimpleDateFormat(
                 "hh:mm aa",
-                Locale("ar")
+                Locale.ENGLISH
             )
         }
 
