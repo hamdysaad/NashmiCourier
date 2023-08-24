@@ -7,9 +7,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.CoroutineContext
 
-@Singleton
 class GetRunningOrdersUseCase @Inject constructor(private val repo: OrdersRepository) {
-
 
     suspend operator fun invoke(coroutineContext: CoroutineContext = Dispatchers.Default) =
         withContext(coroutineContext) {
