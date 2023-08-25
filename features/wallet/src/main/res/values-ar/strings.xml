@@ -82,5 +82,6 @@
     <string name="i_ban_must_be_in_24_with_SA">الاي بان لابد ان يكون ٢٤ حرف ويبدا ب SA</string>
     <string name="account_num_must_be_14">"رقم الحساب يجب ان يكون ١٤ رقم "</string>
     <string name="no_banks_found">"لا يوجد بنوك متاحه "</string>
+    <string name="please_select_item">من فضلك اختر البنك</string>
 
 </resources>

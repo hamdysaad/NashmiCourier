@@ -42,12 +42,15 @@ class WithdrawAvailableServicesAdapter(
         }
 
         radioButtonNcb.setOnCheckedChangeListener { compoundButton, b ->
+            similarList.isSelected = b
             if(b){
                 lastButtonSelected?.isChecked = false
                 onItemClick?.invoke(position)
                 lastButtonSelected = compoundButton
             }
         }
+
+        radioButtonNcb.isChecked = similarList.isSelected
     }
 
     override fun getItemCount(): Int {
