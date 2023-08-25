@@ -130,10 +130,8 @@ class MyCustomNotificationHandler @Inject constructor(
 
         //ForceOrderRequested
         if (remoteMessage.data["notificationType"] == NotificationType.FORCE_ORDER_REQUESTED) {
-
             if (auth.isLoggedIn().not()) return
             if (profilePref.getUserInfo().isSuspended == true) return
-
             updateDriverLocationSingle.blockForceAssign()
             AssigningLog.e("notification = FORCE_ORDER_REQUESTED")
             try {
@@ -521,76 +519,59 @@ class MyCustomNotificationHandler @Inject constructor(
     fun sendNotification(
         context: Context, remoteMessage: ShgardiRemoteMessages, withSoundB: Boolean = false
     ) {
+        val notificationType = remoteMessage.data["notificationType"]
+        Timber.e("notificationType $notificationType")
+        Timber.e("remoteMessage.data[notificationType] ${remoteMessage.data["notificationType"]}")
+        Timber.e("remoteMessage.getNotificationType() ${remoteMessage.getNotificationType()}")
         if (!remoteMessage.isHasNotification) return
         else if (remoteMessage.title == null && remoteMessage.body == null) return
         val notificationSound = null
-
         var withSound = withSoundB
-
         val intent = Intent(context, SplashActivity::class.java)
-
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-
         intent.putExtra(orderId, remoteMessage.data["orderId"])
-        intent.putExtra("notificationType", remoteMessage.data["notificationType"])
+        intent.putExtra("notificationType", notificationType)
 
         val pendingIntent: PendingIntent
-        if (remoteMessage.data["notificationType"] == NotificationType.PAYMENT) {
+        if (notificationType == NotificationType.PAYMENT) {
             val walletIntent = Intent(context, WalletCourierActivity::class.java)
             pendingIntent = PendingIntent.getActivity(
                 context, 0, walletIntent, getPendingIntentFlag()
             )
-        } else {
-            pendingIntent = PendingIntent.getActivity(
-                context, 0, intent, getPendingIntentFlag()
-            )
         }
-
+        else {
+            pendingIntent = PendingIntent.getActivity(context, 0, intent, getPendingIntentFlag())
+        }
         /*ON NEW ORDER NOTIFICATION*/
-        if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
-
+        if (notificationType == NotificationType.NEW_ORDER) {
             try {
                 withSound = remoteMessage.sound != null
-                if (withSound) {
-                    val alarmSound =
-                        Uri.parse("android.resource://" + context.packageName.toString() + "/" + R.raw.order)
-                    val notificationSound = alarmSound
-                }
                 setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
-
-        } else if (remoteMessage.data["notificationType"] != NotificationType.PAYMENT) {
+        }
+        else if (notificationType != NotificationType.PAYMENT) {
             withSound = false
-
             try {
                 val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
-                val ringTone =
-                    RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
-
+                val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
                 setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
                 ringTone.play()
-
                 onWalletUpdated()
-
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
-
-        } else {
+        }
+        else {
             try {
                 setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
-
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
         }
 
-        val ringTone = RingtoneManager.getRingtone(context, notificationSound)
-
         try {
-
             val notificationManager: NotificationManager =
                 context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 

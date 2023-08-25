@@ -242,11 +242,12 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     private fun invokeUpdateLocation(location: Location? = lastLocation, forceInvoke: Boolean) {
-        if (forceInvoke && invokeUpdateLocationMutex.isLocked) invokeUpdateLocationMutex.unlock(this)
-        if (invokeUpdateLocationMutex.isLocked.not()) {
+        try {
             invokeUpdateLocationScope.launch {
                 invokeUpdateLocation(location)
             }
+        } catch (ex: Exception) {
+            ex.printStackTrace()
         }
     }
 
@@ -268,7 +269,8 @@ class UpdateDriverLocationSingle @Inject constructor(
                             checkLocationOutSidePolygonUseCase.isLocationInArea(
                                 currentLocation.latitude,
                                 currentLocation.longitude,
-                                polygon.getPoints().map { PolygonsLatLng(it.latitude, it.longitude) }
+                                polygon.getPoints()
+                                    .map { PolygonsLatLng(it.latitude, it.longitude) }
                             )
                     }
                 }
