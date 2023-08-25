@@ -17,7 +17,7 @@ class WithdrawAvailableServicesAdapter(
 ) : RecyclerView.Adapter<WithdrawAvailableServicesAdapter.VH>() {
 
 
-    private var checkedRadioButton: CompoundButton? = null
+    private var lastButtonSelected: CompoundButton? = null
 
     class VH(val binding: ItemWithdrawServicesDialogBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -33,28 +33,22 @@ class WithdrawAvailableServicesAdapter(
     @SuppressLint("NotifyDataSetChanged")
     override fun onBindViewHolder(holder: VH, position: Int) {
         val similarList = list[position]
+        val  radioButtonNcb = holder.binding.radioButtonNcb
+        val  clNcb = holder.binding.clNcb
+        holder.binding.dto = similarList
 
-        holder.binding.apply {
-            dto = similarList
+        clNcb.setOnClickListener {
+            radioButtonNcb.isChecked = true
+        }
 
-            clNcb.setOnClickListener {
-                radioButtonNcb.isChecked = true
+        radioButtonNcb.setOnCheckedChangeListener { compoundButton, b ->
+            if(b){
+                lastButtonSelected?.isChecked = false
                 onItemClick?.invoke(position)
+                lastButtonSelected = compoundButton
             }
-
-            radioButtonNcb.setOnCheckedChangeListener(checkedChangeListener)
-            if (radioButtonNcb.isChecked) {
-                checkedRadioButton = radioButtonNcb
-            }
-
         }
     }
-
-    private val checkedChangeListener =
-        CompoundButton.OnCheckedChangeListener { compoundButton, isChecked ->
-            checkedRadioButton?.apply { setChecked(!isChecked) }
-            checkedRadioButton = compoundButton.apply { setChecked(isChecked) }
-        }
 
     override fun getItemCount(): Int {
         return list.size
