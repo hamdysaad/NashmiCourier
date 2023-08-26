@@ -405,11 +405,13 @@ open class NewOrderProcessActivity :
 
     private fun navigateToChat() {
         checkInternetConnection(action = {
+            orderProcessViewModel.getProfileData { it ->
             val chatOtherSideInfo =
-                orderProcessViewModel.getChatOtherSideInfo(orderModel?.getOrderTitle(this))
+                orderProcessViewModel.getChatOtherSideInfo(orderModel?.getOrderTitle(this),it.name?:"")
             NavigationHandler.navigateToChat(
                 this, chatActivityResult, orderModel?.id ?: "", chatOtherSideInfo
             )
+            }
         })
     }
 

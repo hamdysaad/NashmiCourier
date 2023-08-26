@@ -87,7 +87,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import shgardi.lib.wallet.WalletLibraryViewModel
-import shgardi.order.chat.group.presentation.ChatOtherSideInfo
+import shgardi.order.chat.group.presentation.ChatInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import shgardi.order.chat.support.presentation.chat_support.floatingmessage.FloatingMessageViewHandler
 import timber.log.Timber
@@ -513,7 +513,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         if (notificationType == NotificationType.CHAT_MESSAGE) {
             if (!orderId.isNullOrEmpty()) {
                 isNotificationChat = true
-                CourierChatActivity.start(this, orderId, ChatOtherSideInfo())
+                CourierChatActivity.start(this, orderId, ChatInfo())
             }
             return
         }
@@ -789,11 +789,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     fun navigateToChat(order: RunningOrdersResponse) {
-
-        val chatOtherSideInfo = ChatOtherSideInfo(
-            name = (if (order.orderType == OrderType.FOOD.type) order.name + " & " + order.pickup_Details
-            else order.name).toString(),
-            phone = order.phoneNumber ?: "",
+        val chatOtherSideInfo = ChatInfo(
+            thisSideName =  profilePref.getUserInfo().name?:"",
+            otherSideName = order.name.toString(),
+            otherSidePhone = order.phoneNumber ?: "",
             otherSideLocation = OtherSideLocation(
                 order.dropOffLocation?.latitude ?: 0.0, order.dropOffLocation?.longitude ?: 0.0
             )

@@ -27,6 +27,7 @@ import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellati
 import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.ORDER_ID_TAG
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
+import com.shgardi.basecore.pref.User
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.socket.SocketMethodObserver
@@ -35,7 +36,7 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import shgardi.order.chat.group.domain.GetUnreadMessagesUseCase
-import shgardi.order.chat.group.presentation.ChatOtherSideInfo
+import shgardi.order.chat.group.presentation.ChatInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
 import javax.inject.Inject
@@ -61,7 +62,8 @@ class NewOrderProcessViewModel @Inject constructor(
     private val createOrderCourierWaitingTimeUseCase: CreateOrderCourierWaitingTimeUseCase,
     private val generalConfigSingle: GeneralConfigSingle,
     private val orderPaid: OrderPaid,
-    private val orderPaymentTypeUpdated: OrderPaymentTypeUpdated
+    private val orderPaymentTypeUpdated: OrderPaymentTypeUpdated,
+    private val getUserProfileUseCase: com.shgardi.auth.domain.profile.GetUserProfileUseCase
 ) : ViewModel(), OrderPaidListener, OnOrderPaymentTypeUpdatedListener {
 
 
@@ -174,7 +176,13 @@ class NewOrderProcessViewModel @Inject constructor(
         orderPaymentTypeUpdated.unSubscribe()
         super.onCleared()
     }
-
+    fun getProfileData(observe: (User) -> Unit) {
+        viewModelScope.launch {
+            getUserProfileUseCase.invoke(false).collectLatest {
+                observe(it)
+            }
+        }
+    }
     private fun initOrderPaymentTypeUpdated() {
         orderPaymentTypeUpdated.onOrderPaymentTypeUpdatedListener(this)
     }
@@ -394,13 +402,14 @@ class NewOrderProcessViewModel @Inject constructor(
         }
     }
 
-    fun getChatOtherSideInfo(storeName: String?): ChatOtherSideInfo {
+    fun getChatOtherSideInfo(storeName: String?,name:String): ChatInfo {
         val order = orderModelLD.value
-        return ChatOtherSideInfo(
-            name = (if (order?.orderType == OrderType.FOOD.type) order.buyerInfo?.fullName
+        return ChatInfo(
+            thisSideName = name,
+            otherSideName = (if (order?.orderType == OrderType.FOOD.type) order.buyerInfo?.fullName
             else order?.buyerInfo?.fullName).toString(),
-            order?.buyerInfo?.phoneNumber ?: "",
-            OtherSideLocation(
+            otherSidePhone= order?.buyerInfo?.phoneNumber ?: "",
+          otherSideLocation =   OtherSideLocation(
                 order?.dropOffLocation?.latitude ?: 0.0, order?.dropOffLocation?.longitude
             )
         )
