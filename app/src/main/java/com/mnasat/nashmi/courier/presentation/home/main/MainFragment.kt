@@ -34,6 +34,7 @@ import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.home.containers.progress.HomeProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressContainerHandler
 import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressContainerLogger
+import com.mnasat.nashmi.courier.presentation.home.orderpanel.driverstatus.DriverStatusFragment
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
@@ -97,6 +98,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         setUpTabsWithViewPager2()
         initTabSelected()
         initNavigateToMap()
+        initDriverStatusFragment()
         initProgressContainerHandle()
     }
 
@@ -112,6 +114,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
                 mainFragmentViewModel.startTabPos.collectLatest {
                     Timber.e("startTabPos $it")
                     binding.tabLayout.getTabAt(it)?.select()
+                    handleDriverStatusVisibility(it == 0)
                 }
             }
         }
@@ -231,11 +234,25 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         }
     }
 
-    private fun handleProgressContainerMargin(tabPosition: Int) {
-        binding.progressContainer.updateLayoutParams<ConstraintLayout.LayoutParams> {
-            val margins = if (tabPosition == 0) 80F else 16F
-            bottomMargin = convertDpToPixel(margins, requireContext()).toInt()
+    private fun initDriverStatusFragment(){
+        childFragmentManager.commit {
+            setReorderingAllowed(true)
+            add<DriverStatusFragment>(
+                R.id.driverStatus,
+                tag = "DriverStatusFragment"
+            )
         }
+    }
+
+    private fun handleDriverStatusVisibility(isVisible: Boolean){
+        binding.driverStatus.isVisible = isVisible
+    }
+
+    private fun handleProgressContainerMargin(tabPosition: Int) {
+//        binding.progressContainer.updateLayoutParams<ConstraintLayout.LayoutParams> {
+//            val margins = if (tabPosition == 0) 80F else 16F
+//            bottomMargin = convertDpToPixel(margins, requireContext()).toInt()
+//        }
     }
 
     private fun onTabSelected(position: Int) {
