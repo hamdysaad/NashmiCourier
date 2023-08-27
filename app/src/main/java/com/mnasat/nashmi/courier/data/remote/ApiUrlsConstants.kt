@@ -36,7 +36,6 @@ object ApiUrlsConstants {
     const val CREATE_COMPENSATION = "/complaint/api/1/Compensation/Create"
     const val GENERAL_CONFIGURATION =
         "/common/api/1/GeneralConfiguration/GeneralConfigurationMobile"
-    const val RUNNING_ORDERS = "commonquery/api/1/CommonQuery/Driver/CurrentOrders"
     const val ORDER_QUEUE = "ordering/api/1/Orders/OrderQueue"
     const val NEW_RUNNING_ORDERS = "ordering/api/1/Orders/Driver/CurrentOrders"
     const val DRIVER_AREA_CITY = "location/api/1/DriverLocation/DriverAreaCity"

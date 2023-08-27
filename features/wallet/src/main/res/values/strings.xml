@@ -83,5 +83,6 @@
     <string name="max_60">Maximum characters are 60</string>
     <string name="please_select_currency">Please select currency item</string>
     <string name="account_details_will_be_deleted">Account Details will be deleted</string>
+    <string name="please_select_item">please select item</string>
 
 </resources>

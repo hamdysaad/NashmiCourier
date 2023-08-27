@@ -45,7 +45,7 @@ class RunningOrders @Inject constructor(
     val currentOrdersState: StateFlow<NetworkResource<List<RunningOrdersResponse>>> =
         _currentOrdersState
 
-    init {
+    fun init() {
         initRunningOrders()
         initOnOrderStatusUpdated()
         initOnOrderCancelled()

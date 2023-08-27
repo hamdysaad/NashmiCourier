@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.mnasat.nashmi.courier.domain.models.responses.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.basecore.data.UserType
 import com.shgardi.rating.domain.usecase.GetLastUnratedOrderUseCase
@@ -19,28 +20,27 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MainActivityViewModel @Inject constructor(
-    private val courierSignalRService: CourierSocket,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     private val socketConnectionUseCase: SocketConnectionUseCase,
     private val chatSupportSocketConnection: ChatSupportSocketConnection,
-    private val lastUnratedOrderUseCase: GetLastUnratedOrderUseCase
+    private val lastUnratedOrderUseCase: GetLastUnratedOrderUseCase,
+    private val runningOrders: RunningOrders
 ) : ViewModel() {
-
-    var driverStateResponse = GetDriverOrderStatesResponse()
-    var isDriverHasOrderLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
     var rateStatusCode = MutableLiveData<Int>()
-    var observerRateResponse = MutableLiveData<RateUserResponse?>()
-    private var rateUserResponse: RateUserResponse? = null
     val error: MutableLiveData<String> = MutableLiveData()
     val driverStatusState = getDriverStatusUseCase.driverStatusState
 
     var unTempSuspendDialogShowing = getDriverStatusUseCase.unTempSuspendDialogShowing
 
-    private var myJob: Job? = null
 
     init {
         reconnectSocket()
         initDriverStatus()
+        initRunningOrders()
+    }
+
+    private fun initRunningOrders() {
+        runningOrders.init()
     }
 
     private fun reconnectSocket() {
