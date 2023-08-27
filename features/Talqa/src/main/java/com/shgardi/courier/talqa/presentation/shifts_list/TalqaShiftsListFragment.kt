@@ -20,6 +20,8 @@ import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.courier.talqa.R
 import com.shgardi.courier.talqa.databinding.FragmentTalqaShiftsListBinding
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -37,6 +39,8 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
     val viewModel: TalqaShiftsListViewModel by viewModels()
     private lateinit var dateRangePicker: MaterialDatePicker<Long>
 
+    val job = Job()
+
     override fun initUI(savedInstanceState: Bundle?) {
         binding.listener = this
         initAdapter()
@@ -46,29 +50,36 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
     }
 
     private fun observeDate() {
-        lifecycleScope.launch {
-            viewModel.dateFilterState.collectLatest {
-                if (it.to == null && it.from == null) return@collectLatest
-                binding.pickerTo.background =
-                    if (it.to == null) AppCompatResources.getDrawable(
-                        this@TalqaShiftsListFragment.requireContext(),
-                        R.drawable.bg_white_border_red_5
-                    )
+        lifecycleScope.launch(Dispatchers.Main + job) {
+            lifecycleScope.launchWhenResumed {
+                viewModel.dateFilterState.collectLatest {
+                    if (it.to == null && it.from == null) return@collectLatest
+                    binding.pickerTo.background =
+                        if (it.to == null) AppCompatResources.getDrawable(
+                            this@TalqaShiftsListFragment.requireContext(),
+                            R.drawable.bg_white_border_red_5
+                        )
+                        else AppCompatResources.getDrawable(
+                            this@TalqaShiftsListFragment.requireContext(),
+                            R.drawable.bg_white_5
+                        )
+                    binding.pickerFrom.background = if (it.from == null)
+                        AppCompatResources.getDrawable(
+                            this@TalqaShiftsListFragment.requireContext(),
+                            R.drawable.bg_white_border_red_5
+                        )
                     else AppCompatResources.getDrawable(
                         this@TalqaShiftsListFragment.requireContext(),
                         R.drawable.bg_white_5
                     )
-                binding.pickerFrom.background = if (it.from == null)
-                    AppCompatResources.getDrawable(
-                        this@TalqaShiftsListFragment.requireContext(),
-                        R.drawable.bg_white_border_red_5
-                    )
-                else AppCompatResources.getDrawable(
-                    this@TalqaShiftsListFragment.requireContext(),
-                    R.drawable.bg_white_5
-                )
+                }
             }
         }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        job.cancel()
     }
 
     private fun observeUiState() {
