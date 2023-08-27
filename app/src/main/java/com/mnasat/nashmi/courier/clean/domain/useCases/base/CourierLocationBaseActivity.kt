@@ -8,7 +8,7 @@ import androidx.lifecycle.Observer
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
 import com.shgardi.gms_hms.GmsHmsModule
 import com.shgardi.gms_hms_location.ShgardiLocationHandler

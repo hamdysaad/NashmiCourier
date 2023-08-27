@@ -17,7 +17,7 @@ class AssigningCounter constructor(private val acceptTime: Int) {
             repeat(acceptTime) {
                 delay(1000)
                 count--
-                AssigningLog.e("BG counter=$count")
+                //AssigningLog.e("BG counter=$count")
                 counterLD.postValue(count)
             }
         }

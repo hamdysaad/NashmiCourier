@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/talqa_nav_graph"
+    app:startDestination="@id/talqaMainFragment">
+
+    <fragment
+        android:id="@+id/talqaMainFragment"
+        tools:layout="@layout/fragment_talqa_main"
+        android:name="com.shgardi.courier.talqa.presentation.main.TalqaMainFragment"
+        android:label="TalqaMainFragment" >
+        <action
+            android:id="@+id/action_talqaMainFragment_to_talqaShiftsListFragment"
+            app:destination="@id/talqaShiftsListFragment"
+            app:enterAnim="@anim/anim_slide_in_right_new"
+            app:exitAnim="@anim/anim_slide_out_left_new"
+            app:popEnterAnim="@anim/anim_slide_in_left_new"
+            app:popExitAnim="@anim/anim_slide_out_right_new" />
+    </fragment>
+    <fragment
+        android:id="@+id/talqaShiftsListFragment"
+        tools:layout="@layout/fragment_talqa_shifts_list"
+        android:name="com.shgardi.courier.talqa.presentation.shifts_list.TalqaShiftsListFragment"
+        android:label="TalqaShiftsListFragment">
+        <argument android:name="programId" app:argType="long" app:nullable="false"/>
+        <action
+            android:id="@+id/action_talqaShiftsListFragment_to_talqaStatisticsFragment"
+            app:destination="@id/talqaStatisticsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/talqaStatisticsFragment"
+        android:name="com.shgardi.courier.talqa.presentation.statistics.TalqaStatisticsFragment"
+        android:label="TalqaStatisticsFragment"
+        tools:layout="@layout/fragment_talqa_statistics">
+
+        <argument android:name="shiftId" app:argType="integer"/>
+
+    </fragment>
+</navigation>

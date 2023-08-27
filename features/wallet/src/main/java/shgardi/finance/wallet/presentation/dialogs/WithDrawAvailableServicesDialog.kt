@@ -4,7 +4,6 @@ import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -12,6 +11,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.shgardi.basecore.presentation.extensions.showErrorMsgDialog
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.data.dto.ClaimResponse
 import shgardi.finance.wallet.databinding.WithdrawServicesDialogBinding
@@ -59,6 +59,7 @@ class WithDrawAvailableServicesDialog: BottomSheetDialogFragment() {
     private fun initAdapter(list: List<ClaimResponse>){
         val linearLayoutManager = LinearLayoutManager(context)
         binding.rvWithdraw.layoutManager = linearLayoutManager
+        list.firstOrNull()?.isSelected = true
         adapter = WithdrawAvailableServicesAdapter(list){
             userSelectedClaimType = list[it]
         }
@@ -68,20 +69,27 @@ class WithDrawAvailableServicesDialog: BottomSheetDialogFragment() {
 
     private fun initConfirmBtn(){
         binding.btnConfirmService.setOnClickListener {
-            val intent = Intent(context, WithDrawActivity::class.java)
-            intent.putExtra("walletValue", walletValue)
-            intent.putExtra("ClaimResponse", userSelectedClaimType)
-            intent.putExtra("minTransaction", userSelectedClaimType?.getMinTransaction())
-            intent.putExtra("maxTransaction", userSelectedClaimType?.getMaxTransaction())
-            if (userSelectedClaimType?.claimType == ClaimType.STCPay.value){
-                intent.putExtra("destination",  "StcFragment")
-            }else {
-                intent.putExtra("destination", "accounts")
-            }
-            startActivity(intent)
-            dialog?.dismiss()
+           onConfirmBtnClick()
         }
+    }
 
+    private fun onConfirmBtnClick() {
+        if(userSelectedClaimType==null) {
+            showErrorMsgDialog(getString(R.string.please_select_item))
+            return
+        }
+        val intent = Intent(context, WithDrawActivity::class.java)
+        intent.putExtra("walletValue", walletValue)
+        intent.putExtra("ClaimResponse", userSelectedClaimType)
+        intent.putExtra("minTransaction", userSelectedClaimType?.getMinTransaction())
+        intent.putExtra("maxTransaction", userSelectedClaimType?.getMaxTransaction())
+        if (userSelectedClaimType?.claimType == ClaimType.STCPay.value){
+            intent.putExtra("destination",  "StcFragment")
+        }else {
+            intent.putExtra("destination", "accounts")
+        }
+        startActivity(intent)
+        dialog?.dismiss()
     }
 
     companion object {

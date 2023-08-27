@@ -8,7 +8,9 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShi
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
+import com.shgardi.basecore.data.StackHolderFeature
 import com.shgardi.basecore.pref.ShgardiAuthenticate
+import com.shgardi.courier.talqa.domain.StackHolderUseCase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -22,6 +24,7 @@ class RunningShiftSingle @Inject constructor(
     private val preferenceData: RunningShiftDataSource,
     val repo: PremiumProgramRepo,
     private val shgardiAuthenticate: ShgardiAuthenticate,
+    private val stackHolderUseCase: StackHolderUseCase,
     private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
     forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener) {
 
@@ -60,6 +63,7 @@ class RunningShiftSingle @Inject constructor(
 
     private fun getActiveShifts(delay: Long? = 0, onSuccess: (() -> Unit)? = null) {
         CoroutineScope(Dispatchers.IO).launch {
+            if (stackHolderUseCase.getStackHolder() == StackHolderFeature.TALQA) return@launch
             delay(delay?.times(1000) ?: 0)
             premiumProgramVM.getActiveShift { activeShifts ->
                 allActiveShifts = activeShifts
