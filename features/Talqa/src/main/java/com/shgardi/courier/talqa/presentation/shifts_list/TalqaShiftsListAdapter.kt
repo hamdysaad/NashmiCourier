@@ -24,10 +24,11 @@ class TalqaShiftsListAdapter(private val listener: ShiftsListListener) :
     inner class ViewHolder(private val binding: ShiftListItemBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(position: Int) {
-            binding.uiState = getItem(position)
+            val item = getItem(position)
+            binding.uiState = item
             binding.shiftItem.setSafeClickListener {
-                if (!getItem(position).hasStatistics) return@setSafeClickListener
-                listener.onShiftClicked(getItem(position).shiftId)
+                if (!item.hasStatistics) return@setSafeClickListener
+                listener.onShiftClicked(item.shiftId)
             }
             binding.executePendingBindings()
         }
@@ -39,7 +40,7 @@ class TalqaShiftsListAdapter(private val listener: ShiftsListListener) :
                 oldItem: ShiftItemUiState,
                 newItem: ShiftItemUiState
             ): Boolean =
-                oldItem == newItem
+                oldItem.shiftId == newItem.shiftId
 
             override fun areContentsTheSame(
                 oldItem: ShiftItemUiState,
