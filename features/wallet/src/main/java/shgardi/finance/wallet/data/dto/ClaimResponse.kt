@@ -20,8 +20,11 @@ data class ClaimResponse(
     val maxAmountAllowed: Double? = 0.0,
     val minAmountAllowed: Double? = 0.0,
     val isPrecentage: Boolean? = false,
-    val isAvailable: Boolean = false
+    val isAvailable: Boolean = false,
+    var isSelected: Boolean = false
 ) : Parcelable {
+
+
     // fun getFinalCommission() = finalCommission
     fun getMinTransaction() = minAmountAllowed
     fun getMaxTransaction() = maxAmountAllowed
