@@ -797,10 +797,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     fun navigateToChat(order: RunningOrdersResponse) {
         val chatOtherSideInfo = ChatInfo(
-            thisSideName =  profilePref.getUserInfo().name?:"",
-            otherSideName = order.name.toString(),
-            otherSidePhone = order.phoneNumber ?: "",
-            otherSideLocation = OtherSideLocation(
+            senderName =  profilePref.getUserInfo().name?:"",
+            receiverName = order.name.toString(),
+            receiverPhone = order.phoneNumber ?: "",
+            receiverLocation = OtherSideLocation(
                 order.dropOffLocation?.latitude ?: 0.0, order.dropOffLocation?.longitude ?: 0.0
             )
         )

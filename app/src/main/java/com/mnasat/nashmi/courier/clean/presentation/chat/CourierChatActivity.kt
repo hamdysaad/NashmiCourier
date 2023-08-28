@@ -11,7 +11,6 @@ import shgardi.order.chat.group.presentation.ChatInfo
 @AndroidEntryPoint
 class CourierChatActivity : ChatActivity() {
 
-
     override fun onItemClick(position: Int, chatMessage: ChatMessage) {
         if (chatMessage.type == ChatMessage.TYPE_IMAGE) {
             photoViewerNavigation.start(this, chatMessage.message as String)
@@ -25,29 +24,17 @@ class CourierChatActivity : ChatActivity() {
             context: Context,
             launcher: ActivityResultLauncher<Intent>,
             orderId: String,
-            chatOtherSideInfo: ChatInfo
+            chatInfo: ChatInfo,
         ) {
-            launcher.launch(Intent(context, CourierChatActivity::class.java).apply {
-                putExtra(ORDER_ID, orderId)
-                putExtra(CHAT_OTHER_SIDE_INFO, chatOtherSideInfo)
-            })
+            ChatActivity.startWithActivityLauncherResult(context, launcher, orderId, chatInfo)
         }
 
         fun start(
             context: Context,
             orderId: String,
-            chatOtherSideInfo: ChatInfo
+            chatInfo: ChatInfo,
         ) {
-
-            context.startActivity(
-                Intent(
-                    context,
-                    CourierChatActivity::class.java
-                ).apply {
-                    putExtra(ORDER_ID, orderId)
-                    putExtra(CHAT_OTHER_SIDE_INFO, chatOtherSideInfo)
-                }
-            )
+            ChatActivity.start(context, orderId, chatInfo)
         }
 
         fun sendNewMessagesFromNotificationBroadcast(context: Context, body: String) {

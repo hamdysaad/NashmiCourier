@@ -37,6 +37,7 @@ import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.visible
+import com.shgardi.basecore.utils.toJsonString
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
@@ -405,12 +406,15 @@ open class NewOrderProcessActivity :
 
     private fun navigateToChat() {
         checkInternetConnection(action = {
-            orderProcessViewModel.getProfileData { it ->
-            val chatOtherSideInfo =
-                orderProcessViewModel.getChatOtherSideInfo(orderModel?.getOrderTitle(this),it.name?:"")
-            NavigationHandler.navigateToChat(
-                this, chatActivityResult, orderModel?.id ?: "", chatOtherSideInfo
-            )
+            lifecycleScope.launchWhenResumed {
+                orderProcessViewModel.getChatOtherSideInfo().collectLatest {
+                    NavigationHandler.navigateToChat(
+                        this@NewOrderProcessActivity,
+                        chatActivityResult,
+                        orderModel?.id ?: "",
+                        chatOtherSideInfo = it.toJson()
+                    )
+                }
             }
         })
     }

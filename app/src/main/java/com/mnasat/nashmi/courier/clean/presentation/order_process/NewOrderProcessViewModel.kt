@@ -35,6 +35,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.flow
 import shgardi.order.chat.group.domain.GetUnreadMessagesUseCase
 import shgardi.order.chat.group.presentation.ChatInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
@@ -402,18 +403,20 @@ class NewOrderProcessViewModel @Inject constructor(
         }
     }
 
-    fun getChatOtherSideInfo(storeName: String?,name:String): ChatInfo {
-        val order = orderModelLD.value
-        return ChatInfo(
-            thisSideName = name,
-            otherSideName = (if (order?.orderType == OrderType.FOOD.type) order.buyerInfo?.fullName
-            else order?.buyerInfo?.fullName).toString(),
-            otherSidePhone= order?.buyerInfo?.phoneNumber ?: "",
-          otherSideLocation =   OtherSideLocation(
-                order?.dropOffLocation?.latitude ?: 0.0, order?.dropOffLocation?.longitude
+     fun getChatOtherSideInfo() = flow{
+            val order = orderModelLD.value
+            val profileData = getUserProfileUseCase.getLocaleUserProfileAsync()
+            val senderName = profileData.name ?: ""
+            val chatInfo = ChatInfo(
+                senderName = senderName,
+                receiverName = order?.buyerInfo?.fullName ?: "",
+                receiverPhone = order?.buyerInfo?.phoneNumber ?: "",
+                receiverLocation = OtherSideLocation(
+                    order?.dropOffLocation?.latitude ?: 0.0, order?.dropOffLocation?.longitude
+                )
             )
-        )
-    }
+         emit(chatInfo)
+        }
 
     private fun updateUnreadMessagesCount() {
         orderModelLD.value?.id?.let { orderId ->
