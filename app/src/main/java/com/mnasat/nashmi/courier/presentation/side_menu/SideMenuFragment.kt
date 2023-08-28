@@ -26,15 +26,21 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
 import com.mnasat.nashmi.courier.presentation.side_menu.listeners.SideMenuListeners
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.basecore.data.StackHolderFeature
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
+import com.shgardi.basecore.utils.setSafeOnClickListener
 import com.shgardi.complaint.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
+import com.shgardi.courier.talqa.domain.StackHolderUseCase
+import com.shgardi.courier.talqa.presentation.TalqaProgramActivity
+import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.review.UserReviewsActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import shgardi.finance.wallet.presentation.WalletCourierActivity
 import shgardi.finance.wallet.presentation.bankaccounts.BankAccountsActivity
 import timber.log.Timber
@@ -52,6 +58,10 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
 
     @Inject
     lateinit var profilePref: ProfilePref
+
+    @Inject
+    lateinit var stackHolderUseCase : StackHolderUseCase
+
 
     //change lang
     private val settingViewModel: SettingViewModel by activityViewModels()
@@ -232,11 +242,25 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
                 tvSideRequest.isVisible = config.isCompensationFeature()
                 sideContact.isVisible = config.isHotlineAppearance()
                 tvContact.isVisible = config.isHotlineAppearance()
-                clPremiumProgram.isVisible = config.isPremiumProgramAvailable()
-                clVideo.isVisible = config.videoTutorial() && !config.getVideoTutorialUrl().isNullOrEmpty()
+                clVideo.isVisible = config.videoTutorial() && !config.getVideoTutorialUrl().isEmpty()
                 // shgardi pouch visibility
                 clPouch.isVisible = config.isPouchEnabled()
                 clPoints.isVisible = config.courierLoyaltyPoints?: false
+
+                //Init premium programs
+                viewLifecycleOwner.lifecycleScope.launch {
+                    stackHolderUseCase.stackHolderObservable.collectLatest {
+                        if (it == StackHolderFeature.TALQA){
+                            clPremiumProgram.isVisible = false
+                            clTalqaProgram.isVisible = true
+                        }
+                        else {
+                            clPremiumProgram.isVisible = config.isPremiumProgramAvailable()
+                            clTalqaProgram.isVisible = false
+                        }
+                    }
+                }
+
             }
         }
         if (isFinanceCollapsed.not()) {
@@ -360,6 +384,14 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
         binding.flFrag.tvContact.setOnClickListener {
             callUs()
         }
+
+        binding.flFrag.clTalqaProgram.setSafeOnClickListener {
+            navigateToTalqaProgram()
+        }
+    }
+
+    private fun navigateToTalqaProgram() {
+        TalqaProgramActivity.start(requireContext())
     }
 
     private fun getGeneralConfigModel() = homeViewModel.getGeneralConfigModel()

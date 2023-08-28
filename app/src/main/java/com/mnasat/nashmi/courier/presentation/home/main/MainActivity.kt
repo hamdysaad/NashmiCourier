@@ -59,6 +59,7 @@ import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
+import com.mnasat.nashmi.courier.presentation.updatelocation.ProgramShiftAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
@@ -112,11 +113,14 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     @Inject lateinit var assigningSingle: AssigningSingle
     @Inject lateinit var generalConfigSingle: GeneralConfigSingle
     @Inject lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
+    @Inject lateinit var programShiftAdapter: ProgramShiftAdapter
     @Inject lateinit var arrivalNotifierSingle: ArrivalNotifierSingle
+
 //    @Inject
 //    lateinit var odrdManager: OdrdManager
 
-    @Inject lateinit var orderProcessLauncher: OrderProcessLauncher
+    @Inject
+    lateinit var orderProcessLauncher: OrderProcessLauncher
 
     var user: User = User()
     lateinit var navOptions: NavOptions
@@ -139,13 +143,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     @RequiresApi(Build.VERSION_CODES.M)
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
-//        checkIfShouldShowAnyDialogs()
         initUserInfo()
         initIntercom(user)
         initNavContriller()
         loadInitialAPI()
-//        checkIfUserActivated()
-        //intercom
         changeLangIntercom()
         initUpdateLocation()
         initDriverStatus()
@@ -180,6 +181,13 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun initArrivalNotifierSingle() {
         arrivalNotifierSingle.init()
+        initStackHolder()
+    }
+
+    private fun initStackHolder() {
+        lifecycleScope.launch {
+            programShiftAdapter.init()
+        }
     }
 
     private fun startSocketService() {
@@ -452,7 +460,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun callActivePremiumShifts() {
         assigningSingle.initObservers()
-        runningShiftSingle.loadActiveShifts()
     }
 
     private fun initCallUs() {

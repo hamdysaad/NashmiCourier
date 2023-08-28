@@ -2,7 +2,10 @@ package com.mnasat.nashmi.courier.presentation.home.map
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.commit
+import androidx.fragment.app.replace
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
@@ -11,15 +14,19 @@ import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.base.CourierLocationBaseFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.visible
 import com.shgardi.basecore.presentation.utils.ClickUtils
+import com.shgardi.courier.talqa.data.models.TalqaRunningShiftResponse
+import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
+import com.shgardi.courier.talqa.presentation.runningshift.TalqaRunningShiftFragment
 import com.shgardi.network.Status.*
 import com.shgardi.polygons.PolygonsLatLng
 import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import com.shgardi.shgardimap.*
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -35,9 +42,15 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     @Inject
     lateinit var checkLocationOutSidePolygonUseCase: CheckLocationOutSidePolygonUseCase
 
+    private val mapMarkersModel = MapMarkersModel()
+
+
+    //TODO (Refactor shift handler) We should replace RunningShiftSingle and TalqaRunningShiftHandler by ProgramShiftAdapter
     @Inject
     lateinit var runningShiftSingle: RunningShiftSingle
-    private val mapMarkersModel = MapMarkersModel()
+
+    @Inject
+    lateinit var talqaHandler: TalqaRunningShiftHandler
 
     override val layoutRes: Int
         get() = R.layout.fragment_heat_map
@@ -46,8 +59,36 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
         initMap()
     }
 
+    private fun initTalqaContainer() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            talqaHandler.talqaRunningShiftState.collectLatest {
+                if (it?.response != null) {
+                    binding.talqaContainer.isVisible = true
+                    childFragmentManager.commit(allowStateLoss = true) {
+                        setReorderingAllowed(true)
+                        replace<TalqaRunningShiftFragment>(
+                            R.id.talqaContainer,
+                            tag = TalqaRunningShiftFragment.TAG
+                        )
+                    }
+                    updateTalqaPolygon(it.response!!)
+                } else {
+                    childFragmentManager.commit(allowStateLoss = true) {
+                        setReorderingAllowed(true)
+                        childFragmentManager.findFragmentByTag(TalqaRunningShiftFragment.TAG)
+                            ?.let { fragment ->
+                                remove(fragment)
+                            }
+                    }
+                    binding.talqaContainer.isVisible = false
+                }
+            }
+        }
+    }
+
     private fun initMap() {
-        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
+        val mapFragment =
+            childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 initOnMapReady(iMyMap)
@@ -63,9 +104,41 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
             initDetectCurrentLocation(iMyMap)
             initHeadMap(iMyMap)
             initPolygons(iMyMap)
-            initRunningShift(iMyMap)
+            initProgramPolygons(iMyMap)
         }
 
+    }
+
+    private fun initProgramPolygons(iMyMap: IShgardiMap) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            if (talqaHandler.isTalqa()) {
+                initTalqaContainer()
+            } else {
+                //draw for premium zone for running shift
+                initRunningShift(iMyMap)
+            }
+        }
+    }
+
+    private fun updateTalqaPolygon(response: TalqaRunningShiftResponse.Shift) {
+        map ?: return
+        clearPremiumZone(map!!)
+        val polygon = Polygon.createForTalqa(response.polygonReversed)
+        mapMarkersModel.mPolygon = polygon
+        val currentLocation = mapMarkersModel.courierLocation
+        currentLocation ?: return
+        val isInPolygon = checkLocationOutSidePolygonUseCase.isLocationInArea(
+            currentLocation.latitude,
+            currentLocation.longitude,
+            polygon.getPoints().map { PolygonsLatLng(it.latitude, it.longitude) }
+        )
+        mapMarkersModel.isInPolygon = isInPolygon
+
+        drawPremiumZone(
+            map!!,
+            polygon,
+            isInPolygon
+        )
     }
 
     private fun initRunningShift(iMyMap: IShgardiMap) {
@@ -83,7 +156,11 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
                 it.getPoints().map { PolygonsLatLng(it.latitude, it.longitude) }
             )
             mapMarkersModel.isInPolygon = isInPolygon
-            drawPremiumZone(iMyMap, it, isInPolygon)
+            drawPremiumZone(
+                iMyMap,
+                it,
+                isInPolygon
+            )
         }
     }
 
@@ -111,6 +188,7 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
                         mapMarkersModel.polygons = it.data
                         updateMap(iMyMap)
                     }
+
                     else -> {}
                 }
             }
@@ -151,9 +229,10 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
                     hideLoading()
                     val shgardiLatLng = it.data ?: return@getCurrentLocation
                     mapMarkersModel.courierLocation = shgardiLatLng
-                    getHeatPoint(ShgardiMapLatLng(shgardiLatLng.latitude , shgardiLatLng.longitude))
+                    getHeatPoint(ShgardiMapLatLng(shgardiLatLng.latitude, shgardiLatLng.longitude))
                     updateMap(map)
                 }
+
                 else -> {
                     hideLoading()
                     showLocationError()
@@ -243,8 +322,13 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
             drawCourierMarker(iMyMap, mapMarkersModel.courierLocation)
             drawPolygons(iMyMap, mapMarkersModel.polygons)
             drawHeatMap(iMyMap, mapMarkersModel.heatMaps)
+            val isInZone = mapMarkersModel.isInPolygon ?: false
             mapMarkersModel.mPolygon?.let {
-                drawPremiumZone(iMyMap, it, mapMarkersModel.isInPolygon ?: false)
+                drawPremiumZone(
+                    iMyMap,
+                    it,
+                    isInZone
+                )
             }
         } catch (ex: Exception) {
             ex.printStackTrace()

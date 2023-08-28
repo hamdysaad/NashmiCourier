@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="uiState"
+            type="com.shgardi.courier.talqa.presentation.runningshift.uistate.ShiftUiState" />
+
+        <variable
+            name="viewInterface"
+            type="com.shgardi.courier.talqa.presentation.runningshift.TalqaRunningShiftInterface" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_running_shift_fragment">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/viewContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="visible">
+
+            <include
+                android:id="@+id/beforeView"
+                layout="@layout/layout_before_talqa_shift_start"
+                uiState="@{uiState}"
+                android:visibility="@{uiState.beforeStartViewVisibility}"
+                tools:visibility="visible" />
+
+
+            <include
+                android:id="@+id/runningView"
+                layout="@layout/layout_talqa_running_shift"
+                uiState="@{uiState}"
+                viewInterface="@{viewInterface}"
+                android:visibility="@{uiState.runningViewVisibility}"
+                tools:visibility="gone" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <com.facebook.shimmer.ShimmerFrameLayout
+            android:id="@+id/loading"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="gone">
+
+            <include
+                layout="@layout/shimmer_layout_talqa_running_shift"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </com.facebook.shimmer.ShimmerFrameLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

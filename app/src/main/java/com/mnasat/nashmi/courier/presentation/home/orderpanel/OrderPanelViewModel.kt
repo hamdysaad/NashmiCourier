@@ -19,10 +19,8 @@ import javax.inject.Inject
 @HiltViewModel
 class OrderPanelViewModel @Inject constructor(
     val repo: HitMapRepository,
-    val courierSignalRService: CourierSocket,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     private val ordersQueue: OrdersQueue,
-    private val setDriverConnectionStatus: SetDriverConnectionStatusUseCase,
 ) : ViewModel() {
 
 
@@ -38,17 +36,6 @@ class OrderPanelViewModel @Inject constructor(
         viewModelScope.launch {
             ordersQueue.initOrderPanelUiState()
         }
-    }
-
-    @Synchronized
-    fun changeDriverStatus(isOn: Boolean) = flow {
-        Timber.e("changeDriverStatus $isOn")
-        emit(NetworkResource.loading())
-        val result = setDriverConnectionStatus.invoke(ChangeDriverStatusModel(isOn))
-        getDriverStatusUseCase.refresh()
-        refresh()
-        emit(result.map { isOn })
-
     }
 
     fun refresh() {
