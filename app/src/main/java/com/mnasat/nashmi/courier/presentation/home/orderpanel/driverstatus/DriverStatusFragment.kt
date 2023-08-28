@@ -47,7 +47,6 @@ class DriverStatusFragment : BaseFragment<FragmentDriverStatusBinding>() {
         }
     }
 
-
     private fun onDriverStatusChanged(driverStatus: DriverStatusUiState.DriverStatus?) {
         driverStatus ?: return
         val isOn = driverStatus.isOn

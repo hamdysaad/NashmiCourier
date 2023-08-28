@@ -22,7 +22,6 @@ class DriverStatusViewModel @Inject constructor(
 
     val driverStatus = getDriverStatusUseCase.driverStatusState
 
-
     @Synchronized
     fun changeDriverStatus(isOn: Boolean) = flow {
         Timber.e("changeDriverStatus $isOn")
