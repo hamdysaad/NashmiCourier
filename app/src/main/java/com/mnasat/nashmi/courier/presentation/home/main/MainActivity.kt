@@ -69,6 +69,7 @@ import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.basecore.utils.AskNotificationPermission
+import com.shgardi.basecore.utils.toJsonString
 import com.shgardi.gms_hms_location.base.DialogToOpenSetting
 import com.shgardi.intercom.initIntercomUserData
 import com.shgardi.intercom.logoutFromIntercom
@@ -500,7 +501,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private var walletValue: String = "0.0"
 
     private fun checkNotification(intent: Intent?) {
-        val orderId = intent?.getStringExtra(orderId)
+        val type = intent?.getStringExtra(FCM_NOTIFICATION_TYPE)
+        val orderId = intent?.getStringExtra("orderId")
         val notificationType = intent?.getStringExtra("notificationType")
         Timber.e("checkNotification $orderId")
         Timber.e("checkNotification notificationType $notificationType")
@@ -517,11 +519,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             return
         }
 
-        if (notificationType == NotificationType.CHAT_MESSAGE) {
-            if (!orderId.isNullOrEmpty()) {
-                isNotificationChat = true
-                CourierChatActivity.start(this, orderId, ChatInfo())
-            }
+        if (type == NotificationType.CHAT_MESSAGE) {
+            openOrderingChatByOrderId(orderId)
             return
         }
 
@@ -538,7 +537,20 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         }
     }
 
+    private fun openOrderingChatByOrderId(orderId: String?) {
+        orderId ?: return
+        lifecycleScope.launchWhenResumed {
+            mainActivityViewModel.getChatInfoByOrderId(orderId).collectLatest {
+                        val chatInfo = it.data ?: return@collectLatest
+                        openChatActivity(orderId, chatInfo)
+                    }
+                }
+            }
 
+
+    private fun openChatActivity(orderId: String, chatInfo: ChatInfo) {
+        CourierChatActivity.start(this@MainActivity, orderId , chatInfo)
+    }
     private fun showUpdateProfileDialog() {
         UpdateProfileDialog.showDialog(
             this@MainActivity,
