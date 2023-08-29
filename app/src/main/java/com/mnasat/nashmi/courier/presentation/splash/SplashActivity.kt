@@ -192,7 +192,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private fun openHomeActivity() {
         val mainActivityIntent = Intent(this, MainActivity::class.java)
-        intent.extras?.let { mainActivityIntent.putExtras(it) }
+        intent.extras?.let {
+            Timber.e("intent.extras $it")
+            mainActivityIntent.putExtras(it)
+        }
         var otherActivityIntent: Intent? = null
         when (intent.getStringExtra(FCM_NOTIFICATION_TYPE)) {
             CHAT_SUPPORT_MESSAGE -> {
@@ -200,10 +203,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                 sessionId?.let { otherActivityIntent = ChatSupportActivity.getIntent(this, it) }
             }
             else -> {}
-        }
-        intent.extras?.let {
-            Timber.e("intent.extras $it")
-            mainActivityIntent.putExtras(it)
         }
         startActivity(mainActivityIntent)
         otherActivityIntent?.let { startActivity(it) }
