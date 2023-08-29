@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.updatelocation
+package com.mnasat.nashmi.courier.presentation.updatelocation.premiumprogram
 
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
@@ -11,15 +11,15 @@ data class ProgramShift(
 ){
 
     companion object{
-        fun fromMadmon(madmon: RunningShift, polygon: Polygon?): ProgramShift{
+        fun fromMadmon(madmon: RunningShift, polygon: Polygon?): ProgramShift {
             return ProgramShift(hasShift = true, zoneId = madmon.zoneId?.toLong(), polygon = polygon)
         }
 
-        fun fromTalqa(talqa: TalqaRunningShiftResponse.Shift,polygon: Polygon?): ProgramShift{
-            return ProgramShift(hasShift = true, zoneId = talqa.zoneId)
+        fun fromTalqa(talqa: TalqaRunningShiftResponse.Shift,polygon: Polygon?): ProgramShift {
+            return ProgramShift(hasShift = true, zoneId = talqa.zoneId, polygon = polygon)
         }
 
-        fun noShift(): ProgramShift{
+        fun noShift(): ProgramShift {
             return ProgramShift()
         }
     }
