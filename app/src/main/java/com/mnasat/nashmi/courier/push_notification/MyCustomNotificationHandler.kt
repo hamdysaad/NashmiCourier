@@ -181,25 +181,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         if (notificationType == NotificationType.CHAT_MESSAGE) {
-            val currentActivity = (context as? NashmiApplication)?.mCurrentActivity
-            try {
-                NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
-                SoundUtils.playReceiveChatMessageSound()
-                val orderId = remoteMessage.data["message"].toString()
-                Timber.d("notification message ${remoteMessage.data}")
-                Timber.d("message body }")
-                CourierChatActivity.sendNewMessagesFromNotificationBroadcast(
-                    context, orderId
-                )
-                if (currentActivity !is CourierChatActivity || currentActivity.getOrderId() != remoteMessage.data["orderId"]) {
-                    sendNotification(context, remoteMessage)
-                    context.sendBroadcast(Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
-                        putExtra(ORDER_ID_TAG, getRealOrderId(orderId))
-                    })
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
+            onNewChatMessage(remoteMessage, context)
             return
         }
 
@@ -396,6 +378,26 @@ class MyCustomNotificationHandler @Inject constructor(
         Timber.d("Message body : %s", remoteMessage.body)
         sendNotification(context, remoteMessage)
 
+    }
+
+    private fun onNewChatMessage(remoteMessage: ShgardiRemoteMessages, context: Context) {
+        val currentActivity = (context as? NashmiApplication)?.mCurrentActivity
+        try {
+            NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
+            SoundUtils.playReceiveChatMessageSound()
+            val orderId = remoteMessage.data["orderId"].toString()
+            Timber.d("notification message ${remoteMessage.data}")
+            Timber.d("message body }")
+            CourierChatActivity.sendNewMessagesFromNotificationBroadcast(context, orderId)
+            if (currentActivity !is CourierChatActivity || currentActivity.getOrderId() != orderId) {
+                sendNotification(context, remoteMessage)
+                context.sendBroadcast(Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
+                    putExtra(ORDER_ID_TAG, getRealOrderId(orderId))
+                })
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     private fun handleSuspend(remoteMessage: ShgardiRemoteMessages, context: Context) {
