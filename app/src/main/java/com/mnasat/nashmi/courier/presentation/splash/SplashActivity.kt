@@ -192,6 +192,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private fun openHomeActivity() {
         val mainActivityIntent = Intent(this, MainActivity::class.java)
+        intent.extras?.let { mainActivityIntent.putExtras(it) }
         var otherActivityIntent: Intent? = null
         when (intent.getStringExtra(FCM_NOTIFICATION_TYPE)) {
             CHAT_SUPPORT_MESSAGE -> {
