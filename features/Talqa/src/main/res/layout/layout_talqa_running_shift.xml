@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="uiState"
+            type="com.shgardi.courier.talqa.presentation.runningshift.uistate.ShiftUiState" />
+
+        <variable
+            name="viewInterface"
+            type="com.shgardi.courier.talqa.presentation.runningshift.TalqaRunningShiftInterface" />
+
+        <variable
+            name="timeToEnd"
+            type="String" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/linearLayoutCompat"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato"
+                    android:text="@string/label_monthly_salary"
+                    android:textColor="@color/very_dark_grey"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvSalary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="8dp"
+                    android:fontFamily="@font/lato_bold"
+                    android:text="@{uiState.monthlySalaryStr}"
+                    android:textColor="@color/colorSoftBlue"
+                    android:textSize="20sp"
+                    tools:text="5000" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato"
+                    android:text="@string/sar"
+                    android:textColor="@color/very_dark_grey"
+                    android:textSize="12sp" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato"
+                    android:text="@string/label_today_income"
+                    android:textColor="@color/very_dark_grey"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvTodayIncome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="8dp"
+                    android:fontFamily="@font/lato_bold"
+                    android:text="@{uiState.todayIncomeStr}"
+                    android:textColor="@color/medium_sea_green"
+                    android:textSize="20sp"
+                    tools:text="192" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato"
+                    android:text="@string/sar"
+                    android:textColor="@color/very_dark_grey"
+                    android:textSize="12sp" />
+
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato"
+                    android:text="@string/label_remaining_time"
+                    android:textColor="@color/very_dark_grey"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvRemainingHours"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="8dp"
+                    android:fontFamily="@font/lato_bold"
+                    android:text="@{timeToEnd}"
+                    android:textColor="@color/medium_sea_green"
+                    android:textSize="20sp"
+                    tools:text="03 : 45" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato"
+                    android:text="@string/label_hours_mins"
+                    android:textColor="@color/very_dark_grey"
+                    android:textSize="12sp" />
+
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+        <TextView
+            android:id="@+id/btnViewProgram"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:drawablePadding="16dp"
+            safeClick="@{() -> viewInterface.onViewProgramBtnClicked()}"
+            android:text="@string/label_view_program"
+            android:textColor="@color/very_dark_grey"
+            android:textSize="12sp"
+            app:drawableEndCompat="@drawable/ic_arrow_left_circled"
+            app:layout_constraintEnd_toEndOf="@+id/linearLayoutCompat"
+            app:layout_constraintStart_toStartOf="@+id/linearLayoutCompat"
+            app:layout_constraintTop_toBottomOf="@+id/linearLayoutCompat"
+            tools:drawableEnd="@drawable/ic_arrow_left_circled" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

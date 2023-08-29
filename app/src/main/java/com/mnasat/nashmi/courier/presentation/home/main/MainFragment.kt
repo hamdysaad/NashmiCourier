@@ -34,10 +34,14 @@ import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.home.containers.progress.HomeProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressContainerHandler
 import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressContainerLogger
+import com.mnasat.nashmi.courier.presentation.home.orderpanel.driverstatus.DriverStatusFragment
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import com.shgardi.basecore.data.StackHolderFeature
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.presentation.utils.ClickUtils
+import com.shgardi.courier.talqa.domain.StackHolderUseCase
+import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.notifications.AbstractNotificationsActivity
 import com.shgardi.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_POSITION
 import com.shgardi.notifications.NotificationsPagerAdapter.Companion.NOTIFICATIONS_TAB_POSITION
@@ -61,6 +65,9 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
     @Inject
     lateinit var progressContainerHandler: ProgressContainerHandler
+
+    @Inject
+    lateinit var stackHolderUseCase : StackHolderUseCase
 
     //We adding this flag here, as we need to reset every time the main fragment will be created
     private var lastUnreadInboxCount: Int = 0
@@ -97,6 +104,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         setUpTabsWithViewPager2()
         initTabSelected()
         initNavigateToMap()
+        initDriverStatusFragment()
         initProgressContainerHandle()
     }
 
@@ -112,6 +120,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
                 mainFragmentViewModel.startTabPos.collectLatest {
                     Timber.e("startTabPos $it")
                     binding.tabLayout.getTabAt(it)?.select()
+                    handleDriverStatusVisibility(it == 0)
                 }
             }
         }
@@ -209,33 +218,48 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
     private fun initProgressContainerHandle() {
         viewLifecycleOwner.lifecycleScope.launchWhenResumed {
-            progressContainerHandler.progressContainerVisibility.distinctUntilChanged().collectLatest {
-                ProgressContainerLogger.i("Update visibility $it")
-                binding.progressContainer.isVisible = it
-                if (it)
-                    childFragmentManager.commit {
-                        setReorderingAllowed(true)
-                        add<HomeProgressContainerFragment>(
-                            R.id.progressContainer,
-                            tag = HomeProgressContainerFragment.TAG
-                        )
-                    }
-                else childFragmentManager.commit {
-                    setReorderingAllowed(true)
-                    childFragmentManager.findFragmentByTag(HomeProgressContainerFragment.TAG)
-                        ?.let { fragment ->
-                            remove(fragment)
+            progressContainerHandler.progressContainerVisibility.distinctUntilChanged()
+                .collectLatest {
+                    ProgressContainerLogger.i("Update visibility $it")
+                    binding.progressContainer.isVisible = it
+                    if (it)
+                        childFragmentManager.commit {
+                            setReorderingAllowed(true)
+                            add<HomeProgressContainerFragment>(
+                                R.id.progressContainer,
+                                tag = HomeProgressContainerFragment.TAG
+                            )
                         }
+                    else childFragmentManager.commit {
+                        setReorderingAllowed(true)
+                        childFragmentManager.findFragmentByTag(HomeProgressContainerFragment.TAG)
+                            ?.let { fragment ->
+                                remove(fragment)
+                            }
+                    }
                 }
-            }
         }
     }
 
-    private fun handleProgressContainerMargin(tabPosition: Int) {
-        binding.progressContainer.updateLayoutParams<ConstraintLayout.LayoutParams> {
-            val margins = if (tabPosition == 0) 80F else 16F
-            bottomMargin = convertDpToPixel(margins, requireContext()).toInt()
+    private fun initDriverStatusFragment(){
+        childFragmentManager.commit {
+            setReorderingAllowed(true)
+            add<DriverStatusFragment>(
+                R.id.driverStatus,
+                tag = "DriverStatusFragment"
+            )
         }
+    }
+
+    private fun handleDriverStatusVisibility(isVisible: Boolean){
+        binding.driverStatus.isVisible = isVisible
+    }
+
+    private fun handleProgressContainerMargin(tabPosition: Int) {
+//        binding.progressContainer.updateLayoutParams<ConstraintLayout.LayoutParams> {
+//            val margins = if (tabPosition == 0) 80F else 16F
+//            bottomMargin = convertDpToPixel(margins, requireContext()).toInt()
+//        }
     }
 
     private fun onTabSelected(position: Int) {
@@ -265,9 +289,16 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             }
         }
 
+        lifecycleScope.launch {
+            stackHolderUseCase.stackHolderObservable.collectLatest {
+                toolbarBinging.ibReward.isVisible = it == StackHolderFeature.NONE
+            }
+        }
+
         profileViewModel.profileDataLiveData.observe(viewLifecycleOwner) {
             toolbarBinging.profileImageUrl = imageIdentityURL + it.data?.profilePictureUrl
             Timber.d("MainFragment profileImageUrl/ ${imageIdentityURL + it.data?.profilePictureUrl}")
+
         }
 
         toolbarBinging.ibNotification.setOnClickListener {

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="uiState"
+            type="com.shgardi.courier.talqa.presentation.runningshift.uistate.ShiftUiState" />
+
+        <variable
+            name="timeToStart"
+            type="String" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="29dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/zoneDetectorView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_running_shift_status_top_corner"
+            android:backgroundTint="@{uiState.zone.getZoneStatusColor(context)}"
+            android:padding="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:background="@color/medium_sea_green">
+
+            <ProgressBar
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:visibility="@{uiState.zone.getProgressBarVisibility}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+            <TextView
+                android:id="@+id/tvZoneStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/lato_bold"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:visibility="@{uiState.zone.zoneStatusVisibility}"
+                android:text="@{uiState.zone.getZoneStatus(context)}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="In zone" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="44dp"
+            android:fontFamily="@font/lato_bold"
+            android:text="@string/label_talqa_program"
+            android:textColor="@color/very_dark_grey"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/zoneDetectorView" />
+
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/zone_name_bg"
+            android:drawablePadding="8dp"
+            android:fontFamily="@font/lato_bold"
+            android:gravity="center"
+            android:padding="8dp"
+            android:text="@{uiState.zone.zoneName}"
+            android:textSize="14sp"
+            app:drawableStartCompat="@drawable/ic_location_icon"
+            app:layout_constraintStart_toStartOf="@+id/textView"
+            app:layout_constraintTop_toBottomOf="@+id/textView"
+            tools:drawableStart="@drawable/ic_location_icon"
+            tools:text="Sharqa, Dammam" />
+
+        <TextView
+            android:id="@+id/tvFromTO"
+            android:text="@{uiState.fromToText}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="4dp"
+            android:textSize="12sp"
+            android:textColor="@color/very_dark_grey"
+            android:fontFamily="@font/lato"
+            tools:text="9:500 PM - 9:00 PM"
+            app:layout_constraintBottom_toBottomOf="@+id/textView2"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+
+        <TextView
+            android:text="@{timeToStart}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:textSize="20sp"
+            android:textColor="@color/medium_sea_green"
+            android:fontFamily="@font/lato_bold"
+            tools:text="03:30:02"
+            app:layout_constraintBottom_toTopOf="@id/tvFromTO"
+            app:layout_constraintEnd_toEndOf="@id/tvFromTO" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

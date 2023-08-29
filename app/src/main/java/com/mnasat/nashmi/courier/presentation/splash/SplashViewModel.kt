@@ -8,7 +8,7 @@ import base.shgardi.basestructure.domain.usecaes.common.CheckForUpdatesUseCase
 import base.shgardi.basestructure.utils.getVersionName
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
 import com.shgardi.auth.domain.CheckSessionUseCase
 import com.shgardi.auth.domain.GetUserStatusUseCase
 import com.shgardi.basecore.data.UserType

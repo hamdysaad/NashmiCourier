@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.assigning
 import android.content.Context
 import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
-import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.GetLocaleUserUseCase
+import com.shgardi.auth.domain.profile.GetLocaleUserUseCase
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope

@@ -59,6 +59,7 @@ import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
+import com.mnasat.nashmi.courier.presentation.updatelocation.ProgramShiftAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
@@ -68,6 +69,7 @@ import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.basecore.utils.AskNotificationPermission
+import com.shgardi.basecore.utils.toJsonString
 import com.shgardi.gms_hms_location.base.DialogToOpenSetting
 import com.shgardi.intercom.initIntercomUserData
 import com.shgardi.intercom.logoutFromIntercom
@@ -87,7 +89,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import shgardi.lib.wallet.WalletLibraryViewModel
-import shgardi.order.chat.group.presentation.ChatOtherSideInfo
+import shgardi.order.chat.group.presentation.ChatInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import shgardi.order.chat.support.presentation.chat_support.floatingmessage.FloatingMessageViewHandler
 import timber.log.Timber
@@ -112,11 +114,14 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     @Inject lateinit var assigningSingle: AssigningSingle
     @Inject lateinit var generalConfigSingle: GeneralConfigSingle
     @Inject lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
+    @Inject lateinit var programShiftAdapter: ProgramShiftAdapter
     @Inject lateinit var arrivalNotifierSingle: ArrivalNotifierSingle
+
 //    @Inject
 //    lateinit var odrdManager: OdrdManager
 
-    @Inject lateinit var orderProcessLauncher: OrderProcessLauncher
+    @Inject
+    lateinit var orderProcessLauncher: OrderProcessLauncher
 
     var user: User = User()
     lateinit var navOptions: NavOptions
@@ -139,13 +144,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     @RequiresApi(Build.VERSION_CODES.M)
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
-//        checkIfShouldShowAnyDialogs()
         initUserInfo()
         initIntercom(user)
         initNavContriller()
         loadInitialAPI()
-//        checkIfUserActivated()
-        //intercom
         changeLangIntercom()
         initUpdateLocation()
         initDriverStatus()
@@ -180,6 +182,13 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun initArrivalNotifierSingle() {
         arrivalNotifierSingle.init()
+        initStackHolder()
+    }
+
+    private fun initStackHolder() {
+        lifecycleScope.launch {
+            programShiftAdapter.init()
+        }
     }
 
     private fun startSocketService() {
@@ -452,7 +461,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun callActivePremiumShifts() {
         assigningSingle.initObservers()
-        runningShiftSingle.loadActiveShifts()
     }
 
     private fun initCallUs() {
@@ -493,7 +501,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private var walletValue: String = "0.0"
 
     private fun checkNotification(intent: Intent?) {
-        val orderId = intent?.getStringExtra(orderId)
+        val type = intent?.getStringExtra(FCM_NOTIFICATION_TYPE)
+        val orderId = intent?.getStringExtra("orderId")
         val notificationType = intent?.getStringExtra("notificationType")
         Timber.e("checkNotification $orderId")
         Timber.e("checkNotification notificationType $notificationType")
@@ -510,11 +519,8 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             return
         }
 
-        if (notificationType == NotificationType.CHAT_MESSAGE) {
-            if (!orderId.isNullOrEmpty()) {
-                isNotificationChat = true
-                CourierChatActivity.start(this, orderId, ChatOtherSideInfo())
-            }
+        if (type == NotificationType.CHAT_MESSAGE) {
+            openOrderingChatByOrderId(orderId)
             return
         }
 
@@ -531,7 +537,20 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         }
     }
 
+    private fun openOrderingChatByOrderId(orderId: String?) {
+        orderId ?: return
+        lifecycleScope.launchWhenResumed {
+            mainActivityViewModel.getChatInfoByOrderId(orderId).collectLatest {
+                        val chatInfo = it.data ?: return@collectLatest
+                        openChatActivity(orderId, chatInfo)
+                    }
+                }
+            }
 
+
+    private fun openChatActivity(orderId: String, chatInfo: ChatInfo) {
+        CourierChatActivity.start(this@MainActivity, orderId , chatInfo)
+    }
     private fun showUpdateProfileDialog() {
         UpdateProfileDialog.showDialog(
             this@MainActivity,
@@ -789,12 +808,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     fun navigateToChat(order: RunningOrdersResponse) {
-
-        val chatOtherSideInfo = ChatOtherSideInfo(
-            name = (if (order.orderType == OrderType.FOOD.type) order.name + " & " + order.pickup_Details
-            else order.name).toString(),
-            phone = order.phoneNumber ?: "",
-            otherSideLocation = OtherSideLocation(
+        val chatOtherSideInfo = ChatInfo(
+            senderName =  profilePref.getUserInfo().name?:"",
+            receiverName = order.name.toString(),
+            receiverPhone = order.phoneNumber ?: "",
+            receiverLocation = OtherSideLocation(
                 order.dropOffLocation?.latitude ?: 0.0, order.dropOffLocation?.longitude ?: 0.0
             )
         )

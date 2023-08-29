@@ -1,0 +1,60 @@
+<resources>
+
+    <string name="talqa">Talqa</string>
+    <string name="monthly_salary">Monthly Salary</string>
+    <string name="starting_date">Starting Date</string>
+    <string name="ending_date">Ending Date</string>
+    <string name="shifts_details">Shifts Details</string>
+    <string name="contact_customer_service">Contact customer service</string>
+    <string name="talqa_shifts">Talqa Shifts</string>
+    <string name="choose_a_period">Choose a period</string>
+    <string name="shift_dates">Shift Dates</string>
+    <string name="starting_time">Starting time</string>
+    <string name="ending_time">Ending time</string>
+
+    <string name="label_hours_mins">"Hours   Mins"</string>
+
+    <string name="label_in_zone">In Zone</string>
+    <string name="label_out_of_zone">Out of Zone</string>
+    <string name="label_talqa_program">Talqa Program</string>
+    <string name="label_monthly_salary">Monthly Salary</string>
+    <string name="label_today_income">Today\'s income</string>
+    <string name="label_remaining_time">Remaining time</string>
+    <string name="label_view_program">View Program</string>
+    <string name="shift_income">Shift income</string>
+
+    <string name="running_shifts">The running shift</string>
+    <string name="has_shift">Has shift</string>
+    <string name="days_off">The days off</string>
+    <string name="ended_shift">The ended shift</string>
+    <string name="you_aren_t_subscribed_to_the_talqa_program">You aren’t subscribed to the Talqa program</string>
+    <string name="from">From</string>
+    <string name="to">to</string>
+    <string name="date_not_valid">Please enter a valid date</string>
+
+    <string name="shift_statistics">Shift Statistics</string>
+    <string name="shift_time">Shift time</string>
+    <string name="todays_income">Today\'s Income</string>
+    <string name="total_orders">Total orders</string>
+    <string name="delivered_orders">Delivered orders</string>
+    <string name="penalties">Penalties</string>
+    <string name="remaining_income">Remaining income</string>
+    <string name="Acceptance">Acceptance</string>
+    <string name="No._of_accepted_orders">No. of accepted orders</string>
+    <string name="Hours">Hours</string>
+    <string name="Hour">Hour</string>
+    <string name="dashedLineSeparator" translatable="false">------------</string>
+    <string name="dashedLineSeparatorHeader" translatable="false">-----------------------------------------------------</string>
+    <string name="shift_breakdown">Shift Breakdown</string>
+    <string name="shift_cap">Shift Cap</string>
+    <string name="delivery_fee">Delivery Fee</string>
+    <string name="bonuses">Bonuses</string>
+    <string name="total_detuctions">Total Detuctions</string>
+    <string name="rejected_orders">Rejected Orders</string>
+    <string name="opening_deduction">Opening Deduction</string>
+
+    <string name="sar_value">%1$d SAR</string>
+    <string name="earned_today">Today\'s Income</string>
+    <string name="number_of_penalties">Number of Penalties</string>
+
+</resources>
