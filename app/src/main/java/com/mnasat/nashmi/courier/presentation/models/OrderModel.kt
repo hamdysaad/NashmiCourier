@@ -429,7 +429,6 @@ open class OrderModel(
             deliverFee = deliveryFee?.toFloat(),
             userTips = extraFee.toFloat(),
             isPaid =  isPaid,
-            //finalTotal?.toFloat(),
             cashToStore = cashToStore,
             cashFromCustomer = cashFromCustomer,
             showPaymentStatues = showPaymentStatues,
