@@ -18,6 +18,7 @@ class ProgramNotificationPusher : NotificationPusher {
 
     companion object {
         private const val CHANNEL_ID = "premiumShiftStart"
+        private const val CHANNEL_NAME = "Premium program"
         private const val notificationId = 377353232
     }
 
@@ -43,12 +44,10 @@ class ProgramNotificationPusher : NotificationPusher {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val name = context.getString(R.string.premium_program)
-            val descriptionText = context.getString(R.string.premium_program)
             val importance = NotificationManager.IMPORTANCE_DEFAULT
             val channel =
-                NotificationChannel(CHANNEL_ID, name, importance).apply {
-                    description = descriptionText
+                NotificationChannel(CHANNEL_ID, CHANNEL_NAME, importance).apply {
+                    description = CHANNEL_NAME
                 }
             val notificationManager: NotificationManager =
                 context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
