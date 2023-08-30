@@ -72,6 +72,7 @@ class ProgramShiftAdapter @Inject constructor(
             } else {
                 runningShiftSingle.loadActiveShifts()
             }
+            outOfZoneNotificationHandler.resetPushed()
         }
     }
 

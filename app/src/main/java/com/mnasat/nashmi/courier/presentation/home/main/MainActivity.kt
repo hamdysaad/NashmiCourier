@@ -144,7 +144,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
         initUserInfo()
-        initIntercom(user)
+        //initIntercom(user)
         initNavContriller()
         loadInitialAPI()
         changeLangIntercom()
