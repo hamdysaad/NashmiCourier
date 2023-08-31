@@ -32,7 +32,7 @@ class OrderPaymentInfo(
     val deliveryType: Int? = DeliveryType.ByShgardi.value,
     val storeExtraFee: Double = 0.0
 
-    ) : Parcelable {
+) : Parcelable {
 
     fun getDeliveryFee(context: Context): String {
         if (deliverFee == null || deliverFee!! <= 0.0)
@@ -75,7 +75,11 @@ class OrderPaymentInfo(
     }
 
     fun getToStoreValue(context: Context): String {
-        return if (orderType == OrderType.FOOD.type) {
+        return if (orderType in listOf(
+                com.shgardi.basecore.data.OrderType.FOOD,
+                com.shgardi.basecore.data.OrderType.Logistic
+            )
+        ) {
             if (paymentMethod == PaymentType.Cash)
                 if (cashToStore == 0f)
                     context.getString(R.string.nothing)
@@ -157,6 +161,7 @@ class OrderPaymentInfo(
                 cashToStoreContainer.visibility = View.GONE
                 estimatedCostContainer.visibility = View.VISIBLE
             }
+
             else -> {  /// other orders
                 cashFromUserContainer.visibility = View.GONE
                 cashToStoreContainer.visibility = View.GONE

@@ -423,15 +423,15 @@ open class OrderModel(
     @JvmName("getOrderPaymentInfo1")
     fun getOrderPaymentInfo(showPaymentStatues: Boolean = true): OrderPaymentInfo {
         return OrderPaymentInfo(
-            paymentType,
-            orderType,
-            estimatingOrderPrice,
-            deliveryFee?.toFloat(),
-            extraFee.toFloat(),
-            isPaid,
-            finalTotal?.toFloat(),
-            cashFromCustomer,
-            showPaymentStatues,
+            paymentMethod = paymentType,
+            orderType = orderType,
+            estimatingOrderPrice = estimatingOrderPrice,
+            deliverFee = deliveryFee?.toFloat(),
+            userTips = extraFee.toFloat(),
+            isPaid =  isPaid,
+            cashToStore = cashToStore,
+            cashFromCustomer = cashFromCustomer,
+            showPaymentStatues = showPaymentStatues,
             storeExtraFee = extraStoreFee ?: 0.0
         )
     }

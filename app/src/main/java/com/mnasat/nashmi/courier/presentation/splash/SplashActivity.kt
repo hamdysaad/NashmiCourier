@@ -65,7 +65,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         get() = R.layout.activity_splash
 
     override fun initUI(savedInstanceState: Bundle?) {
-        if(currentActivity != null && isLoggedIn()) {
+        val isDestroyed  =  currentActivity?.isDestroyed ?: true
+        if(currentActivity != null && !isDestroyed && isLoggedIn()) {
             openHomeActivity()
             finish()
             return
