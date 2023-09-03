@@ -30,7 +30,7 @@ class TalqaShiftsListViewModel @Inject constructor(
                     val filteredList = state.copy(
                         shiftsList = state.shiftsList.filter {
                             (DateTimeUtils.convertUtcToDeviceTimeZone(it.startingTime) >= date.from)
-                                    && (DateTimeUtils.convertUtcToDeviceTimeZone(it.endingTime) <= getTheEndOfTheDay(date.to))
+                                    && (DateTimeUtils.convertUtcToDeviceTimeZone(it.startingTime) <= getTheEndOfTheDay(date.to))
                         }
                     )
                     filteredList
