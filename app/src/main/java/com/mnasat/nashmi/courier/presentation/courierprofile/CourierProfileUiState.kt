@@ -21,6 +21,7 @@ data class CourierProfileUiState(
         val name: String = "",
         val phoneNumber: String = "",
         val profilePictureUrl: String? = null,
+        val vehiclePictureUrl: String? = null,
         val email: String = "",
         val nationalId: String = "",
         val licenceNumber: String = "",
