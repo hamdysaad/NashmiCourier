@@ -113,13 +113,6 @@ class RunningOrderViewModel @Inject constructor(
         }
     }
 
-    private fun incrementMessageCount(){
-        runningOrdersLiveData.value?.data?.let {
-            it.map { order ->
-                unreadMessagesObserver.incrementUnreadCount(order.id?:"")
-            }
-        }
-    }
     fun refreshUnreadMessagesCount() {
         viewModelScope.launch {
             runningOrdersLiveData.value?.data?.let {
