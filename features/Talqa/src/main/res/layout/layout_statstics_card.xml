@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="uiState"
+            type="com.shgardi.courier.talqa.presentation.statistics.TalqaStatisticsUiState" />
+    </data>
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="5dp"
+        android:weightSum="3">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/total_ordar_card"
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:layout_marginVertical="5dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/white"
+            app:cardCornerRadius="6dp">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/total_order_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato_bold"
+                    android:padding="5dp"
+                    android:layout_marginHorizontal="5dp"
+                    android:gravity="center"
+                    android:text="@string/total_orders"
+                    android:textColor="@color/text_color_1"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato_bold"
+                    android:padding="5dp"
+                    android:text="@{uiState.totalOrders}"
+                    android:textColor="@color/text_color_1"
+                    android:textSize="20sp"
+                    app:layout_constraintEnd_toEndOf="@+id/total_order_text"
+                    app:layout_constraintStart_toStartOf="@+id/total_order_text"
+                    app:layout_constraintTop_toBottomOf="@+id/total_order_text"
+                    tools:text="10" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+        </androidx.cardview.widget.CardView>
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/delivered_ordars_card"
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:layout_marginVertical="5dp"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="10dp"
+            android:backgroundTint="@color/white"
+            app:cardCornerRadius="6dp">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/Number_of_penalties_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato_bold"
+                    android:padding="5dp"
+                    android:layout_marginHorizontal="5dp"
+                    android:gravity="center"
+                    android:text="@string/delivered_orders"
+                    android:textColor="@color/text_color_1"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato_bold"
+                    android:padding="5dp"
+                    android:text="@{uiState.deliveredOrders}"
+                    android:textColor="@color/green"
+                    android:textSize="20sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="@+id/Number_of_penalties_text"
+                    app:layout_constraintStart_toStartOf="@+id/Number_of_penalties_text"
+                    app:layout_constraintTop_toBottomOf="@+id/Number_of_penalties_text"
+                    tools:text="8" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/number_of_penalties_card"
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:layout_marginVertical="5dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/white"
+            app:cardCornerRadius="6dp">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/number_of_penalties_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="5dp"
+                    android:layout_marginHorizontal="5dp"
+                    android:fontFamily="@font/lato_bold"
+                    android:gravity="center"
+                    android:text="@string/number_of_penalties"
+                    android:textColor="@color/text_color_1"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato_bold"
+                    android:padding="5dp"
+                    android:text="@{uiState.penaltiesCount}"
+                    android:textColor="@color/sunset_orange"
+                    android:textSize="20sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="@+id/number_of_penalties_text"
+                    app:layout_constraintStart_toStartOf="@+id/number_of_penalties_text"
+                    app:layout_constraintTop_toBottomOf="@+id/number_of_penalties_text"
+                    tools:text="0" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+        </androidx.cardview.widget.CardView>
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+</layout>

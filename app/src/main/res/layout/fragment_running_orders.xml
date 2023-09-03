@@ -23,7 +23,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginTop="15dp"
-                android:layout_marginBottom="20dp"
                 android:background="@color/white_smoke2"
                 android:padding="5dp"
                 android:visibility="visible"

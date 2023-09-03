@@ -14,7 +14,7 @@ import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.openWebViewActivity
 import com.shgardi.intercom.startIntercom
-import shgardi.order.chat.group.presentation.ChatOtherSideInfo
+import shgardi.order.chat.group.presentation.ChatInfo
 
 object NavigationHandler {
 
@@ -34,13 +34,10 @@ object NavigationHandler {
         context: Context,
         resultLauncher: ActivityResultLauncher<Intent>,
         orderId: String,
-        chatOtherSideInfo: ChatOtherSideInfo
+        chatOtherSideInfo: String,
     ) {
         CourierChatActivity.startWithActivityLauncherResult(
-            context,
-            resultLauncher,
-            orderId,
-            chatOtherSideInfo
+            context, resultLauncher, orderId, ChatInfo.fromJson(chatOtherSideInfo)
         )
     }
 

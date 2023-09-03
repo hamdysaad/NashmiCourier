@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.utiles
+package com.mnasat.nashmi.courier.presentation.updatelocation
 
 import android.content.Context
 import android.location.Location
@@ -13,14 +13,14 @@ import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNotification
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.mnasat.nashmi.courier.presentation.updatelocation.premiumprogram.ProgramShiftAdapter
+import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_DRIVER_LOCATION
+import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
 import com.shgardi.basecore.data.BasePreferenceStorage
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.polygons.PolygonsLatLng
-import com.shgardi.polygons.usecases.CheckIsInPolygonAreaUseCase
 import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import com.shgardi.socket.SocketService
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -44,13 +44,12 @@ class UpdateDriverLocationSingle @Inject constructor(
     private val socketService: SocketService,
     val auth: ShgardiAuthenticate,
     private val lastLocationPref: LastLocationPref,
-    private val outOfZoneNotification: OutOfZoneNotification,
-    private val runningShiftSingle: RunningShiftSingle,
     private val runningOrders: RunningOrders,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     @ApplicationContext context: Context,
     private val checkLocationOutSidePolygonUseCase: CheckLocationOutSidePolygonUseCase,
-    private val generalConfigSingle: GeneralConfigSingle
+    private val generalConfigSingle: GeneralConfigSingle,
+    private val programShiftHandler: ProgramShiftAdapter
 ) : BasePreferenceStorage(context) {
 
     private var refreshLocationJop: Job? = null
@@ -162,7 +161,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     private fun updateLocation(count: Int = 1) {
         val activity = activity ?: return
         if (count > 5) {
-            setCurrentLocationResource(NetworkResource.Companion.error(null))
+            setCurrentLocationResource(NetworkResource.error(null))
             return
         }
         activity.getLocationBuilder()?.addOnLoading {
@@ -218,10 +217,11 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     private fun observerRunningShift() {
-        runningShiftSingle.runningShiftLD.observeForever {
-            val hasRunningShift = if (it != null) true else null
-            requestParam.isInGuaranteeShift = hasRunningShift
-            requestParam.zoneId = it?.zoneId
+        CoroutineScope(Dispatchers.Default).launch {
+            programShiftHandler.programShift.collectLatest {
+                requestParam.isInGuaranteeShift = it.hasShift
+                requestParam.zoneId = it.zoneId?.toInt()
+            }
         }
     }
 
@@ -242,11 +242,12 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     private fun invokeUpdateLocation(location: Location? = lastLocation, forceInvoke: Boolean) {
-        if (forceInvoke && invokeUpdateLocationMutex.isLocked) invokeUpdateLocationMutex.unlock(this)
-        if (invokeUpdateLocationMutex.isLocked.not()) {
+        try {
             invokeUpdateLocationScope.launch {
                 invokeUpdateLocation(location)
             }
+        } catch (ex: Exception) {
+            ex.printStackTrace()
         }
     }
 
@@ -260,19 +261,21 @@ class UpdateDriverLocationSingle @Inject constructor(
                 if (!canUpdateLocation) return
 
                 requestParam.location = LocationLatLng(location.latitude, location.longitude)
-                val polygons = runningShiftSingle.polygonLD.value
-                Timber.e("polygons $polygons")
-                polygons?.let { polygon ->
-                    location.toShgardiLatLng().let { currentLocation ->
-                        requestParam.isInBoundingGeofencing =
-                            checkLocationOutSidePolygonUseCase.isLocationInArea(
-                                currentLocation.latitude,
-                                currentLocation.longitude,
-                                polygon.getPoints().map { PolygonsLatLng(it.latitude, it.longitude) }
-                            )
-                    }
+                with(programShiftHandler.programShiftValue){
+                    if (hasShift)
+                        polygon?.let { polygon ->
+                            location.toShgardiLatLng().let { currentLocation ->
+                                requestParam.isInBoundingGeofencing =
+                                    checkLocationOutSidePolygonUseCase.isLocationInArea(
+                                        currentLocation.latitude,
+                                        currentLocation.longitude,
+                                        polygon.getPoints()
+                                            .map { PolygonsLatLng(it.latitude, it.longitude) }
+                                    )
+                                programShiftHandler.updateInZone(requestParam.isInBoundingGeofencing)
+                            }
+                        }
                 }
-                outOfZoneNotification.check(requestParam)
                 Timber.i("UpdateLocation -> $requestParam")
                 socketService.invoke(UPDATE_DRIVER_LOCATION, requestParam)
                 callback?.invoke(location)
@@ -330,11 +333,13 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     }
 
+    private fun RunningOrdersResponse.orderLocationData(): SendDriverLocationModel.OrderLocationData {
+        val orderLocationData = SendDriverLocationModel.OrderLocationData()
+        orderLocationData.orderId = this.id
+        orderLocationData.buyerId = this.buyerId
+        return orderLocationData
+    }
+
+
 }
 
-private fun RunningOrdersResponse.orderLocationData(): SendDriverLocationModel.OrderLocationData {
-    val orderLocationData = SendDriverLocationModel.OrderLocationData()
-    orderLocationData.orderId = this.id
-    orderLocationData.buyerId = this.buyerId
-    return orderLocationData
-}

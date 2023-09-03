@@ -14,7 +14,6 @@ object OrderPaymentInfoMapper {
             userTips = type?.extraFee?.toFloat() ?: 0f,
             deliverFee = type?.deliveryFeeR?.toFloat(),
             isPaid = type?.isPaid ?: false,
-            orderTotal = type?.priceR?.toFloat(),
             cashFromCustomer = type?.cashFromCustomer,
             cashToStore = type?.cashToStore,
             estimatingOrderPrice = type?.estimatingOrderPrice,

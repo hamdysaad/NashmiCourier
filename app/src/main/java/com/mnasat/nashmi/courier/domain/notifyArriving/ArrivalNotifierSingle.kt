@@ -1,12 +1,10 @@
 package com.mnasat.nashmi.courier.domain.notifyArriving
 
 import android.location.Location
-import app.shgardi.generalconfig.GeneralConfigSingle
-import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.notifyArriving.arrival.BaseArrival
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
 import com.shgardi.basecore.utils.toJsonString
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

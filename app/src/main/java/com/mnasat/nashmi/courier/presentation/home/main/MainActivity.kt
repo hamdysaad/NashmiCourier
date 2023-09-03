@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.presentation.home.main
 
 
 //import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
-import android.Manifest
 import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -60,6 +59,7 @@ import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
+import com.mnasat.nashmi.courier.presentation.updatelocation.premiumprogram.ProgramShiftAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
@@ -88,7 +88,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import shgardi.lib.wallet.WalletLibraryViewModel
-import shgardi.order.chat.group.presentation.ChatOtherSideInfo
+import shgardi.order.chat.group.presentation.ChatInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import shgardi.order.chat.support.presentation.chat_support.floatingmessage.FloatingMessageViewHandler
 import timber.log.Timber
@@ -113,11 +113,14 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     @Inject lateinit var assigningSingle: AssigningSingle
     @Inject lateinit var generalConfigSingle: GeneralConfigSingle
     @Inject lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
+    @Inject lateinit var programShiftAdapter: ProgramShiftAdapter
     @Inject lateinit var arrivalNotifierSingle: ArrivalNotifierSingle
+
 //    @Inject
 //    lateinit var odrdManager: OdrdManager
 
-    @Inject lateinit var orderProcessLauncher: OrderProcessLauncher
+    @Inject
+    lateinit var orderProcessLauncher: OrderProcessLauncher
 
     var user: User = User()
     lateinit var navOptions: NavOptions
@@ -140,13 +143,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     @RequiresApi(Build.VERSION_CODES.M)
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
-//        checkIfShouldShowAnyDialogs()
         initUserInfo()
-        initIntercom(user)
+        //initIntercom(user)
         initNavContriller()
         loadInitialAPI()
-//        checkIfUserActivated()
-        //intercom
         changeLangIntercom()
         initUpdateLocation()
         initDriverStatus()
@@ -158,7 +158,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         parseRemoteConfigStaticUrls()
         initNavOptions()
         observeWalletValue()
-        checkNotification()
         addObserve()
         checkLastUnratedOrder()
         initStartOrderProcessForResult()
@@ -171,10 +170,24 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         addScreenOnFlag()
         startSocketService()
         initArrivalNotifierSingle()
+        onNewIntent(intent)
     }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        checkNotification(intent)
+    }
+
 
     private fun initArrivalNotifierSingle() {
         arrivalNotifierSingle.init()
+        initStackHolder()
+    }
+
+    private fun initStackHolder() {
+        lifecycleScope.launch {
+            programShiftAdapter.init()
+        }
     }
 
     private fun startSocketService() {
@@ -220,16 +233,17 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     @SuppressLint("BatteryLife")
-    private fun initAskBatteryOptimizationPermission(){
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
+    private fun initAskBatteryOptimizationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             val powerManager = getSystemService(POWER_SERVICE) as PowerManager
             val isOptimized = powerManager.isIgnoringBatteryOptimizations(packageName).not()
-            if (isOptimized) DialogToOpenSetting.getInstance().showDialogToDisableBatteryOptimization(this){
-                val batteryIntent = Intent()
-                batteryIntent.action = Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
-                batteryIntent.data = Uri.parse("package:$packageName")
-                startActivity(batteryIntent)
-            }
+            if (isOptimized) DialogToOpenSetting.getInstance()
+                .showDialogToDisableBatteryOptimization(this) {
+                    val batteryIntent = Intent()
+                    batteryIntent.action = Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+                    batteryIntent.data = Uri.parse("package:$packageName")
+                    startActivity(batteryIntent)
+                }
         }
     }
 
@@ -241,7 +255,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                 Timber.e("initAskNotificationPermission $it")
                 if (it?.data != null) {
                     askNotificationPermission?.checkAskNotificationPermission()
-                    askNotificationPermission?.setOnRequestPermissionFinished{
+                    askNotificationPermission?.setOnRequestPermissionFinished {
                         Timber.e("initAskNotificationPermission approved")
                         initAskBatteryOptimizationPermission()
                     }
@@ -446,7 +460,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun callActivePremiumShifts() {
         assigningSingle.initObservers()
-        runningShiftSingle.loadActiveShifts()
     }
 
     private fun initCallUs() {
@@ -477,7 +490,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         navigateToOrderProcess(orderId)
     }
 
-
     fun navigateToOrderProcess(id: String?) {
         orderProcessLauncher.from(this)
             .orderId(id)
@@ -487,44 +499,31 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private var walletValue: String = "0.0"
 
-    private fun checkNotification() {
-        Timber.e(
-            "checkNotification ${intent?.getStringExtra(orderId)} ${
-                intent?.getStringExtra(
-                    "notificationType"
-                )
-            }"
-        )
-
-        runOnUiThread {
-            val intent = intent
-            if (intent != null) {
-                if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
-                    isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
-                } else if (intent.getStringExtra(ACCEPT_ORDER) == ACCEPT_ORDER) {
-                    sharedViewModel.acceptOrderAutomatically(true)
-                }
+    private fun checkNotification(intent: Intent?) {
+        val type = intent?.getStringExtra(FCM_NOTIFICATION_TYPE)
+        val orderId = intent?.getStringExtra("orderId")
+        val notificationType = intent?.getStringExtra("notificationType")
+        Timber.e("checkNotification $orderId")
+        Timber.e("checkNotification notificationType $notificationType")
+        if (intent != null) {
+            if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
+                isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
+            } else if (intent.getStringExtra(ACCEPT_ORDER) == ACCEPT_ORDER) {
+                sharedViewModel.acceptOrderAutomatically(true)
             }
         }
-
-        val notificationType = intent?.getStringExtra("notificationType")
 
         if (notificationType == NotificationType.COMPENSATION_REQUEST) {
             startActivity(Intent(this, CompensationActivity::class.java))
             return
         }
 
-        if (notificationType == NotificationType.CHAT_MESSAGE) {
-            val orderId = intent?.getStringExtra(orderId)
-            if (!orderId.isNullOrEmpty()) {
-                isNotificationChat = true
-                CourierChatActivity.start(this, orderId, ChatOtherSideInfo())
-            }
+        if (type == NotificationType.CHAT_MESSAGE) {
+            openOrderingChatByOrderId(orderId)
             return
         }
 
         if (notificationType == NotificationType.NEW_ORDER) {
-            val orderId = intent?.getStringExtra(orderId)
             if (!orderId.isNullOrEmpty()) {
                 navigateToMapOrderDetailsFragment(orderId, 0.0)
             }
@@ -535,15 +534,22 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
             navController.navigate(R.id.editDocumentsFragment)
             return
         }
-
     }
 
-    override fun onNewIntent(intent: Intent?) {
-        super.onNewIntent(intent)
-        Timber.e("onNewIntent")
+    private fun openOrderingChatByOrderId(orderId: String?) {
+        orderId ?: return
+        lifecycleScope.launchWhenResumed {
+            mainActivityViewModel.getChatInfoByOrderId(orderId).collectLatest {
+                        val chatInfo = it.data ?: return@collectLatest
+                        openChatActivity(orderId, chatInfo)
+                    }
+                }
+            }
+
+
+    private fun openChatActivity(orderId: String, chatInfo: ChatInfo) {
+        CourierChatActivity.start(this@MainActivity, orderId , chatInfo)
     }
-
-
     private fun showUpdateProfileDialog() {
         UpdateProfileDialog.showDialog(
             this@MainActivity,
@@ -753,7 +759,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
 
-
     private fun saveLocale(it: ProfileResponse) {
         profilePref.setUserInfo(profilePref.getUserInfo().apply {
             name = it.fullName
@@ -802,12 +807,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     }
 
     fun navigateToChat(order: RunningOrdersResponse) {
-
-        val chatOtherSideInfo = ChatOtherSideInfo(
-            name = (if (order.orderType == OrderType.FOOD.type) order.name + " & " + order.pickup_Details
-            else order.name).toString(),
-            phone = order.phoneNumber ?: "",
-            otherSideLocation = OtherSideLocation(
+        val chatOtherSideInfo = ChatInfo(
+            senderName =  profilePref.getUserInfo().name?:"",
+            receiverName = order.name.toString(),
+            receiverPhone = order.phoneNumber ?: "",
+            receiverLocation = OtherSideLocation(
                 order.dropOffLocation?.latitude ?: 0.0, order.dropOffLocation?.longitude ?: 0.0
             )
         )

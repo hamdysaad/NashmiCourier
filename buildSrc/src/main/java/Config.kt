@@ -7,8 +7,8 @@ object Config {
         const val compileSdkVersion = 33
         const val minSdkVersion = 21
         const val ndkVersion = "23.1.7779620"
-        const val versionCode = 191
-        const val versionName = "4.55"
+        const val versionCode = 192
+        const val versionName = "4.56"
         const val testRunner = "androidx.test.runner.AndroidJUnitRunner"
         const val consumerProguardFiles = "consumer-rules.pro"
         const val DeveloperFlavorDimension = "developer"
@@ -77,6 +77,7 @@ object Config {
         const val baseAuth = ":BaseModules:baseLibs:auth"
         const val generalConfig = ":BaseModules:baseLibs:generalConfig"
         const val baseNavigation = ":BaseModules:baseLibs:BaseNavigation"
+        const val utils_lib = ":BaseModules:baseLibs:Utils"
 
         //Base features
         const val baseFeature_orderChatGroup = ":BaseModules:baseFeatures:OrderChatGroup"
@@ -100,10 +101,10 @@ object Config {
             const val save_cards = ":BaseModules:baseFeatures:wallet:SavedCards"
             const val donation_lib = ":BaseModules:baseLibs:donationLib"
 
-
         }
-        const val intro = ":features:Intro"
 
+        const val intro = ":features:Intro"
+        const val feature_talqa = ":features:Talqa"
     }
 
 }

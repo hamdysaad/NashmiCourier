@@ -35,36 +35,50 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:background="@color/white"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/linearLayoutCompat"
             app:layout_constraintTop_toBottomOf="@+id/tab_layout" />
 
-        <FrameLayout
-            android:id="@+id/progressContainer"
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/linearLayoutCompat"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="8dp"
-            android:layout_marginBottom="80dp"
+            android:orientation="vertical"
+            android:background="@color/white_smoke2"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent">
 
+            <FrameLayout
+                android:id="@+id/progressContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/transparent"
+                android:layout_marginBottom="15dp"
+                android:layout_marginHorizontal="8dp"/>
 
-        <FrameLayout
-            android:id="@+id/popupContainer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/_40sdp"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:visibility="gone">
+            <FrameLayout
+                android:id="@+id/driverStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/transparent"/>
 
-            <include
-                android:id="@+id/messagePop"
-                layout="@layout/home_inbox_unread_message_layout" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+            <FrameLayout
+                android:id="@+id/popupContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_40sdp"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                tools:visibility="gone">
 
-        </FrameLayout>
+                <include
+                    android:id="@+id/messagePop"
+                    layout="@layout/home_inbox_unread_message_layout" />
+
+            </FrameLayout>
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

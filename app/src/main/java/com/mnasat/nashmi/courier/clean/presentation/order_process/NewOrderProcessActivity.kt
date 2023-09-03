@@ -37,6 +37,7 @@ import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.visible
+import com.shgardi.basecore.utils.toJsonString
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
@@ -267,6 +268,7 @@ open class NewOrderProcessActivity :
 
 
     private fun finishOrder() {
+        Timber.e("finishOrder")
         hideDialogLoading()
         finish()
         goToRateUserScreen()
@@ -274,6 +276,7 @@ open class NewOrderProcessActivity :
     }
 
     private fun goToRateUserScreen() {
+        Timber.e("goToRateUserScreen")
         orderModel?.run {
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
             OrderMapper.mapOrderModelToUnratedOrderModel(orderModel!!)?.let {
@@ -296,6 +299,7 @@ open class NewOrderProcessActivity :
     }
 
     private fun goToMainActivity() {
+        Timber.e("goToMainActivity")
 //        MainActivity.start(this)
         finish()
     }
@@ -402,11 +406,16 @@ open class NewOrderProcessActivity :
 
     private fun navigateToChat() {
         checkInternetConnection(action = {
-            val chatOtherSideInfo =
-                orderProcessViewModel.getChatOtherSideInfo(orderModel?.getOrderTitle(this))
-            NavigationHandler.navigateToChat(
-                this, chatActivityResult, orderModel?.id ?: "", chatOtherSideInfo
-            )
+            lifecycleScope.launchWhenResumed {
+                orderProcessViewModel.getChatOtherSideInfo().collectLatest {
+                    NavigationHandler.navigateToChat(
+                        this@NewOrderProcessActivity,
+                        chatActivityResult,
+                        orderModel?.id ?: "",
+                        chatOtherSideInfo = it.toJson()
+                    )
+                }
+            }
         })
     }
 

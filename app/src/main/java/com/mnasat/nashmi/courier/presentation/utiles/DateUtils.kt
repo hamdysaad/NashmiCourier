@@ -99,15 +99,15 @@ object DateUtils {
     }
 
     // time only
-    fun String.toTime(withLocale: Locale = Locale.getDefault()): String {
+    fun String.toTime(withLocale: Locale = Locale.ENGLISH): String {
         val splitDateArr = this.split("+")
         return convertDateToHour(splitDateArr[0], withLocale)
     }
 
     // 2022-02-03T00:00:00
-    fun convertDateToHour(currentDate: String, withLocale: Locale = Locale.getDefault()): String {
+    fun convertDateToHour(currentDate: String, withLocale: Locale = Locale.ENGLISH): String {
         var date = currentDate
-        var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
+        var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.ENGLISH)
         spf.timeZone = TimeZone.getTimeZone("UTC")
         val newDate = spf.parse(date)
 
@@ -197,7 +197,7 @@ object DateUtils {
     fun String.getDateWithServerTimeStamp(): Date? {
         val dateFormat = SimpleDateFormat(
             "yyyy-MM-dd'T'HH:mm:ss.SSS",
-            Locale.getDefault()
+            Locale.ENGLISH
         )
         dateFormat.timeZone = TimeZone.getDefault()  // IMP !!!
         return try {
@@ -211,7 +211,7 @@ object DateUtils {
     fun Date.getStringTimeStampWithDate(): String {
         val dateFormat = SimpleDateFormat(
             "hh:mm a",
-            Locale.getDefault()
+            Locale.ENGLISH
         )
         dateFormat.timeZone = TimeZone.getDefault()
         return dateFormat.format(this)
@@ -258,7 +258,7 @@ object DateUtils {
         Log.d("TestingDate ", "currentDate " + currentDate.toString())
 
         try {
-            var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault())
+            var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.ENGLISH)
             val newDate = spf.parse(date)
             spf = SimpleDateFormat("dd/MM/yyyy")
             date = spf.format(newDate)
@@ -357,8 +357,8 @@ object DateUtils {
     //date only
     fun String.toLocalizedDate(): String {
         val dateStr = this.split("T").first().toString()
-        val date = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(dateStr)
-        val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+        val date = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH).parse(dateStr)
+        val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
         return dateFormat.format(date)
     }
 
@@ -377,12 +377,12 @@ object DateUtils {
         if (getAppLanguage() == "ar" || getAppLanguage() == "ar-SA") {
             inputFormat = SimpleDateFormat(
                 "HH:mm",
-                Locale("ar")
+                Locale.ENGLISH
             )
 
             outputFormat = SimpleDateFormat(
                 "hh:mm aa",
-                Locale("ar")
+                Locale.ENGLISH
             )
         }
 

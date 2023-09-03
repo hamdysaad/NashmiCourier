@@ -32,7 +32,8 @@ fun HmsRemoteMessage.toShgardiRemoteMessage(): ShgardiRemoteMessages {
 }
 
 fun ShgardiRemoteMessages.getNotificationType(): NotificationType {
-    return if (data[FCM_NOTIFICATION_TYPE] in inboxTypes) NotificationType.INBOX
+    return if (data[FCM_NOTIFICATION_TYPE] in inboxTypes)
+        NotificationType.INBOX
     else NotificationType.NOTIFICATION
 }
 

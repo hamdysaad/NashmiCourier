@@ -6,6 +6,7 @@ import androidx.annotation.Keep
 import androidx.annotation.StringRes
 import com.mnasat.nashmi.courier.R
 import com.shgardi.basecore.data.OrderType
+import kotlin.math.absoluteValue
 
 @Keep
 data class HistoryOrderDetailsUiState(
@@ -14,6 +15,7 @@ data class HistoryOrderDetailsUiState(
     val isError: Boolean = false,
     val errorMessage: String? = null
 )
+
 @Keep
 data class OrderUiState(
     val orderId: String,
@@ -31,8 +33,13 @@ data class OrderUiState(
     val orderType_2: Int? = null
 ) {
     val viewInvoiceVisibility =
-        if (orderType == OrderType.Type.FOOD || invoice.invoiceImage == null) View.GONE else View.VISIBLE
+        if (orderType in listOf(
+                OrderType.Type.FOOD,
+                OrderType.Type.Logistic
+            ) || invoice.invoiceImage == null
+        ) View.GONE else View.VISIBLE
 }
+
 @Keep
 data class StoreUiState(
     val name: String? = "",
@@ -47,6 +54,7 @@ data class StoreUiState(
     val rateVisibility
         get() = if (isRealStore) View.VISIBLE else View.GONE
 }
+
 @Keep
 data class UserUiState(
     val id: String = "",
@@ -59,6 +67,7 @@ data class UserUiState(
     val canRateUserVisibility
         get() = if (isRated) View.INVISIBLE else View.VISIBLE
 }
+
 @Keep
 data class InvoiceUiState(
     val invoiceImage: String? = null,
@@ -96,7 +105,7 @@ data class InvoiceUiState(
     else context.getString(R.string.compensation_to_wallet)
 
     fun getActionWallet(context: Context) =
-        walletAction?.toString().plus(" ${context.getString(R.string.sar)}")
+        walletAction?.absoluteValue?.toString().plus(" ${context.getString(R.string.sar)}")
 
     fun getWalletActionVisibility() = if (walletAction!! == 0f) View.GONE else View.VISIBLE
 
@@ -104,11 +113,13 @@ data class InvoiceUiState(
         get() = if (tips > 0) View.VISIBLE else View.GONE
 
 }
+
 @Keep
 data class AddressUiState(
     val from: String = "",
     val to: String = ""
 )
+
 @Keep
 data class ProductUiState(
     val id: Long,
