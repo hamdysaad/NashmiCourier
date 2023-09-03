@@ -68,9 +68,6 @@ class RunningOrderViewModel @Inject constructor(
                             runningOrdersLiveData.value = NetworkResource.success(
                                 currentRunningOrders
                             )
-
-
-
                             currentRunningOrders
                         }
                     )
@@ -87,10 +84,6 @@ class RunningOrderViewModel @Inject constructor(
             val runninglist = runningOrdersResource.data ?: emptyList()
             if (refreshUnreadCount && runninglist.isNotEmpty())
                 getUnreadMessages(runninglist)
-//            if (runninglist.isEmpty()) {
-//                setSelectedPosition(0)
-//            } else
-//                setSelectedPosition(1)
         }
     }
 
