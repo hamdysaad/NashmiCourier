@@ -614,11 +614,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                 mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
             )
 
-            registerReceiver(
-                runningOrderVM.refreshUnreadMessagesCountReceiver,
-                IntentFilter(REFRESH_UNREAD_MESSAGES_COUNT_ACTION)
-            )
-
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -674,8 +669,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         super.onPause()
         registerCurrentOrdersBroadcast(false)
         registerBroadcastUpdateWallet(false)
-
-        unregisterReceiver(runningOrderVM.refreshUnreadMessagesCountReceiver)
 
         dismissDialogs()
 

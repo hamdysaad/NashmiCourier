@@ -1,8 +1,5 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -24,8 +21,6 @@ import com.mnasat.nashmi.courier.domain.usecases.orders.running_order_details.Ge
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.*
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationSubscription
-import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler
-import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.ORDER_ID_TAG
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.shgardi.basecore.pref.User
 import com.shgardi.network.NetworkResource
@@ -37,6 +32,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.flow
 import shgardi.order.chat.group.domain.GetUnreadMessagesUseCase
+import shgardi.order.chat.group.domain.UnreadMessagesObserver
 import shgardi.order.chat.group.presentation.ChatInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
@@ -50,6 +46,7 @@ class NewOrderProcessViewModel @Inject constructor(
     private val updateOrderStatusUseCase: UpdateOrderStatusUseCase,
     private val showUserConfirmedModeUseCase: ShowUserConfirmedModeUseCase,
     private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase,
+    private val unreadMessagesObserver: UnreadMessagesObserver,
     private val askUserToPayOrderUseCase: AskUserToPayOrderUseCase,
     private val orderCancellationSubscription: OrderCancellationSubscription,
     private val storePickupConfirmationUseCase: StorePickupConfirmationSocketListener,
@@ -81,15 +78,6 @@ class NewOrderProcessViewModel @Inject constructor(
     private val _unreadMessagesCount = MutableLiveData(0)
     val unreadMessagesCount: LiveData<Int> = _unreadMessagesCount
 
-    val refreshUnreadMessagesCountReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            if (intent.action == MyCustomNotificationHandler.REFRESH_UNREAD_MESSAGES_COUNT_ACTION) {
-                orderModelLD.value?.id?.let {
-                    if (it == intent.getStringExtra(ORDER_ID_TAG)) increaseUnreadMessagesCount()
-                }
-            }
-        }
-    }
 
     val channel = MutableStateFlow<OrderProcessEvent>(OrderProcessEvent.HandleLoading(true))
 
@@ -162,6 +150,7 @@ class NewOrderProcessViewModel @Inject constructor(
         initOrderCancellationState()
         initOrderPaid()
         initOrderPaymentTypeUpdated()
+        reloadMessageCount()
     }
 
     override fun onCleared() {
@@ -416,29 +405,27 @@ class NewOrderProcessViewModel @Inject constructor(
                 )
             )
          emit(chatInfo)
-        }
+     }
 
-    private fun updateUnreadMessagesCount() {
+    private fun reloadMessageCount() {
         orderModelLD.value?.id?.let { orderId ->
             viewModelScope.launch {
-                getUnreadMessagesUseCase.getListOfOrdersUnreadMessagesCount(listOf(orderId)) { list ->
-                    if (list.isNotEmpty()) _unreadMessagesCount.postValue(list[0].unReadedMessageCount)
+                unreadMessagesObserver.reloadUnreadMessages(listOf(orderId))
+            }
+        }
+    }
+
+    private fun updateUnreadMessagesCount() {
+        viewModelScope.launch {
+            orderModelLD.value?.id?.let { orderId ->
+                unreadMessagesObserver.unreadMessagesFlow.collect{counnt ->
+                    val count = counnt.find { it.orderId == orderId }?.unReadedMessageCount
+                    _unreadMessagesCount.postValue(count)
                 }
             }
         }
     }
 
-    fun clearUnreadMessagesCount() {
-        viewModelScope.launch {
-            _unreadMessagesCount.value = 0
-        }
-    }
-
-    fun increaseUnreadMessagesCount() {
-        viewModelScope.launch {
-            _unreadMessagesCount.value = (_unreadMessagesCount.value ?: 0) + 1
-        }
-    }
 
     fun askUserToPay(orderModel: OrderModel?) {
         orderModel ?: return

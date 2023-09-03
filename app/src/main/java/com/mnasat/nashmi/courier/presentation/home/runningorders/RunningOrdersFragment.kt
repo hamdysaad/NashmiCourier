@@ -155,7 +155,6 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
     override fun onClick(pos: Int) {
         try {
             if (adapter.itemCount > 0) {
-                runningOrderViewModel.clearMessageChat()
                 navigateToOrderProcess(adapter.currentList[pos].id ?: "")
             }
         } catch (ex: IndexOutOfBoundsException) {
