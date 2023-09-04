@@ -71,9 +71,8 @@ class RunningOrderViewModel @Inject constructor(
                             currentRunningOrders
                         }
                     )
-
-
                 }
+                reloadMessageCount()
             }
         }
     }
@@ -83,7 +82,7 @@ class RunningOrderViewModel @Inject constructor(
             val runningOrdersResource = runningOrders.refreshAwait()
             val runninglist = runningOrdersResource.data ?: emptyList()
             if (refreshUnreadCount && runninglist.isNotEmpty())
-                getUnreadMessages(runninglist)
+                reloadMessageCount()
         }
     }
 
@@ -94,6 +93,7 @@ class RunningOrderViewModel @Inject constructor(
             CoroutineScope(Dispatchers.IO).launch {
                 val ids = runninglist.filter { !it.id.isNullOrEmpty() }.map { it.id!! }
                 unreadMessagesObserver.reloadUnreadMessages(ids)
+                getUnreadMessages(runninglist)
             }
         }
     }

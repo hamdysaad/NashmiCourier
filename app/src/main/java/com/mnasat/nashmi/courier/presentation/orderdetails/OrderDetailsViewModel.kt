@@ -12,7 +12,6 @@ import com.mnasat.nashmi.courier.domain.usecases.orders.socket.DriverAcceptedOrd
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
-import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.basecore.utils.SubjectObserver
 import com.shgardi.network.DataLayerError
 import com.shgardi.network.NetworkResource
@@ -25,6 +24,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONObject
 import retrofit2.Response
+import shgardi.order.chat.group.domain.UnreadMessagesObserver
 import timber.log.Timber
 import javax.inject.Inject
 import kotlin.collections.set
@@ -37,8 +37,9 @@ class OrderDetailsViewModel @Inject constructor(
     private val runningOrders: RunningOrders,
     private val ordersQueue: OrdersQueue,
     private val orderCancellation: OrderCancellation,
-    private val orderAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener
-) : ViewModel() {
+    private val orderAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
+    private val unreadMessagesObserver: UnreadMessagesObserver,
+    ) : ViewModel() {
 
     private var acceptOrderJop: Job? = null
     private var orderAcceptedObserver: SocketMethodObserver<String?>? = null
@@ -123,10 +124,14 @@ class OrderDetailsViewModel @Inject constructor(
                 orderDetailsResult.postValue(NetworkResource.error(message))
                 return super.onFetchErrorFromBody(errorBody)
             }
-
+        }
+        unReadMessageCount(orderId)
+    }
+    fun unReadMessageCount(orderId: String){
+        viewModelScope.launch {
+            unreadMessagesObserver.setFirstCounter(orderId)
         }
     }
-
 
     private fun initOrderItems(orderModel: OrderModel) {
         if (orderModel.items.isNullOrEmpty())

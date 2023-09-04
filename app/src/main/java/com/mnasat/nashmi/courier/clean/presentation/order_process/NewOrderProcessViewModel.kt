@@ -150,7 +150,6 @@ class NewOrderProcessViewModel @Inject constructor(
         initOrderCancellationState()
         initOrderPaid()
         initOrderPaymentTypeUpdated()
-        reloadMessageCount()
     }
 
     override fun onCleared() {
