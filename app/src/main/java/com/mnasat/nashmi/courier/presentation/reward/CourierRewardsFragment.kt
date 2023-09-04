@@ -27,17 +27,17 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
         binding.rvRewards.adapter = rewardsAdapter
         rewardViewModel.getRewardsList()
         observeOnData()
-        initViwModel()
+       // initViwModel()
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        rewardViewModel.onDestroy()
-    }
-
-    private fun initViwModel() {
-        rewardViewModel.initView()
-    }
+//    override fun onDestroy() {
+//        super.onDestroy()
+//        rewardViewModel.onDestroy()
+//    }
+//
+//    private fun initViwModel() {
+//        rewardViewModel.initView()
+//    }
 
 
     private fun observeOnData() {
