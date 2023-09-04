@@ -33,7 +33,11 @@ data class OrderUiState(
     val orderType_2: Int? = null
 ) {
     val viewInvoiceVisibility =
-        if (orderType == OrderType.Type.FOOD || invoice.invoiceImage == null) View.GONE else View.VISIBLE
+        if (orderType in listOf(
+                OrderType.Type.FOOD,
+                OrderType.Type.Logistic
+            ) || invoice.invoiceImage == null
+        ) View.GONE else View.VISIBLE
 }
 
 @Keep

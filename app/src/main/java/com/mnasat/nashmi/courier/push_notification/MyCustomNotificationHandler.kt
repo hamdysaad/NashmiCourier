@@ -47,7 +47,6 @@ import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.intercom.handlePush
 import kotlinx.android.parcel.Parcelize
 import shgardi.finance.wallet.presentation.WalletCourierActivity
-import shgardi.order.chat.group.domain.UnreadMessagesObserver
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -66,8 +65,7 @@ class MyCustomNotificationHandler @Inject constructor(
     private val orderPaidListenerUseCase: OrderPaidSocketListener,
     private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
     private val app: App,
-    private val talqaRunningShiftHandler: TalqaRunningShiftHandler,
-    private val unreadMessagesObserver: UnreadMessagesObserver
+    private val talqaRunningShiftHandler: TalqaRunningShiftHandler
 ) {
 
     private var mNotificationId = 0
@@ -183,23 +181,7 @@ class MyCustomNotificationHandler @Inject constructor(
         }
 
         if (notificationType == NotificationType.CHAT_MESSAGE) {
-            val currentActivity = (context as? NashmiApplication)?.mCurrentActivity
-            try {
-                NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
-                SoundUtils.playReceiveChatMessageSound()
-                val orderId = remoteMessage.data["orderId"].toString()
-                Timber.d("notification message ${remoteMessage.data}")
-                Timber.d("message body }")
-                CourierChatActivity.sendNewMessagesFromNotificationBroadcast(
-                    context, orderId
-                )
-                if (currentActivity !is CourierChatActivity || currentActivity.getOrderId() !=orderId) {
-                    unreadMessagesObserver.incrementUnreadCount(orderId)
-                    sendNotification(context, remoteMessage)
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
+            onNewChatMessage(remoteMessage, context)
             return
         }
 
@@ -396,6 +378,26 @@ class MyCustomNotificationHandler @Inject constructor(
         Timber.d("Message body : %s", remoteMessage.body)
         sendNotification(context, remoteMessage)
 
+    }
+
+    private fun onNewChatMessage(remoteMessage: ShgardiRemoteMessages, context: Context) {
+        val currentActivity = (context as? NashmiApplication)?.mCurrentActivity
+        try {
+            NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
+            SoundUtils.playReceiveChatMessageSound()
+            val orderId = remoteMessage.data["orderId"].toString()
+            Timber.d("notification message ${remoteMessage.data}")
+            Timber.d("message body }")
+            CourierChatActivity.sendNewMessagesFromNotificationBroadcast(context, orderId)
+            if (currentActivity !is CourierChatActivity || currentActivity.getOrderId() != orderId) {
+                sendNotification(context, remoteMessage)
+                context.sendBroadcast(Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
+                    putExtra(ORDER_ID_TAG, getRealOrderId(orderId))
+                })
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     private fun handleSuspend(remoteMessage: ShgardiRemoteMessages, context: Context) {

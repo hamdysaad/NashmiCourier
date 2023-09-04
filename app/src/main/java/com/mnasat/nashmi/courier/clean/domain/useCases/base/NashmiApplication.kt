@@ -37,6 +37,7 @@ import com.shgardi.shgardimap.ShgardiMapApp
 import com.shgardi.socket.*
 import com.shgardi.socket.usecases.SocketConnectionUseCase
 import dagger.hilt.android.HiltAndroidApp
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -61,6 +62,7 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
 
     override fun onCreate() {
         super.onCreate()
+        Timber.i("OutOfZoneNotificationHandler, init from App class")
         NetworkModule.initNetworkModule(this)
         disableDarkMode()
         NotificationPrefs.init(applicationContext)

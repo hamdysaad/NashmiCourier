@@ -13,7 +13,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNotification
+import com.mnasat.nashmi.courier.presentation.updatelocation.premiumprogram.ProgramShiftAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
 import com.shgardi.basecore.data.BasePreferenceStorage
@@ -44,7 +44,6 @@ class UpdateDriverLocationSingle @Inject constructor(
     private val socketService: SocketService,
     val auth: ShgardiAuthenticate,
     private val lastLocationPref: LastLocationPref,
-    private val outOfZoneNotification: OutOfZoneNotification,
     private val runningOrders: RunningOrders,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
     @ApplicationContext context: Context,
@@ -262,21 +261,21 @@ class UpdateDriverLocationSingle @Inject constructor(
                 if (!canUpdateLocation) return
 
                 requestParam.location = LocationLatLng(location.latitude, location.longitude)
-                val polygons = programShiftHandler.polygon
-                Timber.e("polygons $polygons")
-                polygons?.let { polygon ->
-                    location.toShgardiLatLng().let { currentLocation ->
-                        requestParam.isInBoundingGeofencing =
-                            checkLocationOutSidePolygonUseCase.isLocationInArea(
-                                currentLocation.latitude,
-                                currentLocation.longitude,
-                                polygon.getPoints()
-                                    .map { PolygonsLatLng(it.latitude, it.longitude) }
-                            )
-                        programShiftHandler.updateInZone(requestParam.isInBoundingGeofencing == true)
-                    }
+                with(programShiftHandler.programShiftValue){
+                    if (hasShift)
+                        polygon?.let { polygon ->
+                            location.toShgardiLatLng().let { currentLocation ->
+                                requestParam.isInBoundingGeofencing =
+                                    checkLocationOutSidePolygonUseCase.isLocationInArea(
+                                        currentLocation.latitude,
+                                        currentLocation.longitude,
+                                        polygon.getPoints()
+                                            .map { PolygonsLatLng(it.latitude, it.longitude) }
+                                    )
+                                programShiftHandler.updateInZone(requestParam.isInBoundingGeofencing)
+                            }
+                        }
                 }
-                outOfZoneNotification.check(requestParam)
                 Timber.i("UpdateLocation -> $requestParam")
                 socketService.invoke(UPDATE_DRIVER_LOCATION, requestParam)
                 callback?.invoke(location)

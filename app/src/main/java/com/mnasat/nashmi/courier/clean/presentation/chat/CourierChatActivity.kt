@@ -22,11 +22,12 @@ class CourierChatActivity : ChatActivity() {
     companion object {
         fun startWithActivityLauncherResult(
             context: Context,
-            launcher: ActivityResultLauncher<Intent>,
+            launcher: ActivityResultLauncher<Intent>?,
             orderId: String,
             chatInfo: ChatInfo,
         ) {
-            ChatActivity.startWithActivityLauncherResult(context, launcher, orderId, chatInfo)
+            val intent = getCourierChatIntent(context, orderId, chatInfo)
+            launcher?.launch(intent)
         }
 
         fun start(
@@ -34,12 +35,17 @@ class CourierChatActivity : ChatActivity() {
             orderId: String,
             chatInfo: ChatInfo,
         ) {
-            ChatActivity.start(context, orderId, chatInfo)
+            val intent = getCourierChatIntent(context, orderId, chatInfo)
+            context.startActivity(intent)
         }
+
+        private fun getCourierChatIntent(context: Context,
+                                 orderId: String,
+                                 chatInfo: ChatInfo,
+        ) = getChatActivityIntent(context, orderId, chatInfo, CourierChatActivity::class.java)
 
         fun sendNewMessagesFromNotificationBroadcast(context: Context, body: String) {
             sendNewMessageFromNotification(context, body)
         }
-
     }
 }

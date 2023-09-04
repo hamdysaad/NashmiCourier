@@ -504,7 +504,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="no_programs_to_show">No Programs to show</string>
     <string name="there_is_an_upcoming_shift">There is an upcoming premium shift starting from</string>
     <string name="there_is_an_shift_start_now">Your shift has been started</string>
-    <string name="out_of_zone_notification">You are out of zone</string>
+    <string name="out_of_zone_notification">You\'re now out of your zone!</string>
     <string name="till">till</string>
     <string name="completed">Completed</string>
     <string name="number_of_days_info">The number of days for this shift are (%1$s) days</string>
@@ -517,6 +517,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="offline">offline</string>
     <string name="out_of_zone">Out of Zone</string>
     <string name="warning_out_of_zone">Warning! Out of  Zone</string>
+    <string name="title_warning">Warning!</string>
     <string name="active_2">Active</string>
     <string name="shift_info_content_1">The price for each shift hour is different.</string>
     <string name="shift_info_content_2">The conditions to get the full guarantee amount.</string>

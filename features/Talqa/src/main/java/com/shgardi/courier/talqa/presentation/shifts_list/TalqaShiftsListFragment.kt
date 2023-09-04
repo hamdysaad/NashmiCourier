@@ -180,6 +180,7 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
     }
 
     private fun openDatePickerTo() {
+        if (dateRangePicker.isAdded) return
         dateRangePicker.show(
             this@TalqaShiftsListFragment.requireActivity().supportFragmentManager, "datePicker"
         )
@@ -192,6 +193,7 @@ class TalqaShiftsListFragment : BaseFragment<FragmentTalqaShiftsListBinding>(), 
     }
 
     private fun onOpenDatePickerFrom() {
+        if (dateRangePicker.isAdded) return
         dateRangePicker.show(
             this@TalqaShiftsListFragment.requireActivity().supportFragmentManager, "datePicker"
         )
