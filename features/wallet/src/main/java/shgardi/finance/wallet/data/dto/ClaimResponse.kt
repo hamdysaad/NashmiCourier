@@ -30,11 +30,14 @@ data class ClaimResponse(
     fun getMaxTransaction() = maxAmountAllowed
     fun getIsPercentage() = isPrecentage
     fun getTypeTips(context: Context): String =
-        if (ClaimType.NCBBank.value == claimType) context.getString(R.string.no_transaction_fee) else String.format(
+         String.format(
             context.getString(R.string.transaction_fee),
            commission?.toString()?.plus("%"))
 
     @SuppressLint("UseCompatLoadingForDrawables")
-    fun getBankImage(context: Context) = if (ClaimType.NCBBank.value == claimType) context.getDrawable(R.drawable.bank_withdraw) else
+    fun getBankImage(context: Context) = if (ClaimType.NCBBank.value == claimType) context.getDrawable(R.drawable.bank) else
         context.getDrawable(R.drawable.ic_stc_withdraw)
+
+    fun getBankName(context: Context): String =
+        if (ClaimType.NCBBank.value == claimType) context.getString(R.string.bank_account) else name
 }
