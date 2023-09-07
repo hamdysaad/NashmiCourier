@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.updatelocation
 
-import android.content.Context
 import android.location.Location
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
@@ -8,22 +7,18 @@ import androidx.lifecycle.asLiveData
 import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
+import com.mnasat.nashmi.courier.data.updatelocation.models.SendDriverLocationModel
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
-import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.updatelocation.premiumprogram.ProgramShiftAdapter
-import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
-import com.shgardi.basecore.data.BasePreferenceStorage
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.polygons.PolygonsLatLng
 import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
-import com.shgardi.socket.SocketService
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -41,16 +36,15 @@ import kotlin.coroutines.suspendCoroutine
 
 @Singleton
 class UpdateDriverLocationSingle @Inject constructor(
-    private val socketService: SocketService,
     val auth: ShgardiAuthenticate,
     private val lastLocationPref: LastLocationPref,
     private val runningOrders: RunningOrders,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
-    @ApplicationContext context: Context,
     private val checkLocationOutSidePolygonUseCase: CheckLocationOutSidePolygonUseCase,
     private val generalConfigSingle: GeneralConfigSingle,
-    private val programShiftHandler: ProgramShiftAdapter
-) : BasePreferenceStorage(context) {
+    private val programShiftHandler: ProgramShiftAdapter,
+    private val updateDriverLocationUseCase: UpdateDriverLocationUseCase
+) {
 
     private var refreshLocationJop: Job? = null
     private var getCurrentLocationResource: NetworkResource<Location?>? = null
@@ -137,7 +131,6 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     private fun initOnDriverStateUpdate() {
         getDriverStatusUseCase.driverStatusState.asLiveData().observeForever {
-            // Timber.e("UpdateLocation getDriverStatusUseCase.driverStatusState $it")
             if (it.status == Status.LOADING) return@observeForever
             val status = it.data ?: return@observeForever
             val isActive = status.isActive
@@ -261,7 +254,7 @@ class UpdateDriverLocationSingle @Inject constructor(
                 if (!canUpdateLocation) return
 
                 requestParam.location = LocationLatLng(location.latitude, location.longitude)
-                with(programShiftHandler.programShiftValue){
+                with(programShiftHandler.programShiftValue) {
                     if (hasShift)
                         polygon?.let { polygon ->
                             location.toShgardiLatLng().let { currentLocation ->
@@ -277,7 +270,7 @@ class UpdateDriverLocationSingle @Inject constructor(
                         }
                 }
                 Timber.i("UpdateLocation -> $requestParam")
-                socketService.invoke(UPDATE_DRIVER_LOCATION, requestParam)
+                updateDriverLocationUseCase.invoke(requestParam)
                 callback?.invoke(location)
                 lastLocation = location
                 updatedLocationLD.emit(location)
@@ -337,6 +330,8 @@ class UpdateDriverLocationSingle @Inject constructor(
         val orderLocationData = SendDriverLocationModel.OrderLocationData()
         orderLocationData.orderId = this.id
         orderLocationData.buyerId = this.buyerId
+        orderLocationData.orderStatus = this.orderStatus
+        orderLocationData.orderType = this.orderType
         return orderLocationData
     }
 
