@@ -66,6 +66,6 @@ object ApiUrlsConstants {
     const val DriverShiftDetails = "DriverShift/{id}/"
     const val getShiftDetailsForDate = "Drivers/GetShiftDetailsForDate"
 
-    const val UPDATE_DRIVER_LOCATION = "tracking/api/1/TrackingDriversDashbBoard/trackingDrivers/UpdateDriverLocation"
+    const val UPDATE_DRIVER_LOCATION = "tracking/api/1/TrackingDrivers/trackingDrivers/UpdateDriverLocation"
 
 }
