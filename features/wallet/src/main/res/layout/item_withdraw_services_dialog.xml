@@ -62,13 +62,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:text="@{dto.getTypeTips(context)}"
-                tools:text="@string/no_transaction_fee"
                 android:textAlignment="viewStart"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_10ssp"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="@+id/typeTV"
-                app:layout_constraintTop_toBottomOf="@+id/typeTV" />
+                app:layout_constraintTop_toBottomOf="@+id/typeTV"
+                tools:text="@string/no_transaction_fee" />
 
             <RadioButton
                 android:id="@+id/radioButtonNcb"

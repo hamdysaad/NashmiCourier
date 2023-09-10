@@ -11,6 +11,7 @@ import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
+import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.basecore.presentation.extensions.navigateSafe
 import com.shgardi.network.Status
@@ -30,10 +31,11 @@ class ConfirmTransactionFragment :
 
     private lateinit var etAmount: EditText
     private lateinit var tvAccountNumber: TextView
-    private lateinit var ivShowBank: ImageView
     private lateinit var btnTransfer: Button
+    private lateinit var transactionFee: TextView
     private var isClicked = false
     var claimResponse: ClaimResponse? = null
+    var profilePref: ProfilePref? = null
 
     lateinit var request: UserClaimRequest
     private var currentWalletValue: Double = 0.0
@@ -45,9 +47,9 @@ class ConfirmTransactionFragment :
 
     override fun initUI(savedInstanceState: Bundle?) {
         btnTransfer = binding.btnTransfer
-        ivShowBank = binding.ivShowBank
         tvAccountNumber = binding.tvAccountNumber
         etAmount = binding.etAmount
+        transactionFee = binding.tvTransactionFee
         getPassedArgs()
         observeClaimResponse()
 
@@ -108,6 +110,7 @@ class ConfirmTransactionFragment :
         }
 
         binding.tvWalletValueWalletMain.text = currentWalletValue.toString()
+        binding.tvTransactionFee.text = claimResponse?.getTypeTips(requireContext())
 
         binding.btnTransfer.setOnClickListener {
             lifecycleScope.launchWhenResumed {
@@ -116,18 +119,6 @@ class ConfirmTransactionFragment :
                     showDialogLoading()
                     withDrawViewModel.claimMoney(request)
                 }
-            }
-        }
-
-        ivShowBank.setOnClickListener {
-            if (isClicked) {
-                isClicked = false
-                ivShowBank.setImageResource(R.drawable.ic_password_visible)
-                tvAccountNumber.text = hideBankAccountNumber(chosenBankAccount?.number.toString())
-            } else {
-                isClicked = true
-                ivShowBank.setImageResource(R.drawable.ic_password_invisible)
-                tvAccountNumber.text = chosenBankAccount?.number.toString()
             }
         }
 

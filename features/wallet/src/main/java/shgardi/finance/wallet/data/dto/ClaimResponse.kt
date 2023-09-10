@@ -25,14 +25,22 @@ data class ClaimResponse(
 ) : Parcelable {
 
 
-    // fun getFinalCommission() = finalCommission
+    @JvmName("getFinalCommission1")
+    fun getFinalCommission() = finalCommission
     fun getMinTransaction() = minAmountAllowed
     fun getMaxTransaction() = maxAmountAllowed
-    fun getIsPercentage() = isPrecentage
+
     fun getTypeTips(context: Context): String =
-         String.format(
-            context.getString(R.string.transaction_fee),
-           commission?.toString()?.plus("%"))
+        if (isPrecentage == true){
+            String.format(
+                context.getString(R.string.transaction_fee),
+                getFinalCommission().toString().plus(" ").plus("%"))
+        }else {
+            String.format(
+                context.getString(R.string.transaction_fee),
+                getFinalCommission().toString()).plus(" ").plus(context.getString(R.string.sar))
+        }
+
 
     @SuppressLint("UseCompatLoadingForDrawables")
     fun getBankImage(context: Context) = if (ClaimType.NCBBank.value == claimType) context.getDrawable(R.drawable.bank) else

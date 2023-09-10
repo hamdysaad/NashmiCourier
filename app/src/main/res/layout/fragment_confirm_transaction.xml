@@ -117,7 +117,7 @@
                     android:minHeight="40dp"
                     android:layout_marginBottom="20dp"
                     app:layout_constraintWidth_percent="0.9"
-                    android:background="@drawable/rounded_bg_strock_white_smoke"
+                    android:background="@drawable/rounded_bg_strock_white_smoke_wallet"
                     android:hint="@string/example_50_sar"
                     android:inputType="number"
                     android:maxLength="4"
