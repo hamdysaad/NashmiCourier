@@ -19,20 +19,22 @@ import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.shgardi.network.NetworkResource
 import com.shgardi.socket.SocketMethodObserver
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import shgardi.order.chat.group.domain.GetUnreadMessagesUseCase
+import shgardi.order.chat.group.domain.UnreadMessagesObserver
 import javax.inject.Inject
 import kotlin.collections.set
 
 @HiltViewModel
 class RunningOrderViewModel @Inject constructor(
     val repo: HitMapRepository,
-    private val unreadMessageUsecase: GetUnreadMessagesUseCase,
     private val runningOrders: RunningOrders,
-    private val forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener
+    private val forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener,
+    private val unreadMessagesObserver: UnreadMessagesObserver
+
 ) : ViewModel() {
 
     private val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
@@ -42,18 +44,10 @@ class RunningOrderViewModel @Inject constructor(
     private val observe: SocketMethodObserver<String?> = SocketMethodObserver {
         runningOrders.refresh()
     }
-
-    val refreshUnreadMessagesCountReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            if (intent.action == MyCustomNotificationHandler.REFRESH_UNREAD_MESSAGES_COUNT_ACTION) {
-                refreshUnreadMessagesCount()
-            }
-        }
-    }
-
     init {
         initRunningOrders()
         listenOnForceAccept()
+        reloadMessageCount()
     }
 
 
@@ -71,38 +65,41 @@ class RunningOrderViewModel @Inject constructor(
                     runningOrdersLiveData.postValue(
                         it.map {
                             val currentRunningOrders = checkOrdersData(it)
-                            runningOrdersLiveData.setValue(
-                                NetworkResource.success(
-                                    currentRunningOrders
-                                )
+                            runningOrdersLiveData.value = NetworkResource.success(
+                                currentRunningOrders
                             )
                             currentRunningOrders
                         }
                     )
                 }
+                reloadMessageCount()
             }
         }
     }
 
     fun getRunningOrders(refreshUnreadCount: Boolean = false) {
-        clearMessageChat()
         viewModelScope.launch {
             val runningOrdersResource = runningOrders.refreshAwait()
             val runninglist = runningOrdersResource.data ?: emptyList()
             if (refreshUnreadCount && runninglist.isNotEmpty())
-                getUnreadMessages(runninglist)
-//            if (runninglist.isEmpty()) {
-//                setSelectedPosition(0)
-//            } else
-//                setSelectedPosition(1)
+                reloadMessageCount()
         }
     }
 
-
+    private fun reloadMessageCount() {
+        viewModelScope.launch {
+            val runningOrdersResource = runningOrders.refreshAwait()
+            val runninglist = runningOrdersResource.data ?: emptyList()
+            CoroutineScope(Dispatchers.IO).launch {
+                val ids = runninglist.filter { !it.id.isNullOrEmpty() }.map { it.id!! }
+                unreadMessagesObserver.reloadUnreadMessages(ids)
+                getUnreadMessages(runninglist)
+            }
+        }
+    }
     private suspend fun getUnreadMessages(ordersList: List<RunningOrdersResponse>) {
         withContext(Dispatchers.IO) {
-            val ids = ordersList.filter { !it.id.isNullOrEmpty() }.map { it.id!! }
-            unreadMessageUsecase.getListOfOrdersUnreadMessagesCount(ids) { countList ->
+            unreadMessagesObserver.unreadMessagesFlow.collect() { countList ->
                 if (countList.isNotEmpty()) {
                     val updatedList = ordersList.map { order ->
                         order.copy(
@@ -129,10 +126,6 @@ class RunningOrderViewModel @Inject constructor(
         getRunningOrders(refreshUnreadCount)
     }
 
-    fun clearMessageChat() {
-        messagesChatMap.clear()
-        messageBadgesCount.value = messagesChatMap
-    }
 
     fun onReceiveMessage(messageJson: JsonObject) {
         val message = Parser.getChatMessageFromJson(messageJson)
