@@ -37,6 +37,7 @@
     <string name="please_insert_the_amount_to_be_transferred">ادخل المبلغ المراد تحويلة</string>
     <string name="amount_cannot_be_greater_than">الرصيد المتاح للسحب</string>
     <string name="confirm_withdrawal">تأكيد السحب</string>
+    <string name="transfer_to_bank">تحويل للبنك </string>
     <string name="stc_wallet_no">رقم محفظة stc</string>
     <string name="transaction_fees"> عمولة التحويل  ( %s )</string>
     <string name="included_vat">شامل الضريبة  </string>
@@ -59,8 +60,9 @@
     <string name="no_account_found">لم يتم العثور على حساب</string>
     <string name="add_your_account">اضافة حساب بنكي</string>
     <string name="available_balance">الرصيد المتاح للسحب</string>
+    <string name="availabe_balance_">الرصيد المتاح للسحب</string>
     <string name="example_50_sar">مثال 50 ريال</string>
-    <string name="money_will_be_transferred_to_the_following_bank_account">سيتم التحويل الي الحساب الاتي</string>
+    <string name="money_will_be_transferred_to_the_following_bank_account"> التحويل سيتم للحساب</string>
     <string name="money_not_sent">ناسف تعذر تحويل المبلغ</string>
     <string name="balance_transfer">تحويل الرصيد </string>
     <string name="primary_account">رئيسي</string>
