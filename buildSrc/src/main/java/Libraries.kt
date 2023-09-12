@@ -246,8 +246,9 @@ object Libraries {
     const val AdvancedWebView =
         "com.github.delight-im:Android-AdvancedWebView:${Versions.AdvancedWebView}"
 
-    const val MoyasarSDK =
-        "com.moyasar:android-sdk:${Versions.MoyasarSDK}"
+    const val MoyasarSDK = "com.moyasar:android-sdk:${Versions.MoyasarSDK}"
+    const val QattaPay = "com.github.QattahPay:qattahpay-android-sdk:${Versions.QattaSDK}"
+    const val SocketIo = "io.socket:socket.io-client:2.0.0"
 
     const val SeekArc =
         "com.github.Triggertrap:SeekArc:v1.1"
