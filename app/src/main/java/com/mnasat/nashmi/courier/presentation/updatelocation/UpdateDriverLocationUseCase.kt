@@ -10,7 +10,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import timber.log.Timber
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 class UpdateDriverLocationUseCase @Inject constructor(
@@ -20,39 +20,51 @@ class UpdateDriverLocationUseCase @Inject constructor(
 ) {
 
     private val mutex = Mutex()
-    private var lastTriggerWithSaveDriverTime = 0L
-    private val saveDriverLocationInterval = 5 * 60 * 1000
 
-    suspend fun invoke(request: SendDriverLocationModel) {
+    private var lastUpdateLocationTrigger = 0L
+    private val updateDriverLocationInterval = TimeUnit.SECONDS.toMillis(30)
+
+    private var lastTriggerWithSaveDriverTime = 0L
+    private val saveDriverLocationInterval = TimeUnit.MINUTES.toMillis(5)
+
+    suspend fun invoke(request: SendDriverLocationModel, forceInvoke: Boolean = false) {
         mutex.withLock {
             withContext(dispatcher) {
-                var saveDriverLocation = false
-                val currentTime = System.currentTimeMillis()
-                log("currentTime = $currentTime")
-                log("lastTriggerWithSaveDriverTime = $lastTriggerWithSaveDriverTime")
-                if (currentTime - lastTriggerWithSaveDriverTime >= saveDriverLocationInterval) {
-                    saveDriverLocation = true
-                    log("Set saveDriverLocation by true")
-                }
-                socketService.invoke(
-                    UPDATE_DRIVER_LOCATION,
-                    request.toSocketModel()
-                )
-                val result =
-                    updateLocationRepository.updateLocation(request.toApiModel(saveDriverLocation))
-                if (result.status == Status.SUCCESS) {
-                    log("API sent")
-                    if (saveDriverLocation) {
-                        lastTriggerWithSaveDriverTime = currentTime
-                        log("Set lastTriggerWithSaveDriverTime by $lastTriggerWithSaveDriverTime")
+                if (mustInvoke(forceInvoke)) {
+                    var saveDriverLocation = false
+                    val currentTime = System.currentTimeMillis()
+                    if (currentTime - lastTriggerWithSaveDriverTime >= saveDriverLocationInterval) {
+                        saveDriverLocation = true
+                    }
+                    socketService.invoke(
+                        UPDATE_DRIVER_LOCATION,
+                        request.toSocketModel()
+                    )
+                    val result =
+                        updateLocationRepository.updateLocation(
+                            request.toApiModel(
+                                saveDriverLocation
+                            )
+                        )
+                    UpdateLocationLogger.log("invoke updateLocation Api with saveDriverLocation = $saveDriverLocation")
+                    if (result.status == Status.SUCCESS) {
+                        lastUpdateLocationTrigger = currentTime
+                        if (saveDriverLocation) {
+                            lastTriggerWithSaveDriverTime = currentTime
+                        }
                     }
                 }
             }
         }
     }
 
-    private fun log(message: String) {
-        Timber.i("saveUpdateLocation:-> $message")
+    private fun mustInvoke(forceInvoke: Boolean): Boolean {
+        return forceInvoke || mustInvokeByTime()
+    }
+
+    private fun mustInvokeByTime(): Boolean {
+        val currentTime = System.currentTimeMillis()
+        return currentTime - lastUpdateLocationTrigger >= updateDriverLocationInterval
     }
 
 }
