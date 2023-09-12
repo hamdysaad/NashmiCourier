@@ -2,6 +2,7 @@ package shgardi.finance.wallet.presentation.withdraw.bankaccount
 
 import android.app.Activity
 import android.content.Intent
+import android.os.Build
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
@@ -135,16 +136,17 @@ class WithDrawSelectAccountsFragment :
     override fun openWithDraw() {
         val intent = requireActivity().intent
         val walletValue = intent?.getDoubleExtra("walletValue", 0.0) ?: 0.0
-        val claimResponse = ClaimResponse(
-            finalCommission = intent?.getDoubleExtra("finalCommission", 0.0) ?: 0.0,
-            minAmountAllowed = intent?.getDoubleExtra("minTransaction", 0.0) ?: 0.0,
-            maxAmountAllowed = intent?.getDoubleExtra("maxTransaction", 0.0) ?: 0.0,
-        )
+
+        val claimResponse : ClaimResponse? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent?.getParcelableExtra("ClaimResponse",ClaimResponse::class.java)
+        } else {
+            intent?.getParcelableExtra("ClaimResponse") as ClaimResponse?
+        }
 
         if (this::primaryBankItem.isInitialized && primaryBankItem.isPrimary) {
             findNavController().navigate(
                 WithDrawSelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(
-                    walletValue.toString(), claimResponse, primaryBankItem
+                    walletValue.toString(), claimResponse , primaryBankItem
                 )
             )
         }

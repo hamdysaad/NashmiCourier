@@ -29,6 +29,16 @@ class MainRewardFragment : CourierAppBaseAFragment<MainRewardItemBinding>() {
     override fun initUI(savedInstanceState: Bundle?) {
         addObservers()
         openCourierRewards()
+        initViwModel()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        rewardViewModel.onDestroy()
+    }
+
+    private fun initViwModel() {
+        rewardViewModel.initView()
     }
 
     private fun openCourierRewards() {

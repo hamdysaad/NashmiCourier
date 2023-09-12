@@ -81,8 +81,6 @@ class WithDrawAvailableServicesDialog: BottomSheetDialogFragment() {
         val intent = Intent(context, WithDrawActivity::class.java)
         intent.putExtra("walletValue", walletValue)
         intent.putExtra("ClaimResponse", userSelectedClaimType)
-        intent.putExtra("minTransaction", userSelectedClaimType?.getMinTransaction())
-        intent.putExtra("maxTransaction", userSelectedClaimType?.getMaxTransaction())
         if (userSelectedClaimType?.claimType == ClaimType.STCPay.value){
             intent.putExtra("destination",  "StcFragment")
         }else {

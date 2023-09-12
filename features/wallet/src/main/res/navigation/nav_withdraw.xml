@@ -84,7 +84,7 @@
             <argument
                 android:name="claimData"
                 app:argType="shgardi.finance.wallet.data.dto.ClaimResponse"
-                />
+                app:nullable="true"/>
 
             <argument
                 android:name="chosenBank"
@@ -96,7 +96,7 @@
     <fragment
         android:id="@+id/confirmTransactionFragment"
         android:name="shgardi.finance.wallet.presentation.withdraw.bankaccount.ConfirmTransactionFragment"
-        android:label="@string/confirm_withdrawal"
+        android:label="@string/transfer_to_bank"
         tools:layout="@layout/fragment_withdraw_confirm_transaction">
 
         <argument
