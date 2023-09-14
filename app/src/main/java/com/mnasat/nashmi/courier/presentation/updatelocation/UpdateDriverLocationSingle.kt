@@ -22,6 +22,7 @@ import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -45,9 +46,8 @@ class UpdateDriverLocationSingle @Inject constructor(
     private val updateDriverLocationUseCase: UpdateDriverLocationUseCase
 ) {
 
-    private var refreshLocationJop: Job? = null
+
     private var activity: CourierLocationBaseActivity<*>? = null
-    private var updateLocationJob: Job? = null
     private var requestParam = SendDriverLocationModel()
     private var lastLocation: Location? = null
     private var canUpdateLocation = true
@@ -55,7 +55,9 @@ class UpdateDriverLocationSingle @Inject constructor(
     var lastLocationLD = MutableLiveData<NetworkResource<Location?>>()
     var updatedLocationLD = MutableStateFlow<Location?>(null)
 
-    private val invokeUpdateLocationScope = CoroutineScope(Dispatchers.IO)
+    private var refreshLocationJop: Job? = null
+    private var updateLocationJob: Job? = null
+    private var invokeUpdateLocationScope = CoroutineScope(Dispatchers.IO)
     private val invokeUpdateLocationMutex = Mutex()
 
     init {
@@ -69,8 +71,12 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
 
+    private fun initJobs(){
+        invokeUpdateLocationScope = CoroutineScope(Dispatchers.IO)
+    }
     fun initLocationUpdate(activity: CourierLocationBaseActivity<*>) {
         this.activity = activity
+        initJobs()
         initGetLocation {
             initOnDriverStateUpdate()
             CoroutineScope(Dispatchers.Main).launch {
@@ -123,7 +129,7 @@ class UpdateDriverLocationSingle @Inject constructor(
             if (it.status == Status.LOADING) return@observeForever
             val status = it.data ?: return@observeForever
             val isActive = status.isActive
-            val isSuspended = status.isSuspended
+            val isSuspended = status.isSuspended || status.isTempSuspended
             val isOn = status.isOn
             val enableUpdateLocation = isActive && !isSuspended && isOn
             enableUpdateLocation(enableUpdateLocation)
@@ -136,7 +142,6 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     private fun enableUpdateLocation(mCanUpdateLocation: Boolean) {
         canUpdateLocation = mCanUpdateLocation
-        refreshGetCurrentLocation()
     }
 
 
@@ -303,6 +308,12 @@ class UpdateDriverLocationSingle @Inject constructor(
         orderLocationData.orderStatus = this.orderStatus
         orderLocationData.orderType = this.orderType
         return orderLocationData
+    }
+
+    fun release(){
+        updateLocationJob?.cancel()
+        refreshLocationJop?.cancel()
+        invokeUpdateLocationScope.cancel()
     }
 
 

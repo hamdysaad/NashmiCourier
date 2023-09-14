@@ -738,6 +738,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     override fun onDestroy() {
         super.onDestroy()
         stopSocketService()
+        updateDriverLocationSingle.release()
         floatingMessageViewHandler.dismiss()
         try {
             if (connectivityReceiver.isOrderedBroadcast) unregisterReceiver(connectivityReceiver)

@@ -259,9 +259,6 @@ class MyCustomNotificationHandler @Inject constructor(
         //Courier SUSPENDED
         if (notificationType == NotificationType.USER_SUSPENDED) {
             try {
-
-                updateDriverLocationSingle.refreshGetCurrentLocation()
-
                 sendNotification(context, remoteMessage)
                 handleSuspend(remoteMessage, context)
             } catch (e: Exception) {
@@ -406,7 +403,6 @@ class MyCustomNotificationHandler @Inject constructor(
             val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
             isSuspended?.let { suspended ->
 
-//                odrdManager.getVehicleReporter().setVehicleStatus(!isSuspended)
                 profilePref.setUserInfo(profilePref.getUserInfo().apply {
                     this.isSuspended = suspended
                 })
