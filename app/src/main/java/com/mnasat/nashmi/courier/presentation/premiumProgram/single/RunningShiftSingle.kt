@@ -92,7 +92,9 @@ class RunningShiftSingle @Inject constructor(
         allActiveShifts.firstOrNull { it.isRunning() }
             .let { runningShift ->
                 Timber.e("notifyRunningShift runningShift $runningShift")
-                runningShiftLD.value = runningShift
+                CoroutineScope(Dispatchers.Main).launch {
+                    runningShiftLD.value = runningShift
+                }
             }
     }
 

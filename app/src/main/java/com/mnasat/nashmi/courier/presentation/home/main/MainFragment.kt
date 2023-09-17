@@ -217,27 +217,29 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     }
 
     private fun initProgressContainerHandle() {
-        viewLifecycleOwner.lifecycleScope.launchWhenResumed {
-            progressContainerHandler.progressContainerVisibility.distinctUntilChanged()
-                .collectLatest {
-                    ProgressContainerLogger.i("Update visibility $it")
-                    binding.progressContainer.isVisible = it
-                    if (it)
-                        childFragmentManager.commit {
-                            setReorderingAllowed(true)
-                            add<HomeProgressContainerFragment>(
-                                R.id.progressContainer,
-                                tag = HomeProgressContainerFragment.TAG
-                            )
-                        }
-                    else childFragmentManager.commit {
-                        setReorderingAllowed(true)
-                        childFragmentManager.findFragmentByTag(HomeProgressContainerFragment.TAG)
-                            ?.let { fragment ->
-                                remove(fragment)
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED){
+                progressContainerHandler.progressContainerVisibility.distinctUntilChanged()
+                    .collectLatest {
+                        ProgressContainerLogger.i("Update visibility $it")
+                        binding.progressContainer.isVisible = it
+                        if (it)
+                            childFragmentManager.commit {
+                                setReorderingAllowed(true)
+                                add<HomeProgressContainerFragment>(
+                                    R.id.progressContainer,
+                                    tag = HomeProgressContainerFragment.TAG
+                                )
                             }
+                        else childFragmentManager.commit {
+                            setReorderingAllowed(true)
+                            childFragmentManager.findFragmentByTag(HomeProgressContainerFragment.TAG)
+                                ?.let { fragment ->
+                                    remove(fragment)
+                                }
+                        }
                     }
-                }
+            }
         }
     }
 
