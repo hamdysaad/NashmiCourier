@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.DriverAcceptedOrderSocketListener
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.ForceDriverAcceptedOrderSocketListener
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
@@ -9,8 +10,10 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.shgardi.basecore.data.StackHolderFeature
+import com.shgardi.basecore.pref.AuthData
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.courier.talqa.domain.StackHolderUseCase
+import com.shgardi.socket.SocketMethodObserver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -26,7 +29,8 @@ class RunningShiftSingle @Inject constructor(
     private val shgardiAuthenticate: ShgardiAuthenticate,
     private val stackHolderUseCase: StackHolderUseCase,
     private val driverAcceptedOrderSocketListener: DriverAcceptedOrderSocketListener,
-    forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener) {
+    private val forceDriverAcceptedOrderSocketListener: ForceDriverAcceptedOrderSocketListener
+) {
 
     private val premiumProgramVM = PremiumProgramVM(repo, this)
     var runningShiftLD = MutableLiveData<RunningShift?>()
@@ -34,24 +38,47 @@ class RunningShiftSingle @Inject constructor(
     private val BEFORE_START_SHIFT_MINUTES = 10
     private var allActiveShifts: List<RunningShift> = emptyList()
 
-    init {
-        addSocketObservers()
-        forceDriverAcceptedOrderSocketListener.subscribe{
-            refreshActiveShifts()
+
+    private val authObserver = Observer<AuthData?>{
+        if (it.isLoggedIn.not()) {
+            allActiveShifts = emptyList()
+            if (runningShiftLD.value != null) {
+                notifyRunningShift()
+                runningShiftLD = MutableLiveData<RunningShift?>()
+            }
         }
+    }
+
+    private val driverAcceptedOrderSocketObserver = SocketMethodObserver<String?> {
+        refreshActiveShifts()
+    }
+
+    private val forceDriverAcceptedOrderObserver = SocketMethodObserver<String?> {
+        refreshActiveShifts()
+    }
+
+
+    fun init() {
+        addSocketObservers()
+        initForceDriverAcceptedOrder()
         initAuthObserver()
     }
 
+    private fun addSocketObservers() {
+        driverAcceptedOrderSocketListener.unsubscribe(driverAcceptedOrderSocketObserver)
+        driverAcceptedOrderSocketListener.subscribe(driverAcceptedOrderSocketObserver)
+    }
+
+
+    private fun initForceDriverAcceptedOrder() {
+        forceDriverAcceptedOrderSocketListener.unsubscribe(forceDriverAcceptedOrderObserver)
+        forceDriverAcceptedOrderSocketListener.subscribe(forceDriverAcceptedOrderObserver)
+    }
+
+
     private fun initAuthObserver() {
-        shgardiAuthenticate.getOnAuthenticatedAbservable().observeForever {
-            if(it.isLoggedIn.not()){
-                allActiveShifts = emptyList()
-                if(runningShiftLD.value != null) {
-                    notifyRunningShift()
-                    runningShiftLD = MutableLiveData<RunningShift?>()
-                }
-            }
-        }
+        shgardiAuthenticate.getOnAuthenticatedAbservable().removeObserver(authObserver)
+        shgardiAuthenticate.getOnAuthenticatedAbservable().observeForever(authObserver)
     }
 
     fun loadActiveShifts() {
@@ -98,13 +125,6 @@ class RunningShiftSingle @Inject constructor(
             }
     }
 
-    private fun addSocketObservers() {
-        CoroutineScope(Dispatchers.IO).launch {
-            driverAcceptedOrderSocketListener.subscribe {
-                refreshActiveShifts()
-            }
-        }
-    }
 
     fun refreshActiveShifts() {
         getActiveShifts(1)
