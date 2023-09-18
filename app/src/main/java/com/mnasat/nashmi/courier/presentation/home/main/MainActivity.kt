@@ -140,10 +140,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         get() = R.layout.courier_activity_main
 
 
-    @RequiresApi(Build.VERSION_CODES.M)
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
         initUserInfo()
+        initRunningShift()
         //initIntercom(user)
         initNavContriller()
         loadInitialAPI()
@@ -171,6 +171,10 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         startSocketService()
         initArrivalNotifierSingle()
         onNewIntent(intent)
+    }
+
+    private fun initRunningShift() {
+        runningShiftSingle.init()
     }
 
     override fun onNewIntent(intent: Intent?) {
