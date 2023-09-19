@@ -11,9 +11,7 @@ import android.os.Looper
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatTextView
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
-import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.add
 import androidx.fragment.app.commit
@@ -22,7 +20,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.Navigation
 import androidx.viewpager2.widget.ViewPager2
-import com.amalbit.trail.util.Util.convertDpToPixel
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.mnasat.nashmi.courier.R
@@ -41,7 +38,6 @@ import com.shgardi.basecore.data.StackHolderFeature
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.presentation.utils.ClickUtils
 import com.shgardi.courier.talqa.domain.StackHolderUseCase
-import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.notifications.AbstractNotificationsActivity
 import com.shgardi.notifications.NotificationsPagerAdapter.Companion.INBOX_TAB_POSITION
 import com.shgardi.notifications.NotificationsPagerAdapter.Companion.NOTIFICATIONS_TAB_POSITION
@@ -67,7 +63,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     lateinit var progressContainerHandler: ProgressContainerHandler
 
     @Inject
-    lateinit var stackHolderUseCase : StackHolderUseCase
+    lateinit var stackHolderUseCase: StackHolderUseCase
 
     //We adding this flag here, as we need to reset every time the main fragment will be created
     private var lastUnreadInboxCount: Int = 0
@@ -131,7 +127,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         val adapter = MainViewPagerAdapter(childFragmentManager, lifecycle)
         binding.viewPagerMain.adapter = adapter
 
-        binding.viewPagerMain.postDelayed({ binding.viewPagerMain.currentItem = 0 },100)
+        binding.viewPagerMain.postDelayed({ binding.viewPagerMain.currentItem = 0 }, 100)
 
         val tab_layout = binding.tabLayout
         binding.viewPagerMain.offscreenPageLimit = 3
@@ -218,32 +214,37 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
     private fun initProgressContainerHandle() {
         viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.RESUMED){
-                progressContainerHandler.progressContainerVisibility.distinctUntilChanged()
-                    .collectLatest {
-                        ProgressContainerLogger.i("Update visibility $it")
-                        binding.progressContainer.isVisible = it
-                        if (it)
-                            childFragmentManager.commit {
-                                setReorderingAllowed(true)
-                                add<HomeProgressContainerFragment>(
-                                    R.id.progressContainer,
-                                    tag = HomeProgressContainerFragment.TAG
-                                )
-                            }
-                        else childFragmentManager.commit {
+            progressContainerHandler.progressContainerVisibility.distinctUntilChanged()
+                .collectLatest {
+                    ProgressContainerLogger.i("Update visibility $it")
+                    binding.progressContainer.isVisible = it
+                    if (it) {
+                        removeProgressContainerFragmentIfExists()
+                        childFragmentManager.commit {
                             setReorderingAllowed(true)
-                            childFragmentManager.findFragmentByTag(HomeProgressContainerFragment.TAG)
-                                ?.let { fragment ->
-                                    remove(fragment)
-                                }
+                            add<HomeProgressContainerFragment>(
+                                R.id.progressContainer,
+                                tag = HomeProgressContainerFragment.TAG
+                            )
                         }
+                    } else {
+                        removeProgressContainerFragmentIfExists()
                     }
-            }
+                }
         }
     }
 
-    private fun initDriverStatusFragment(){
+    private fun removeProgressContainerFragmentIfExists() {
+        childFragmentManager.commit {
+            setReorderingAllowed(true)
+            childFragmentManager.findFragmentByTag(HomeProgressContainerFragment.TAG)
+                ?.let { fragment ->
+                    remove(fragment)
+                }
+        }
+    }
+
+    private fun initDriverStatusFragment() {
         childFragmentManager.commit {
             setReorderingAllowed(true)
             add<DriverStatusFragment>(
@@ -253,7 +254,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         }
     }
 
-    private fun handleDriverStatusVisibility(isVisible: Boolean){
+    private fun handleDriverStatusVisibility(isVisible: Boolean) {
         binding.driverStatus.isVisible = isVisible
     }
 

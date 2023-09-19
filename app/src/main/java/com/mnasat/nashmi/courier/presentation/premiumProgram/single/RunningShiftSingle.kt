@@ -17,7 +17,9 @@ import com.shgardi.socket.SocketMethodObserver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -39,13 +41,10 @@ class RunningShiftSingle @Inject constructor(
     private var allActiveShifts: List<RunningShift> = emptyList()
 
 
-    private val authObserver = Observer<AuthData?>{
+    private val authObserver = Observer<AuthData?> {
         if (it.isLoggedIn.not()) {
             allActiveShifts = emptyList()
-            if (runningShiftLD.value != null) {
-                notifyRunningShift()
-                runningShiftLD = MutableLiveData<RunningShift?>()
-            }
+            runningShiftLD.value = null
         }
     }
 
@@ -58,10 +57,15 @@ class RunningShiftSingle @Inject constructor(
     }
 
 
-    fun init() {
-        addSocketObservers()
-        initForceDriverAcceptedOrder()
-        initAuthObserver()
+    suspend fun init() {
+        withContext(Dispatchers.Main) {
+            addSocketObservers()
+            initForceDriverAcceptedOrder()
+            initAuthObserver()
+            withContext(Dispatchers.IO) {
+                loadActiveShifts()
+            }
+        }
     }
 
     private fun addSocketObservers() {
@@ -93,10 +97,14 @@ class RunningShiftSingle @Inject constructor(
             if (stackHolderUseCase.getStackHolder() == StackHolderFeature.TALQA) return@launch
             delay(delay?.times(1000) ?: 0)
             premiumProgramVM.getActiveShift { activeShifts ->
-                allActiveShifts = activeShifts
-                notifyRunningShift()
-                saveNextShift()
-                onSuccess?.invoke()
+                CoroutineScope(Dispatchers.IO).launch {
+                    allActiveShifts = activeShifts
+                    withContext(Dispatchers.Main){
+                        notifyRunningShift()
+                        saveNextShift()
+                        onSuccess?.invoke()
+                    }
+                }
             }
         }
     }
@@ -119,9 +127,7 @@ class RunningShiftSingle @Inject constructor(
         allActiveShifts.firstOrNull { it.isRunning() }
             .let { runningShift ->
                 Timber.e("notifyRunningShift runningShift $runningShift")
-                CoroutineScope(Dispatchers.Main).launch {
-                    runningShiftLD.value = runningShift
-                }
+                runningShiftLD.value = runningShift
             }
     }
 
