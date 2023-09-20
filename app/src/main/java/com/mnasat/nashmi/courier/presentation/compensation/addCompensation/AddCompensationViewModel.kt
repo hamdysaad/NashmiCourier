@@ -39,8 +39,7 @@ class AddCompensationViewModel @Inject constructor(
 
             when (val response = repo.getQuestions(type)) {
                 is APICallResult.Success<*> -> {
-                    val questions =
-                        Parser.getCompensationQuestions(response.data as GetCompensationQuestionsResponse?)
+                    val questions = Parser.getCompensationQuestions(response.data as GetCompensationQuestionsResponse?)
                     questionsLiveData.postValue(questions)
                 }
 

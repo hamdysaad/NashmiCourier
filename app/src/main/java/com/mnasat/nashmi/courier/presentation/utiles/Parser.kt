@@ -176,9 +176,9 @@ object Parser {
 
     }
 
-    fun getCompensationQuestions(response: GetCompensationQuestionsResponse?): ArrayList<Question>? {
+    fun getCompensationQuestions(response: GetCompensationQuestionsResponse?): ArrayList<Question> {
         val questions = arrayListOf<Question>()
-        response!!.compensationQuestionsResponse.forEach {
+        response?.compensationQuestionsResponse?.forEach {
             val question = Question()
             question.text = it.qTitle
             question.id = it.id
