@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.updatelocation
 
-import android.content.Context
 import android.location.Location
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
@@ -8,32 +7,28 @@ import androidx.lifecycle.asLiveData
 import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
+import com.mnasat.nashmi.courier.data.updatelocation.models.SendDriverLocationModel
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
-import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.presentation.updatelocation.premiumprogram.ProgramShiftAdapter
-import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
-import com.shgardi.basecore.data.BasePreferenceStorage
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import com.shgardi.polygons.PolygonsLatLng
 import com.shgardi.polygons.usecases.CheckLocationOutSidePolygonUseCase
-import com.shgardi.socket.SocketService
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.resume
@@ -41,30 +36,28 @@ import kotlin.coroutines.suspendCoroutine
 
 @Singleton
 class UpdateDriverLocationSingle @Inject constructor(
-    private val socketService: SocketService,
     val auth: ShgardiAuthenticate,
     private val lastLocationPref: LastLocationPref,
     private val runningOrders: RunningOrders,
     private val getDriverStatusUseCase: GetDriverStatusUseCase,
-    @ApplicationContext context: Context,
     private val checkLocationOutSidePolygonUseCase: CheckLocationOutSidePolygonUseCase,
     private val generalConfigSingle: GeneralConfigSingle,
-    private val programShiftHandler: ProgramShiftAdapter
-) : BasePreferenceStorage(context) {
+    private val programShiftHandler: ProgramShiftAdapter,
+    private val updateDriverLocationUseCase: UpdateDriverLocationUseCase
+) {
 
-    private var refreshLocationJop: Job? = null
-    private var getCurrentLocationResource: NetworkResource<Location?>? = null
-    private var getCurrentLocationResourceJob: Job? = null
+
     private var activity: CourierLocationBaseActivity<*>? = null
-    private var updateLocationJob: Job? = null
     private var requestParam = SendDriverLocationModel()
-    private var callback: ((Location?) -> Unit)? = null
     private var lastLocation: Location? = null
     private var canUpdateLocation = true
 
     var lastLocationLD = MutableLiveData<NetworkResource<Location?>>()
     var updatedLocationLD = MutableStateFlow<Location?>(null)
-    val invokeUpdateLocationScope = CoroutineScope(Dispatchers.IO)
+
+    private var refreshLocationJop: Job? = null
+    private var updateLocationJob: Job? = null
+    private var invokeUpdateLocationScope = CoroutineScope(Dispatchers.IO)
     private val invokeUpdateLocationMutex = Mutex()
 
     init {
@@ -78,21 +71,21 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
 
+    private fun initJobs(){
+        invokeUpdateLocationScope = CoroutineScope(Dispatchers.IO)
+    }
     fun initLocationUpdate(activity: CourierLocationBaseActivity<*>) {
-        //updateLocationTest()
-
-        Timber.e("requestLocationUpdate")
         this.activity = activity
+        initJobs()
         initGetLocation {
             initOnDriverStateUpdate()
             CoroutineScope(Dispatchers.Main).launch {
                 observerRunningShift()
                 auth.getOnAuthenticatedAbservable().observeForever {
-                    Timber.e(" auth.getOnAuthenticatedAbservable().observeForever $it")
                     val accessToken = it.accessToken ?: ""
                     val isEnable = accessToken.isNotEmpty()
                     if (isEnable) {
-                        Timber.i("UpdateLocation: call updateLocation from initLocationUpdate")
+                        UpdateLocationLogger.log("Call updateLocation fun from observeAuthentication from initLocationUpdate")
                         updateLocation()
                     } else
                         stopUpdateLocation()
@@ -107,24 +100,20 @@ class UpdateDriverLocationSingle @Inject constructor(
                 if (it.status == Status.LOADING) return@collectLatest
                 val orderLocationDateList =
                     if (it.data?.isNotEmpty() == true) it.data?.map { it.orderLocationData() } else null
-                Timber.i("UpdateLocation orderLocationDataList: $orderLocationDateList")
                 requestParam.orderLocationData = orderLocationDateList
             }
         }
     }
 
     private fun initGetLocation(function: () -> Unit) {
-        setCurrentLocationResource(NetworkResource.loading())
         activity?.getLocationBuilder()?.addOnLoading {
-            setCurrentLocationResource(NetworkResource.loading())
         }?.addOnSuccess {
             if (it == null) {
                 initGetLocation(function)
                 return@addOnSuccess
             }
-            Timber.i("UpdateLocation: call onLocationSuccess from initGetLocation: ")
             onLocationSuccess(it)
-            Timber.i("UpdateLocation: call updateLocation from initGetLocation: ")
+            UpdateLocationLogger.log("Call updateLocation fun from addOnSuccess from initGetLocation")
             updateLocation()
             function()
         }?.addOnError {
@@ -137,11 +126,10 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     private fun initOnDriverStateUpdate() {
         getDriverStatusUseCase.driverStatusState.asLiveData().observeForever {
-            // Timber.e("UpdateLocation getDriverStatusUseCase.driverStatusState $it")
             if (it.status == Status.LOADING) return@observeForever
             val status = it.data ?: return@observeForever
             val isActive = status.isActive
-            val isSuspended = status.isSuspended
+            val isSuspended = status.isSuspended || status.isTempSuspended
             val isOn = status.isOn
             val enableUpdateLocation = isActive && !isSuspended && isOn
             enableUpdateLocation(enableUpdateLocation)
@@ -154,37 +142,32 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     private fun enableUpdateLocation(mCanUpdateLocation: Boolean) {
         canUpdateLocation = mCanUpdateLocation
-        refreshGetCurrentLocation()
     }
 
 
     private fun updateLocation(count: Int = 1) {
         val activity = activity ?: return
         if (count > 5) {
-            setCurrentLocationResource(NetworkResource.error(null))
             return
         }
         activity.getLocationBuilder()?.addOnLoading {
-            setCurrentLocationResource(NetworkResource.loading())
         }?.addOnSuccess {
             if (it == null) {
                 updateLocationJob?.cancel()
                 refreshLocationJop?.cancel()
-                Timber.i("UpdateLocation: call updateLocation from updateLocation with location == null ")
+                UpdateLocationLogger.log("Call updateLocation fun from addOnSuccess from updateLocation when it == null")
                 updateLocation(count + 1)
             }
-            Timber.i("UpdateLocation: call onLocationSuccess from updateLocation: ")
             onLocationSuccess(it)
             updateLocationJob?.cancel()
             refreshLocationJop?.cancel()
             updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
                 delay(DELAY_TIME)
-                Timber.i("UpdateLocation: call updateLocation from updateLocation  from updateLocationJob")
+                UpdateLocationLogger.log("Call updateLocation fun from addOnSuccess from updateLocation after delay")
                 updateLocation()
             }
         }?.addOnError {
             lastLocationLD.postValue(NetworkResource.error(null))
-            setCurrentLocationResource(lastLocationLD.value)
         }?.addOnPermissionDeny {
             lastLocationLD.postValue(NetworkResource.error(null))
         }?.getCurrentLocation()
@@ -192,28 +175,16 @@ class UpdateDriverLocationSingle @Inject constructor(
         refreshLocationJop?.cancel()
         refreshLocationJop = CoroutineScope(Dispatchers.IO).launch {
             delay(1 * 60 * 1000L)
-            Timber.i("UpdateLocation: call updateLocation from updateLocation from refreshLocationJob")
+            UpdateLocationLogger.log("Call updateLocation fun from refreshLocationJop from updateLocation after delay")
             updateLocation()
         }
     }
 
     private fun onLocationSuccess(it: Location?) {
-        Timber.i("UpdateLocation: onLocationSuccess")
         lastLocation = it
         lastLocationLD.postValue(NetworkResource.success(it))
+        UpdateLocationLogger.log("Call invokeUpdateLocation fun from onLocationSuccess")
         invokeUpdateLocation(it, false)
-        setCurrentLocationResource(lastLocationLD.value)
-    }
-
-    private fun setCurrentLocationResource(resource: NetworkResource<Location?>?) {
-        getCurrentLocationResource = resource
-        getCurrentLocationResourceJob?.cancel()
-        if (resource?.status == Status.LOADING) {
-            getCurrentLocationResourceJob = CoroutineScope(Dispatchers.IO).launch {
-                delay(30 * 1000L)
-                getCurrentLocationResource = NetworkResource.error(null)
-            }
-        }
     }
 
     private fun observerRunningShift() {
@@ -226,17 +197,17 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
     fun blockForceAssign() {
-        Timber.i("UpdateLocation blockForceAssign")
         requestParam.hasAssigningOrder = true
+        UpdateLocationLogger.log("Call invokeUpdateLocation fun from blockForceAssign")
         invokeUpdateLocation(forceInvoke = true)
         releaseForceAssign(generalConfigSingle.getGeneralConfigModel().getOneToOneTimerAcceptance())
     }
 
     private fun releaseForceAssign(timer: Int = 0) {
-        Timber.i("UpdateLocation releaseForceAssign")
         CoroutineScope(Dispatchers.IO).launch {
             delay(1000 * timer.toLong())
             requestParam.hasAssigningOrder = null
+            UpdateLocationLogger.log("Call invokeUpdateLocation fun from releaseForceAssign")
             invokeUpdateLocation(forceInvoke = true)
         }
     }
@@ -244,14 +215,14 @@ class UpdateDriverLocationSingle @Inject constructor(
     private fun invokeUpdateLocation(location: Location? = lastLocation, forceInvoke: Boolean) {
         try {
             invokeUpdateLocationScope.launch {
-                invokeUpdateLocation(location)
+                invokeUpdateLocationAsync(location, forceInvoke)
             }
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
     }
 
-    private suspend fun invokeUpdateLocation(location: Location?) {
+    private suspend fun invokeUpdateLocationAsync(location: Location?, forceInvoke: Boolean) {
         try {
             invokeUpdateLocationMutex.withLock {
                 location ?: return
@@ -261,7 +232,7 @@ class UpdateDriverLocationSingle @Inject constructor(
                 if (!canUpdateLocation) return
 
                 requestParam.location = LocationLatLng(location.latitude, location.longitude)
-                with(programShiftHandler.programShiftValue){
+                with(programShiftHandler.programShiftValue) {
                     if (hasShift)
                         polygon?.let { polygon ->
                             location.toShgardiLatLng().let { currentLocation ->
@@ -276,9 +247,7 @@ class UpdateDriverLocationSingle @Inject constructor(
                             }
                         }
                 }
-                Timber.i("UpdateLocation -> $requestParam")
-                socketService.invoke(UPDATE_DRIVER_LOCATION, requestParam)
-                callback?.invoke(location)
+                updateDriverLocationUseCase.invoke(requestParam, forceInvoke)
                 lastLocation = location
                 updatedLocationLD.emit(location)
             }
@@ -298,7 +267,7 @@ class UpdateDriverLocationSingle @Inject constructor(
             val isActive = driverStatus.data?.isActive == true
             val isSuspended = driverStatus.data?.isSuspended == true
             if (isOnline && isActive && !isSuspended) {
-                Timber.i("UpdateLocation: Call updateLocation from refreshGetCurrentLocation")
+                UpdateLocationLogger.log("Call updateLocation fun from refreshGetCurrentLocation")
                 updateLocation()
             }
         }
@@ -325,7 +294,6 @@ class UpdateDriverLocationSingle @Inject constructor(
             }
         }
         CoroutineScope(Dispatchers.Main).launch { lastLocationLD.observeForever(observer) }
-
     }
 
     companion object {
@@ -337,7 +305,15 @@ class UpdateDriverLocationSingle @Inject constructor(
         val orderLocationData = SendDriverLocationModel.OrderLocationData()
         orderLocationData.orderId = this.id
         orderLocationData.buyerId = this.buyerId
+        orderLocationData.orderStatus = this.orderStatus
+        orderLocationData.orderType = this.orderType
         return orderLocationData
+    }
+
+    fun release(){
+        updateLocationJob?.cancel()
+        refreshLocationJop?.cancel()
+        invokeUpdateLocationScope.cancel()
     }
 
 

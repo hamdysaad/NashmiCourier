@@ -23,6 +23,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import com.mnasat.nashmi.courier.R
 
+//TODO to be deleted
 /** Activity for the splash screen shown upon app initialization. */
 class SplashScreenActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

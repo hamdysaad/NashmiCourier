@@ -143,8 +143,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
         initUserInfo()
-        initRunningShift()
-        //initIntercom(user)
         initNavContriller()
         loadInitialAPI()
         changeLangIntercom()
@@ -173,9 +171,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         onNewIntent(intent)
     }
 
-    private fun initRunningShift() {
-        runningShiftSingle.init()
-    }
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
@@ -742,6 +737,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     override fun onDestroy() {
         super.onDestroy()
         stopSocketService()
+        updateDriverLocationSingle.release()
         floatingMessageViewHandler.dismiss()
         try {
             if (connectivityReceiver.isOrderedBroadcast) unregisterReceiver(connectivityReceiver)

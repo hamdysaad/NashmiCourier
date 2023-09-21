@@ -21,8 +21,6 @@ class ProgressContainerHandler @Inject constructor(
     checkIsTalqaUseCase: StackHolderUseCase
 ) {
 
-
-
     val progressTypes = combine(
         runningShiftSingle.runningShiftLD.asFlow(),
         rewardProgressUseCase.rewardProgressFlowState,

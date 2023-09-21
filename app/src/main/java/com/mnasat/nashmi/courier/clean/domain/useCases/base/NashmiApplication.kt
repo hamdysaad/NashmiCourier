@@ -62,7 +62,7 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
 
     override fun onCreate() {
         super.onCreate()
-        Timber.i("OutOfZoneNotificationHandler, init from App class")
+        Timber.i("UpdateLocation, init from App class")
         NetworkModule.initNetworkModule(this)
         disableDarkMode()
         NotificationPrefs.init(applicationContext)
