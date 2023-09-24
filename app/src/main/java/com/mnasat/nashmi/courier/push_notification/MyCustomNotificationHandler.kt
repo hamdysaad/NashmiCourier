@@ -70,7 +70,8 @@ class MyCustomNotificationHandler @Inject constructor(
 
     private var mNotificationId = 0
     private var notificationBuilder: NotificationCompat.Builder? = null
-
+    @Inject
+    lateinit var notificationFactory: NotificationFactory
 
     fun handleNotification(
         context: Context, shgardiRemoteMessages: ShgardiRemoteMessages
@@ -91,289 +92,297 @@ class MyCustomNotificationHandler @Inject constructor(
 
         val notificationType = remoteMessage.data["notificationType"]
 
-        //premium shift
-        if (notificationType in listOf(
-                NotificationType.PREMIUM_SHIFT_ACCEPTED,
-                NotificationType.PREMIUM_SHIFT_UPDATED,
-                NotificationType.PREMIUM_SHIFT_SUSPENDED
+        val notificationFactoryType = notificationType?.let {
+            notificationFactory.createNotificationInstance(
+                it
             )
-        ) {
-            sendNotification(context, remoteMessage, false)
-            runningShiftSingle.loadActiveShifts()
-            return
         }
+
+        notificationFactoryType?.handleNotification(context, remoteMessage)
+
+        //premium shift
+//        if (notificationType in listOf(
+//                NotificationType.PREMIUM_SHIFT_ACCEPTED,
+//                NotificationType.PREMIUM_SHIFT_UPDATED,
+//                NotificationType.PREMIUM_SHIFT_SUSPENDED
+//            )
+//        ) {
+//            sendNotification(context, remoteMessage, false)
+//            runningShiftSingle.loadActiveShifts()
+//            return
+//        }
 
         //NEW ORDER
-        if (notificationType == NotificationType.NEW_ORDER) {
-
-            try {
-
-                if (remoteMessage.isHasNotification.not()) {
-                    val data = remoteMessage.data
-                    val title = data["Title"] ?: ""
-                    val body = data["Text"] ?: ""
-                    val sound = data["Sound"] ?: ""
-                    remoteMessage = ShgardiRemoteMessages(
-                        title = title,
-                        sound = sound,
-                        body = body,
-                        data = remoteMessage.data,
-                        isHasNotification = true,
-                        image = remoteMessage.image
-                    )
-                }
-
-                sendNotification(context, remoteMessage, false)
-                SoundUtils.playNewOrder()
-                //  NotificationPrefs.setNotificationType(NotificationType.NEW_ORDER)
-                newOrder(remoteMessage)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-
-            return
-        }
+//        if (notificationType == NotificationType.NEW_ORDER) {
+//
+//            try {
+//
+//                if (remoteMessage.isHasNotification.not()) {
+//                    val data = remoteMessage.data
+//                    val title = data["Title"] ?: ""
+//                    val body = data["Text"] ?: ""
+//                    val sound = data["Sound"] ?: ""
+//                    remoteMessage = ShgardiRemoteMessages(
+//                        title = title,
+//                        sound = sound,
+//                        body = body,
+//                        data = remoteMessage.data,
+//                        isHasNotification = true,
+//                        image = remoteMessage.image
+//                    )
+//                }
+//
+//                sendNotification(context, remoteMessage, false)
+//                SoundUtils.playNewOrder()
+//                //  NotificationPrefs.setNotificationType(NotificationType.NEW_ORDER)
+//                newOrder(remoteMessage)
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//            }
+//
+//            return
+//        }
 
         //ForceOrderRequested
-        if (notificationType == NotificationType.FORCE_ORDER_REQUESTED) {
-            if (auth.isLoggedIn().not()) return
-            if (profilePref.getUserInfo().isSuspended == true) return
-            updateDriverLocationSingle.blockForceAssign()
-            AssigningLog.e("notification = FORCE_ORDER_REQUESTED")
-            try {
-                if (remoteMessage.isHasNotification.not()) {
-                    val data = remoteMessage.data
-                    val title = data["Title"] ?: ""
-                    val body = data["Text"] ?: ""
-                    val sound = data["Sound"] ?: ""
-                    remoteMessage = ShgardiRemoteMessages(
-                        title = title,
-                        sound = sound,
-                        body = body,
-                        data = remoteMessage.data,
-                        isHasNotification = true,
-                        image = remoteMessage.image
-                    )
-                }
+//        if (notificationType == NotificationType.FORCE_ORDER_REQUESTED) {
+//            if (auth.isLoggedIn().not()) return
+//            if (profilePref.getUserInfo().isSuspended == true) return
+//            updateDriverLocationSingle.blockForceAssign()
+//            AssigningLog.e("notification = FORCE_ORDER_REQUESTED")
+//            try {
+//                if (remoteMessage.isHasNotification.not()) {
+//                    val data = remoteMessage.data
+//                    val title = data["Title"] ?: ""
+//                    val body = data["Text"] ?: ""
+//                    val sound = data["Sound"] ?: ""
+//                    remoteMessage = ShgardiRemoteMessages(
+//                        title = title,
+//                        sound = sound,
+//                        body = body,
+//                        data = remoteMessage.data,
+//                        isHasNotification = true,
+//                        image = remoteMessage.image
+//                    )
+//                }
+//
+//                (context as? NashmiApplication)?.isApplicationActive ?: return
+//                sendNotification(context, remoteMessage, false)
+//                forceOrderRequested(remoteMessage)
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//            }
+//
+//            return
+//        }
 
-                (context as? NashmiApplication)?.isApplicationActive ?: return
-                sendNotification(context, remoteMessage, false)
-                forceOrderRequested(remoteMessage)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
+//        if (notificationType == NotificationType.COMPENSATION_REQUEST) {
+//            val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
+//            NotificationPrefs.setNotificationType(NotificationType.COMPENSATION_REQUEST)
+//            NotificationPrefs.setParameter(NOTIFICATION_COMPENSATION_ID, compensationId)
+//            sendNotification(context, remoteMessage)
+//            return
+//        }
+//
+//        if (notificationType == NotificationType.USER_CHANGE_COURIER) {
+//            sendNotification(context, remoteMessage)
+//            userChangeCourier(remoteMessage)
+//            return
+//        }
 
-            return
-        }
-
-        if (notificationType == NotificationType.COMPENSATION_REQUEST) {
-            val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
-            NotificationPrefs.setNotificationType(NotificationType.COMPENSATION_REQUEST)
-            NotificationPrefs.setParameter(NOTIFICATION_COMPENSATION_ID, compensationId)
-            sendNotification(context, remoteMessage)
-            return
-        }
-
-        if (notificationType == NotificationType.USER_CHANGE_COURIER) {
-            sendNotification(context, remoteMessage)
-            userChangeCourier(remoteMessage)
-            return
-        }
-
-        if (notificationType == NotificationType.CHAT_MESSAGE) {
-            onNewChatMessage(remoteMessage, context)
-            return
-        }
+//        if (notificationType == NotificationType.CHAT_MESSAGE) {
+//            onNewChatMessage(remoteMessage, context)
+//            return
+//        }
 
         //chat support
-        if (remoteMessage.data[FCM_NOTIFICATION_TYPE] == NotificationType.CHAT_SUPPORT_MESSAGE) {
-            return
-        }
+//        if (remoteMessage.data[FCM_NOTIFICATION_TYPE] == NotificationType.CHAT_SUPPORT_MESSAGE) {
+//            return
+//        }
 
         //silent notification
-        if (remoteMessage.data["Action"] == "logout") {
-            val currActivity = (app as LifecycleApp).mCurrentActivity
-            currActivity?.getString(R.string.signed_in_from_another_device)
-                ?.let { doHandlerToast(context, it) }
-            logoutUtils.logout(context)
-            return
-        }
+//        if (remoteMessage.data["Action"] == "logout") {
+//            val currActivity = (app as LifecycleApp).mCurrentActivity
+//            currActivity?.getString(R.string.signed_in_from_another_device)
+//                ?.let { doHandlerToast(context, it) }
+//            logoutUtils.logout(context)
+//            return
+//        }
 
         //order canceled by system
-        if (notificationType == NotificationType.ORDER_CANCELED_BY_SYSTEM) {
-            try {
-                playOrderIsCancelledSound()
-                doHandlerToast(context, context.getString(R.string.order_canceled_by_support))
-                orderCancelledBySystem(remoteMessage)
-                sendNotification(context, remoteMessage)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-
-            return
-        }
+//        if (notificationType == NotificationType.ORDER_CANCELED_BY_SYSTEM) {
+//            try {
+//                playOrderIsCancelledSound()
+//                doHandlerToast(context, context.getString(R.string.order_canceled_by_support))
+//                orderCancelledBySystem(remoteMessage)
+//                sendNotification(context, remoteMessage)
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//            }
+//
+//            return
+//        }
 
         // stackHolder feature
-        if (notificationType == NotificationType.StackHolderFeature) {
-            if (remoteMessage.body == null) return
-            try {
-                sendNotification(context, remoteMessage)
-                talqaRunningShiftHandler.setStackHolderFeature(
-                    remoteMessage.data["IsActive"].toBoolean(),
-                    remoteMessage.data["StakeholdersFeature"]?.toInt() ?: 0
-                )
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-            return
-        }
+//        if (notificationType == NotificationType.StackHolderFeature) {
+//            if (remoteMessage.body == null) return
+//            try {
+//                sendNotification(context, remoteMessage)
+//                talqaRunningShiftHandler.setStackHolderFeature(
+//                    remoteMessage.data["IsActive"].toBoolean(),
+//                    remoteMessage.data["StakeholdersFeature"]?.toInt() ?: 0
+//                )
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//            }
+//            return
+//        }
 
 
         //order canceled
-        if (notificationType == NotificationType.ORDER_CANCELED) {
-            try {
-                playOrderIsCancelledSound()
-                doHandlerToast(context, context.getString(R.string.order_canceled))
-                orderCancelledBySystem(remoteMessage)
-                val data = remoteMessage.data
-                val title = data["Title"] ?: ""
-                val body = data["Text"] ?: ""
-                val sound = data["Sound"] ?: ""
-                remoteMessage = ShgardiRemoteMessages(
-                    title = title,
-                    sound = sound,
-                    body = body,
-                    data = remoteMessage.data,
-                    isHasNotification = true,
-                    image = remoteMessage.image
-                )
-                sendNotification(context, remoteMessage)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-
-            return
-        }
+//        if (notificationType == NotificationType.ORDER_CANCELED) {
+//            try {
+//                playOrderIsCancelledSound()
+//                doHandlerToast(context, context.getString(R.string.order_canceled))
+//                orderCancelledBySystem(remoteMessage)
+//                val data = remoteMessage.data
+//                val title = data["Title"] ?: ""
+//                val body = data["Text"] ?: ""
+//                val sound = data["Sound"] ?: ""
+//                remoteMessage = ShgardiRemoteMessages(
+//                    title = title,
+//                    sound = sound,
+//                    body = body,
+//                    data = remoteMessage.data,
+//                    isHasNotification = true,
+//                    image = remoteMessage.image
+//                )
+//                sendNotification(context, remoteMessage)
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//            }
+//
+//            return
+//        }
 
 
         //Courier SUSPENDED
-        if (notificationType == NotificationType.USER_SUSPENDED) {
-            try {
-                sendNotification(context, remoteMessage)
-                handleSuspend(remoteMessage, context)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-            return
-        }
+//        if (notificationType == NotificationType.USER_SUSPENDED) {
+//            try {
+//                sendNotification(context, remoteMessage)
+//                handleSuspend(remoteMessage, context)
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//            }
+//            return
+//        }
 
 
         //USER ACTIVATED
-        if (notificationType == NotificationType.USER_ACTIVATED) {
-            handleUserActivation(context, remoteMessage)
-            return
-        }
+//        if (notificationType == NotificationType.USER_ACTIVATED) {
+//            handleUserActivation(context, remoteMessage)
+//            return
+//        }
 
 
         //Is dedicated
-        if (notificationType == NotificationType.IS_DEDICATED_COURIER && remoteMessage.isHasNotification.not()) {
-            val isDedicated = remoteMessage.data["IsDedicatedCourier"].toBoolean()
-            updateDriverLocationSingle.setIsDedicated(isDedicated)
-        }
+//        if (notificationType == NotificationType.IS_DEDICATED_COURIER && remoteMessage.isHasNotification.not()) {
+//            val isDedicated = remoteMessage.data["IsDedicatedCourier"].toBoolean()
+//            updateDriverLocationSingle.setIsDedicated(isDedicated)
+//        }
 
 
         //PAYMENT
-        if (notificationType == NotificationType.PAYMENT) {
-            try {
-                onWalletUpdated()
-                sendNotification(context, remoteMessage)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-            return
-        }
+//        if (notificationType == NotificationType.PAYMENT) {
+//            try {
+//                onWalletUpdated()
+//                sendNotification(context, remoteMessage)
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//            }
+//            return
+//        }
 
         /*Order recieve Confirmed  D/FCM Service: Message data : {orderId=cd862bda-ff76-445e-9570-f8d73e965ee6, notificationType=18} */
-        if (notificationType == NotificationType.USER_ORDER_DELIVERED_CONFIRMATION) {
-            try {
-
-                onUserOrderRecieveConfirmation(remoteMessage.data["orderId"])
-
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-            return
-        }
+//        if (notificationType == NotificationType.USER_ORDER_DELIVERED_CONFIRMATION) {
+//            try {
+//
+//                onUserOrderRecieveConfirmation(remoteMessage.data["orderId"])
+//
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//            }
+//            return
+//        }
 
 
         /*USER_ORDER__PAID_CONFIRMATION*/
-        if (notificationType == NotificationType.USER_ORDER__PAID_CONFIRMATION) {
-            try {
-                val orderId = remoteMessage.data["orderId"]
-                orderPaidListenerUseCase.notify(orderId ?: return)
-                sendNotification(context, remoteMessage)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-            return
-        }
+//        if (notificationType == NotificationType.USER_ORDER__PAID_CONFIRMATION) {
+//            try {
+//                val orderId = remoteMessage.data["orderId"]
+//                orderPaidListenerUseCase.notify(orderId ?: return)
+//                sendNotification(context, remoteMessage)
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//            }
+//            return
+//        }
 
         /*USER ORDER PAID METHOS */
-        if (notificationType == NotificationType.ORDER_PAYMENT_METHOD) {
-            try {
-                val orderId = remoteMessage.data["orderId"]
-                onOrderPaymentTypeUpdated(orderId)
-                sendNotification(context, remoteMessage)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-            return
-        }
+//        if (notificationType == NotificationType.ORDER_PAYMENT_METHOD) {
+//            try {
+//                val orderId = remoteMessage.data["orderId"]
+//                onOrderPaymentTypeUpdated(orderId)
+//                sendNotification(context, remoteMessage)
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//            }
+//            return
+//        }
 
         /*ChangeProfileRequestReviewed */
-        if (notificationType == NotificationType.COURIER_DOCUMENTS_UPDATED) {
-            try {
-                sendActionToDocumentsScreen(context)
-                sendNotification(context, remoteMessage)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-            return
-        }
+//        if (notificationType == NotificationType.COURIER_DOCUMENTS_UPDATED) {
+//            try {
+//                sendActionToDocumentsScreen(context)
+//                sendNotification(context, remoteMessage)
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//            }
+//            return
+//        }
 
         //Order manually assigned
-        if (notificationType == NotificationType.ORDER_MANUALLY_ASSIGNED) {
-            try {
-                ordersQueue.refresh()
-                runningOrders.refresh()
-                sendNotification(context, remoteMessage)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-            return
-        }
+//        if (notificationType == NotificationType.ORDER_MANUALLY_ASSIGNED) {
+//            try {
+//                ordersQueue.refresh()
+//                runningOrders.refresh()
+//                sendNotification(context, remoteMessage)
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//            }
+//            return
+//        }
 
-        if (notificationType in listOf(
-                NotificationType.RE_ASSIGN_REQUEST_APPROVED,
-                NotificationType.RE_ASSIGN_REQUEST_REJECTED
-            )
-        ) {
-            ordersQueue.refresh()
-            runningOrders.refresh()
-        }
+//        if (notificationType in listOf(
+//                NotificationType.RE_ASSIGN_REQUEST_APPROVED,
+//                NotificationType.RE_ASSIGN_REQUEST_REJECTED
+//            )
+//        ) {
+//            ordersQueue.refresh()
+//            runningOrders.refresh()
+//        }
 
-        if (notificationType in NotificationType.talqaNotificationTypes){
-            talqaRunningShiftHandler.loadTalqaRunningShift()
-        }
+//        if (notificationType in NotificationType.talqaNotificationTypes){
+//            talqaRunningShiftHandler.loadTalqaRunningShift()
+//        }
 
-        if (notificationType == NotificationType.SupportSuspendTalqaProgram){
-            remoteMessage.data["ProgramId"]?.toLong()?.let {
-                talqaRunningShiftHandler.programSuspended(it)
-            }
-        }
+//        if (notificationType == NotificationType.SupportSuspendTalqaProgram){
+//            remoteMessage.data["ProgramId"]?.toLong()?.let {
+//                talqaRunningShiftHandler.programSuspended(it)
+//            }
+//        }
 
-        Timber.d("Message body : %s", remoteMessage.body)
-        sendNotification(context, remoteMessage)
+//        Timber.d("Message body : %s", remoteMessage.body)
+//        sendNotification(context, remoteMessage)
 
     }
 
@@ -567,8 +576,7 @@ class MyCustomNotificationHandler @Inject constructor(
             pendingIntent = PendingIntent.getActivity(
                 context, 0, walletIntent, getPendingIntentFlag()
             )
-        }
-        else {
+        } else {
             pendingIntent = PendingIntent.getActivity(context, 0, intent, getPendingIntentFlag())
         }
         /*ON NEW ORDER NOTIFICATION*/
@@ -579,20 +587,19 @@ class MyCustomNotificationHandler @Inject constructor(
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
-        }
-        else if (notificationType != NotificationType.PAYMENT) {
+        } else if (notificationType != NotificationType.PAYMENT) {
             withSound = false
             try {
                 val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
-                val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
+                val ringTone =
+                    RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
                 setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
                 ringTone.play()
                 onWalletUpdated()
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
-        }
-        else {
+        } else {
             try {
                 setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
             } catch (e: KotlinNullPointerException) {
