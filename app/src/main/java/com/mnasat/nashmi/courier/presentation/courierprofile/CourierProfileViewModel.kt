@@ -36,7 +36,7 @@ class CourierProfileViewModel @Inject constructor(
             _state.value = CourierProfileUiState(isLoading = true)
             getProfileUseCase.invoke(true).collectLatest {
                 _state.value = it
-                val userUpdated = user.copy(name = it.user.name, email = it.user.email)
+                val userUpdated = user.copy(name = it.user.name, email = it.user.email, vehicleRegistrationImageURL = it.user.vehiclePictureUrl)
                 updateUserPref(userUpdated)
             }
         }

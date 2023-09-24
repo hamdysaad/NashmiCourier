@@ -13,10 +13,10 @@ import com.mnasat.nashmi.courier.domain.models.compensation.myOrdersToday.MyOrde
 import com.mnasat.nashmi.courier.domain.models.compensation.policy.CompensationPoliciesResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.domain.models.requests.*
+import com.mnasat.nashmi.courier.data.updatelocation.models.UpdateLocationAPIModel
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.odrd.provider.request.CreateVehicleBody
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.FleetTokenResponse
-import com.mnasat.nashmi.courier.presentation.odrd.provider.response.TokenResponse
 import com.mnasat.nashmi.courier.presentation.odrd.provider.response.VehicleResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import com.shgardi.auth.data.identity.IdentityApiServices
@@ -84,9 +84,6 @@ interface ApiServices {
     @GET(ApiUrlsConstants.GET_AVAILABLE_CURRENCIES)
     fun getAvailableCurrenciesAsync(): Deferred<BaseResponse<List<CurrenciesResponse>?>>
 
-    @GET(ApiUrlsConstants.CLAIM_REQUEST_TYPE)
-    fun getAvailableClaimsAsync(): Deferred<Response<AvailableClaimsResponse>>
-
     @GET(ApiUrlsConstants.GET_COMPENSATION_POLICIES)
     fun getCompensationsPoliciesAsync(): Deferred<Response<CompensationPoliciesResponse>>
 
@@ -116,9 +113,6 @@ interface ApiServices {
 
     @GET("ordering/api/1/Orders/OrderQueue")
     suspend fun getOrderQueue(@QueryMap map: LinkedHashMap<String, Any>): OrderQueueResponse?
-
-    @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
-    fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Deferred<Response<GetOldOrderDetailsResponse?>>
 
     @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
     suspend fun getOrderHistoryDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): OrderHistoryDetailsDTO?
@@ -189,9 +183,6 @@ interface ApiServices {
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getShiftDetailsForDate))
     fun getShiftDetailsForDateAsync(@QueryMap map: HashMap<String, Any>): Deferred<Response<GetShiftDetailsForDateResponse>>
 
-    @PUT("commonquery/api/1/Orders/SetOrderIsReady")
-    suspend fun setOrderIsReady(@Body setOrderIsReady: SetOrderIsReady): AppBaseResponse?
-
     @POST("ordering/api/OrderExtend/CreateOrderCourierWaitingTime")
     suspend fun createOrderCourierWaitingTime(@Body createOrderCourierWaitingTimeRequestBody: CreateOrderCourierWaitingTimeRequestBody): AppBaseResponse
 
@@ -218,4 +209,9 @@ interface ApiServices {
         @Url url: String,
         @Body body: CreateVehicleBody
     ): Deferred<Response<VehicleResponse>>
+
+    @POST(ApiUrlsConstants.UPDATE_DRIVER_LOCATION)
+    suspend fun updateDriverLocation(@Body reassignBody: UpdateLocationAPIModel): AppBaseResponse
+
+
 }

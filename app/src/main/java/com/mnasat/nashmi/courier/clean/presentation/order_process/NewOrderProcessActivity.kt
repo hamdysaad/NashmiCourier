@@ -67,7 +67,6 @@ open class NewOrderProcessActivity :
     private var startForCancelResult: ActivityResultLauncher<Intent>? = null
     private val chatActivityResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-            orderProcessViewModel.clearUnreadMessagesCount()
         }
     val orderModel: OrderModel? get() = orderProcessViewModel.orderModelLD.value
 
@@ -118,26 +117,6 @@ open class NewOrderProcessActivity :
         refreshApi()
     }
 
-    override fun onResume() {
-        super.onResume()
-        try {
-            registerReceiver(
-                orderProcessViewModel.refreshUnreadMessagesCountReceiver,
-                IntentFilter(MyCustomNotificationHandler.REFRESH_UNREAD_MESSAGES_COUNT_ACTION)
-            )
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
-    }
-
-    override fun onPause() {
-        super.onPause()
-        try {
-            unregisterReceiver(orderProcessViewModel.refreshUnreadMessagesCountReceiver)
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
-    }
 
     open fun getToolBarVisibility() = View.VISIBLE
 

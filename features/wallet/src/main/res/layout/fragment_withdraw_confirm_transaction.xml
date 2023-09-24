@@ -4,13 +4,15 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
+        <variable
+            name="dto"
+            type="shgardi.finance.wallet.data.dto.ClaimResponse" />
     </data>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/white"
+        android:background="@color/whitesmoke"
         tools:context=".presentation.wallettransactions.ConfirmTransactionFragment">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -23,37 +25,53 @@
                 android:id="@+id/constraintLayout13"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/white"
+                android:background="@drawable/gray_border_cornered_bg"
                 android:elevation="5dp"
                 android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginHorizontal="20dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
                 <TextView
+                    android:id="@+id/tv_available_balance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/availabe_balance_"
+                    android:gravity="center"
+                    android:textColor="@color/taupe"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/lato_bold"
+                    android:paddingVertical="18dp"
+                    android:background="@drawable/bg_round_rose"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+                <TextView
                     android:id="@+id/textView56"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="25dp"
+                    android:layout_marginTop="30dp"
                     android:gravity="center_vertical"
                     android:paddingStart="15dp"
                     android:paddingTop="8dp"
                     android:paddingEnd="15dp"
                     android:paddingBottom="8dp"
-                    android:textStyle="bold"
-                    android:textColor="@color/black"
-                    android:text="@string/available_balance"
-                    android:textAllCaps="false"
+                    android:fontFamily="@font/lato_bold"
+                    android:textColor="@color/taupe"
+                    android:text="@string/total_balance"
                     android:textSize="14sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toBottomOf="@+id/tv_available_balance" />
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <LinearLayout
                     android:id="@+id/cl_wallet_value_main"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="15dp"
+                    android:layout_marginBottom="32dp"
+                    android:orientation="horizontal"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -63,25 +81,18 @@
                         android:id="@+id/tv_wallet_value_wallet_main"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/olive_drape"
-                        android:textSize="61sp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
+                        android:textColor="@color/black"
+                        android:textSize="28sp"
                         tools:text="100.50" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="15dp"
-                        android:layout_marginBottom="10dp"
+                        android:layout_marginStart="5dp"
                         android:text="@string/currency_unit"
-                        android:textColor="@color/darkgray"
-                        android:textSize="27sp"
-                        app:layout_constraintBottom_toBottomOf="@id/tv_wallet_value_wallet_main"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@+id/tv_wallet_value_wallet_main" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                        android:textColor="@color/black"
+                        android:textSize="20sp"/>
+                </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -89,10 +100,9 @@
                 android:id="@+id/constraintLayout14"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="15dp"
-                android:background="@drawable/rounded_white"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/gray_border_cornered_bg"
                 android:elevation="5dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -102,11 +112,12 @@
                     android:id="@+id/textView58"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="16dp"
                     android:text="@string/please_insert_the_amount_to_be_transferred"
-                    android:textColor="@color/dimgray_3"
+                    android:textColor="@color/black"
                     android:textSize="16sp"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginStart="15dp"
+                    android:fontFamily="@font/lato_bold"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -114,165 +125,111 @@
                     android:id="@+id/etAmount"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="25dp"
+                    android:layout_marginTop="8dp"
                     android:minHeight="40dp"
                     android:layout_marginBottom="20dp"
+                    android:paddingStart="15dp"
                     app:layout_constraintWidth_percent="0.9"
-                    android:background="@drawable/rounded_bg_strock_white_smoke"
+                    android:background="@drawable/rounded_bg_strock_white_smoke_wallet"
                     android:hint="@string/example_50_sar"
                     android:inputType="number"
                     android:maxLength="4"
-                    android:textAlignment="center"
                     android:textAllCaps="false"
-                    android:textColorHint="@color/grey_200"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/lato"
+                    android:textColorHint="@color/black_gray"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/textView58" />
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/constraintLayout15"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="15dp"
-                android:background="@drawable/rounded_grey"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/constraintLayout14">
-
                 <TextView
-                    android:id="@+id/textView59"
+                    android:id="@+id/tv_transaction_fee"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="@string/money_will_be_transferred_to_the_following_bank_account"
-                    android:textAlignment="center"
-                    android:textColor="@color/dimgray_3"
-                    android:textSize="16sp"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginTop="8dp"
+                    app:layout_constraintTop_toBottomOf="@+id/etAmount"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    android:layout_marginStart="20dp"
+                    android:layout_marginBottom="20dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:textColor="@color/dark_gray"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/lato"
+                    tools:text="@string/transaction_fee"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/bankDetailsContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_margin="15dp"
-                    android:layout_marginStart="15dp"
                     android:layout_marginTop="20dp"
-                    android:layout_marginEnd="10dp"
                     android:layout_marginBottom="20dp"
-                    android:background="@drawable/rounded_white"
+                    android:layout_marginHorizontal="20dp"
+                    android:background="@drawable/gray_border_cornered_bg"
                     android:elevation="5dp"
                     android:visibility="visible"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/textView59">
+                    app:layout_constraintTop_toBottomOf="@+id/constraintLayout14">
+
 
                     <TextView
-                        android:id="@+id/textView36"
+                        android:id="@+id/textView59"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
-                        android:text="@string/bank_name"
-                        android:textColor="@color/outer_space"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintHorizontal_bias="0.08"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/money_will_be_transferred_to_the_following_bank_account"
+                        android:textColor="@color/black"
+                        android:textSize="16sp"
+                        android:layout_marginStart="15dp"
+                        android:fontFamily="@font/lato_bold"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
 
-                    <TextView
-                        android:id="@+id/tvBankName"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="25dp"
-                        android:layout_marginTop="7dp"
-                        android:layout_marginEnd="10dp"
-                        android:background="@drawable/gray_border_cornered_bg"
-                        android:ems="10"
-                        android:hint="@string/bank_name"
-                        android:paddingStart="15dp"
-                        android:paddingTop="5dp"
-                        android:paddingEnd="15dp"
-                        android:paddingBottom="8dp"
-                        android:textColor="@color/outer_space"
-                        android:textColorHint="@color/whitesmoke"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="@+id/textView36"
-                        app:layout_constraintTop_toBottomOf="@+id/textView36" />
-
-                    <TextView
-                        android:id="@+id/textView38"
+                    <ImageView
+                        android:id="@+id/iv_bank"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:text="@string/account_no"
-                        android:textColor="@color/outer_space"
-                        app:layout_constraintBottom_toTopOf="@+id/constraintLayout16"
-                        app:layout_constraintStart_toStartOf="@+id/textView36"
-                        app:layout_constraintTop_toBottomOf="@+id/tvBankName" />
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/textView59"
+                        android:src="@drawable/bank"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginTop="16dp"/>
 
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/constraintLayout16"
-                        android:layout_width="0dp"
+                    <TextView
+                        android:id="@+id/tv_bank_name"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="25dp"
-                        android:layout_marginEnd="10dp"
-                        android:layout_marginBottom="25dp"
-                        android:background="@drawable/gray_border_cornered_bg"
-                        android:paddingStart="8dp"
+                        android:text="national commerical bank"
+                        app:layout_constraintStart_toEndOf="@+id/iv_bank"
+                        app:layout_constraintTop_toTopOf="@+id/iv_bank"
+                        android:textColor="@color/black"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/lato_bold"
+                        android:layout_marginStart="12dp"/>
+                    <TextView
+                        android:id="@+id/tv_account_number"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintStart_toEndOf="@+id/iv_bank"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_bank_name"
                         app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="@+id/textView38">
+                        android:text="account num.....1234"
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/lato_bold"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="29dp"/>
 
-                        <ImageView
-                            android:id="@+id/ivShowBank"
-                            android:layout_width="wrap_content"
-                            android:layout_height="0dp"
-                            android:layout_marginStart="5dp"
-                            android:paddingStart="5dp"
-                            android:paddingEnd="5dp"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toStartOf="@+id/tvAccountNumber"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent"
-                            app:srcCompat="@drawable/ic_password_visible"
-                            tools:ignore="ContentDescription" />
-
-                        <TextView
-                            android:id="@+id/tvAccountNumber"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="5dp"
-                            android:ems="10"
-                            android:hint="@string/bank_name"
-                            android:maxWidth="275dp"
-                            android:paddingTop="5dp"
-                            android:paddingEnd="15dp"
-                            android:paddingBottom="8dp"
-                            android:textColor="@color/outer_space"
-                            android:textColorHint="@color/whitesmoke"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toEndOf="@+id/ivShowBank"
-                            app:layout_constraintTop_toTopOf="parent"
-                            tools:text="4565463468" />
-
-                    </androidx.constraintlayout.widget.ConstraintLayout>
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <Button
                 android:id="@+id/btnTransfer"
@@ -284,7 +241,7 @@
                 android:background="@drawable/rounded_yellow_10"
                 android:paddingStart="10dp"
                 android:paddingEnd="10dp"
-                android:text="@string/string_ok"
+                android:text="@string/transfer"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="17sp"
@@ -292,7 +249,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/constraintLayout15" />
+                app:layout_constraintTop_toBottomOf="@+id/bankDetailsContainer" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 </layout>

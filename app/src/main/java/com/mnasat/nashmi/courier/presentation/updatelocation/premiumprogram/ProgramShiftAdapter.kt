@@ -70,7 +70,7 @@ class ProgramShiftAdapter @Inject constructor(
             if (stackHolderUseCase.getStackHolder() == StackHolderFeature.TALQA) {
                 talqaRunningShiftHandler.loadTalqaRunningShift()
             } else {
-                runningShiftSingle.loadActiveShifts()
+                runningShiftSingle.init()
             }
             outOfZoneNotificationHandler.resetPushed()
         }

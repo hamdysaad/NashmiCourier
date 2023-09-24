@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.selectorder
 
+import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
@@ -9,6 +10,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.Window
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.DialogCompensationOrderNumberBinding
@@ -29,9 +31,12 @@ class SelectOrderDialog : OrderNumberAdapter.OnItemClickListener {
     var ownerFragment: Fragment? = null
     var dialog: Dialog? = null
 
+    private lateinit var viewModel: AddCompensationViewModel
+
     fun showDialog(
         activity: Context, listener: SelectOrderNumberListener, viewModel: AddCompensationViewModel
     ) {
+        this.viewModel = viewModel
 
         val binding = DialogCompensationOrderNumberBinding.inflate(
             LayoutInflater.from(activity), null, false
@@ -59,15 +64,23 @@ class SelectOrderDialog : OrderNumberAdapter.OnItemClickListener {
         binding.rvCompensationOrderNumbers.layoutManager = layoutManager
         binding.rvCompensationOrderNumbers.setHasFixedSize(true)
         binding.rvCompensationOrderNumbers.adapter = ordersNumberAdapter
-        getOrders(viewModel)
+        getOrders()
     }
 
-    private fun getOrders(viewModel: AddCompensationViewModel) {
+    @SuppressLint("NotifyDataSetChanged")
+    val observer = Observer<ArrayList<OrderItem>> { list ->
+        list?.let { orders.addAll(it) }
+        ordersNumberAdapter?.notifyDataSetChanged()
+        removeObserver()
+    }
+
+    private fun getOrders() {
         viewModel.getMyOrdersToday()
-        viewModel.ordersLiveData.observe(ownerFragment!!.viewLifecycleOwner) {
-            orders.addAll(it!!)
-            ordersNumberAdapter!!.notifyDataSetChanged()
-        }
+        viewModel.ordersLiveData.observeForever(observer)
+    }
+
+    private fun removeObserver() {
+        viewModel.ordersLiveData.removeObserver(observer)
     }
 
 

@@ -140,11 +140,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         get() = R.layout.courier_activity_main
 
 
-    @RequiresApi(Build.VERSION_CODES.M)
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
         initUserInfo()
-        //initIntercom(user)
         initNavContriller()
         loadInitialAPI()
         changeLangIntercom()
@@ -172,6 +170,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         initArrivalNotifierSingle()
         onNewIntent(intent)
     }
+
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
@@ -613,11 +612,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                 mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
             )
 
-            registerReceiver(
-                runningOrderVM.refreshUnreadMessagesCountReceiver,
-                IntentFilter(REFRESH_UNREAD_MESSAGES_COUNT_ACTION)
-            )
-
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -673,8 +667,6 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         super.onPause()
         registerCurrentOrdersBroadcast(false)
         registerBroadcastUpdateWallet(false)
-
-        unregisterReceiver(runningOrderVM.refreshUnreadMessagesCountReceiver)
 
         dismissDialogs()
 
@@ -745,6 +737,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     override fun onDestroy() {
         super.onDestroy()
         stopSocketService()
+        updateDriverLocationSingle.release()
         floatingMessageViewHandler.dismiss()
         try {
             if (connectivityReceiver.isOrderedBroadcast) unregisterReceiver(connectivityReceiver)
