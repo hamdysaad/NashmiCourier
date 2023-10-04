@@ -1,8 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.home.runningorders
 
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -14,7 +11,6 @@ import com.mnasat.nashmi.courier.domain.models.responses.OrderUserInfo
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.ForceDriverAcceptedOrderSocketListener
-import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.shgardi.network.NetworkResource
 import com.shgardi.socket.SocketMethodObserver
@@ -104,7 +100,7 @@ class RunningOrderViewModel @Inject constructor(
                     val updatedList = ordersList.map { order ->
                         order.copy(
                             unReadMessageCount = countList.find { it.orderId == order.id }
-                                ?.unReadedMessageCount ?: 0
+                                ?.unReadMessageCount ?: 0
                         )
                     }
                     runningOrdersLiveData.postValue(NetworkResource.success(updatedList))

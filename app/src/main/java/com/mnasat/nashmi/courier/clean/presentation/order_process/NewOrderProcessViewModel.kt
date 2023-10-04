@@ -418,7 +418,7 @@ class NewOrderProcessViewModel @Inject constructor(
         viewModelScope.launch {
             orderModelLD.value?.id?.let { orderId ->
                 unreadMessagesObserver.unreadMessagesFlow.collect{counnt ->
-                    val count = counnt.find { it.orderId == orderId }?.unReadedMessageCount
+                    val count = counnt.find { it.orderId == orderId }?.unReadMessageCount
                     _unreadMessagesCount.postValue(count)
                 }
             }
