@@ -100,7 +100,7 @@ class RunningOrderViewModel @Inject constructor(
                     val updatedList = ordersList.map { order ->
                         order.copy(
                             unReadMessageCount = countList.find { it.orderId == order.id }
-                                ?.unReadMessageCount ?: 0
+                                ?.unReadedMessageCount ?: 0
                         )
                     }
                     runningOrdersLiveData.postValue(NetworkResource.success(updatedList))
