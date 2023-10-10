@@ -13,6 +13,12 @@
         <item name="android:dialogTheme">@style/PauseDialog</item>
         <item name="materialCalendarTheme">@style/ThemeOverlay.MaterialComponents.MaterialCalendar</item>
         <item name="materialCalendarStyle">@style/ThemeOverlay.MaterialComponents.MaterialCalendar</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowBackground">@color/bg_color</item>
+        <item name="android:navigationBarColor">@color/white</item>
     </style>
 
     <style name="FinanceTheme" parent="AppTheme">
