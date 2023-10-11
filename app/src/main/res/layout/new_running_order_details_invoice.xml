@@ -47,7 +47,7 @@
                     android:textSize="14sp" />
 
                 <TextView
-                    android:id="@+id/tv_delivery_fee"
+                    android:id="@+id/tv_deliveryFee"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -79,7 +79,7 @@
                     android:textSize="14sp" />
 
                 <TextView
-                    android:id="@+id/tv_cash_to_store"
+                    android:id="@+id/tv_cashToStore"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -110,7 +110,7 @@
                     android:textSize="14sp" />
 
                 <TextView
-                    android:id="@+id/tv_cash_from_customer"
+                    android:id="@+id/tv_cashFromCustomer"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -145,7 +145,7 @@
                     tools:text="@string/deduction_from_wallet" />
 
                 <TextView
-                    android:id="@+id/tv_deduction_from_wallet"
+                    android:id="@+id/tv_deductionFromWallet"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
@@ -231,6 +231,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tv_yourProfit"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
