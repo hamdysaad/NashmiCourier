@@ -52,21 +52,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class MyCustomNotificationHandler @Inject constructor(
-    private val profilePref: ProfilePref,
-    private val auth: ShgardiAuthenticate,
-    private val logoutUtils: CourierLogoutManger,
-    private val updateDriverLocationSingle: UpdateDriverLocationSingle,
-    private val runningShiftSingle: RunningShiftSingle,
-    private val orderCancellation: OrderCancellation,
-    private val ordersQueue: OrdersQueue,
-    private val runningOrders: RunningOrders,
-    private val getDriverStatusUseCase: GetDriverStatusUseCase,
-    private val orderPaidListenerUseCase: OrderPaidSocketListener,
-    private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
-    private val app: App,
-    private val talqaRunningShiftHandler: TalqaRunningShiftHandler
-) {
+class MyCustomNotificationHandler @Inject constructor() {
 
     private var mNotificationId = 0
     private var notificationBuilder: NotificationCompat.Builder? = null
