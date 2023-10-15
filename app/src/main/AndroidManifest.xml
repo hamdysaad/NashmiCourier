@@ -372,33 +372,20 @@
             android:exported="false"
             android:launchMode="singleTask"
             android:screenOrientation="portrait" />
+
         <activity
             android:name="com.shgardi.payment.presentation.PaymentActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:screenOrientation="portrait"
-
             android:theme="@style/Theme.Transparent"
             android:windowSoftInputMode="adjustResize">
-
             <intent-filter>
                 <data android:scheme="@string/shgardi_courier_payment_schema" />
                 <action android:name="android.intent.action.VIEW" />
-
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
             </intent-filter>
-
         </activity>
-
-
-        <activity
-            android:name="com.shgardi.payment.presentation.MoyasarActivity"
-            android:exported="true"
-            android:launchMode="singleTop"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.Transparent"
-            android:windowSoftInputMode="adjustResize"/>
     </application>
 
 </manifest>

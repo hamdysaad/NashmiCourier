@@ -255,13 +255,4 @@ object Libraries {
     const val RoundedProgressBar =
         "com.github.MackHartley:RoundedProgressBar:1.0"
 
-    object HyperPay {
-        const val shgardiHyperpaySDK =
-            "com.github.Shgardi.HyperpaySDKDependency:shgardiHyperpaySDK:${Versions.hyperSdkVersion}"
-        var shgardiHyperpaySDKDeug =
-            "com.github.Shgardi.HyperpaySDKDependency:shgardiHyperpaySDK-debug:${Versions.hyperSdkVersion}"
-        var shgardiHyperpaySDKDeploy =
-            "com.github.Shgardi.HyperpaySDKDependency:shgardiHyperpaySDK-deploy:${Versions.hyperSdkVersion}"
-    }
-
 }
