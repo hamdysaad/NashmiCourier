@@ -55,4 +55,8 @@
     <string name="sar_value">%1$d ريال</string>
     <string name="earned_today">الراتب اليومي </string>
 
+    <string name="rewards">المكافآت</string>
+    <string name="deductions">الاستقطاعات</string>
+    <string name="number_of_deductions">اجمالي الاستقطاعات</string>
+
 </resources>

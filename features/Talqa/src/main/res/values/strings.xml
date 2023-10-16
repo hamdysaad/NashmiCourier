@@ -57,4 +57,8 @@
     <string name="earned_today">Today\'s Income</string>
     <string name="number_of_penalties">Number of Penalties</string>
 
+    <string name="rewards">Rewards</string>
+    <string name="number_of_deductions">Number of Deductions</string>
+    <string name="deductions">Deductions</string>
+
 </resources>
