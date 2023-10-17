@@ -11,15 +11,14 @@
 
     <androidx.cardview.widget.CardView
         android:id="@+id/cardView"
-        app:cardCornerRadius="6dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="6dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/white"
-           >
+            android:background="@color/white">
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/textView18"
@@ -133,7 +132,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:fontFamily="@font/lato_bold"
-                android:text="@string/bonuses"
+                android:text="@string/rewards"
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -169,56 +168,17 @@
 
 
             <TextView
-                android:id="@+id/rejected_orders"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:fontFamily="@font/lato_bold"
-                android:text="@string/rejected_orders"
-                android:textColor="@color/text_color_1"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/bonuses_text"
-                app:layout_constraintTop_toBottomOf="@+id/bonuses_text" />
-
-            <TextView
-                android:id="@+id/rejected_orders_sar"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:fontFamily="@font/lato_bold"
-                android:text="@string/sar"
-                android:textColor="@color/text_color_1"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/bonuses"
-                app:layout_constraintTop_toBottomOf="@+id/bonuses" />
-
-            <TextView
-                android:id="@+id/rejected_orders_num"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/lato_bold"
-                android:padding="2dp"
-                android:text="@{uiState.rejectedOrders}"
-                android:textColor="@color/text_color_1"
-                android:textSize="14sp"
-                app:layout_constraintBottom_toBottomOf="@+id/rejected_orders_sar"
-                app:layout_constraintEnd_toStartOf="@+id/rejected_orders_sar"
-                app:layout_constraintTop_toTopOf="@+id/rejected_orders_sar"
-                tools:text="62" />
-
-            <TextView
                 android:id="@+id/penalties_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:fontFamily="@font/lato_bold"
-                android:text="@string/penalties"
+                android:text="@string/deductions"
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/rejected_orders"
-                app:layout_constraintTop_toBottomOf="@+id/rejected_orders" />
+                app:layout_constraintStart_toStartOf="@+id/bonuses_text"
+                app:layout_constraintTop_toBottomOf="@+id/bonuses_text" />
 
             <TextView
                 android:id="@+id/penalties"
@@ -229,7 +189,7 @@
                 android:textColor="@color/text_color_1"
                 android:textSize="14sp"
                 app:layout_constraintBottom_toBottomOf="@+id/penalties_text"
-                app:layout_constraintEnd_toEndOf="@+id/rejected_orders_sar"
+                app:layout_constraintEnd_toEndOf="@+id/bonuses"
                 app:layout_constraintTop_toTopOf="@+id/penalties_text" />
 
             <TextView
@@ -272,17 +232,18 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:padding="2dp"
                     android:fontFamily="@font/lato_bold"
+                    android:padding="2dp"
                     android:text="@{uiState.remainingAmountStr()}"
                     android:textColor="@color/white"
                     tools:text="40.12" />
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato_bold"
-                    android:textColor="@color/white"
                     android:text="@string/sar"
+                    android:textColor="@color/white"
                     tools:text="SAR" />
 
             </LinearLayout>

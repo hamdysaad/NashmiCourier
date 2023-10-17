@@ -132,7 +132,7 @@
                     android:layout_marginHorizontal="5dp"
                     android:fontFamily="@font/lato_bold"
                     android:gravity="center"
-                    android:text="@string/number_of_penalties"
+                    android:text="@string/number_of_deductions"
                     android:textColor="@color/text_color_1"
                     android:textSize="12sp"
                     app:layout_constraintEnd_toEndOf="parent"
