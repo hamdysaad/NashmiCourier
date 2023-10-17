@@ -2,6 +2,7 @@ package com.shgardi.courier.talqa.presentation.statistics
 
 import androidx.lifecycle.viewModelScope
 import com.shgardi.base.utils.datetime.DateFormats
+import com.shgardi.base.utils.datetime.DateTimeUtils
 import com.shgardi.base.utils.datetime.DateTimeUtils.format
 import com.shgardi.basecore.presentation.bases.BaseViewModel
 import com.shgardi.basecore.utils.formatDecimal
@@ -10,6 +11,8 @@ import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
+import java.text.DecimalFormat
+import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
@@ -37,12 +40,14 @@ class TalqaStatisticsViewModel @Inject constructor(
                         hoursByNumbers = response?.actualStayInTimeHours ?: 0.0,
                         hoursByPercentage = response?.percentageOfStainingTime?.toInt()
                             ?: 0,
-                        bonus = response?.rewards?.formatDecimal().toString(),
+                        bonus = response?.bonus?.formatDecimal().toString(),
                         numberOfAcceptedOrder = response?.acceptedOrders.toString(),
                         totalOrders = response?.totalOrder.toString(),
                         deliveredOrders = response?.acceptedOrders.toString(),
                         shiftCap = response?.dayPrice?.formatDecimal().toString(),
                         deliveryFee = response?.deliveryFees?.formatDecimal().toString(),
+                        rejectedOrders = response?.rejectedOrderDeduction?.formatDecimal()
+                            .toString(),
                         openingDeduction = response?.stayInTimeDeduction?.formatDecimal()
                             .toString(),
                         penaltiesAmount = response?.penaltiesAmount?.formatDecimal()

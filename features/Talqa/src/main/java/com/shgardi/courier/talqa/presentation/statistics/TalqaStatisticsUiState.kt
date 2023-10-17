@@ -1,7 +1,9 @@
 package com.shgardi.courier.talqa.presentation.statistics
 
+import android.content.Context
 import com.shgardi.base.utils.datetime.DateTimeUtils.convertMinutesToHoursAndMinutes
 import com.shgardi.basecore.presentation.bases.BaseUiState
+import com.shgardi.courier.talqa.R
 
 data class TalqaStatisticsUiState(
     val date: String,
@@ -15,6 +17,7 @@ data class TalqaStatisticsUiState(
     val deliveredOrders: String,
     val shiftCap: String,
     val deliveryFee: String,
+    val rejectedOrders: String,
     val openingDeduction: String,
     val penaltiesCount: String,
     val penaltiesAmount: String,
