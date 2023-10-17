@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.Transformations
+import com.google.firebase.FirebaseApp
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
@@ -57,11 +58,11 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
 
         @SuppressLint("StaticFieldLeak")
         lateinit var context: Context
-
     }
 
     override fun onCreate() {
         super.onCreate()
+        FirebaseApp.initializeApp(this)
         Timber.i("UpdateLocation, init from App class")
         NetworkModule.initNetworkModule(this)
         disableDarkMode()
