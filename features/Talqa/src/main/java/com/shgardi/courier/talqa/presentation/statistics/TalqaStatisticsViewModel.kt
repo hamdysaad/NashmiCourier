@@ -43,12 +43,10 @@ class TalqaStatisticsViewModel @Inject constructor(
                         deliveredOrders = response?.acceptedOrders.toString(),
                         shiftCap = response?.dayPrice?.formatDecimal().toString(),
                         deliveryFee = response?.deliveryFees?.formatDecimal().toString(),
-                        openingDeduction = response?.stayInTimeDeduction?.formatDecimal()
+                        penaltiesAmount = response?.deductionsAmount?.formatDecimal()
                             .toString(),
-                        penaltiesAmount = response?.penaltiesAmount?.formatDecimal()
-                            .toString(),
-                        penaltiesCount = response?.penaltiesCount.toString(),
-                        penaltiesPercentage = response?.penaltiesPercentage?.toInt() ?: 0,
+                        penaltiesCount = response?.deductionsCount.toString(),
+                        penaltiesPercentage = response?.deductionsPercentage?.toInt() ?: 0,
                         numberOfAcceptedOrderProgres = response?.acceptedOrders ?: 0,
                         totalOrdersInt = response?.totalOrder ?: 0,
                         remainingAmountToTransfer = response?.remainingAmountToTransfer?.toInt() ?:0,

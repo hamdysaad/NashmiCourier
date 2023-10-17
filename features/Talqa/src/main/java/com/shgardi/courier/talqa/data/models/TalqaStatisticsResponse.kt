@@ -19,12 +19,11 @@ class TalqaStatisticsResponse(
         val dayPrice: Double,
         val deliveryFees: Double,
         val percentageOfStainingTime: Double,
-        val stayInTimeDeduction: Double,
         val timeFrom: Long,
         val totalOrder: Int,
-        val penaltiesCount: Int,
-        val penaltiesAmount: Double,
-        val penaltiesPercentage: Double,
+        val deductionsCount: Int,
+        val deductionsAmount: Double,
+        val deductionsPercentage: Double,
         val remainingAmountToTransfer : Double
     ) : Parcelable
 }

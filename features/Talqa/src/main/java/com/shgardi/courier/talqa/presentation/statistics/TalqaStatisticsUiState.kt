@@ -15,7 +15,6 @@ data class TalqaStatisticsUiState(
     val deliveredOrders: String,
     val shiftCap: String,
     val deliveryFee: String,
-    val openingDeduction: String,
     val penaltiesCount: String,
     val penaltiesAmount: String,
     val penaltiesPercentage: Int,
