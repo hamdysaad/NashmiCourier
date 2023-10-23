@@ -3,6 +3,7 @@ package com.shgardi.courier.talqa.presentation.statistics
 import androidx.lifecycle.viewModelScope
 import com.shgardi.base.utils.datetime.DateFormats
 import com.shgardi.base.utils.datetime.DateTimeUtils.format
+import com.shgardi.base.utils.exts.toDecimalPoints
 import com.shgardi.basecore.presentation.bases.BaseViewModel
 import com.shgardi.basecore.utils.formatDecimal
 import com.shgardi.courier.talqa.domain.GetTalqaStatisticsUseCase
@@ -33,29 +34,27 @@ class TalqaStatisticsViewModel @Inject constructor(
                         date = format(
                             response.timeFrom, DateFormats.MMM_dd_yyyy
                         ),
-                        earnToday = response?.actualAchievementInDay?.toInt() ?: 0,
-                        hoursByNumbers = response?.actualStayInTimeHours ?: 0.0,
-                        hoursByPercentage = response?.percentageOfStainingTime?.toInt()
-                            ?: 0,
-                        bonus = response?.rewards?.formatDecimal().toString(),
-                        numberOfAcceptedOrder = response?.acceptedOrders.toString(),
-                        totalOrders = response?.totalOrder.toString(),
-                        deliveredOrders = response?.acceptedOrders.toString(),
-                        shiftCap = response?.dayPrice?.formatDecimal().toString(),
-                        deliveryFee = response?.deliveryFees?.formatDecimal().toString(),
-                        penaltiesAmount = response?.deductionsAmount?.formatDecimal()
-                            .toString(),
-                        penaltiesCount = response?.deductionsCount.toString(),
-                        penaltiesPercentage = response?.deductionsPercentage?.toInt() ?: 0,
-                        numberOfAcceptedOrderProgres = response?.acceptedOrders ?: 0,
-                        totalOrdersInt = response?.totalOrder ?: 0,
-                        remainingAmountToTransfer = response?.remainingAmountToTransfer?.toInt() ?:0,
-                        earnedTodayPercentage = if (response?.dayPrice != 0.0) response?.actualAchievementInDay?.div(
+                        earnToday = response.actualAchievementInDay.formatDecimal(),
+                        hoursByNumbers = response.actualStayInTimeHours,
+                        hoursByPercentage = response.percentageOfStainingTime.toInt(),
+                        bonus = response.rewards.formatDecimal(),
+                        numberOfAcceptedOrder = response.acceptedOrders.toString(),
+                        totalOrders = response.totalOrder.toString(),
+                        deliveredOrders = response.acceptedOrders.toString(),
+                        shiftCap = response.dayPrice.formatDecimal(),
+                        deliveryFee = response.deliveryFees.formatDecimal(),
+                        penaltiesAmount = response.deductionsAmount.formatDecimal(),
+                        penaltiesCount = response.deductionsCount.toString(),
+                        penaltiesPercentage = response.deductionsPercentage.toInt(),
+                        numberOfAcceptedOrderProgres = response.acceptedOrders,
+                        totalOrdersInt = response.totalOrder,
+                        remainingAmountToTransfer = response.remainingAmountToTransfer.toDecimalPoints(),
+                        earnedTodayPercentage = if (response.dayPrice != 0.0) response.actualAchievementInDay.div(
                             response.dayPrice
                         ).times(100).toInt() else 0
                     )
                 )
-            }else {
+            } else {
                 triggerErrorState(apiResponse.message)
             }
         }
