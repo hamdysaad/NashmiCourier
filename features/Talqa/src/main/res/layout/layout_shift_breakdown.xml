@@ -274,7 +274,7 @@
                     android:layout_height="wrap_content"
                     android:padding="2dp"
                     android:fontFamily="@font/lato_bold"
-                    android:text="@{uiState.remainingAmountStr()}"
+                    android:text="@{uiState.remainingAmountToTransfer}"
                     android:textColor="@color/white"
                     tools:text="40.12" />
                 <TextView

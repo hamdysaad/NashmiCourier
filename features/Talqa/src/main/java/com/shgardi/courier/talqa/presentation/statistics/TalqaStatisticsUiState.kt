@@ -1,13 +1,11 @@
 package com.shgardi.courier.talqa.presentation.statistics
 
-import android.content.Context
 import com.shgardi.base.utils.datetime.DateTimeUtils.convertMinutesToHoursAndMinutes
 import com.shgardi.basecore.presentation.bases.BaseUiState
-import com.shgardi.courier.talqa.R
 
 data class TalqaStatisticsUiState(
     val date: String,
-    val earnToday: Int,
+    val earnToday: String,
     val hoursByNumbers: Double,
     val hoursByPercentage: Int,
     val bonus: String,
@@ -24,11 +22,9 @@ data class TalqaStatisticsUiState(
     val penaltiesPercentage: Int,
     val totalOrdersInt: Int,
     val earnedTodayPercentage: Int,
-    val remainingAmountToTransfer : Int,
+    val remainingAmountToTransfer: String,
 ) : BaseUiState() {
-    fun earnTodayString()= earnToday.toString()
 
-    fun remainingAmountStr() = remainingAmountToTransfer.toString()
     fun getHoursStr(): String {
         val minutesPercent = (((hoursByNumbers.times(100).rem(100)) * 60) / 100).toInt()
         val hoursInMinutes = hoursByNumbers.toInt() * 60
