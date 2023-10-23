@@ -36,10 +36,13 @@ class UpdateDriverLocationUseCase @Inject constructor(
                     if (currentTime - lastTriggerWithSaveDriverTime >= saveDriverLocationInterval) {
                         saveDriverLocation = true
                     }
-                    socketService.invoke(
-                        UPDATE_DRIVER_LOCATION,
-                        request.toSocketModel()
-                    )
+
+                    if (request.orderLocationData.isNullOrEmpty().not())
+                        socketService.invoke(
+                            UPDATE_DRIVER_LOCATION,
+                            request.toSocketModel()
+                        )
+
                     val result =
                         updateLocationRepository.updateLocation(
                             request.toApiModel(
