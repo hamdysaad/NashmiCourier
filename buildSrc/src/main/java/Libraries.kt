@@ -184,23 +184,18 @@ object Libraries {
             "com.jakewharton.retrofit:retrofit2-kotlin-coroutines-adapter:${Versions.retrofit_coroutine_adapter}"
 
         const val firebase_bom = "com.google.firebase:firebase-bom:${Versions.firebase_bom}"
-        const val firebase_core = "com.google.firebase:firebase-core:${Versions.firebase_core}"
-        const val firebase_auth = "com.google.firebase:firebase-auth:${Versions.firebase_auth}"
-        const val firebase_ui_auth = "com.firebaseui:firebase-ui-auth:${Versions.firebase_ui_auth}"
-        const val firebase_crash = "com.google.firebase:firebase-crash:${Versions.firebase_crash}"
-        const val firebase_database =
-            "com.google.firebase:firebase-database:${Versions.firebase_database}"
-        const val firebase_perf = "com.google.firebase:firebase-perf:${Versions.firebase_perf}"
-        const val firebase_messaging =
-            "com.google.firebase:firebase-messaging:${Versions.firebase_messaging}"
-        const val firebase_links =
-            "com.google.firebase:firebase-dynamic-links:${Versions.firebase_links}"
-        const val firebase_config =
-            "com.google.firebase:firebase-config-ktx:${Versions.firebase_config}"
+        const val firebase_core = "com.google.firebase:firebase-core:21.1.1"
+        const val firebase_auth = "com.google.firebase:firebase-auth-ktx"
+        const val firebase_crash = "com.google.firebase:firebase-crash-ktx"
+        const val firebase_database = "com.google.firebase:firebase-database-ktx"
+        const val firebase_perf = "com.google.firebase:firebase-perf-ktx"
+        const val firebase_messaging = "com.google.firebase:firebase-messaging-ktx"
+        const val firebase_links = "com.google.firebase:firebase-dynamic-links-ktx"
+        const val firebase_config = "com.google.firebase:firebase-config-ktx"
         const val firebase_crashlytics = "com.google.firebase:firebase-crashlytics-ktx"
         const val firebase_analytics = "com.google.firebase:firebase-analytics-ktx"
-        const val firebase_inappmessaging =
-            "com.google.firebase:firebase-inappmessaging-display-ktx"
+        const val firebase_inappmessaging = "com.google.firebase:firebase-inappmessaging-display-ktx"
+
         const val kotlinx_coroutines =
             "org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.kotlinx_coroutines}"
         const val kotlinx_android =
@@ -208,8 +203,7 @@ object Libraries {
         const val multidex = "androidx.multidex:multidex:${Versions.multidex}"
         const val rxjava2 = "io.reactivex.rxjava2:rxjava:${Versions.rxjava2}"
         const val rxandroid = "io.reactivex.rxjava2:rxandroid:${Versions.rxandroid}"
-        const val rxjava2_adapter =
-            "com.jakewharton.retrofit:retrofit2-rxjava2-adapter:${Versions.rxjava2_adapter}"
+        const val rxjava2_adapter = "com.jakewharton.retrofit:retrofit2-rxjava2-adapter:${Versions.rxjava2_adapter}"
         const val slf4j_simple = "org.slf4j:slf4j-simple:${Versions.slf4j_simple}"
         const val trail_android = "com.github.amalChandran:trail-android:${Versions.trail_android}"
         const val signalr = "com.microsoft.signalr:signalr:${Versions.signalr}"
@@ -254,14 +248,5 @@ object Libraries {
         "com.github.Triggertrap:SeekArc:v1.1"
     const val RoundedProgressBar =
         "com.github.MackHartley:RoundedProgressBar:1.0"
-
-    object HyperPay {
-        const val shgardiHyperpaySDK =
-            "com.github.Shgardi.HyperpaySDKDependency:shgardiHyperpaySDK:${Versions.hyperSdkVersion}"
-        var shgardiHyperpaySDKDeug =
-            "com.github.Shgardi.HyperpaySDKDependency:shgardiHyperpaySDK-debug:${Versions.hyperSdkVersion}"
-        var shgardiHyperpaySDKDeploy =
-            "com.github.Shgardi.HyperpaySDKDependency:shgardiHyperpaySDK-deploy:${Versions.hyperSdkVersion}"
-    }
 
 }

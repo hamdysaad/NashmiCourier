@@ -8,20 +8,13 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission
-        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        tools:ignore="ScopedStorage"
-        tools:node="replace" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" tools:node="replace" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission  android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
-
-    <uses-permission
-        android:name="android.permission.CAMERA"
-        android:maxSdkVersion="21" />
+    <uses-permission android:name="android.permission.CAMERA" android:maxSdkVersion="21" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -37,7 +30,6 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="com.huawei.permission.SECURITY_DIAGNOSE" />
     <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
-
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
@@ -69,12 +61,8 @@
         </intent>
     </queries>
 
-    <uses-feature
-        android:name="android.hardware.camera"
-        android:required="true" />
-    <uses-feature
-        android:name="android.hardware.telephony"
-        android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
 
     <application
         android:name=".clean.domain.useCases.base.NashmiApplication"
@@ -82,8 +70,9 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name2"
         android:largeHeap="true"
-        android:networkSecurityConfig="@xml/network_security_config"
         android:requestLegacyExternalStorage="true"
+        android:resizeableActivity="false"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
@@ -95,96 +84,89 @@
         <activity
             android:name=".presentation.authentication.suspension.CourierSuspensionActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.authentication.loginandsignup.CourierLoginAndSignupActivity"
             android:exported="false"
             android:hardwareAccelerated="true"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.authentication.updateprofile.UpdateProfileActivity"
             android:exported="false"
             android:hardwareAccelerated="true"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.premiumProgram.activity.ShiftDetailsActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.premiumProgram.activity.DayShiftDetailsActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            />
 
         <activity
             android:name=".presentation.assigning.AssigningActivity"
             android:exported="false"
             android:launchMode="singleTask"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.premiumProgram.activity.AllShiftsPremiumActivity"
             android:exported="false"
             android:hardwareAccelerated="true"
 
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity"
             android:exported="false"
             android:hardwareAccelerated="false"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.premiumProgram.activity.BasePremiumProgramActivity"
             android:exported="false"
-
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.premiumProgram.activity.PremiumProgramApplyActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.generalwebview.PouchActivity"
             android:exported="true"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.customerProfile.CustomerProfileActivity"
             android:exported="true"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.issueinvoice.AttachInvoiceActivity"
             android:exported="true"
             android:hardwareAccelerated="false"
             android:launchMode="singleTop"
-            android:screenOrientation="portrait"
+           
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".clean.presentation.chat.CourierChatActivity"
             android:hardwareAccelerated="true"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.side_menu.donation.DonationActivity"
             android:exported="true"
             android:hardwareAccelerated="true"
             android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <data android:scheme="@string/courierDonationSchemaCallback" />
-
                 <action android:name="android.intent.action.VIEW" />
-
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".presentation.compensation.CompensationActivity"
-            android:screenOrientation="portrait" />
+        <activity android:name=".presentation.compensation.CompensationActivity" />
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
@@ -193,9 +175,7 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
 
-        <activity
-            android:name=".presentation.notifications.TestNotificationActivity"
-            android:screenOrientation="portrait" />
+        <activity android:name=".presentation.notifications.TestNotificationActivity" />
 
         <uses-library
             android:name="org.apache.http.legacy"
@@ -204,13 +184,11 @@
         <activity
             android:name=".presentation.splash.SplashActivity"
             android:exported="true"
-            android:screenOrientation="portrait"
             android:theme="@style/Theme.App.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -221,12 +199,12 @@
             </intent-filter>
 
         </activity>
+
         <activity
             android:name=".presentation.generalwebview.WebViewActivity"
             android:exported="false"
             android:hardwareAccelerated="true"
-            android:label="WebView"
-            android:screenOrientation="portrait">
+            android:label="WebView">
             <meta-data
                 android:name="android.webkit.WebView.EnableSafeBrowsing"
                 android:value="true" />
@@ -242,19 +220,18 @@
         <activity
             android:name=".presentation.odrd.utils.SplashScreenActivity"
             android:exported="true"
-            android:screenOrientation="portrait" />
+            />
 
         <activity
             android:name=".presentation.home.main.MainActivity"
             android:hardwareAccelerated="true"
             android:label=""
             android:launchMode="singleTask"
-            android:screenOrientation="portrait"
+           
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustPan" />
-        <activity
-            android:name=".presentation.nointernetconnection.NoInternetConnection"
-            android:screenOrientation="portrait" />
+
+        <activity android:name=".presentation.nointernetconnection.NoInternetConnection" />
 
         <meta-data
             android:name="com.google.android.gms.version"
@@ -277,6 +254,9 @@
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="${crashlyticsCollectionEnabled}" />
 
         <service
             android:name=".notifications.huawei.FCMService"
@@ -285,6 +265,7 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
+
         <service
             android:name=".notifications.huawei.HCMService"
             android:exported="false">
@@ -296,58 +277,57 @@
 
         <activity
             android:name=".presentation.tutorial.TutorialActivity"
-            android:screenOrientation="portrait"
+           
 
             android:theme="@style/activityTheme" />
 
         <activity
             android:name=".presentation.supportchat.SupportChatActivity"
             android:exported="true"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".clean.presentation.order_process.CancellationOrderActivity"
             android:exported="true"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".clean.presentation.order_process.NewOrderProcessActivity"
             android:exported="true"
-            android:screenOrientation="portrait" />
+            />
        <!-- <activity
             android:name=".presentation.odrd.custom.OdrdOrderProcessActivity"
             android:exported="true"
-            android:screenOrientation="portrait" />-->
+            />-->
         <activity
             android:name=".clean.presentation.complaint.ComplaintActivity"
             android:exported="true"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name="com.shgardi.intro.presentation.IntroActivity"
             android:exported="true"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.notifications.NotificationsActivity"
             android:exported="true"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.rate.rateuser.RateUserActivity"
             android:exported="true"
             android:launchMode="singleInstance"
-            android:screenOrientation="portrait"
             android:theme="@style/Theme_AppCompat_Translucent" />
         <activity
             android:name=".presentation.premiumProgram.activity.VerifyGuaranteedActivity"
             android:exported="true"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.authentication.verifyemail.CourierVerifyEmailActivity"
             android:hardwareAccelerated="true"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.authentication.changephonenumber.CourierChangePhoneNumberActivity"
-            android:screenOrientation="portrait" />
+            />
         <activity
             android:name=".presentation.authentication.changepassword.CourierChangePasswordActivity"
-            android:screenOrientation="portrait" />
+            />
 
         <receiver
             android:name=".clean.domain.useCases.base.socket.recievers.BatteryReceiver"
@@ -371,34 +351,7 @@
             android:name=".presentation.finance.loyalty.LoyaltyActivity"
             android:exported="false"
             android:launchMode="singleTask"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name="com.shgardi.payment.presentation.PaymentActivity"
-            android:exported="true"
-            android:launchMode="singleTop"
-            android:screenOrientation="portrait"
-
-            android:theme="@style/Theme.Transparent"
-            android:windowSoftInputMode="adjustResize">
-
-            <intent-filter>
-                <data android:scheme="@string/shgardi_courier_payment_schema" />
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-            </intent-filter>
-
-        </activity>
-
-
-        <activity
-            android:name="com.shgardi.payment.presentation.MoyasarActivity"
-            android:exported="true"
-            android:launchMode="singleTop"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.Transparent"
-            android:windowSoftInputMode="adjustResize"/>
+            />
     </application>
 
 </manifest>

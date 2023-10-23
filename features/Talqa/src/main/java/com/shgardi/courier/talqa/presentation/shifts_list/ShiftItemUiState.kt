@@ -23,14 +23,6 @@ data class ShiftItemUiState(
     val hasStatistics: Boolean
 ){
 
-    fun getShiftItemIncome(): String {
-        return shiftIncome
-    }
-
-    fun isShiftEnded(): Boolean{
-        return shiftStatus == TalqaShiftStatusEnum.SHIFT_ENDED.shiftState
-    }
-
     fun isShiftRunning(): Boolean {
         return shiftStatus == TalqaShiftStatusEnum.SHIFT_RUNNING.shiftState
     }
