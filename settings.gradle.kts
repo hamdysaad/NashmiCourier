@@ -33,3 +33,4 @@ include(":BaseModules:baseFeatures:PhotoViewer")
 
 include(":features:Talqa")
 include(":BaseModules:baseLibs:Utils")
+include(":BaseModules:baseLibs:hyper_pay_arr")
