@@ -213,7 +213,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     }
 
     private fun initProgressContainerHandle() {
-        viewLifecycleOwner.lifecycleScope.launch {
+        lifecycleScope.launchWhenResumed {
             progressContainerHandler.progressContainerVisibility.distinctUntilChanged()
                 .collectLatest {
                     ProgressContainerLogger.i("Update visibility $it")
@@ -235,12 +235,14 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     }
 
     private fun removeProgressContainerFragmentIfExists() {
-        childFragmentManager.commit {
-            setReorderingAllowed(true)
-            childFragmentManager.findFragmentByTag(HomeProgressContainerFragment.TAG)
-                ?.let { fragment ->
-                    remove(fragment)
-                }
+        lifecycleScope.launchWhenResumed {
+            childFragmentManager.commit {
+                setReorderingAllowed(true)
+                childFragmentManager.findFragmentByTag(HomeProgressContainerFragment.TAG)
+                    ?.let { fragment ->
+                        remove(fragment)
+                    }
+            }
         }
     }
 
