@@ -88,6 +88,9 @@ object Config {
         const val baseFeature_compalint = ":BaseModules:baseFeatures:complaint"
         const val baseFeature_photoViewer = ":BaseModules:baseFeatures:PhotoViewer"
 
+        const val shgardi_logger = ":BaseModules:baseLibs:ShgardiLogger"
+
+
         object FinanceModule {
             const val wallet = ":features:wallet"
             const val withDraw = ":features:withDraw"
