@@ -13,6 +13,9 @@ import android.os.Build
 import android.os.Parcelable
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.example.shgardilogger.data.db.notification.NotificationTable
+import com.example.shgardilogger.data.db.notification.NotificationTypeEnum
+import com.example.shgardilogger.presentation.notification.NotificationLogger
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
@@ -65,7 +68,8 @@ class MyCustomNotificationHandler @Inject constructor(
     private val orderPaidListenerUseCase: OrderPaidSocketListener,
     private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
     private val app: App,
-    private val talqaRunningShiftHandler: TalqaRunningShiftHandler
+    private val talqaRunningShiftHandler: TalqaRunningShiftHandler,
+    private val notificationLogger: NotificationLogger
 ) {
 
     private var mNotificationId = 0
@@ -75,6 +79,7 @@ class MyCustomNotificationHandler @Inject constructor(
     fun handleNotification(
         context: Context, shgardiRemoteMessages: ShgardiRemoteMessages
     ) {
+
 
         Timber.e("NEWNOTIFICATION - data ${shgardiRemoteMessages.data}")
         Timber.e("NEWNOTIFICATION - body ${shgardiRemoteMessages.body}")
@@ -90,6 +95,16 @@ class MyCustomNotificationHandler @Inject constructor(
         )
 
         val notificationType = remoteMessage.data["notificationType"]
+
+        notificationLogger.log(NotificationTable(
+            notificationTypeName = notificationType,
+            notificationType = NotificationTypeEnum.PUSH.type,
+            notificationHeader = remoteMessage.title,
+            notificationBody = remoteMessage.body,
+            notificationData = remoteMessage.data.toString(),
+            time = "now"
+        ))
+
 
         //premium shift
         if (notificationType in listOf(

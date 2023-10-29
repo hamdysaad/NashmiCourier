@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier
 
 import android.content.Context
+import com.example.shgardilogger.presentation.socket.SocketLogger
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import com.shgardi.socket.BaseSocket
@@ -23,10 +24,10 @@ object AppDiModule {
 
     @Provides
     @Singleton
-    fun socketBaseSocket(): BaseSocket = CourierSocket.getInstance()
+    fun socketBaseSocket(socketLogger: SocketLogger): BaseSocket = CourierSocket.getInstance(socketLogger)
 
 
     @Provides
     @Singleton
-    fun socketCourierSocket(): CourierSocket = CourierSocket.getInstance()
+    fun socketCourierSocket(socketLogger: SocketLogger): CourierSocket = CourierSocket.getInstance(socketLogger)
 }

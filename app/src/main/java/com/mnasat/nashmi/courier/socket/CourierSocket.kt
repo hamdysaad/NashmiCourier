@@ -1,10 +1,12 @@
 package com.mnasat.nashmi.courier.socket
 
+import com.example.shgardilogger.presentation.socket.SocketLogger
+import com.example.shgardilogger.presentation.socket.SocketLoggerImpl
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.signalr.enums.SocketMethodListener
 import com.shgardi.socket.BaseSocket
 
 
-class CourierSocket private constructor() : BaseSocket() {
+class CourierSocket private constructor(socketHandler: SocketLogger) : BaseSocket(socketHandler) {
 
     var receivedOrderCallback: ((Any?) -> Unit)? = null
     var forceAssignedCallback: ((Any?) -> Unit)? = null
@@ -86,8 +88,8 @@ class CourierSocket private constructor() : BaseSocket() {
         private var instance: CourierSocket? = null
 
         @Synchronized
-        fun getInstance(): CourierSocket = synchronized(this) {
-            instance ?: CourierSocket().let {
+        fun getInstance(socketHandler: SocketLogger): CourierSocket = synchronized(this) {
+            instance ?: CourierSocket(socketHandler).let {
                 instance = it
                 it
             }

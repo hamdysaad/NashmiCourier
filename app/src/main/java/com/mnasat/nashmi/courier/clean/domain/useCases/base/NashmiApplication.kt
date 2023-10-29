@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.Transformations
+import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
 import com.google.firebase.FirebaseApp
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
@@ -51,6 +52,7 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
     @Inject lateinit var socketConnectionUseCase: SocketConnectionUseCase
     @Inject lateinit var refreshTokenUseCase: RefreshTokenUseCase
     @Inject lateinit var authenticate: ShgardiAuthenticate
+    @Inject lateinit var shgardiLoggerHandler:ShgardiLoggerHandler
 
 
     companion object {
@@ -66,6 +68,7 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
         Timber.i("UpdateLocation, init from App class")
         NetworkModule.initNetworkModule(this)
         disableDarkMode()
+        shgardiLoggerHandler.initHandler()
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
         UserSettingPrefs.init(applicationContext)
