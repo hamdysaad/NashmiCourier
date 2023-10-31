@@ -68,7 +68,7 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
         Timber.i("UpdateLocation, init from App class")
         NetworkModule.initNetworkModule(this)
         disableDarkMode()
-        shgardiLoggerHandler.initHandler()
+        shgardiLoggerHandler.initHandler(applicationContext)
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
         UserSettingPrefs.init(applicationContext)

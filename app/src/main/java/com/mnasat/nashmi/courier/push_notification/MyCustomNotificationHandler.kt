@@ -15,7 +15,7 @@ import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.example.shgardilogger.data.db.notification.NotificationTable
 import com.example.shgardilogger.data.db.notification.NotificationTypeEnum
-import com.example.shgardilogger.presentation.notification.NotificationLogger
+import com.example.shgardilogger.presentation.handler.NotificationLogger
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
@@ -49,6 +49,9 @@ import com.shgardi.basecore.push_notification.ShgardiRemoteMessages
 import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.intercom.handlePush
 import kotlinx.android.parcel.Parcelize
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import shgardi.finance.wallet.presentation.WalletCourierActivity
 import timber.log.Timber
 import javax.inject.Inject
@@ -96,15 +99,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
         val notificationType = remoteMessage.data["notificationType"]
 
-        notificationLogger.log(NotificationTable(
-            notificationTypeName = notificationType,
-            notificationType = NotificationTypeEnum.PUSH.type,
-            notificationHeader = remoteMessage.title,
-            notificationBody = remoteMessage.body,
-            notificationData = remoteMessage.data.toString(),
-            time = "now"
-        ))
-
+        logNotification(remoteMessage , notificationType)
 
         //premium shift
         if (notificationType in listOf(
@@ -390,6 +385,19 @@ class MyCustomNotificationHandler @Inject constructor(
         Timber.d("Message body : %s", remoteMessage.body)
         sendNotification(context, remoteMessage)
 
+    }
+
+    private fun logNotification(remoteMessage: ShgardiRemoteMessages, notificationType: String?) {
+        CoroutineScope(Dispatchers.IO).launch {
+            notificationLogger.log(this.coroutineContext, NotificationTable(
+                notificationTypeName = notificationType,
+                notificationType = NotificationTypeEnum.PUSH.type,
+                notificationHeader = remoteMessage.title,
+                notificationBody = remoteMessage.body,
+                notificationData = remoteMessage.data.toString(),
+                time = "now"
+            ))
+        }
     }
 
     private fun onNewChatMessage(remoteMessage: ShgardiRemoteMessages, context: Context) {
