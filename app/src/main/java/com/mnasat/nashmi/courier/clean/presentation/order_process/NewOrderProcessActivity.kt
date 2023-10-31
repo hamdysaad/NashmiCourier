@@ -211,9 +211,10 @@ open class NewOrderProcessActivity :
         }
 
         orderProcessViewModel.unreadMessagesCount.observe(this) {
+            val count = it?:0
             binding.includeFinalActivityLayout.includeOrderUserInfo.tvNumberOfMessagesChatOrderProcess.apply {
-                isVisible = it != 0
-                text = if (it == 0) null else it.toString()
+                isVisible = count > 0
+                text = count.toString()
             }
         }
 
