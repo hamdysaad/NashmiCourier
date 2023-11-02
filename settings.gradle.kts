@@ -33,4 +33,6 @@ include(":BaseModules:baseFeatures:PhotoViewer")
 
 include(":features:Talqa")
 include(":BaseModules:baseLibs:Utils")
-include(":BaseModules:baseLibs:hyper_pay_arr")
+include(":BaseModules:baseLibs:hyperpaySdkLib")
+include(":BaseModules:baseLibs:hypersdkdebug")
+include(":BaseModules:baseLibs:hypersdkdeploy")
