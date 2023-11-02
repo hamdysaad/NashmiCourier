@@ -100,6 +100,9 @@ object Config {
             const val chargeWallet = ":BaseModules:baseFeatures:wallet:ChargeWallet"
             const val save_cards = ":BaseModules:baseFeatures:wallet:SavedCards"
             const val donation_lib = ":BaseModules:baseLibs:donationLib"
+            const val hyperpaySdkLib = ":BaseModules:baseLibs:hyperpaySdkLib"
+            const val hypersdkdeploy = ":BaseModules:baseLibs:hypersdkdeploy"
+            const val hypersdkdebug = ":BaseModules:baseLibs:hypersdkdebug"
 
         }
 

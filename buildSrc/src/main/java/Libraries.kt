@@ -243,6 +243,8 @@ object Libraries {
     const val MoyasarSDK = "com.moyasar:android-sdk:${Versions.MoyasarSDK}"
     const val QattaPay = "com.github.QattahPay:qattahpay-android-sdk:${Versions.QattaSDK}"
     const val SocketIo = "io.socket:socket.io-client:2.0.0"
+    const val NearPaySdk =
+        "io.nearpay:nearpay-sdk:${Versions.NearPaySdk}"
 
     const val SeekArc =
         "com.github.Triggertrap:SeekArc:v1.1"
