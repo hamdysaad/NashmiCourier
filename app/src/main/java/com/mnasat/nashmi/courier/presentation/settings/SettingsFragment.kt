@@ -11,6 +11,7 @@ import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.utils.getVersionName
+import com.example.shgardilogger.presentation.ShgardiLogActivity
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.AppStoreUtils
 import com.mnasat.nashmi.courier.R
@@ -92,8 +93,9 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         }
 
         binding.shareContainer.setSafeClickListener {
-            if (!checkInternet(requireContext())) return@setSafeClickListener
-            if (isAdded) AppStoreUtils.handleShareApp(requireActivity())
+            startActivity(Intent(this.requireContext() , ShgardiLogActivity::class.java))
+//            if (!checkInternet(requireContext())) return@setSafeClickListener
+//            if (isAdded) AppStoreUtils.handleShareApp(requireActivity())
         }
 
         binding.questionsAndAnswersContainer.setSafeClickListener {

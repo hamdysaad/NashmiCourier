@@ -395,7 +395,6 @@ class MyCustomNotificationHandler @Inject constructor(
                 notificationHeader = remoteMessage.title,
                 notificationBody = remoteMessage.body,
                 notificationData = remoteMessage.data.toString(),
-                time = "now"
             ))
         }
     }
