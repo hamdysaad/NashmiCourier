@@ -1,4 +1,4 @@
 [submodule "BaseModules"]
 	path = BaseModules
 	url = https://github.com/Shgardi/ShgardiBase.git
-	branch = base/master_inbox_enhacement
+	branch = base/dev
