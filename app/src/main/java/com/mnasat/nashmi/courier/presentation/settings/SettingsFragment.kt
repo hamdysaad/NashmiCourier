@@ -93,9 +93,8 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         }
 
         binding.shareContainer.setSafeClickListener {
-            startActivity(Intent(this.requireContext() , ShgardiLogActivity::class.java))
-//            if (!checkInternet(requireContext())) return@setSafeClickListener
-//            if (isAdded) AppStoreUtils.handleShareApp(requireActivity())
+            if (!checkInternet(requireContext())) return@setSafeClickListener
+            if (isAdded) AppStoreUtils.handleShareApp(requireActivity())
         }
 
         binding.questionsAndAnswersContainer.setSafeClickListener {
