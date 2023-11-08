@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.Transformations
+import com.example.shgardilogger.data.DataBaseProvider
 import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
 import com.google.firebase.FirebaseApp
 import com.mnasat.nashmi.courier.CommonPrefs
@@ -52,7 +53,6 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
     @Inject lateinit var socketConnectionUseCase: SocketConnectionUseCase
     @Inject lateinit var refreshTokenUseCase: RefreshTokenUseCase
     @Inject lateinit var authenticate: ShgardiAuthenticate
-    @Inject lateinit var shgardiLoggerHandler:ShgardiLoggerHandler
 
 
     companion object {
@@ -63,12 +63,13 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
     }
 
     override fun onCreate() {
+        ShgardiLoggerHandler.getInstance().initHandler(applicationContext)
         super.onCreate()
         FirebaseApp.initializeApp(this)
         Timber.i("UpdateLocation, init from App class")
         NetworkModule.initNetworkModule(this)
         disableDarkMode()
-        shgardiLoggerHandler.initHandler(applicationContext)
+        DataBaseProvider.provideDatabase(this)
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
         UserSettingPrefs.init(applicationContext)
@@ -230,6 +231,10 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
     override fun getContext(): Context {
         return this
     }
+
+//    override fun getShgardiNetworkInterceptorInstance(): ShgardiNetworkInterceptor {
+//       return shgardiNetworkInterceptor
+//    }
 
     fun Status.toSocketStatus(): SocketStatus {
         return when (this) {

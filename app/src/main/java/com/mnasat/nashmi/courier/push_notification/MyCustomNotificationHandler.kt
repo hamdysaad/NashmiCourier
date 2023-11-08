@@ -16,6 +16,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.example.shgardilogger.data.db.notification.NotificationTable
 import com.example.shgardilogger.data.db.notification.NotificationTypeEnum
 import com.example.shgardilogger.presentation.handler.NotificationLogger
+import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
@@ -72,18 +73,19 @@ class MyCustomNotificationHandler @Inject constructor(
     private val orderPaymentTypeUpdatedSocketListener: OrderPaymentTypeUpdatedSocketListener,
     private val app: App,
     private val talqaRunningShiftHandler: TalqaRunningShiftHandler,
-    private val notificationLogger: NotificationLogger
 ) {
 
     private var mNotificationId = 0
     private var notificationBuilder: NotificationCompat.Builder? = null
 
 
+    private lateinit var notificationHandler: NotificationLogger
+
     fun handleNotification(
         context: Context, shgardiRemoteMessages: ShgardiRemoteMessages
     ) {
 
-
+        notificationHandler = ShgardiLoggerHandler.getInstance().getNotificationHandler()
         Timber.e("NEWNOTIFICATION - data ${shgardiRemoteMessages.data}")
         Timber.e("NEWNOTIFICATION - body ${shgardiRemoteMessages.body}")
         var remoteMessage = shgardiRemoteMessages
@@ -99,7 +101,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
         val notificationType = remoteMessage.data["notificationType"]
 
-        logNotification(remoteMessage , notificationType)
+        logNotification(remoteMessage, notificationType)
 
         //premium shift
         if (notificationType in listOf(
@@ -372,11 +374,11 @@ class MyCustomNotificationHandler @Inject constructor(
             runningOrders.refresh()
         }
 
-        if (notificationType in NotificationType.talqaNotificationTypes){
+        if (notificationType in NotificationType.talqaNotificationTypes) {
             talqaRunningShiftHandler.loadTalqaRunningShift()
         }
 
-        if (notificationType == NotificationType.SupportSuspendTalqaProgram){
+        if (notificationType == NotificationType.SupportSuspendTalqaProgram) {
             remoteMessage.data["ProgramId"]?.toLong()?.let {
                 talqaRunningShiftHandler.programSuspended(it)
             }
@@ -389,13 +391,15 @@ class MyCustomNotificationHandler @Inject constructor(
 
     private fun logNotification(remoteMessage: ShgardiRemoteMessages, notificationType: String?) {
         CoroutineScope(Dispatchers.IO).launch {
-            notificationLogger.log(this.coroutineContext, NotificationTable(
-                notificationTypeName = notificationType,
-                notificationType = NotificationTypeEnum.PUSH.type,
-                notificationHeader = remoteMessage.title,
-                notificationBody = remoteMessage.body,
-                notificationData = remoteMessage.data.toString(),
-            ))
+            notificationHandler.log(
+                this.coroutineContext, NotificationTable(
+                    notificationTypeName = notificationType,
+                    notificationType = NotificationTypeEnum.PUSH.type,
+                    notificationHeader = remoteMessage.title,
+                    notificationBody = remoteMessage.body,
+                    notificationData = remoteMessage.data.toString(),
+                )
+            )
         }
     }
 
@@ -589,8 +593,7 @@ class MyCustomNotificationHandler @Inject constructor(
             pendingIntent = PendingIntent.getActivity(
                 context, 0, walletIntent, getPendingIntentFlag()
             )
-        }
-        else {
+        } else {
             pendingIntent = PendingIntent.getActivity(context, 0, intent, getPendingIntentFlag())
         }
         /*ON NEW ORDER NOTIFICATION*/
@@ -601,20 +604,19 @@ class MyCustomNotificationHandler @Inject constructor(
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
-        }
-        else if (notificationType != NotificationType.PAYMENT) {
+        } else if (notificationType != NotificationType.PAYMENT) {
             withSound = false
             try {
                 val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
-                val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
+                val ringTone =
+                    RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
                 setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
                 ringTone.play()
                 onWalletUpdated()
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
-        }
-        else {
+        } else {
             try {
                 setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
             } catch (e: KotlinNullPointerException) {

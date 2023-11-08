@@ -24,10 +24,10 @@ object AppDiModule {
 
     @Provides
     @Singleton
-    fun socketBaseSocket(socketLogger: SocketLogger): BaseSocket = CourierSocket.getInstance(socketLogger)
+    fun socketBaseSocket(): BaseSocket = CourierSocket.getInstance()
 
 
     @Provides
     @Singleton
-    fun socketCourierSocket(socketLogger: SocketLogger): CourierSocket = CourierSocket.getInstance(socketLogger)
+    fun socketCourierSocket(): CourierSocket = CourierSocket.getInstance()
 }
