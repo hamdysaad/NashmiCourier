@@ -15,7 +15,7 @@ import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.example.shgardilogger.data.db.notification.NotificationTable
 import com.example.shgardilogger.data.db.notification.NotificationTypeEnum
-import com.example.shgardilogger.presentation.handler.NotificationLogger
+import com.example.shgardilogger.presentation.notification.NotificationLogger
 import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
 import com.google.gson.Gson
 import com.google.gson.JsonObject

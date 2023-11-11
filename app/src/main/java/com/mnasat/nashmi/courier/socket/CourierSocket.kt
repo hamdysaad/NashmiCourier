@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.socket
 
-import com.example.shgardilogger.presentation.handler.SocketLogger
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.signalr.enums.SocketMethodListener
 import com.shgardi.socket.BaseSocket
 

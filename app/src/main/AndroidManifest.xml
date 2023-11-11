@@ -167,7 +167,8 @@
         </activity>
         
         <activity android:name="com.example.shgardilogger.presentation.ShgardiLogActivity"
-            android:exported="true"/>
+            android:exported="true"
+            android:process=":shgardiLogProcess"/>
 
         <activity android:name=".presentation.compensation.CompensationActivity" />
 

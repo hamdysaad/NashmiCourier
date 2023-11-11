@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.settings
 
 
+//import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -11,7 +12,6 @@ import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.utils.getVersionName
-import com.example.shgardilogger.presentation.ShgardiLogActivity
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.AppStoreUtils
 import com.mnasat.nashmi.courier.R
@@ -22,15 +22,28 @@ import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialo
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
 import com.mnasat.nashmi.courier.presentation.notifications.TestNotificationActivity
-//import com.mnasat.nashmi.courier.presentation.odrd.custom.OdrdManager
 import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.ABOUT_AR
+import com.mnasat.nashmi.courier.presentation.utiles.ABOUT_EN
+import com.mnasat.nashmi.courier.presentation.utiles.ARG_SETTING_TUTORIAL
+import com.mnasat.nashmi.courier.presentation.utiles.DRAW_OVER_OTHER_APP_PERMISSION
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.NotificationUtils
+import com.mnasat.nashmi.courier.presentation.utiles.STATIC_URLS
+import com.mnasat.nashmi.courier.presentation.utiles.TUTORIALS_BUNDLE
+import com.mnasat.nashmi.courier.presentation.utiles.askForSystemOverlayPermission
+import com.mnasat.nashmi.courier.presentation.utiles.cacheExpiration
+import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
+import com.mnasat.nashmi.courier.presentation.utiles.initFireBaseRemoteConfig
+import com.mnasat.nashmi.courier.presentation.utiles.openWebViewActivity
+import com.mnasat.nashmi.courier.presentation.utiles.restartApplication
+import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
 import com.shgardi.basecore.presentation.utils.setSafeClickListener
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import org.json.JSONObject
 import timber.log.Timber
-import java.util.*
+import java.util.Locale
 import javax.inject.Inject
 
 @AndroidEntryPoint
