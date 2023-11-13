@@ -165,10 +165,6 @@
                 <category android:name="android.intent.category.BROWSABLE" />
             </intent-filter>
         </activity>
-        
-<!--        <activity android:name="com.example.shgardilogger.presentation.ShgardiLogActivity"-->
-<!--            android:exported="true"-->
-<!--            android:process=":shgardiLogProcess"/>-->
 
         <activity android:name=".presentation.compensation.CompensationActivity" />
 
