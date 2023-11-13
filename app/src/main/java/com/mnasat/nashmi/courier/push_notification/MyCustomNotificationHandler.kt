@@ -16,7 +16,6 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.example.shgardilogger.data.db.notification.NotificationTable
 import com.example.shgardilogger.data.db.notification.NotificationTypeEnum
 import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
-import com.example.shgardilogger.presentation.notification.NotificationLogger
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
@@ -79,13 +78,13 @@ class MyCustomNotificationHandler @Inject constructor(
     private var notificationBuilder: NotificationCompat.Builder? = null
 
 
-    private lateinit var notificationHandler: NotificationLogger
+    private lateinit var shgardiLoggerHandler: ShgardiLoggerHandler
 
     fun handleNotification(
         context: Context, shgardiRemoteMessages: ShgardiRemoteMessages
     ) {
 
-        notificationHandler = ShgardiLoggerHandler.getInstance().getNotificationHandler()
+        shgardiLoggerHandler = ShgardiLoggerHandler.getInstance()
         Timber.e("NEWNOTIFICATION - data ${shgardiRemoteMessages.data}")
         Timber.e("NEWNOTIFICATION - body ${shgardiRemoteMessages.body}")
         var remoteMessage = shgardiRemoteMessages
@@ -392,7 +391,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
     private fun logNotification(remoteMessage: ShgardiRemoteMessages, notificationType: String?) {
         CoroutineScope(Dispatchers.IO).launch {
-            notificationHandler.log(
+            shgardiLoggerHandler.logNotification(
                 this.coroutineContext, NotificationTable(
                     notificationTypeName = notificationType,
                     notificationType = NotificationTypeEnum.PUSH.type,
