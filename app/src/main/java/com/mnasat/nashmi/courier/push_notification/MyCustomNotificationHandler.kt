@@ -12,8 +12,9 @@ import android.net.Uri
 import android.os.Build
 import android.os.Parcelable
 import androidx.core.app.NotificationCompat
+import androidx.databinding.ktx.BuildConfig
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.example.shgardilogger.data.db.notification.NotificationTable
+import com.example.shgardilogger.data.db.notification.NotificationModel
 import com.example.shgardilogger.data.db.notification.NotificationTypeEnum
 import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
 import com.google.gson.Gson
@@ -49,9 +50,6 @@ import com.shgardi.basecore.push_notification.ShgardiRemoteMessages
 import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.intercom.handlePush
 import kotlinx.android.parcel.Parcelize
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import shgardi.finance.wallet.presentation.WalletCourierActivity
 import timber.log.Timber
 import javax.inject.Inject
@@ -390,17 +388,16 @@ class MyCustomNotificationHandler @Inject constructor(
     }
 
     private fun logNotification(remoteMessage: ShgardiRemoteMessages, notificationType: String?) {
-        CoroutineScope(Dispatchers.IO).launch {
-            shgardiLoggerHandler.logNotification(
-                this.coroutineContext, NotificationTable(
-                    notificationTypeName = notificationType,
-                    notificationType = NotificationTypeEnum.PUSH.type,
-                    notificationHeader = remoteMessage.title,
-                    notificationBody = remoteMessage.body,
-                    notificationData = remoteMessage.data.toString(),
-                )
+        if (BuildConfig.DEBUG.not()) return
+        shgardiLoggerHandler.logNotification(
+            notificationModel = NotificationModel(
+                notificationTypeName = notificationType,
+                notificationType = NotificationTypeEnum.PUSH.type,
+                notificationHeader = remoteMessage.title,
+                notificationBody = remoteMessage.body,
+                notificationData = remoteMessage.data.toString(),
             )
-        }
+        )
     }
 
     private fun onNewChatMessage(remoteMessage: ShgardiRemoteMessages, context: Context) {
