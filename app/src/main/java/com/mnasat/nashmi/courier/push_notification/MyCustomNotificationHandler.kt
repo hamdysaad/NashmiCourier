@@ -12,42 +12,19 @@ import android.net.Uri
 import android.os.Build
 import android.os.Parcelable
 import androidx.core.app.NotificationCompat
-import androidx.databinding.ktx.BuildConfig
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.example.shgardilogger.data.db.notification.NotificationModel
 import com.example.shgardilogger.data.db.notification.NotificationTypeEnum
 import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
-import com.google.gson.Gson
-import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
-import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
-import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
-import com.mnasat.nashmi.courier.domain.CourierLogoutManger
-import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
-import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
-import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
-import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
-import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
-import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderPaidSocketListener
-import com.mnasat.nashmi.courier.domain.usecases.orders.socket.OrderPaymentTypeUpdatedSocketListener
 import com.mnasat.nashmi.courier.getNotificationType
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
-import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
-import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
-import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils.playOrderIsCancelledSound
 import com.shgardi.basecore.App
-import com.shgardi.basecore.pref.ProfilePref
-import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.basecore.push_notification.ShgardiRemoteMessages
-import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.intercom.handlePush
 import kotlinx.android.parcel.Parcelize
 import shgardi.finance.wallet.presentation.WalletCourierActivity
@@ -56,7 +33,9 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class MyCustomNotificationHandler @Inject constructor() {
+class MyCustomNotificationHandler @Inject constructor(
+    val app: App
+) {
 
     private var mNotificationId = 0
     private var notificationBuilder: NotificationCompat.Builder? = null
@@ -99,7 +78,7 @@ class MyCustomNotificationHandler @Inject constructor() {
     }
 
 private fun logNotification(remoteMessage: ShgardiRemoteMessages, notificationType: String?) {
-    if (BuildConfig.DEBUG.not()) return
+    if (app.getIsDebugBuild().not()) return
     shgardiLoggerHandler.logNotification(
         notificationModel = NotificationModel(
             notificationTypeName = notificationType,
