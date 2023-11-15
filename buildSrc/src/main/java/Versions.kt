@@ -169,4 +169,6 @@ object Versions {
     const val biometric_version = "1.0.1"
     const val MoyasarSDK = "0.2.2"
     const val QattaSDK = "2.7@aar"
+    const val NearPaySdk = "2.1.64"
+
 }
