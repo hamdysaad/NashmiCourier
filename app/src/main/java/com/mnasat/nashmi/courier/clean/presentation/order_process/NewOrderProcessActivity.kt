@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
 import android.content.Intent
-import android.content.IntentFilter
+import androidx.fragment.app.add
 import android.os.Bundle
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
@@ -10,10 +10,15 @@ import androidx.activity.viewModels
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
+import com.example.recipient_info.RecipientInfoChatInterface
+import com.example.recipient_info.RecipientInfoFragment
+import com.example.recipient_info.RecipientInfoFragmentArgument
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
+import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
@@ -35,9 +40,9 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.visible
-import com.shgardi.basecore.utils.toJsonString
+import com.shgardi.basecore.data.UserType
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
@@ -48,12 +53,15 @@ import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
 import kotlinx.coroutines.flow.collectLatest
+import shgardi.order.chat.group.presentation.ChatInfo
+import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
 import java.util.*
 
 @AndroidEntryPoint
 open class NewOrderProcessActivity :
     CourierLocationBaseActivity<ActivityFinalOrderProcessBinding>(),
+    RecipientInfoChatInterface,
     NewConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
 
     private var myOrderId: String? = null
@@ -83,7 +91,7 @@ open class NewOrderProcessActivity :
     }
 
     private fun changeLangIntercom() {
-      //  parseRemoteConfigStaticUrls()
+        //  parseRemoteConfigStaticUrls()
         Intercom.client().updateUser(
             UserAttributes.Builder().withLanguageOverride(
                 when (Locale.getDefault().language) {
@@ -207,7 +215,7 @@ open class NewOrderProcessActivity :
             Timber.e("orderModelLD fired ${it.toString()}")
             if (checkOrderIsNull()) return@observe
             onOrderModelFetched(it)
-
+            visibilityRecipientInfoFragment(it)
         }
 
         orderProcessViewModel.unreadMessagesCount.observe(this) {
@@ -585,5 +593,69 @@ open class NewOrderProcessActivity :
         confirmOrderWasReadyDialogFragment?.dismiss()
         orderProcessViewModel.invokeOrderUpdateStatus()
     }
+    private fun visibilityRecipientInfoFragment(order: OrderModel?) {
+        val isVisible = order?.orderType==OrderType.Logistic
+        if (isVisible) {
+            showRecipientInfoFragment(order)
+            binding.includeFinalActivityLayout.includeOrderUserInfo.root.visibility=View.GONE
+        }
+        else hideRecipientInfoFragment()
+    }
+    private fun hideRecipientInfoFragment() {
+        supportFragmentManager.commit {
+            setReorderingAllowed(true)
+            supportFragmentManager.findFragmentByTag(RecipientInfoFragment.TAG)
+                ?.let { fragment ->
+                    remove(fragment)
+                }
+        }
+    }
+    private fun showRecipientInfoFragment(order: OrderModel?) {
+        if (order==null)
+            return
+        supportFragmentManager.commit {
+            setReorderingAllowed(true)
+            add<RecipientInfoFragment>(
+                R.id.recipienContainerView,
+                RecipientInfoFragment.TAG,
+                RecipientInfoFragment.getBundle(
+                    this@NewOrderProcessActivity,
+                    orderId = order.id!!,
+                    firstRecipient = RecipientInfoFragmentArgument.User(
+                        getString(R.string.user) ?: "",
+                        orderProcessViewModel.getOrderUserInfo().userName ?: "",
+                        orderProcessViewModel.getOrderUserInfo().userPhone ?: "",
+                        orderProcessViewModel.getOrderUserInfo().loadProfilePictureUrlPath()
+                            ?: ""
+                    ),
+                    secondRecipient = RecipientInfoFragmentArgument.User(
+                        getString(R.string.store) ?: "",
+                        order.store?.fullName?: "",
+                        order.store?.phoneNumber ?: "",
+                        imageUrl = order.store?.profilePictureUrl ?: "",
+                    ),
+                    senderType = UserType.DRIVER.typeId,
+                    userLocation =  OtherSideLocation(
+                        order?.dropOffLocation?.latitude ?: 0.0, order?.dropOffLocation?.longitude
+                    )
+                )
+            )
+        }
+    }
 
+    override fun openChat(
+        orderId: String,
+        firstUserName: String,
+        secondUserName: String,
+        phoneNumber: String,
+        receiverLocation: OtherSideLocation
+    ) {
+        val chatOtherSideInfo = ChatInfo(
+            senderName = firstUserName,
+            receiverName = secondUserName,
+            receiverPhone = phoneNumber,
+            receiverLocation = receiverLocation
+        )
+        CourierChatActivity.start(this, orderId ?: "", chatOtherSideInfo)
+    }
 }

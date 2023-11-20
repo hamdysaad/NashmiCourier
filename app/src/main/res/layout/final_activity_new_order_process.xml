@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -111,6 +112,12 @@
                 android:layout_height="wrap_content"
                 app:activity="@{activity}"
                 app:model="@{viewModel.getOrderUserInfo()}" />
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/recipienContainerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:name="com.example.recipient_info.RecipientInfoFragment" />
 
             <View
                 android:layout_width="match_parent"
