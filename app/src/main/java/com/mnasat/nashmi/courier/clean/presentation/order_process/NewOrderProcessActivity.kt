@@ -42,6 +42,7 @@ import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.visible
 import com.shgardi.basecore.data.UserType
+import com.shgardi.basecore.data.utils.images.imageCatalogUrl
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
@@ -625,18 +626,17 @@ open class NewOrderProcessActivity :
                         getString(R.string.user) ?: "",
                         orderProcessViewModel.getOrderUserInfo().userName ?: "",
                         orderProcessViewModel.getOrderUserInfo().userPhone ?: "",
-                        orderProcessViewModel.getOrderUserInfo().loadProfilePictureUrlPath()
-                            ?: ""
+                        orderProcessViewModel.getOrderUserInfo().userImage.let { imageCatalogUrl.plus(it) } ?: ""
                     ),
                     secondRecipient = RecipientInfoFragmentArgument.User(
                         getString(R.string.store) ?: "",
                         order.store?.fullName?: "",
                         order.store?.phoneNumber ?: "",
-                        imageUrl = order.store?.profilePictureUrl ?: "",
+                        imageUrl = order.store?.profilePictureUrl.let { imageCatalogUrl.plus(it) } ?: "",
                     ),
                     senderType = UserType.DRIVER.typeId,
                     userLocation =  OtherSideLocation(
-                        order?.dropOffLocation?.latitude ?: 0.0, order?.dropOffLocation?.longitude
+                        order.dropOffLocation?.latitude ?: 0.0, order.dropOffLocation?.longitude
                     )
                 )
             )
