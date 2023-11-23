@@ -500,6 +500,7 @@ open class NewOrderProcessActivity :
         }
     }
 
+
     private fun isFoodRestriction(): Boolean = orderProcessViewModel.isFoodRestriction()
 
     private fun showConfirmOrderWasReadyDialog() {
