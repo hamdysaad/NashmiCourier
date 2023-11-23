@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
 import android.content.Intent
-import androidx.fragment.app.add
 import android.os.Bundle
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
@@ -10,6 +9,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.fragment.app.add
 import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
 import com.example.recipient_info.RecipientInfoChatInterface
@@ -39,11 +39,16 @@ import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_ID
+import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_TYPE
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_FINISHED
+import com.mnasat.nashmi.courier.presentation.utiles.ShgardiMapUtils
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.isDriverInRange
 import com.mnasat.nashmi.courier.visible
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.images.imageCatalogUrl
-import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
@@ -57,7 +62,7 @@ import kotlinx.coroutines.flow.collectLatest
 import shgardi.order.chat.group.presentation.ChatInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
-import java.util.*
+import java.util.Locale
 
 @AndroidEntryPoint
 open class NewOrderProcessActivity :
@@ -189,6 +194,7 @@ open class NewOrderProcessActivity :
                                 orderProcessViewModel.invokePartnerUserConfirmed(it1)
                             }
                         }
+
                         else -> refreshApi()
                     }
                 } catch (ex: Exception) {
@@ -220,7 +226,7 @@ open class NewOrderProcessActivity :
         }
 
         orderProcessViewModel.unreadMessagesCount.observe(this) {
-            val count = it?:0
+            val count = it ?: 0
             binding.includeFinalActivityLayout.includeOrderUserInfo.tvNumberOfMessagesChatOrderProcess.apply {
                 isVisible = count > 0
                 text = count.toString()
@@ -437,6 +443,7 @@ open class NewOrderProcessActivity :
                     showConfirmDialogAndInvokeUpdateOrderStatus()
 
                 }
+
                 OrderStatus.PICKING_UP -> {
                     if (orderModel?.needInvoice() == true) {
                         NavigationHandler.navigateToPutPriceFragment(
@@ -446,6 +453,7 @@ open class NewOrderProcessActivity :
                     }
                     showConfirmDialogAndInvokeUpdateOrderStatus()
                 }
+
                 OrderStatus.DELIVERING -> {
                     if (orderModel?.clientShouldPay() == true) {
                         DialogHandler.showClientPayDialog(this@NewOrderProcessActivity) {
@@ -495,6 +503,7 @@ open class NewOrderProcessActivity :
                     }
                     showConfirmDialogAndInvokeUpdateOrderStatus()
                 }
+
                 else -> showConfirmDialogAndInvokeUpdateOrderStatus()
             }
         }
@@ -552,15 +561,19 @@ open class NewOrderProcessActivity :
                 ReassignStatus.NONE.value -> {
                     BeforeSubmitReassignRequestDialogFragment.show(supportFragmentManager)
                 }
+
                 ReassignStatus.NEW.value -> {
                     RequestUnderProcessingDialogFragment.show(supportFragmentManager)
                 }
+
                 ReassignStatus.Approved.value -> {
                     RequestApprovedDialogFragment.show(supportFragmentManager)
                 }
+
                 ReassignStatus.REJECTED.value -> {
                     RequestRejectedDialogFragment.show(supportFragmentManager)
                 }
+
                 else -> {}
             }
 
@@ -595,14 +608,15 @@ open class NewOrderProcessActivity :
         confirmOrderWasReadyDialogFragment?.dismiss()
         orderProcessViewModel.invokeOrderUpdateStatus()
     }
+
     private fun visibilityRecipientInfoFragment(order: OrderModel?) {
-        val isVisible = order?.orderType==OrderType.Logistic
+        val isVisible = order?.orderType == OrderType.Logistic
         if (isVisible) {
             showRecipientInfoFragment(order)
-            binding.includeFinalActivityLayout.includeOrderUserInfo.root.visibility=View.GONE
-        }
-        else hideRecipientInfoFragment()
+            binding.includeFinalActivityLayout.includeOrderUserInfo.root.visibility = View.GONE
+        } else hideRecipientInfoFragment()
     }
+
     private fun hideRecipientInfoFragment() {
         supportFragmentManager.commit {
             setReorderingAllowed(true)
@@ -612,8 +626,9 @@ open class NewOrderProcessActivity :
                 }
         }
     }
+
     private fun showRecipientInfoFragment(order: OrderModel?) {
-        if (order==null)
+        if (order == null)
             return
         supportFragmentManager.commit {
             setReorderingAllowed(true)
@@ -621,24 +636,33 @@ open class NewOrderProcessActivity :
                 R.id.recipienContainerView,
                 RecipientInfoFragment.TAG,
                 RecipientInfoFragment.getBundle(
-                    this@NewOrderProcessActivity,
                     orderId = order.id!!,
+                    orderType = order.orderType ?: OrderType.Logistic,
                     firstRecipient = RecipientInfoFragmentArgument.User(
-                        getString(R.string.user) ?: "",
-                        orderProcessViewModel.getOrderUserInfo().userName ?: "",
-                        orderProcessViewModel.getOrderUserInfo().userPhone ?: "",
-                        orderProcessViewModel.getOrderUserInfo().userImage.let { imageCatalogUrl.plus(it) } ?: ""
+                        label = getString(R.string.user) ?: "",
+                        name = orderProcessViewModel.getOrderUserInfo().userName ?: "",
+                        phone = orderProcessViewModel.getOrderUserInfo().userPhone ?: "",
+                        imageUrl = orderProcessViewModel.getOrderUserInfo().userImage.let {
+                            imageCatalogUrl.plus(
+                                it
+                            )
+                        } ?: "",
+                        callIcon = R.drawable.ic_call_user
                     ),
                     secondRecipient = RecipientInfoFragmentArgument.User(
-                        getString(R.string.store) ?: "",
-                        order.store?.fullName?: "",
-                        order.store?.phoneNumber ?: "",
-                        imageUrl = order.store?.profilePictureUrl.let { imageCatalogUrl.plus(it) } ?: "",
+                        label = getString(R.string.store) ?: "",
+                        name = order.store?.fullName ?: "",
+                        phone = order.store?.phoneNumber ?: "",
+                        imageUrl = order.store?.profilePictureUrl.let { imageCatalogUrl.plus(it) }
+                            ?: "",
+                        callIcon = R.drawable.ic_call_user
                     ),
                     senderType = UserType.DRIVER.typeId,
-                    userLocation =  OtherSideLocation(
+                    userLocation = OtherSideLocation(
                         order.dropOffLocation?.latitude ?: 0.0, order.dropOffLocation?.longitude
-                    )
+                    ),
+                    chatIcon = R.drawable.ic_chat_courer,
+                    countIcon = R.drawable.orange_oval_chat_message
                 )
             )
         }
@@ -646,6 +670,7 @@ open class NewOrderProcessActivity :
 
     override fun openChat(
         orderId: String,
+        orderType: Int,
         firstUserName: String,
         secondUserName: String,
         phoneNumber: String,
@@ -657,6 +682,6 @@ open class NewOrderProcessActivity :
             receiverPhone = phoneNumber,
             receiverLocation = receiverLocation
         )
-        CourierChatActivity.start(this, orderId ?: "", chatOtherSideInfo)
+        CourierChatActivity.start(this, orderId ?: "", orderType, chatOtherSideInfo)
     }
 }

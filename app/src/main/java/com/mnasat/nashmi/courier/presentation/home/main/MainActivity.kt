@@ -19,7 +19,6 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.IdRes
-import androidx.annotation.RequiresApi
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -62,7 +61,6 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
 import com.mnasat.nashmi.courier.presentation.updatelocation.premiumprogram.ProgramShiftAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
-import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.push_notification.Suspend
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
@@ -108,13 +106,26 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private val runningOrderVM by viewModels<RunningOrderViewModel>()
     lateinit var navController: NavController
 
-    @Inject lateinit var profilePref: ProfilePref
-    @Inject lateinit var runningShiftSingle: RunningShiftSingle
-    @Inject lateinit var assigningSingle: AssigningSingle
-    @Inject lateinit var generalConfigSingle: GeneralConfigSingle
-    @Inject lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
-    @Inject lateinit var programShiftAdapter: ProgramShiftAdapter
-    @Inject lateinit var arrivalNotifierSingle: ArrivalNotifierSingle
+    @Inject
+    lateinit var profilePref: ProfilePref
+
+    @Inject
+    lateinit var runningShiftSingle: RunningShiftSingle
+
+    @Inject
+    lateinit var assigningSingle: AssigningSingle
+
+    @Inject
+    lateinit var generalConfigSingle: GeneralConfigSingle
+
+    @Inject
+    lateinit var floatingMessageViewHandler: FloatingMessageViewHandler
+
+    @Inject
+    lateinit var programShiftAdapter: ProgramShiftAdapter
+
+    @Inject
+    lateinit var arrivalNotifierSingle: ArrivalNotifierSingle
 
 //    @Inject
 //    lateinit var odrdManager: OdrdManager
@@ -539,16 +550,17 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         orderId ?: return
         lifecycleScope.launchWhenResumed {
             mainActivityViewModel.getChatInfoByOrderId(orderId).collectLatest {
-                        val chatInfo = it.data ?: return@collectLatest
-                        openChatActivity(orderId, chatInfo)
-                    }
-                }
+                val chatInfo = it.data ?: return@collectLatest
+                openChatActivity(orderId, chatInfo)
             }
+        }
+    }
 
 
     private fun openChatActivity(orderId: String, chatInfo: ChatInfo) {
-        CourierChatActivity.start(this@MainActivity, orderId , chatInfo)
+        CourierChatActivity.start(this@MainActivity, orderId, -1, chatInfo)
     }
+
     private fun showUpdateProfileDialog() {
         UpdateProfileDialog.showDialog(
             this@MainActivity,
@@ -801,14 +813,14 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     fun navigateToChat(order: RunningOrdersResponse) {
         val chatOtherSideInfo = ChatInfo(
-            senderName =  profilePref.getUserInfo().name?:"",
+            senderName = profilePref.getUserInfo().name ?: "",
             receiverName = order.name.toString(),
             receiverPhone = order.phoneNumber ?: "",
             receiverLocation = OtherSideLocation(
                 order.dropOffLocation?.latitude ?: 0.0, order.dropOffLocation?.longitude ?: 0.0
             )
         )
-        CourierChatActivity.start(this, order.id ?: "", chatOtherSideInfo)
+        CourierChatActivity.start(this, order.id ?: "", order.orderType ?: -1, chatOtherSideInfo)
     }
 
     private val showDialogRatingBroadcast = object : BroadcastReceiver() {
