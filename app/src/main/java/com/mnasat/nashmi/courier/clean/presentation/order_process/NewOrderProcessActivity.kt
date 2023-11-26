@@ -45,10 +45,12 @@ import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_TYPE
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_FINISHED
 import com.mnasat.nashmi.courier.presentation.utiles.ShgardiMapUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.identityURL
 import com.mnasat.nashmi.courier.presentation.utiles.isDriverInRange
 import com.mnasat.nashmi.courier.visible
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.images.imageCatalogUrl
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
@@ -632,6 +634,7 @@ open class NewOrderProcessActivity :
             return
         supportFragmentManager.commit {
             setReorderingAllowed(true)
+            val user = orderProcessViewModel.getOrderUserInfo()
             add<RecipientInfoFragment>(
                 R.id.recipienContainerView,
                 RecipientInfoFragment.TAG,
@@ -640,10 +643,10 @@ open class NewOrderProcessActivity :
                     orderType = order.orderType ?: OrderType.Logistic,
                     firstRecipient = RecipientInfoFragmentArgument.User(
                         label = getString(R.string.user) ?: "",
-                        name = orderProcessViewModel.getOrderUserInfo().userName ?: "",
-                        phone = orderProcessViewModel.getOrderUserInfo().userPhone ?: "",
-                        imageUrl = orderProcessViewModel.getOrderUserInfo().userImage.let {
-                            imageCatalogUrl.plus(
+                        name = user.userName ?: "",
+                        phone = user.userPhone ?: "",
+                        imageUrl = user.userImage.let {
+                            imageIdentityURL.plus(
                                 it
                             )
                         } ?: "",
