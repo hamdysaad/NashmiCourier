@@ -7,8 +7,8 @@ object Config {
         const val compileSdkVersion = 33
         const val minSdkVersion = 21
         const val ndkVersion = "23.1.7779620"
-        const val versionCode = 192
-        const val versionName = "4.56"
+        const val versionCode = 200
+        const val versionName = "4.64"
         const val testRunner = "androidx.test.runner.AndroidJUnitRunner"
         const val consumerProguardFiles = "consumer-rules.pro"
         const val DeveloperFlavorDimension = "developer"
@@ -100,6 +100,9 @@ object Config {
             const val chargeWallet = ":BaseModules:baseFeatures:wallet:ChargeWallet"
             const val save_cards = ":BaseModules:baseFeatures:wallet:SavedCards"
             const val donation_lib = ":BaseModules:baseLibs:donationLib"
+            const val hyperpaySdkLib = ":BaseModules:baseLibs:hyperpaySdkLib"
+            const val hypersdkdeploy = ":BaseModules:baseLibs:hypersdkdeploy"
+            const val hypersdkdebug = ":BaseModules:baseLibs:hypersdkdebug"
 
         }
 

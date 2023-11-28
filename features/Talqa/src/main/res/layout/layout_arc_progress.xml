@@ -52,13 +52,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/lato_bold"
-            android:text="@{uiState.earnTodayString()}"
+            android:text="@{uiState.earnToday}"
             android:textColor="@color/text_color_1"
             android:textSize="16sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toTopOf="@+id/earned_today_text"
             app:layout_constraintStart_toStartOf="@+id/earned_today_text"
-            tools:text="192" />
+            app:layout_constraintEnd_toStartOf="@id/textView13"
+            tools:text="19.24" />
 
         <TextView
             android:id="@+id/textView13"
@@ -68,6 +69,7 @@
             android:text="@string/sar"
             android:textColor="@color/text_color_1"
             android:textSize="16sp"
+            android:layout_marginStart="4dp"
             android:textStyle="bold"
             app:layout_constraintBottom_toTopOf="@+id/earned_today_text"
             app:layout_constraintEnd_toEndOf="@+id/earned_today_text"

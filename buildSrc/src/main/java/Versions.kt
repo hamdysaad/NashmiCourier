@@ -11,11 +11,9 @@ object Versions {
     const val crashlytics = "2.9.2"
     const val app_distribution = "3.1.0"
     const val google_secrets = "2.0.1"
-
     const val simpleRatingBar = "1.5.1"
     const val exifinterface = "1.3.4"
     const val pie_chart = "0.7.0"
-
     const val fragment_ktx = "1.6.0-alpha03"
     const val activity_ktx = "1.7.0-alpha02"
     const val services_location = "20.0.0"
@@ -126,14 +124,14 @@ object Versions {
     const val google_gson = "2.10"
     const val retrofit = "2.9.0"
     const val retrofit_coroutine_adapter = "0.9.2"
-    const val firebase_bom = "28.3.0"
+    const val firebase_bom = "32.3.1"
     const val firebase_core = "21.1.1"
     const val firebase_auth = "21.1.0"
     const val firebase_ui_auth = "7.2.0"
     const val firebase_crash = "16.2.1"
     const val firebase_database = "20.1.0"
     const val firebase_perf = "20.2.0"
-    const val firebase_messaging = "23.1.0"
+    const val firebase_messaging = "23.2.2"
     const val firebase_links = "21.1.0"
     const val firebase_config = "21.2.0"
     const val kotlinx_coroutines = "1.6.4"
@@ -146,8 +144,6 @@ object Versions {
     const val akexorcist = "1.1.1"
     const val trail_android = "v1.51"
     const val signalr = "7.0.8"
-
-
     const val intercom_android = "10.1.1"
     const val rxbinding = "1.0.1"
     const val android_map_services = "18.1.0"
@@ -162,7 +158,6 @@ object Versions {
     const val multidex_support = "1.0.3"
     const val work = "2.7.1"
     const val swipeRefreshLayout = "1.1.0"
-
     const val checker = "3.18.0"
     const val transportation_drive = "4.3.0"
     const val navsdk = "4.1.3"
@@ -174,6 +169,6 @@ object Versions {
     const val biometric_version = "1.0.1"
     const val MoyasarSDK = "0.2.2"
     const val QattaSDK = "2.7@aar"
-
+    const val NearPaySdk = "2.1.64"
 
 }
