@@ -11,7 +11,7 @@ import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
-import androidx.lifecycle.Transformations
+import androidx.lifecycle.map
 import com.google.firebase.FirebaseApp
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
@@ -177,8 +177,7 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
             }
 
             override fun getOnAuthenticatedAbservable(): LiveData<Boolean>? {
-                return authenticate.getOnAuthenticatedAbservable()
-                    .let { Transformations.map(it) { it.isLoggedIn } }
+                return authenticate.getOnAuthenticatedAbservable().map { it.isLoggedIn }
             }
 
             override fun isLoggedIn(): Boolean {
@@ -198,8 +197,10 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
             }
 
             override fun getOnAuthenticatedAbservable(): LiveData<Any>? {
-                return authenticate.getOnAuthenticatedAbservable()
-                    .let { Transformations.map(it) { it.accessToken } }
+                return authenticate.getOnAuthenticatedAbservable().map {
+                    it.accessToken?:""
+                }
+
             }
 
             override fun isLoggedIn(): Boolean {

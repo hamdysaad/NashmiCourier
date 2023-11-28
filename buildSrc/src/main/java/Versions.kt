@@ -167,7 +167,7 @@ object Versions {
     const val places = "2.7.0"
     const val AdvancedWebView = "v3.2.1"
     const val biometric_version = "1.0.1"
-    const val MoyasarSDK = "0.2.2"
+    const val MoyasarSDK = "0.5.1"
     const val QattaSDK = "2.7@aar"
     const val NearPaySdk = "2.1.64"
 
