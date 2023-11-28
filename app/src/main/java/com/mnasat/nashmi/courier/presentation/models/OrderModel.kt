@@ -328,7 +328,7 @@ open class OrderModel(
         needInvoice() || (clientShouldPay() && orderStatus == OrderStatus.DELIVERING) || (clientShouldConfirmPickup() && orderStatus == OrderStatus.DELIVERING) || shouldStoreConfirmPickup()
 
     open fun isOrderWithInvoice() = (orderType in listOf(
-        OrderType.GROCERY, OrderType.PHARMACY, OrderType.NORMAL, OrderType.PACKAGE
+        OrderType.GROCERY, OrderType.PHARMACY, OrderType.NORMAL, OrderType.PACKAGE, OrderType.QR
     ))
 
     open fun handleInvoiceBtnText(context: Context) =
