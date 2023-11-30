@@ -98,6 +98,10 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
     }
 
     override fun getCurrentActivity(): Activity? {
+        return currentActivityv2
+    }
+
+    override fun getMyCurrentActivity(): Activity? {
         return mCurrentActivity
     }
 
