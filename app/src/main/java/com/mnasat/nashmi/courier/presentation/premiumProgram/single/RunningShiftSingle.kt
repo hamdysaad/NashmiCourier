@@ -42,7 +42,8 @@ class RunningShiftSingle @Inject constructor(
 
 
     private val authObserver = Observer<AuthData?> {
-        if (it?.isLoggedIn == false) {
+        val isAuth = it?.isLoggedIn ?: false
+        if(isAuth.not()) {
             allActiveShifts = emptyList()
             runningShiftLD.value = null
         }

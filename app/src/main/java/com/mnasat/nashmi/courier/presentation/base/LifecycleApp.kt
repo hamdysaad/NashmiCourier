@@ -13,10 +13,11 @@ import javax.inject.Inject
 
 abstract class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks {
 
+    private var isAppInBackground: Boolean = false
+
     @Inject
     lateinit var eventLiveDataSingle: EventLiveDataSingle
     var mCurrentActivity: Activity? = null
-    var currentActivityv2: Activity? = null
     var isApplicationActive: Boolean? = null
     val inForegroundLD = MutableLiveData<Boolean>()
 
@@ -44,7 +45,7 @@ abstract class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks 
 
     private fun determineBackgroundStatus() {
         Handler(Looper.getMainLooper()).postDelayed({
-            if (!applicationBackgrounded.get() && mCurrentActivity == null) {
+            if (!applicationBackgrounded.get() && isAppInBackground) {
                 applicationBackgrounded.set(true)
                 onEnterBackground()
             }
@@ -61,13 +62,13 @@ abstract class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks 
 
     override fun onActivityResumed(activity: Activity) {
         mCurrentActivity = activity
-        currentActivityv2 = activity
+        isAppInBackground = false
         determineForegroundStatus()
     }
 
     override fun onActivityPaused(activity: Activity) {
         try {
-            mCurrentActivity = null
+            isAppInBackground = true
             determineBackgroundStatus()
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -77,7 +78,7 @@ abstract class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks 
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
         isApplicationActive = true
-        currentActivityv2 = activity
+        mCurrentActivity = activity
     }
 
     override fun onActivityStarted(activity: Activity) {
