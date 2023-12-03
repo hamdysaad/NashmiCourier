@@ -250,7 +250,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private fun initAskNotificationPermission() {
         askNotificationPermission = AskNotificationPermission(this)
         val observLocation = object : Observer<NetworkResource<Location?>> {
-            override fun onChanged(it: NetworkResource<Location?>?) {
+            override fun onChanged(it: NetworkResource<Location?>) {
                 Timber.e("initAskNotificationPermission $it")
                 if (it?.data != null) {
                     askNotificationPermission?.checkAskNotificationPermission()
