@@ -16,7 +16,7 @@ object Versions {
     const val pie_chart = "0.7.0"
     const val fragment_ktx = "1.6.0-alpha03"
     const val activity_ktx = "1.7.0-alpha02"
-    const val services_location = "20.0.0"
+    const val services_location = "21.0.1"
     const val services_places = "17.0.0"
     const val map_utils = "0.6.2"
     const val glide = "4.13.0"
