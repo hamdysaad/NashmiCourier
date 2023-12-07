@@ -769,4 +769,5 @@
     </string-array>
     <string name="method">نوع الاسترداد:</string>
     <string name="copoun">coupon</string>
+    <string name="invalid_value">قيمه غير صحيحه</string>
 </resources>

@@ -18,7 +18,12 @@ import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.ARG_ISSUE_INVOICE
+import com.mnasat.nashmi.courier.presentation.utiles.ARG_ORDER_ID
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import com.mnasat.nashmi.courier.presentation.utiles.OrderType
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.encodeBitmapToBase64
 import com.shgardi.imageselector.ImageHandlerSelection
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
@@ -207,6 +212,10 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
                 return false
             }
 
+            if (binding.body.etPrice.text.toString() == ".") {
+                doToast(this, getString(R.string.invalid_value))
+                return false
+            }
 
             if (!it.hasUploadedPhoto()) {
                 YoYo.with(Techniques.Shake).duration(500).playOn(binding.body.cardPhoto)

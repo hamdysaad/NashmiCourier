@@ -292,9 +292,9 @@ class OrdersQueue @Inject constructor(
                 val orderPanelStateLivedata = _orderPanelState.asLiveData()
                 CoroutineScope(Dispatchers.Main).launch{
                     orderPanelStateLivedata.observeForever(object : Observer<OrderPanelUiState> {
-                        override fun onChanged(OrderPanelUiState : OrderPanelUiState?) {
-                            Timber.e("initOrderQueue getOrderQueue onChanged $OrderPanelUiState")
-                            val callbackResultObserved = orderPanelStateCallback(OrderPanelUiState)
+                        override fun onChanged(value: OrderPanelUiState) {
+                            Timber.e("initOrderQueue getOrderQueue onChanged $value")
+                            val callbackResultObserved = orderPanelStateCallback(value)
                             if (callbackResultObserved != null) {
                                 continuation.resume(callbackResultObserved)
                                 orderPanelStateLivedata.removeObserver(this)
