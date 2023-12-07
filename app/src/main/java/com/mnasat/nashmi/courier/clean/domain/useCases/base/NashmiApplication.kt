@@ -98,10 +98,6 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
     }
 
     override fun getCurrentActivity(): Activity? {
-        return currentActivityv2
-    }
-
-    override fun getMyCurrentActivity(): Activity? {
         return mCurrentActivity
     }
 
@@ -181,7 +177,9 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
             }
 
             override fun getOnAuthenticatedAbservable(): LiveData<Boolean>? {
-                return authenticate.getOnAuthenticatedAbservable().map { it.isLoggedIn }
+                return authenticate.getOnAuthenticatedAbservable().map {
+                    it.isLoggedIn
+                }
             }
 
             override fun isLoggedIn(): Boolean {
@@ -204,7 +202,6 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
                 return authenticate.getOnAuthenticatedAbservable().map {
                     it.accessToken?:""
                 }
-
             }
 
             override fun isLoggedIn(): Boolean {

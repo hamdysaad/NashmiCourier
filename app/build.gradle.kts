@@ -174,6 +174,8 @@ dependencies {
     implementation(project(path = Config.LocalModules.baseNavigation))
     implementation(project(path = Config.LocalModules.baseFeature_photoViewer))
     implementation(project(path = Config.LocalModules.feature_talqa))
+    implementation(project(path = Config.LocalModules.baseFeature_recipient_info))
+
 
 
     //=================Android component=====================

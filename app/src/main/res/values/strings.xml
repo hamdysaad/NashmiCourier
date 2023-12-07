@@ -750,5 +750,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="method">Method:</string>
     <string name="copoun">Coupon</string>
     <string name="invalid_value">Invalid value</string>
+
+    <string name="label_store_name">Store name</string>
+    <string name="label_customer_name">Customer name</string>
 </resources>
 

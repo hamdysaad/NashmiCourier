@@ -14,5 +14,6 @@ object OrderType {
     const val SYSTEM_INTEGRATION_CASH = 11
     const val SYSTEM_INTEGRATION_CASH_SILENT = 12
     const val SYSTEM_INTEGRATION_SILENT = 13
+    const val Logistic = 16
     const val QR = 17
 }
