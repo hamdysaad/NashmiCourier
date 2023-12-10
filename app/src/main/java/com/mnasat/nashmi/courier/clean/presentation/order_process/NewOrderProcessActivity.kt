@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
 import android.content.Intent
-import android.content.IntentFilter
 import android.os.Bundle
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
@@ -10,10 +9,16 @@ import androidx.activity.viewModels
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.fragment.app.add
+import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
+import com.example.recipient_info.RecipientInfoChatInterface
+import com.example.recipient_info.RecipientInfoFragment
+import com.example.recipient_info.RecipientInfoFragmentArgument
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
+import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
@@ -34,10 +39,17 @@ import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.order_cancellation.OrderCancellationMessage
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
-import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.push_notification.MyCustomNotificationHandler
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_ID
+import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_TYPE
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_FINISHED
+import com.mnasat.nashmi.courier.presentation.utiles.ShgardiMapUtils
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.isDriverInRange
 import com.mnasat.nashmi.courier.visible
-import com.shgardi.basecore.utils.toJsonString
+import com.shgardi.basecore.data.UserType
+import com.shgardi.basecore.data.utils.images.imageCatalogUrl
+import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
@@ -48,12 +60,15 @@ import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
 import kotlinx.coroutines.flow.collectLatest
+import shgardi.order.chat.group.presentation.ChatInfo
+import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
-import java.util.*
+import java.util.Locale
 
 @AndroidEntryPoint
 open class NewOrderProcessActivity :
     CourierLocationBaseActivity<ActivityFinalOrderProcessBinding>(),
+    RecipientInfoChatInterface,
     NewConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
 
     private var myOrderId: String? = null
@@ -83,7 +98,7 @@ open class NewOrderProcessActivity :
     }
 
     private fun changeLangIntercom() {
-      //  parseRemoteConfigStaticUrls()
+        //  parseRemoteConfigStaticUrls()
         Intercom.client().updateUser(
             UserAttributes.Builder().withLanguageOverride(
                 when (Locale.getDefault().language) {
@@ -180,6 +195,7 @@ open class NewOrderProcessActivity :
                                 orderProcessViewModel.invokePartnerUserConfirmed(it1)
                             }
                         }
+
                         else -> refreshApi()
                     }
                 } catch (ex: Exception) {
@@ -207,11 +223,11 @@ open class NewOrderProcessActivity :
             Timber.e("orderModelLD fired ${it.toString()}")
             if (checkOrderIsNull()) return@observe
             onOrderModelFetched(it)
-
+            visibilityRecipientInfoFragment(it)
         }
 
         orderProcessViewModel.unreadMessagesCount.observe(this) {
-            val count = it?:0
+            val count = it ?: 0
             binding.includeFinalActivityLayout.includeOrderUserInfo.tvNumberOfMessagesChatOrderProcess.apply {
                 isVisible = count > 0
                 text = count.toString()
@@ -428,6 +444,7 @@ open class NewOrderProcessActivity :
                     showConfirmDialogAndInvokeUpdateOrderStatus()
 
                 }
+
                 OrderStatus.PICKING_UP -> {
                     if (orderModel?.needInvoice() == true) {
                         NavigationHandler.navigateToPutPriceFragment(
@@ -437,6 +454,7 @@ open class NewOrderProcessActivity :
                     }
                     showConfirmDialogAndInvokeUpdateOrderStatus()
                 }
+
                 OrderStatus.DELIVERING -> {
                     if (orderModel?.clientShouldPay() == true) {
                         DialogHandler.showClientPayDialog(this@NewOrderProcessActivity) {
@@ -486,10 +504,12 @@ open class NewOrderProcessActivity :
                     }
                     showConfirmDialogAndInvokeUpdateOrderStatus()
                 }
+
                 else -> showConfirmDialogAndInvokeUpdateOrderStatus()
             }
         }
     }
+
 
     private fun isFoodRestriction(): Boolean = orderProcessViewModel.isFoodRestriction()
 
@@ -542,15 +562,19 @@ open class NewOrderProcessActivity :
                 ReassignStatus.NONE.value -> {
                     BeforeSubmitReassignRequestDialogFragment.show(supportFragmentManager)
                 }
+
                 ReassignStatus.NEW.value -> {
                     RequestUnderProcessingDialogFragment.show(supportFragmentManager)
                 }
+
                 ReassignStatus.Approved.value -> {
                     RequestApprovedDialogFragment.show(supportFragmentManager)
                 }
+
                 ReassignStatus.REJECTED.value -> {
                     RequestRejectedDialogFragment.show(supportFragmentManager)
                 }
+
                 else -> {}
             }
 
@@ -586,4 +610,79 @@ open class NewOrderProcessActivity :
         orderProcessViewModel.invokeOrderUpdateStatus()
     }
 
+    private fun visibilityRecipientInfoFragment(order: OrderModel?) {
+        val isVisible = order?.orderType == OrderType.Logistic
+        if (isVisible) {
+            showRecipientInfoFragment(order)
+            binding.includeFinalActivityLayout.includeOrderUserInfo.root.visibility = View.GONE
+        } else hideRecipientInfoFragment()
+    }
+
+    private fun hideRecipientInfoFragment() {
+        supportFragmentManager.commit {
+            setReorderingAllowed(true)
+            supportFragmentManager.findFragmentByTag(RecipientInfoFragment.TAG)
+                ?.let { fragment ->
+                    remove(fragment)
+                }
+        }
+    }
+
+    private fun showRecipientInfoFragment(order: OrderModel?) {
+        if (order == null)
+            return
+        supportFragmentManager.commit {
+            setReorderingAllowed(true)
+            val user = orderProcessViewModel.getOrderUserInfo()
+            add<RecipientInfoFragment>(
+                R.id.recipienContainerView,
+                RecipientInfoFragment.TAG,
+                RecipientInfoFragment.getBundle(
+                    orderId = order.id!!,
+                    orderType = order.orderType ?: OrderType.Logistic,
+                    firstRecipient = RecipientInfoFragmentArgument.User(
+                        label = getString(R.string.label_customer_name),
+                        name = user.userName ?: "",
+                        phone = user.userPhone ?: "",
+                        imageUrl = user.userImage.let {
+                            imageIdentityURL.plus(
+                                it
+                            )
+                        } ?: "",
+                        callIcon = R.drawable.ic_call_user
+                    ),
+                    secondRecipient = RecipientInfoFragmentArgument.User(
+                        label = getString(R.string.label_store_name),
+                        name = order.store?.fullName ?: "",
+                        phone = order.store?.phoneNumber ?: "",
+                        imageUrl = order.store?.profilePictureUrl.let { imageCatalogUrl.plus(it) },
+                        callIcon = R.drawable.ic_call_user
+                    ),
+                    senderType = UserType.DRIVER.typeId,
+                    userLocation = OtherSideLocation(
+                        order.dropOffLocation?.latitude ?: 0.0, order.dropOffLocation?.longitude
+                    ),
+                    chatIcon = R.drawable.ic_chat_courer,
+                    countIcon = R.drawable.orange_oval_chat_message
+                )
+            )
+        }
+    }
+
+    override fun openChat(
+        orderId: String,
+        orderType: Int,
+        firstUserName: String,
+        secondUserName: String,
+        phoneNumber: String,
+        receiverLocation: OtherSideLocation
+    ) {
+        val chatOtherSideInfo = ChatInfo(
+            senderName = firstUserName,
+            receiverName = secondUserName,
+            receiverPhone = phoneNumber,
+            receiverLocation = receiverLocation
+        )
+        CourierChatActivity.start(this, orderId ?: "", orderType, chatOtherSideInfo)
+    }
 }

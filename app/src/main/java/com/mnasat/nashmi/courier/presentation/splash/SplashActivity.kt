@@ -55,7 +55,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         installSplashScreen()
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         val app = applicationContext as? NashmiApplication
-        currentActivity = app?.currentActivityv2
+        currentActivity = app?.mCurrentActivity
         Timber.e("onCreate currentActivity $currentActivity")
         super.onCreate(savedInstanceState)
     }
