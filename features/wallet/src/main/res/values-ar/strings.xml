@@ -14,6 +14,7 @@
     <string name="wallet_card_charged">تم شحن المحفظة بنجاح</string>
     <string name="charge_amount">"قيمة الشحن : "</string>
     <string name="cant_withdraw">نعتذر.ليس لديك رصيد كافي للسحب  </string>
+    <string name="cant_withdraw_you_have_running_orders">عذرًا، لا يمكنك السحب إلا بعد إكمال الطلبات الجارية</string>
     <string name="withdrawal_via">السحب من خلال </string>
     <string name="bank_account">الحسابات البنكية</string>
     <string name="no_transaction_fee">لا يوجد عمولة تحويل</string>
