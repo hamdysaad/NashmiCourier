@@ -27,7 +27,7 @@ class GetCourierRewardProgressUseCase @Inject constructor(
     val rewardProgressFlowState =
         MutableStateFlow<NetworkResource<CourierRewardItemUiState>>(NetworkResource.empty())
 
-    init {
+    fun init() {
         CoroutineScope(dispatcher).launch {
             load()
         }

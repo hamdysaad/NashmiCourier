@@ -14,6 +14,7 @@
     <string name="wallet_card_charged">Your Wallet Charged successfully .</string>
     <string name="charge_amount">Charge amount : </string>
     <string name="cant_withdraw">Sorry, You have no enough balance to withdraw</string>
+    <string name="cant_withdraw_you_have_running_orders">Sorry, you can\'t withdraw until complete the running orders</string>
     <string name="withdrawal_via">Withdraw via</string>
     <string name="bank_account">Bank accounts</string>
     <string name="no_transaction_fee">without any transaction fee</string>

@@ -9,7 +9,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.navArgs
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.presentation.bases.BaseFragment
@@ -17,11 +19,13 @@ import com.shgardi.basecore.presentation.extensions.navigateSafe
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import shgardi.finance.wallet.hideBankAccountNumber
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.data.dto.ClaimResponse
 import shgardi.finance.wallet.databinding.FragmentWithdrawConfirmTransactionBinding
 import shgardi.finance.wallet.domain.models.BankAccountModel
+import shgardi.finance.wallet.domain.models.ClaimMoneyResult
 import shgardi.finance.wallet.domain.models.UserClaimRequest
 import shgardi.finance.wallet.presentation.withdraw.stc.view_model.WithDrawViewModel
 
@@ -61,31 +65,29 @@ class ConfirmTransactionFragment :
     }
 
 
-    @SuppressLint("NewApi")
     private fun observeClaimResponse() {
-
-        lifecycleScope.launchWhenResumed {
-            withDrawViewModel.claimMoneyResponse.collectLatest {
-                when (it.status) {
-                    Status.LOADING -> {
-                        showDialogLoading()
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED){
+                withDrawViewModel.claimMoneyResponse.collectLatest {
+                    when (it) {
+                        is ClaimMoneyResult.Loading ->  showDialogLoading()
+                        is ClaimMoneyResult.Error -> {
+                            hideDialogLoading()
+                            showClaimDialogStatus(Status.ERROR.ordinal, it.resource.message ?: getString(R.string.check_account_number))
+                        }
+                        is ClaimMoneyResult.Success -> {
+                            hideDialogLoading()
+                            showClaimDialogStatus(Status.SUCCESS.ordinal, "")
+                        }
+                        is ClaimMoneyResult.CantWithdraw -> {
+                            hideDialogLoading()
+                            showClaimDialogStatus(Status.ERROR.ordinal, getString(R.string.cant_withdraw_you_have_running_orders))
+                        }
+                        else -> {}
                     }
-                    Status.ERROR -> {
-                        hideDialogLoading()
-                        showClaimDialogStatus(
-                            Status.ERROR.ordinal,
-                            it.message ?: getString(R.string.check_account_number)
-                        )
-                    }
-                    Status.SUCCESS -> {
-                        hideDialogLoading()
-                        showClaimDialogStatus(Status.SUCCESS.ordinal, "")
-                    }
-                    else -> {}
                 }
             }
         }
-
     }
 
     private fun showClaimDialogStatus(type: Int, errorString: String) {
