@@ -24,9 +24,10 @@ class CourierChatActivity : ChatActivity() {
             context: Context,
             launcher: ActivityResultLauncher<Intent>?,
             orderId: String,
+            orderType: Int,
             chatInfo: ChatInfo,
         ) {
-            val intent = getCourierChatIntent(context, orderId, -1, chatInfo)
+            val intent = getCourierChatIntent(context, orderId, orderType, chatInfo)
             launcher?.launch(intent)
         }
 
