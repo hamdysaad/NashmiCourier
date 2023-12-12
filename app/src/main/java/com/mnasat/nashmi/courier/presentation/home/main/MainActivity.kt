@@ -48,6 +48,7 @@ import com.mnasat.nashmi.courier.presentation.authentication.suspension.TempSusp
 import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.UpdateProfileActivity
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
+import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressContainerHandler
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -133,6 +134,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     @Inject
     lateinit var orderProcessLauncher: OrderProcessLauncher
 
+    @Inject
+    lateinit var progressContainerHandler: ProgressContainerHandler
+
     var user: User = User()
     lateinit var navOptions: NavOptions
     var language = ""
@@ -180,6 +184,11 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         startSocketService()
         initArrivalNotifierSingle()
         onNewIntent(intent)
+        initProgressContainerHandler()
+    }
+
+    private fun initProgressContainerHandler(){
+        progressContainerHandler.init()
     }
 
 

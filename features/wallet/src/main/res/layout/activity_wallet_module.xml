@@ -60,7 +60,7 @@
                     android:layout_width="100dp"
                     android:layout_height="20dp"
                     android:cropToPadding="true"
-                    android:src="@drawable/ic_withdraw" />
+                    android:src="@drawable/bank_withdraw" />
             </androidx.appcompat.widget.LinearLayoutCompat>
 
 
