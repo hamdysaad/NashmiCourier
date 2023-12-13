@@ -408,6 +408,7 @@ open class NewOrderProcessActivity :
                         this@NewOrderProcessActivity,
                         chatActivityResult,
                         orderModel?.id ?: "",
+                        orderModel?.orderType ?: -1,
                         chatOtherSideInfo = it.toJson()
                     )
                 }
