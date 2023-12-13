@@ -34,10 +34,11 @@ object NavigationHandler {
         context: Context,
         resultLauncher: ActivityResultLauncher<Intent>,
         orderId: String,
+        orderType: Int,
         chatOtherSideInfo: String,
     ) {
         CourierChatActivity.startWithActivityLauncherResult(
-            context, resultLauncher, orderId, ChatInfo.fromJson(chatOtherSideInfo)
+            context, resultLauncher, orderId , orderType, ChatInfo.fromJson(chatOtherSideInfo)
         )
     }
 

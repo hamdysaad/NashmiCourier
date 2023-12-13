@@ -346,7 +346,11 @@ dependencies {
 
 
     //=================google guava=================
-    implementation(Libraries.google_guava)
+    implementation("com.google.guava:guava"){
+        version {
+            strictly("29.0-android")
+        }
+    }
 
     //================= huawei integration=================
     implementation(Libraries.hw_push)
@@ -409,8 +413,6 @@ dependencies {
 
     implementation(Libraries.checker)
     implementation(Libraries.joda)
-    implementation("com.google.guava:guava:31.0.1-android")
-    implementation("com.google.guava:guava:31.1-jre")
     implementation(Libraries.guava)
     implementation(Libraries.datatransport_api)
     implementation(Libraries.datatransport_back_cct)

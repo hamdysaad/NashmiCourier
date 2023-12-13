@@ -520,6 +520,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     private fun checkNotification(intent: Intent?) {
         val type = intent?.getStringExtra(FCM_NOTIFICATION_TYPE)
+        val orderType = intent?.getStringExtra("orderType")
         val orderId = intent?.getStringExtra("orderId")
         val notificationType = intent?.getStringExtra("notificationType")
         Timber.e("checkNotification $orderId")
@@ -538,7 +539,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         }
 
         if (type == NotificationType.CHAT_MESSAGE) {
-            openOrderingChatByOrderId(orderId)
+            openOrderingChatByOrderId(orderId , orderType?.toInt() ?: -1)
             return
         }
 
@@ -555,19 +556,19 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         }
     }
 
-    private fun openOrderingChatByOrderId(orderId: String?) {
+    private fun openOrderingChatByOrderId(orderId: String? , orderType: Int) {
         orderId ?: return
         lifecycleScope.launchWhenResumed {
             mainActivityViewModel.getChatInfoByOrderId(orderId).collectLatest {
                 val chatInfo = it.data ?: return@collectLatest
-                openChatActivity(orderId, chatInfo)
+                openChatActivity(orderId, chatInfo, orderType)
             }
         }
     }
 
 
-    private fun openChatActivity(orderId: String, chatInfo: ChatInfo) {
-        CourierChatActivity.start(this@MainActivity, orderId, -1, chatInfo)
+    private fun openChatActivity(orderId: String, chatInfo: ChatInfo , orderType: Int) {
+        CourierChatActivity.start(this@MainActivity, orderId, orderType, chatInfo)
     }
 
     private fun showUpdateProfileDialog() {
