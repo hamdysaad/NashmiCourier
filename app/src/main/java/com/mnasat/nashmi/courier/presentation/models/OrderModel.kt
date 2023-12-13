@@ -296,9 +296,10 @@ open class OrderModel(
     fun hasStorePoint(): Boolean {
         return orderType in listOf(
             OrderType.FOOD,
-            com.shgardi.basecore.data.OrderType.Logistic,
+            OrderType.Logistic,
             OrderType.NORMAL,
-            OrderType.PACKAGE
+            OrderType.PACKAGE,
+            OrderType.QR
         )
     }
 
