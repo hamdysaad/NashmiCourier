@@ -69,7 +69,7 @@ object Versions {
     const val BubbleLayout = "v1.2.1"
     const val browser = "1.4.0"
     const val play_services_wallet = "19.1.0"
-    const val google_guava = "27.0.1-android"
+    const val google_guava = "29.0.1-android"
     const val timber = "5.0.1"
     const val sdp = "1.0.6"
     const val ssp = "1.0.6"
