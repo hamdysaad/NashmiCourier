@@ -769,4 +769,8 @@
     </string-array>
     <string name="method">نوع الاسترداد:</string>
     <string name="copoun">coupon</string>
+    <string name="invalid_value">قيمه غير صحيحه</string>
+
+    <string name="label_store_name">إسم المتجر</string>
+    <string name="label_customer_name">إسم العميل</string>
 </resources>

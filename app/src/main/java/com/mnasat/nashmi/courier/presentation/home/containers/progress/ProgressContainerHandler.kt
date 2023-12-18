@@ -15,11 +15,15 @@ import javax.inject.Singleton
 
 @Singleton
 class ProgressContainerHandler @Inject constructor(
-    rewardProgressUseCase: GetCourierRewardProgressUseCase,
+    private val rewardProgressUseCase: GetCourierRewardProgressUseCase,
     getDriverStatusUseCase: GetDriverStatusUseCase,
     runningShiftSingle: RunningShiftSingle,
     checkIsTalqaUseCase: StackHolderUseCase
 ) {
+
+    fun init(){
+        rewardProgressUseCase.init()
+    }
 
     val progressTypes = combine(
         runningShiftSingle.runningShiftLD.asFlow(),

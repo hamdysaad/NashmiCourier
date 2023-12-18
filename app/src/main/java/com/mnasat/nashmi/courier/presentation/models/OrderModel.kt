@@ -296,9 +296,10 @@ open class OrderModel(
     fun hasStorePoint(): Boolean {
         return orderType in listOf(
             OrderType.FOOD,
-            com.shgardi.basecore.data.OrderType.Logistic,
+            OrderType.Logistic,
             OrderType.NORMAL,
-            OrderType.PACKAGE
+            OrderType.PACKAGE,
+            OrderType.QR
         )
     }
 
@@ -328,7 +329,7 @@ open class OrderModel(
         needInvoice() || (clientShouldPay() && orderStatus == OrderStatus.DELIVERING) || (clientShouldConfirmPickup() && orderStatus == OrderStatus.DELIVERING) || shouldStoreConfirmPickup()
 
     open fun isOrderWithInvoice() = (orderType in listOf(
-        OrderType.GROCERY, OrderType.PHARMACY, OrderType.NORMAL, OrderType.PACKAGE
+        OrderType.GROCERY, OrderType.PHARMACY, OrderType.NORMAL, OrderType.PACKAGE, OrderType.QR
     ))
 
     open fun handleInvoiceBtnText(context: Context) =

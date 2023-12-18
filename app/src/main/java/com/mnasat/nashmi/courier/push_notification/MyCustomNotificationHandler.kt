@@ -101,6 +101,7 @@ private fun logNotification(remoteMessage: ShgardiRemoteMessages, notificationTy
         context: Context, remoteMessage: ShgardiRemoteMessages, withSoundB: Boolean = false
     ) {
         val notificationType = remoteMessage.data["notificationType"]
+        val orderType = remoteMessage.data["orderType"]
         Timber.e("notificationType $notificationType")
         Timber.e("remoteMessage.data[notificationType] ${remoteMessage.data["notificationType"]}")
         Timber.e("remoteMessage.getNotificationType() ${remoteMessage.getNotificationType()}")
@@ -112,6 +113,7 @@ private fun logNotification(remoteMessage: ShgardiRemoteMessages, notificationTy
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
         intent.putExtra(orderId, remoteMessage.data["orderId"])
         intent.putExtra("notificationType", notificationType)
+        intent.putExtra("orderType" , orderType)
 
         val pendingIntent: PendingIntent
         if (notificationType == NotificationType.PAYMENT) {

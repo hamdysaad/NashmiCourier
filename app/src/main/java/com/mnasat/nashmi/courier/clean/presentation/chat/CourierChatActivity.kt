@@ -24,25 +24,35 @@ class CourierChatActivity : ChatActivity() {
             context: Context,
             launcher: ActivityResultLauncher<Intent>?,
             orderId: String,
+            orderType: Int,
             chatInfo: ChatInfo,
         ) {
-            val intent = getCourierChatIntent(context, orderId, chatInfo)
+            val intent = getCourierChatIntent(context, orderId, orderType, chatInfo)
             launcher?.launch(intent)
         }
 
         fun start(
             context: Context,
             orderId: String,
+            orderType: Int = -1,
             chatInfo: ChatInfo,
         ) {
-            val intent = getCourierChatIntent(context, orderId, chatInfo)
+            val intent = getCourierChatIntent(context, orderId, orderType, chatInfo)
             context.startActivity(intent)
         }
 
-        private fun getCourierChatIntent(context: Context,
-                                 orderId: String,
-                                 chatInfo: ChatInfo,
-        ) = getChatActivityIntent(context, orderId, chatInfo, CourierChatActivity::class.java)
+        private fun getCourierChatIntent(
+            context: Context,
+            orderId: String,
+            orderType: Int = -1,
+            chatInfo: ChatInfo,
+        ) = getChatActivityIntent(
+            context,
+            orderId,
+            orderType,
+            chatInfo,
+            CourierChatActivity::class.java
+        )
 
         fun sendNewMessagesFromNotificationBroadcast(context: Context, body: String) {
             sendNewMessageFromNotification(context, body)
