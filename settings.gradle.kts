@@ -34,6 +34,8 @@ include(":BaseModules:baseFeatures:recipient_info")
 
 include(":features:Talqa")
 include(":BaseModules:baseLibs:Utils")
+include(":BaseModules:baseLibs:hyper_pay_arr")
+include(":BaseModules:baseLibs:ShgardiLogger")
 include(":BaseModules:baseLibs:hyperpaySdkLib")
 include(":BaseModules:baseLibs:hypersdkdebug")
 include(":BaseModules:baseLibs:hypersdkdeploy")
