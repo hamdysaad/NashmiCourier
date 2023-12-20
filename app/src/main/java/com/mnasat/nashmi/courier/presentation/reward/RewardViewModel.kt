@@ -42,7 +42,8 @@ class RewardViewModel @Inject constructor(
     }
 
     fun onDestroy() {
-        orderStatusUpdatedSocketListener.unsubscribe(orderStatusObserver)
+        if (this::orderStatusObserver.isInitialized)
+            orderStatusUpdatedSocketListener.unsubscribe(orderStatusObserver)
     }
 
     fun getRewardsList() {
