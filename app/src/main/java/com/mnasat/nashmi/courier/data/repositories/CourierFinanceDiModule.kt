@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.data.repositories
 
 import com.mnasat.nashmi.courier.data.datasource.localprefrences.FinanceLocalPreferencesDataSource
+import com.mnasat.nashmi.courier.data.datasource.remote.FinanceRemoteDataSource
 import com.mnasat.nashmi.courier.data.finance.apiservices.FinanceApiServices
 import com.mnasat.nashmi.courier.data.finance.loyalty.data_source.LoyaltyRemoteDataSource
 import com.mnasat.nashmi.courier.data.finance.loyalty.repository.LoyaltyRepositoryImpl
@@ -19,16 +20,23 @@ object CourierFinanceDiModule {
     @Provides
     @Reusable
     fun provideFinanceRepository(
-        remoteApi: FinanceApiServices,
+        dataSource: FinanceRemoteDataSource,
         preferenceData: FinanceLocalPreferencesDataSource
     ): FinanceRepository {
         return FinanceDataRepository(
-            remoteApi,
+            dataSource,
             preferenceData
         )
     }
 
 
+    @Provides
+    @Reusable
+    fun provideFinanceDataSource(
+        apiServices: FinanceApiServices,
+    ): FinanceRemoteDataSource {
+        return FinanceRemoteDataSource(apiServices)
+    }
 
     @Provides
     @Reusable
