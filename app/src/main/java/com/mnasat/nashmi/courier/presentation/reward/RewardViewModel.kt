@@ -25,8 +25,7 @@ class RewardViewModel @Inject constructor(
 ) : BaseViewModel() {
 
     private lateinit var orderStatusObserver: SocketMethodObserver<OrderModel?>
-    val rewardListFlowState =
-        MutableStateFlow<NetworkResource<List<CourierRewardItemUiState>>>(NetworkResource.empty())
+    val rewardListFlowState = MutableStateFlow<NetworkResource<List<CourierRewardItemUiState>>>(NetworkResource.empty())
 
     val rewardProgressFlowState = rewardProgressUseCase.rewardProgressFlowState
 
@@ -47,14 +46,14 @@ class RewardViewModel @Inject constructor(
     }
 
     fun getRewardsList() {
-        rewardsUseCaseUseCase.invoke(Dispatchers.IO).onEach {
-            rewardListFlowState.emit(it)
-        }.launchIn(viewModelScope)
-
+        viewModelScope.launch {
+            rewardListFlowState.value = NetworkResource.loading()
+            rewardListFlowState.value = rewardsUseCaseUseCase.invoke(Dispatchers.Default)
+        }
     }
 
 
-    fun getRewardProgress() {
+    private fun getRewardProgress() {
         viewModelScope.launch {
             rewardProgressUseCase.refresh()
         }
