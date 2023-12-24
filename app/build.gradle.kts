@@ -177,6 +177,8 @@ dependencies {
     implementation(project(path = Config.LocalModules.baseFeature_recipient_info))
 
 
+    implementation(project(path = Config.LocalModules.shgardi_logger))
+
 
     //=================Android component=====================
     implementation(Libraries.android_core)

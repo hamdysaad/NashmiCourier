@@ -11,6 +11,7 @@ import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
+import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
 import androidx.lifecycle.map
 import com.google.firebase.FirebaseApp
 import com.mnasat.nashmi.courier.CommonPrefs
@@ -61,6 +62,7 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
     }
 
     override fun onCreate() {
+        initShgardiLogger()
         super.onCreate()
         FirebaseApp.initializeApp(this)
         Timber.i("UpdateLocation, init from App class")
@@ -78,6 +80,11 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
         subscribeMainTopic()
         integrateWithInterCome()
         checkInternetConnection()
+    }
+
+    private fun initShgardiLogger() {
+        if (com.example.shgardilogger.BuildConfig.DEBUG.not()) return
+        ShgardiLoggerHandler.getInstance().initHandler(applicationContext)
     }
 
     private fun disableDarkMode(){

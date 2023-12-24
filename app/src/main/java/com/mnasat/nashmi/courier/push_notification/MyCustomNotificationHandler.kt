@@ -13,6 +13,9 @@ import android.os.Build
 import android.os.Parcelable
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.example.shgardilogger.data.db.notification.NotificationModel
+import com.example.shgardilogger.data.db.notification.NotificationTypeEnum
+import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.getNotificationType
@@ -20,6 +23,7 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.shgardi.basecore.App
 import com.shgardi.basecore.push_notification.ShgardiRemoteMessages
 import com.shgardi.intercom.handlePush
 import kotlinx.android.parcel.Parcelize
@@ -29,17 +33,22 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class MyCustomNotificationHandler @Inject constructor() {
+class MyCustomNotificationHandler @Inject constructor(
+    val app: App
+) {
 
     private var mNotificationId = 0
     private var notificationBuilder: NotificationCompat.Builder? = null
     @Inject
     lateinit var notificationFactory: NotificationFactory
 
+    private lateinit var shgardiLoggerHandler: ShgardiLoggerHandler
+
     fun handleNotification(
         context: Context, shgardiRemoteMessages: ShgardiRemoteMessages
     ) {
 
+        shgardiLoggerHandler = ShgardiLoggerHandler.getInstance()
         Timber.e("NEWNOTIFICATION - data ${shgardiRemoteMessages.data}")
         Timber.e("NEWNOTIFICATION - body ${shgardiRemoteMessages.body}")
         var remoteMessage = shgardiRemoteMessages
@@ -55,6 +64,11 @@ class MyCustomNotificationHandler @Inject constructor() {
 
         val notificationType = remoteMessage.data["notificationType"]
 
+
+        //log into shgardi logger
+        logNotification(remoteMessage, notificationType)
+
+
         val notificationFactoryType = notificationType?.let {
             notificationFactory.createNotificationInstance(
                 it
@@ -62,6 +76,19 @@ class MyCustomNotificationHandler @Inject constructor() {
         }
         notificationFactoryType?.handleNotification(context, remoteMessage)
     }
+
+private fun logNotification(remoteMessage: ShgardiRemoteMessages, notificationType: String?) {
+    if (app.getIsDebugBuild().not()) return
+    shgardiLoggerHandler.logNotification(
+        notificationModel = NotificationModel(
+            notificationTypeName = notificationType,
+            notificationType = NotificationTypeEnum.PUSH.type,
+            notificationHeader = remoteMessage.title,
+            notificationBody = remoteMessage.body,
+            notificationData = remoteMessage.data.toString(),
+        )
+    )
+}
 
     private fun onWalletUpdated() {
         val mainActivityIntent = Intent(NotificationType.PAYMENT)

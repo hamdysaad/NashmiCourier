@@ -140,8 +140,8 @@
             android:name=".presentation.issueinvoice.AttachInvoiceActivity"
             android:exported="true"
             android:hardwareAccelerated="false"
+            android:configChanges="orientation|screenSize"
             android:launchMode="singleTop"
-           
             android:windowSoftInputMode="adjustResize" />
 
         <activity
@@ -150,6 +150,7 @@
         <activity
             android:name=".clean.presentation.chat.CourierChatActivity"
             android:hardwareAccelerated="true"
+            android:configChanges="orientation|screenSize"
             />
         <activity
             android:name=".presentation.side_menu.donation.DonationActivity"
@@ -227,7 +228,7 @@
             android:hardwareAccelerated="true"
             android:label=""
             android:launchMode="singleTask"
-           
+            android:configChanges="orientation|screenSize"
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustPan" />
 

@@ -17,34 +17,4 @@ import javax.inject.Inject
 class CurrencyViewModel @Inject constructor(val currencyRepo: CurrencyRepo) : ViewModel() {
 
 
-    val currenciesLiveData = MutableLiveData<NetworkResource<List<CurrenciesResponse>?>>()
-
-    fun getAvailableCurrencies() {
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                val response = currencyRepo.getAvailableCurrenciesAsync().await()
-
-                if (response.status.equals(STATUS_SUCCESS, true))
-                    currenciesLiveData.postValue(
-                        NetworkResource(
-                            status = Status.SUCCESS,
-                            data = response.response
-                        )
-                    )
-                else
-                    currenciesLiveData.postValue(
-                        NetworkResource(
-                            status = Status.ERROR,
-                            message = response.message
-                        )
-                    )
-            } catch (e: Exception) {
-                currenciesLiveData.postValue(NetworkResource(status = Status.ERROR, message = e.message))
-            }
-
-        }
-
-    }
-
-
 }

@@ -40,18 +40,18 @@ class GetCourierRewardProgressUseCase @Inject constructor(
             rewardProgressFlowState.value = try {
                 NetworkResource(
                     status = Status.SUCCESS,
-                    data = result.response?.mapToRewardUiState().also {
+                    data = result.data?.response?.mapToRewardUiState().also {
                         if (it?.status == RewardStatues.IN_PROGRESS.value && it.policyTypeId == RewardTypes.WELCOME.value)
                             it.showNewRewardPopup =
-                                rewardPopupVisibilityUseCase.invoke(result.response, dispatcher)
+                                rewardPopupVisibilityUseCase.invoke(result.data?.response, dispatcher)
                         if (it?.status == RewardStatues.ACHIEVED.value)
                             it.showAchievedRewardPopup =
-                                rewardPopupVisibilityUseCase.invoke(result.response, dispatcher)
-                        else if (result.response?.welcomedRewardStatus == RewardStatues.ACHIEVED.value)
+                                rewardPopupVisibilityUseCase.invoke(result.data?.response, dispatcher)
+                        else if (result.data?.response?.welcomedRewardStatus == RewardStatues.ACHIEVED.value)
                             it?.showAchievedRewardPopup =
-                                rewardPopupVisibilityUseCase.invoke(result.response.also { dto ->
-                                    dto.id = result.response.welcomedRewardId
-                                    dto.status = RewardStatues.ACHIEVED.value
+                                rewardPopupVisibilityUseCase.invoke(result.data?.response.also { dto ->
+                                    dto?.id = result.data?.response!!.welcomedRewardId ?: ""
+                                    dto?.status = RewardStatues.ACHIEVED.value
                                 }, dispatcher)
                     }
                 )

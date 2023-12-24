@@ -132,6 +132,7 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
                             availableClaims, binding.tvWalletAmount.text.toString().toDouble()
                         )
                     }
+
                     else -> {}
                 }
             }
@@ -143,7 +144,9 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
     }
 
     override fun openWithDraw() {
-        if (binding.tvWalletAmount.text.toString().toFloat() > 0f)
+        if (binding.tvWalletAmount.text.isNotEmpty() && binding.tvWalletAmount.text.toString()
+                .toFloat() > 0f
+        )
             showBottomDialogWithdraw()
         else
             showErrorMsgDialog(getString(R.string.cant_withdraw))
