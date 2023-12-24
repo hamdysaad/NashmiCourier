@@ -34,7 +34,7 @@ class SupportChatFragmentViewModel @Inject constructor(
             return
 
         try {
-            CoroutineScope(Dispatchers.Main).launch {
+            CoroutineScope(Dispatchers.Default).launch {
                 val response = withTimeout(TIMEOUT) {
                     apiServices.getSupportChatAsync(chatSessionId.id).await()
                 }
@@ -98,33 +98,4 @@ class SupportChatFragmentViewModel @Inject constructor(
 
     }
 
-
-    fun markAsRead(sessionId: String) {
-        try {
-            GlobalScope.launch(Dispatchers.Main) {
-                val request = MarkMessageAsReadRequest(sessionId)
-                val response = withTimeout(TIMEOUT) {
-                    apiServices.markAsReadAsync(request).await()
-                }
-                if (response.isSuccessful) {
-                    markAsRead.postValue(true)
-                }
-            }
-
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: Throwable) {
-            e.printStackTrace()
-        } catch (e: TimeoutCancellationException) {
-            e.printStackTrace()
-        } catch (e: SSLHandshakeException) {
-            e.printStackTrace()
-        } catch (e: UnknownHostException) {
-            e.printStackTrace()
-        } catch (e: SSLException) {
-            e.printStackTrace()
-        } catch (e: ConnectException) {
-            e.printStackTrace()
-        }
-    }
 }

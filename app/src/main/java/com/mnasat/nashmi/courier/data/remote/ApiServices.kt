@@ -66,10 +66,6 @@ interface ApiServices {
     @GET("/complaint/api/1/ChatSupport/newsessions")
     fun getChatSessionsAsync(): Deferred<BaseResponse<List<ChatSessionsResponse>?>>
 
-    @POST("/complaint/api/1/ChatSupport/markasreaded")
-    fun markAsReadAsync(@Body requestMessage: MarkMessageAsReadRequest): Deferred<Response<MarkMessageAsReadResponse>>
-
-
     @GET(ApiUrlsConstants.ORDERS_HIT_MAP)
     suspend fun getOrdersHitMapAsync(
         @Query("latitude") latitude: Double, @Query("longitude") longitude: Double

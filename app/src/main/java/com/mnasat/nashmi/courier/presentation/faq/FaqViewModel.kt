@@ -22,7 +22,7 @@ class FaqViewModel @Inject constructor(
     val faqListLivedata = MutableLiveData<List<FaqResponse>>()
 
     fun faqData() {
-        viewModelScope.launch(Dispatchers.Main) {
+        viewModelScope.launch(Dispatchers.Default) {
             try {
                 val response = repo.getFAQAsync().await()
                 if (response.status.equals("success", true))
