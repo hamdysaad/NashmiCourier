@@ -13,21 +13,22 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-class GetCourierRewardsUseCase  @Inject constructor(
+class GetCourierRewardsUseCase @Inject constructor(
     private val repository: FinanceRepository
 ) {
 
-    fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.Default): Flow<NetworkResource<List<CourierRewardItemUiState>>> =
+    fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.Default) =
         flow {
             emit(NetworkResource.loading())
             val result = repository.getCourierRewards()
             emit(
                 NetworkResource(
                     status = Status.SUCCESS,
-                    data = RewardItemsUiState().fromRewardDto(result.response).rewardsList,
-                    message = result.getMessageError()
+                    data = RewardItemsUiState().fromRewardDto(result.data?.response).rewardsList,
+                    message = result.data?.message
                 )
             )
         }.catch {
