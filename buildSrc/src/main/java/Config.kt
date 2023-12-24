@@ -7,8 +7,8 @@ object Config {
         const val compileSdkVersion = 33
         const val minSdkVersion = 21
         const val ndkVersion = "23.1.7779620"
-        const val versionCode = 204
-        const val versionName = "4.68"
+        const val versionCode = 205
+        const val versionName = "4.69"
         const val testRunner = "androidx.test.runner.AndroidJUnitRunner"
         const val consumerProguardFiles = "consumer-rules.pro"
         const val DeveloperFlavorDimension = "developer"
