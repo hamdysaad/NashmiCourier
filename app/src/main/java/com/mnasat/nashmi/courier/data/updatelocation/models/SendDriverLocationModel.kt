@@ -51,25 +51,31 @@ data class SendDriverLocationModel(
 
         @SerializedName("orderType")
         @Expose
-        var orderType: Int? = null
+        var orderType: Int? = null,
+
+        var pickupLocation: LocationLatLng? = null,
+        var dropOffLocation: LocationLatLng? = null
+
     )
 
 
     fun toApiModel(saveDriverLocation: Boolean): UpdateLocationAPIModel {
         return UpdateLocationAPIModel(
             zoneId = zoneId,
-            isInGuaranteeShift = isInGuaranteeShift?: false,
-            isInBoundingGeofencing = isInBoundingGeofencing?: false,
+            isInGuaranteeShift = isInGuaranteeShift ?: false,
+            isInBoundingGeofencing = isInBoundingGeofencing ?: false,
             location = location,
-            hasAssigningOrder = hasAssigningOrder?: false,
-            isDedicatedCourier = isDedicatedCourier?: false,
+            hasAssigningOrder = hasAssigningOrder ?: false,
+            isDedicatedCourier = isDedicatedCourier ?: false,
             saveUpdateLocation = saveDriverLocation,
             orderLocationData = orderLocationData?.map {
                 UpdateLocationAPIModel.Order(
                     orderId = it.orderId,
                     buyerId = it.buyerId,
                     orderStatus = it.orderStatus,
-                    orderType = it.orderType
+                    orderType = it.orderType,
+                    pickUpLocation = it.pickupLocation,
+                    dropOffLocation = it.dropOffLocation
                 )
             },
         )
