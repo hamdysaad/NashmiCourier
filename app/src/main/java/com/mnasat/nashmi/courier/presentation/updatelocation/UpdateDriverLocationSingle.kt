@@ -307,6 +307,12 @@ class UpdateDriverLocationSingle @Inject constructor(
         orderLocationData.buyerId = this.buyerId
         orderLocationData.orderStatus = this.orderStatus
         orderLocationData.orderType = this.orderType
+        orderLocationData.dropOffLocation = this.dropOffLocation?.let {
+            LocationLatLng(latitude = it.latitude, longitude = it.longitude)
+        }
+        orderLocationData.pickupLocation = this.pickupLocation?.let {
+            LocationLatLng(latitude = it.latitude, longitude = it.longitude)
+        }
         return orderLocationData
     }
 

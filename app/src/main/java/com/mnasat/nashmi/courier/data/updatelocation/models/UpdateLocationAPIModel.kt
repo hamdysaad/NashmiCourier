@@ -28,6 +28,9 @@ class UpdateLocationAPIModel(
 
         var orderStatus: Int?,
 
-        var orderType: Int?
+        var orderType: Int?,
+
+        var pickUpLocation: LocationLatLng? = null,
+        var dropOffLocation: LocationLatLng? = null
     )
 }
