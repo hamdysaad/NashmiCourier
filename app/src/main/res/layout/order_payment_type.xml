@@ -23,6 +23,12 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:backgroundTint="@color/transparent"
+        android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:background="@{orderPaymentInfo.getPaymentTypeColor(context)}"
         android:gravity="center"
         android:orientation="horizontal"
@@ -31,7 +37,7 @@
         tools:background="@color/bubbles"
         android:visibility="@{orderPaymentInfo.paymentTypeVisibility() ? View.GONE : View.VISIBLE}">
 
-        <TextView
+    <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/payment_method"

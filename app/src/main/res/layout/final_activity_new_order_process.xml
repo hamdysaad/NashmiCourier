@@ -18,7 +18,6 @@
         <variable
             name="orderPaymentInfo"
             type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
-
         <import type="android.view.View" />
     </data>
 
@@ -92,7 +91,8 @@
                 android:textSize="14sp"
                 android:background="@color/beige"
                 android:textColor="@color/black"
-                android:visibility="@{orderPaymentInfo.paymentTypeVisibility() ? View.VISIBLE : View.GONE}"/>
+                android:visibility="@{orderPaymentInfo.paymentTypeVisibility() ? View.VISIBLE : View.GONE}"
+                />
 
             <include
                 android:id="@+id/order_payment_info_container"
