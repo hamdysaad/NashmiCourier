@@ -17,14 +17,21 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:backgroundTint="@color/transparent"
+        android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:background="@{orderPaymentInfo.getPaymentTypeColor(context)}"
         android:gravity="center"
         android:orientation="horizontal"
         android:paddingTop="9dp"
         android:paddingBottom="6dp"
-        tools:background="@color/bubbles">
+        tools:background="@color/bubbles"
+        android:visibility="@{orderPaymentInfo.paymentTypeVisibility() ? View.GONE : View.VISIBLE}">
 
-        <TextView
+    <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/payment_method"
@@ -59,4 +66,19 @@
             android:visibility="@{orderPaymentInfo.showPaymentStatues() , default = gone}"
             tools:text="Paid" />
     </LinearLayout>
+    <TextView
+        android:id="@+id/the_delivery_amount_will_added_to_the_wallet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="5dp"
+        android:paddingBottom="3dp"
+        android:background="@color/beige"
+        android:fontFamily="@font/cairo"
+        android:text="@string/the_delivery_amount_will_added_to_the_wallet"
+        android:textAlignment="center"
+        android:textColor="@color/black"
+        android:textSize="12sp"
+        android:visibility="@{orderPaymentInfo.paymentTypeVisibility() ? View.VISIBLE : View.GONE}"
+        tools:visibility="gone"/>
+</LinearLayout>
 </layout>

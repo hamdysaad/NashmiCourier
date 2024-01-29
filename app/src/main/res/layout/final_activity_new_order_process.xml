@@ -15,6 +15,9 @@
             name="activity"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
 
+        <variable
+            name="orderPaymentInfo"
+            type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
         <import type="android.view.View" />
     </data>
 
@@ -72,7 +75,23 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="17dp"
                 android:layout_marginEnd="17dp"
-                app:orderPaymentInfo="@{viewModel.getOrderPaymentInfo()}" />
+                app:orderPaymentInfo="@{viewModel.getOrderPaymentInfo()}"
+                android:visibility="@{orderPaymentInfo.paymentTypeVisibility() ? View.GONE : View.VISIBLE}"
+                />
+
+            <TextView
+                android:id="@+id/the_delivery_amount_will_added_to_the_wallet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="17dp"
+                android:layout_marginEnd="17dp"
+                android:text="@string/the_delivery_amount_will_added_to_the_wallet"
+                android:fontFamily="@font/cairo"
+                android:textAlignment="center"
+                android:textSize="14sp"
+                android:background="@color/beige"
+                android:textColor="@color/black"
+                android:visibility="@{orderPaymentInfo.paymentTypeVisibility() ? View.VISIBLE : View.GONE}"/>
 
             <include
                 android:id="@+id/order_payment_info_container"
