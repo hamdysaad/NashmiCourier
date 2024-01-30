@@ -197,5 +197,7 @@ class OrderPaymentInfo(
     fun getTips(context: Context) =
         "+ ".plus(userTips.toString()).plus(" ").plus(context.getString(R.string.rs))
 
-    fun paymentTypeVisibility():Boolean = (orderType == OrderType.Logistic.type&& cashFromCustomer == 0.0f )
+    fun paymentTypeVisibility(): Boolean =
+        (orderType == OrderType.Logistic.type && paymentMethod == PaymentType.Cash && cashFromCustomer == 0.0f)
+
 }
