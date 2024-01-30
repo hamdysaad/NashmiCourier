@@ -101,6 +101,7 @@ class UpdateDriverLocationSingle @Inject constructor(
                 val orderLocationDateList =
                     if (it.data?.isNotEmpty() == true) it.data?.map { it.orderLocationData() } else null
                 requestParam.orderLocationData = orderLocationDateList
+                updateDriverLocationUseCase.invoke(requestParam ,true)
             }
         }
     }
