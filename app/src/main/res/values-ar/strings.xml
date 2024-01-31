@@ -773,4 +773,6 @@
 
     <string name="label_store_name">إسم المتجر</string>
     <string name="label_customer_name">إسم العميل</string>
+    <string name="the_delivery_amount_will_added_to_the_wallet">"مبلغ التوصيل سيتم اضافتة الي المحفظة "</string>
+
 </resources>
