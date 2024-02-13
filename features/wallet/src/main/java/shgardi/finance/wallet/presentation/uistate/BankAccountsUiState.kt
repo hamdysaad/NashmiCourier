@@ -31,8 +31,8 @@ class BankAccountsUiState(val item: BankAccountModel) : MainBankAccountUiState {
 
     override fun getId(): String = item.id
     override fun state(): BankAccountModel = item
-    fun primaryVisibility(): Int = if (item.isPrimary) View.VISIBLE else View.INVISIBLE
-    fun deleteVisibility(): Int = if (item.isPrimary) View.INVISIBLE else View.VISIBLE
+    fun primaryVisibility(): Int = if (item.isPrimary.get() == true) View.VISIBLE else View.INVISIBLE
+    fun deleteVisibility(): Int = if (item.isPrimary.get() ==true) View.INVISIBLE else View.VISIBLE
     fun updateBankLogo(): String {
         return imageBankUrl.plus(item.bankLogoUrl)
     }

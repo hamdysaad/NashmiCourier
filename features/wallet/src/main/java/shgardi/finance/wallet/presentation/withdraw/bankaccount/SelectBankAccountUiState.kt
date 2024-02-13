@@ -27,7 +27,7 @@ class SelectBankAccountUiState(val item: BankAccountModel) : MainBankAccountUiSt
             binding.uiState = this
             this.bankingAccountListeners = bankAccountsListeners as SelectBankAccountListeners
             // observe primary account
-            if (this.item.isPrimary) {
+            if (this.item.isPrimary.get() == true) {
                 bankAccountsListeners.observePrimary(this.item, position)
             }
         }
@@ -37,9 +37,11 @@ class SelectBankAccountUiState(val item: BankAccountModel) : MainBankAccountUiSt
     override fun state(): BankAccountModel = item
 
     fun selectPrimaryAccount() {
-        if (item.isPrimary)
+        if (item.isPrimary.get() == true) {
             return
-        item.isPrimary = true
+        }
+        item.isPrimary.set(true)
+        bankingAccountListeners.observePrimary(this.item, position)
         bankingAccountListeners.setBankAccountPrimary(this, position)
     }
 
