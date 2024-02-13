@@ -48,7 +48,7 @@ class BankAccountUseCase  @Inject constructor(val bankAccountRepository: WalletR
                                     items.add(SelectBankAccountUiState(item))
                                 }
                         }
-                        items.sortBy { it.state()?.isPrimary }
+                        items.sortBy { it.state()?.isPrimary?.get() }
                         items.reverse()
                         return items
                     }
