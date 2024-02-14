@@ -4,8 +4,8 @@ import com.mnasat.nashmi.courier.data.updatelocation.models.SendDriverLocationMo
 import com.mnasat.nashmi.courier.data.updatelocation.models.UpdateLocationAPIModel
 import com.mnasat.nashmi.courier.data.updatelocation.repository.UpdateLocationRepository
 import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_DRIVER_LOCATION
+import com.shgardi.auth.domain.profile.GetUserProfileUseCase
 import com.shgardi.basecore.data.IoDispatcher
-import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.network.Status
 import com.shgardi.socket.SocketService
 import kotlinx.coroutines.CoroutineDispatcher
@@ -18,7 +18,7 @@ import javax.inject.Inject
 class UpdateDriverLocationUseCase @Inject constructor(
     private val socketService: SocketService,
     private val updateLocationRepository: UpdateLocationRepository,
-    private val getProfilePref: ProfilePref,
+    private val getUserProfileUseCase: GetUserProfileUseCase,
     @IoDispatcher private val dispatcher: CoroutineDispatcher
 ) {
 
@@ -40,8 +40,8 @@ class UpdateDriverLocationUseCase @Inject constructor(
                         saveDriverLocation = true
                     }
 
-                    request.isShippingService = getProfilePref.getUserInfo().vehicleIsHeavy
-                    request.vehicle = UpdateLocationAPIModel.Vehicle(getProfilePref.getUserInfo().vehicleTypeId)
+                    request.isShippingService = getUserProfileUseCase.getLocaleUserProfileAsync().vehicleIsHeavy
+                    request.vehicle = UpdateLocationAPIModel.Vehicle(getUserProfileUseCase.getLocaleUserProfileAsync().vehicleTypeId)
                     if (request.orderLocationData.isNullOrEmpty().not())
                         socketService.invoke(
                             UPDATE_DRIVER_LOCATION,
