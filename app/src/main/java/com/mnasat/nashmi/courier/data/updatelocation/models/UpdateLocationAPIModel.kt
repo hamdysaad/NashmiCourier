@@ -17,8 +17,13 @@ class UpdateLocationAPIModel(
     var isDedicatedCourier: Boolean,
 
     var orderLocationData: List<Order>?,
-    var saveUpdateLocation: Boolean = false
-) {
+    var saveUpdateLocation: Boolean = false,
+
+    val vehicle: Vehicle,
+
+    var isShippingService: Boolean,
+
+    ) {
 
     data class Order(
 
@@ -32,5 +37,9 @@ class UpdateLocationAPIModel(
 
         var pickUpLocation: LocationLatLng? = null,
         var dropOffLocation: LocationLatLng? = null
+    )
+
+    data class Vehicle(
+        val vehicleType: Int
     )
 }
