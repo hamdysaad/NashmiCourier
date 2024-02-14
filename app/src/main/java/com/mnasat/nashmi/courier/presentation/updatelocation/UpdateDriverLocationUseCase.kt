@@ -1,9 +1,11 @@
 package com.mnasat.nashmi.courier.presentation.updatelocation
 
 import com.mnasat.nashmi.courier.data.updatelocation.models.SendDriverLocationModel
+import com.mnasat.nashmi.courier.data.updatelocation.models.UpdateLocationAPIModel
 import com.mnasat.nashmi.courier.data.updatelocation.repository.UpdateLocationRepository
 import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_DRIVER_LOCATION
 import com.shgardi.basecore.data.IoDispatcher
+import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.network.Status
 import com.shgardi.socket.SocketService
 import kotlinx.coroutines.CoroutineDispatcher
@@ -16,6 +18,7 @@ import javax.inject.Inject
 class UpdateDriverLocationUseCase @Inject constructor(
     private val socketService: SocketService,
     private val updateLocationRepository: UpdateLocationRepository,
+    private val getProfilePref: ProfilePref,
     @IoDispatcher private val dispatcher: CoroutineDispatcher
 ) {
 
@@ -37,6 +40,8 @@ class UpdateDriverLocationUseCase @Inject constructor(
                         saveDriverLocation = true
                     }
 
+                    request.isShippingService = getProfilePref.getUserInfo().vehicleIsHeavy
+                    request.vehicle = UpdateLocationAPIModel.Vehicle(getProfilePref.getUserInfo().vehicleTypeId)
                     if (request.orderLocationData.isNullOrEmpty().not())
                         socketService.invoke(
                             UPDATE_DRIVER_LOCATION,
