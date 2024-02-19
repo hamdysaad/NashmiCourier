@@ -44,6 +44,7 @@ class ConfirmTransactionFragment :
     lateinit var request: UserClaimRequest
     private var currentWalletValue: Double = 0.0
     var amount = ""
+    val ncbId = "047a9707-8bd5-40ad-be8d-0ca5263609d1"
     var chosenBankAccount: BankAccountModel? = null
     var showDialog = false
 
@@ -112,7 +113,15 @@ class ConfirmTransactionFragment :
         }
 
         binding.tvWalletValueWalletMain.text = currentWalletValue.toString()
-        binding.tvTransactionFee.text = claimResponse?.getTypeTips(requireContext())
+        binding.tvTransactionFee.text = if (chosenBankAccount?.bankId == ncbId){
+            context?.getString(R.string.transaction_fee)?.let {
+                String.format(
+                    it,
+                    "0")
+            }
+        }else {
+            claimResponse?.getTypeTips(requireContext())
+        }
 
         binding.btnTransfer.setOnClickListener {
             lifecycleScope.launchWhenResumed {
