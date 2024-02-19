@@ -19,4 +19,5 @@ class BankAccountModel(
         var name: String? = "",
         var number: String? = "",
         var bankLogoUrl: String? = null,
+        var commissionApplied: Boolean? = false
 ) : Parcelable
