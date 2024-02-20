@@ -112,7 +112,15 @@ class ConfirmTransactionFragment :
         }
 
         binding.tvWalletValueWalletMain.text = currentWalletValue.toString()
-        binding.tvTransactionFee.text = claimResponse?.getTypeTips(requireContext())
+        binding.tvTransactionFee.text = if (chosenBankAccount?.commissionApplied == false){
+            context?.getString(R.string.transaction_fee)?.let {
+                String.format(
+                    it,
+                    "0")
+            }
+        }else {
+            claimResponse?.getTypeTips(requireContext())
+        }
 
         binding.btnTransfer.setOnClickListener {
             lifecycleScope.launchWhenResumed {

@@ -25,7 +25,8 @@ fun BankItem.mapToBankAccountModel() = BankAccountModel(
         isPrimary = ObservableField(this.isPrimary),
         name = this.name,
         number = this.number,
-        bankLogoUrl = this.bankLogoUrl
+        bankLogoUrl = this.bankLogoUrl,
+        commissionApplied = this.commissionApplied
 )
 
 fun PrimaryAccountMainData.mapToBankAccountModel() = BankAccountModel(
