@@ -612,7 +612,7 @@ open class NewOrderProcessActivity :
     }
 
     private fun visibilityRecipientInfoFragment(order: OrderModel?) {
-        val isVisible = order?.orderType == OrderType.Logistic
+        val isVisible = order?.orderType in setOf(OrderType.Logistic, OrderType.ShipmentServes)
         if (isVisible) {
             showRecipientInfoFragment(order)
             binding.includeFinalActivityLayout.includeOrderUserInfo.root.visibility = View.GONE
