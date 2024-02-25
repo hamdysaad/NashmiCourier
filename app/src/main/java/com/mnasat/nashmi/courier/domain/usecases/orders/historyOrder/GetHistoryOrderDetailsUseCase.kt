@@ -7,7 +7,12 @@ import com.google.gson.reflect.TypeToken
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.HistoryOrderDetails
 import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
-import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.*
+import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.AddressUiState
+import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.InvoiceUiState
+import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.OrderUiState
+import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.ProductUiState
+import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.StoreUiState
+import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.UserUiState
 import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
 import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
@@ -113,7 +118,8 @@ class GetHistoryOrderDetailsUseCase @Inject constructor(
 
     private fun mapStore(order: HistoryOrderDetails): StoreUiState {
         val orderType = OrderType.Type.fromType(order.order.orderType) ?: OrderType.Type.FOOD
-        return if (orderType == OrderType.Type.FOOD && order.store != null) with(order.store) {
+        return if ((orderType in setOf(OrderType.Type.FOOD,OrderType.Type.SHIPMENT_SERVICE)
+                )&& order.store != null) with(order.store) {
             StoreUiState(name = fullName,
                 rate = rate.toString(),
                 image = profilePictureURL?.let { url -> imageCatalogUrl.plus(url) })
