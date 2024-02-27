@@ -59,12 +59,12 @@ fun sendNotification(
     if (notificationType == NotificationType.NEW_ORDER) {
         try {
             withSound = remoteMessage.sound != null
-            notificationBuilder =
-                setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
+            notificationBuilder = setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
         } catch (e: KotlinNullPointerException) {
             e.printStackTrace()
         }
-    } else if (notificationType != NotificationType.PAYMENT) {
+    }
+    else if (notificationType != NotificationType.PAYMENT) {
         withSound = false
         try {
             val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
@@ -75,10 +75,10 @@ fun sendNotification(
         } catch (e: KotlinNullPointerException) {
             e.printStackTrace()
         }
-    } else {
+    }
+    else {
         try {
-            notificationBuilder =
-                setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
+            notificationBuilder = setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
         } catch (e: KotlinNullPointerException) {
             e.printStackTrace()
         }

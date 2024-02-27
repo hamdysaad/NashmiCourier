@@ -70,9 +70,7 @@ class MyCustomNotificationHandler @Inject constructor(
 
 
         val notificationFactoryType = notificationType?.let {
-            notificationFactory.createNotificationInstance(
-                it
-            )
+            notificationFactory.createNotificationInstance(it, shgardiRemoteMessages)
         }
         notificationFactoryType?.handleNotification(context, remoteMessage)
     }

@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.assigning
 
+import android.media.MediaActionSound
 import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
@@ -7,6 +8,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.utiles.FlashlightUtil
 import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils
+import timber.log.Timber
 
 object AssigningSound {
     private var ringTone: Ringtone? = null
@@ -18,9 +20,20 @@ object AssigningSound {
     }
 
     fun play(id: String?) {
+        Timber.e("AssigningSound play id:$id")
+
         this.orderId = id
         ringTone?.play()
         FlashlightUtil.open()
+    }
+
+    fun play(id: String? , sound: String) {
+        Timber.e("AssigningSound , id:$id play sound:$sound")
+        if(sound == "force_assigning"){
+            this.orderId = id
+            ringTone?.play()
+            FlashlightUtil.open()
+        }
     }
 
     fun stop(id: String?) {
