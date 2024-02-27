@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.OrderUserInfo
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.ForceDriverAcceptedOrderSocketListener
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.shgardi.network.NetworkResource
 import com.shgardi.socket.SocketMethodObserver
@@ -39,6 +40,7 @@ class RunningOrderViewModel @Inject constructor(
     val runningOrdersLiveData = MutableLiveData<NetworkResource<List<RunningOrdersResponse>?>>()
     private val observe: SocketMethodObserver<String?> = SocketMethodObserver {
         runningOrders.refresh()
+        AssigningSound.play(it)
     }
     init {
         initRunningOrders()

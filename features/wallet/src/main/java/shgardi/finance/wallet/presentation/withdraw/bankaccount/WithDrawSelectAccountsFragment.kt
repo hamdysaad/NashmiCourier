@@ -29,8 +29,8 @@ import shgardi.finance.wallet.presentation.bankaccounts.CreateBankAccountActivit
 
 @AndroidEntryPoint
 class WithDrawSelectAccountsFragment :
-    NavigationBaseFragment<WithdrawFragmentSelectAccountBinding>(),
-    SelectBankAccountListeners {
+        NavigationBaseFragment<WithdrawFragmentSelectAccountBinding>(),
+        SelectBankAccountListeners {
 
     private lateinit var bankAccountsAdapter: BankingAccountsPagedAdapter
     private val bankAccountViewModel by viewModels<BankAccountViewModel>()
@@ -44,7 +44,7 @@ class WithDrawSelectAccountsFragment :
             } else {
                 binding.contentLoading.shimmerFrameLayout.visibility = View.GONE
                 if (bankAccountsAdapter.itemCount == 1 && bankAccountsAdapter.snapshot().items[0].getId()
-                        .isEmpty()
+                                .isEmpty()
                 ) {
                     binding.btnAddAccount.visibility = View.VISIBLE
                     binding.btnNext.visibility = View.GONE
@@ -54,8 +54,8 @@ class WithDrawSelectAccountsFragment :
                 }
             }
             if (loadState.source.refresh is LoadState.NotLoading &&
-                loadState.append.endOfPaginationReached && (bankAccountsAdapter.itemCount
-                    ?: 0) < 1
+                    loadState.append.endOfPaginationReached && (bankAccountsAdapter.itemCount
+                            ?: 0) < 1
             ) {
                 // getting the error
                 val error = when {
@@ -69,7 +69,7 @@ class WithDrawSelectAccountsFragment :
                     if (it.error.message != null)
                         if (it.error.message?.isNotEmpty() == true)
                             Toast.makeText(requireContext(), it.error.message, Toast.LENGTH_LONG)
-                                .show()
+                                    .show()
                 }
             }
         }
@@ -91,14 +91,15 @@ class WithDrawSelectAccountsFragment :
                         bankAccountsAdapter.submitData(PagingData.empty()) // reset values to load new data
                         bankAccountsAdapter.refresh() // reset values to load new data
                         bankAccountViewModel.getBankAccountsList(
-                            SELECT_BANK_ACCOUNT_WITH_DRAW,
-                            viewLifecycleOwner.lifecycleScope
+                                SELECT_BANK_ACCOUNT_WITH_DRAW,
+                                viewLifecycleOwner.lifecycleScope
                         )
                     }
+
                     Status.ERROR -> {
                         hideDialogLoading()
                         showErrorMsgDialog(
-                            it.message ?: getString(R.string.anErrorOccured)
+                                it.message ?: getString(R.string.anErrorOccured)
                         )
                     }
 
@@ -109,25 +110,20 @@ class WithDrawSelectAccountsFragment :
         }
     }
 
-
-    override val layoutRes: Int
-        get() = R.layout.withdraw_fragment_select_account
-
     override fun setUpBindings() {
         binding.eventListeners = this
         bankAccountsAdapter = BankingAccountsPagedAdapter(this)
         bankAccountViewModel.getBankAccountsList(
-            SELECT_BANK_ACCOUNT_WITH_DRAW,
-            viewLifecycleOwner.lifecycleScope
+                SELECT_BANK_ACCOUNT_WITH_DRAW,
+                viewLifecycleOwner.lifecycleScope
         )
         observeGetBankAccounts()
         observeActionBankAccount()
     }
 
-
     override fun observePrimary(
-        primaryBankItem: BankAccountModel,
-        selectedPosition: Int
+            primaryBankItem: BankAccountModel,
+            selectedPosition: Int
     ) {
         this.primaryBankItem = primaryBankItem
         bankAccountsAdapter.lastPosition = selectedPosition
@@ -137,28 +133,25 @@ class WithDrawSelectAccountsFragment :
         val intent = requireActivity().intent
         val walletValue = intent?.getDoubleExtra("walletValue", 0.0) ?: 0.0
 
-        val claimResponse : ClaimResponse? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            intent?.getParcelableExtra("ClaimResponse",ClaimResponse::class.java)
+        val claimResponse: ClaimResponse? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent?.getParcelableExtra("ClaimResponse", ClaimResponse::class.java)
         } else {
             intent?.getParcelableExtra("ClaimResponse") as ClaimResponse?
         }
 
-        if (this::primaryBankItem.isInitialized && primaryBankItem.isPrimary) {
+        if (this::primaryBankItem.isInitialized && primaryBankItem.isPrimary.get() == true) {
             findNavController().navigate(
-                WithDrawSelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(
-                    walletValue.toString(), claimResponse , primaryBankItem
-                )
+                    WithDrawSelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(
+                            walletValue.toString(), claimResponse, primaryBankItem
+                    )
             )
         }
     }
-
 
     override fun getFragmentArguments() {
         val intent = (requireActivity() as WithDrawActivity).intent
         val walletValue = intent?.getDoubleExtra("walletValue", 0.0) ?: 0.0
         val minTransaction = intent?.getDoubleExtra("minTransaction", 0.0) ?: 0.0
-
-
 //        stcViewModel.withDrawStcUiState.setupUiState(
 //            commission = intent?.getDoubleExtra("finalCommission", 0.0) ?: 0.0,
 //            walletValue = intent?.getDoubleExtra("walletValue", 0.0) ?: 0.0,
@@ -166,50 +159,43 @@ class WithDrawSelectAccountsFragment :
 //            maxTransaction = intent?.getDoubleExtra("maxTransaction", 0.0) ?: 0.0,
 //        )
 //        binding.uiState = stcViewModel.withDrawStcUiState
-
     }
 
-
     override fun setBankAccountPrimary(
-        primaryBankItem: SelectBankAccountUiState,
-        selectedPosition: Int
+            primaryBankItem: SelectBankAccountUiState,
+            selectedPosition: Int
     ) {
-        lifecycleScope.launchWhenResumed {
-            val data = bankAccountsAdapter.snapshot().items as MutableList
-            // update last selected item
-            if (bankAccountsAdapter.lastPosition != -1) {
-                val lastSelectedItem =
-                    bankAccountsAdapter.snapshot()[bankAccountsAdapter.lastPosition]
-                lastSelectedItem?.state()?.isPrimary = false
-                data[bankAccountsAdapter.lastPosition] = lastSelectedItem!!
-            }
-            data[selectedPosition] = primaryBankItem
-            bankAccountsAdapter.submitData(PagingData.empty())
-            bankAccountsAdapter.refresh()
-            bankAccountsAdapter.submitData(PagingData.from(data))
-        }
+        val data = bankAccountsAdapter.snapshot().items as MutableList
+        // Update other items
+        data.filter { it.getId() != primaryBankItem.getId() }
+                .forEach { it.state()?.isPrimary?.set(false) }
+        bankAccountsAdapter.submitData(lifecycle, PagingData.from(data))
     }
 
     override fun addNewBankAccount() {
         CreateBankAccountActivity.startActivityForResult(
-            this.requireActivity(),
-            resultLauncher
+                this.requireActivity(),
+                resultLauncher
         )
     }
 
     private val resultLauncher: ActivityResultLauncher<Intent> =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == Activity.RESULT_OK) {
-                // There are no request codes
-                bankAccountViewModel.viewModelScope.launch {
-                    bankAccountsAdapter.refresh() // reset values to load new data
-                    bankAccountsAdapter.submitData(PagingData.empty()) // reset values to load new data
-                    bankAccountViewModel.getBankAccountsList(
-                        SELECT_BANK_ACCOUNT_WITH_DRAW,
-                        viewLifecycleOwner.lifecycleScope
-                    )
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+                if (result.resultCode == Activity.RESULT_OK) {
+                    // There are no request codes
+                    bankAccountViewModel.viewModelScope.launch {
+                        bankAccountsAdapter.refresh() // reset values to load new data
+                        bankAccountsAdapter.submitData(PagingData.empty()) // reset values to load new data
+                        bankAccountViewModel.getBankAccountsList(
+                                SELECT_BANK_ACCOUNT_WITH_DRAW,
+                                viewLifecycleOwner.lifecycleScope
+                        )
+                    }
                 }
             }
-        }
+
+    override val layoutRes: Int
+        get() = R.layout.withdraw_fragment_select_account
+
 
 }

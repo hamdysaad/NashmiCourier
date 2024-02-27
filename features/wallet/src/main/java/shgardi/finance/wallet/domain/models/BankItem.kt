@@ -17,5 +17,6 @@ class BankItem(
     var isPrimary: Boolean? = false,
     var name: String? = "",
     var number: String? = "",
-    var bankLogoUrl: String? =null
+    var bankLogoUrl: String? =null,
+    var commissionApplied: Boolean? = false
 ): Parcelable

@@ -36,6 +36,7 @@ import com.mnasat.nashmi.courier.push_notification.notification_types.UserSuspen
 import com.shgardi.basecore.App
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.ShgardiAuthenticate
+import com.shgardi.basecore.push_notification.ShgardiRemoteMessages
 import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -57,7 +58,10 @@ class NotificationFactory @Inject constructor(
     private val runningOrders: RunningOrders,
 ) {
 
-    fun createNotificationInstance(notificationType: String): NotificationHandler {
+    fun createNotificationInstance(
+        notificationType: String,
+        shgardiRemoteMessages: ShgardiRemoteMessages
+    ): NotificationHandler {
         return when (notificationType) {
             NotificationType.PREMIUM_SHIFT_ACCEPTED,
             NotificationType.PREMIUM_SHIFT_UPDATED,
@@ -110,7 +114,8 @@ class NotificationFactory @Inject constructor(
             NotificationType.COURIER_DOCUMENTS_UPDATED -> CourierDocumentsUpdatedNotification()
             NotificationType.ORDER_MANUALLY_ASSIGNED -> OrderManuallyAssignedNotification(
                 ordersQueue,
-                runningOrders
+                runningOrders,
+                shgardiRemoteMessages
             )
 
             NotificationType.RE_ASSIGN_REQUEST_APPROVED,
