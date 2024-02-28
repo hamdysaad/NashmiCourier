@@ -37,7 +37,7 @@ class AssigningSingle @Inject constructor(
         }
     }
 
-    fun addOrder(orderId: String?) {
+    private fun addOrder(orderId: String?) {
         orderId ?: return
 
         orders.clear()
