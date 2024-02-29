@@ -2,10 +2,8 @@ package com.mnasat.nashmi.courier.presentation.updatelocation
 
 import com.mnasat.nashmi.courier.data.updatelocation.models.SendDriverLocationModel
 import com.mnasat.nashmi.courier.data.updatelocation.repository.UpdateLocationRepository
-import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_DRIVER_LOCATION
 import com.shgardi.basecore.data.IoDispatcher
 import com.shgardi.network.Status
-import com.shgardi.socket.SocketService
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -14,7 +12,6 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 class UpdateDriverLocationUseCase @Inject constructor(
-    private val socketService: SocketService,
     private val updateLocationRepository: UpdateLocationRepository,
     @IoDispatcher private val dispatcher: CoroutineDispatcher
 ) {
@@ -37,18 +34,11 @@ class UpdateDriverLocationUseCase @Inject constructor(
                         saveDriverLocation = true
                     }
 
-                    if (request.orderLocationData.isNullOrEmpty().not())
-                        socketService.invoke(
-                            UPDATE_DRIVER_LOCATION,
-                            request.toSocketModel()
+                    val result = updateLocationRepository.updateLocation(
+                        request.toApiModel(
+                            saveDriverLocation
                         )
-
-                    val result =
-                        updateLocationRepository.updateLocation(
-                            request.toApiModel(
-                                saveDriverLocation
-                            )
-                        )
+                    )
                     UpdateLocationLogger.log("invoke updateLocation Api with saveDriverLocation = $saveDriverLocation")
                     if (result.status == Status.SUCCESS) {
                         lastUpdateLocationTrigger = currentTime
