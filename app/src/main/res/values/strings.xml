@@ -340,6 +340,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="sign_out">Sign Out</string>
     <string name="you_are_sure_you_want_sign_out">You are sure you want Sign out ?</string>
     <string name="documents_info">Documents Info</string>
+    <string name="vehicle_info">Vehicle info</string>
     <string name="all_data_is_valid">All data is valid</string>
     <string name="address">Address</string>
     <string name="courier">Courier</string>

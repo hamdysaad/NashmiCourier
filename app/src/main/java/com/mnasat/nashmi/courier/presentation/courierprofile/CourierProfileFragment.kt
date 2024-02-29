@@ -52,6 +52,10 @@ class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNe
         MainActivity.instance?.navController?.navigate(R.id.editDocumentsFragment)
     }
 
+    override fun onEditVehicleClicked() {
+        TODO("Not yet implemented")
+    }
+
     override fun onEditEmailClicked() {
         CourierVerifyEmailActivity.start(
             context = requireContext(),
