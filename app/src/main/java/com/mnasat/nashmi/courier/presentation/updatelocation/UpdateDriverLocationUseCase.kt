@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.presentation.updatelocation
 import com.mnasat.nashmi.courier.data.updatelocation.models.SendDriverLocationModel
 import com.mnasat.nashmi.courier.data.updatelocation.models.UpdateLocationAPIModel
 import com.mnasat.nashmi.courier.data.updatelocation.repository.UpdateLocationRepository
-import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_DRIVER_LOCATION
 import com.shgardi.auth.domain.profile.GetUserProfileUseCase
 import com.shgardi.basecore.data.IoDispatcher
 import com.shgardi.network.Status

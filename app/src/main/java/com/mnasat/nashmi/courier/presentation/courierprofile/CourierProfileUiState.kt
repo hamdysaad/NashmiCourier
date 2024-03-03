@@ -4,7 +4,6 @@ import android.content.Context
 import android.view.View
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import com.mnasat.nashmi.courier.R
 
 //May be in the future when we refactor the courier profile fragment, we will add more to this ui state
@@ -26,11 +25,15 @@ data class CourierProfileUiState(
         val nationalId: String = "",
         val licenceNumber: String = "",
         val gender: String = "",
-        val isEmailConfirmed: Boolean = true
+        val isEmailConfirmed: Boolean = true,
+        val vehicleTypeId:Int?=null
     ) {
 
         val warningVisibility: Int
             get() = if (isEmailConfirmed) View.GONE else View.VISIBLE
+
+        val vehicleRegistrationWarning: Int
+            get()= if (vehicleTypeId==0) View.VISIBLE else View.GONE
 
         val emailIcon: Int
             @DrawableRes get() = if (isEmailConfirmed) R.drawable.ic_success else R.drawable.ic_claim_error
