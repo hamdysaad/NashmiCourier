@@ -13,7 +13,8 @@ data class DriverStatusUiState(
         var isWatchedIntro: Boolean = true,
         val isTempSuspended: Boolean = false,
         val suspensionTime: Long = 0,
-        val reason: String = ""
+        val reason: String = "",
+        val hasVehicleInfo: Boolean = true
     ) {
         fun canFetchOrdered(): Boolean {
             return isOn && isActive && isSuspended.not()

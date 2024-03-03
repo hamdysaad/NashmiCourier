@@ -774,5 +774,8 @@
     <string name="label_store_name">إسم المتجر</string>
     <string name="label_customer_name">إسم العميل</string>
     <string name="the_delivery_amount_will_added_to_the_wallet">"مبلغ التوصيل سيتم اضافتة الي المحفظة "</string>
+    <string name="vehicle_information">معلومات السيارة</string>
+    <string name="please_update_your_profile">يرجى تحديث ملف التعريف الخاص بك لتجنب تعليق الحساب</string>
+    <string name="update">تحديث</string>
 
 </resources>
