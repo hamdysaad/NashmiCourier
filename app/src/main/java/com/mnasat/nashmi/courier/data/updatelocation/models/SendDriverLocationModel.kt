@@ -89,25 +89,5 @@ data class SendDriverLocationModel(
         )
     }
 
-    fun toSocketModel(): UpdateLocationSocketModel {
-        return UpdateLocationSocketModel(
-            zoneId = zoneId,
-            isInGuaranteeShift = isInGuaranteeShift,
-            isInBoundingGeofencing = isInBoundingGeofencing,
-            location = location,
-            hasAssigningOrder = hasAssigningOrder,
-            isDedicatedCourier = isDedicatedCourier,
-            orderLocationData = orderLocationData?.map {
-                UpdateLocationSocketModel.Order(
-                    orderId = it.orderId,
-                    buyerId = it.buyerId,
-                    orderStatus = it.orderStatus,
-                    orderType = it.orderType
-                )
-            },
-        )
-    }
-
-
 }
 
