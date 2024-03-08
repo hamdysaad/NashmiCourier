@@ -16,7 +16,8 @@ enum class OrderType(val type: Int) {
     SYSTEM_INTEGRATION_CASH(11),
     SYSTEM_INTEGRATION_CASH_SILENT(12),
     SYSTEM_INTEGRATION_SILENT(13),
-    Logistic(16);
+    Logistic(16),
+    ShipmentServes(19);
 
     companion object {
         private val map = OrderType.values().associateBy(OrderType::type)

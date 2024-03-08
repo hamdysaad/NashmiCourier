@@ -30,7 +30,7 @@ data class RunningOrderDetailsUiState(var order: OrderModel?) : BaseUiState() {
 
     init {
         when (orderType) {
-            OrderType.FOOD, OrderType.Logistic -> {
+            OrderType.FOOD, OrderType.Logistic, OrderType.ShipmentServes -> {
                 if (isCash == false) {
                     cashFromCustomerRes = R.string.nothing
                     cashToStoreRes = R.string.nothing
@@ -60,7 +60,7 @@ data class RunningOrderDetailsUiState(var order: OrderModel?) : BaseUiState() {
 
     fun getCashToStore(context: Context): String {
        return when (orderType) {
-            OrderType.FOOD, OrderType.Logistic,OrderType.QR -> {
+            OrderType.FOOD, OrderType.Logistic,OrderType.QR, OrderType.ShipmentServes -> {
                 if ((order?.cashToStore
                         ?: 0F) > 0
                 ) "${order?.cashToStore} ${context.getString(R.string.sar)}"

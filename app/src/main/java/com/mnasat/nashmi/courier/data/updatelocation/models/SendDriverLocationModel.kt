@@ -34,6 +34,11 @@ data class SendDriverLocationModel(
     @Expose
     var orderLocationData: List<OrderLocationData>? = null,
 
+
+    var vehicle: UpdateLocationAPIModel.Vehicle = UpdateLocationAPIModel.Vehicle(0),
+
+    var isShippingService: Boolean = false,
+
     ) {
     data class OrderLocationData(
 
@@ -54,9 +59,10 @@ data class SendDriverLocationModel(
         var orderType: Int? = null,
 
         var pickupLocation: LocationLatLng? = null,
-        var dropOffLocation: LocationLatLng? = null
+        var dropOffLocation: LocationLatLng? = null,
 
-    )
+
+        )
 
 
     fun toApiModel(saveDriverLocation: Boolean): UpdateLocationAPIModel {
@@ -75,31 +81,13 @@ data class SendDriverLocationModel(
                     orderStatus = it.orderStatus,
                     orderType = it.orderType,
                     pickUpLocation = it.pickupLocation,
-                    dropOffLocation = it.dropOffLocation
+                    dropOffLocation = it.dropOffLocation,
                 )
             },
+            isShippingService = isShippingService ,
+            vehicle = vehicle
         )
     }
-
-    fun toSocketModel(): UpdateLocationSocketModel {
-        return UpdateLocationSocketModel(
-            zoneId = zoneId,
-            isInGuaranteeShift = isInGuaranteeShift,
-            isInBoundingGeofencing = isInBoundingGeofencing,
-            location = location,
-            hasAssigningOrder = hasAssigningOrder,
-            isDedicatedCourier = isDedicatedCourier,
-            orderLocationData = orderLocationData?.map {
-                UpdateLocationSocketModel.Order(
-                    orderId = it.orderId,
-                    buyerId = it.buyerId,
-                    orderStatus = it.orderStatus,
-                    orderType = it.orderType
-                )
-            },
-        )
-    }
-
 
 }
 

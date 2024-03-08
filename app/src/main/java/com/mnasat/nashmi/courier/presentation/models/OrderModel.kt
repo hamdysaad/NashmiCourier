@@ -10,11 +10,14 @@ import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
+import com.mnasat.nashmi.courier.presentation.utiles.calcDistanceBetweenTwoLocations
+import com.mnasat.nashmi.courier.presentation.utiles.isDriverInRange
+import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
 import java.io.Serializable
-import java.util.*
+import java.util.Locale
 
 @Keep
 @Parcelize
@@ -299,7 +302,8 @@ open class OrderModel(
             OrderType.Logistic,
             OrderType.NORMAL,
             OrderType.PACKAGE,
-            OrderType.QR
+            OrderType.QR,
+            OrderType.ShipmentServes
         )
     }
 

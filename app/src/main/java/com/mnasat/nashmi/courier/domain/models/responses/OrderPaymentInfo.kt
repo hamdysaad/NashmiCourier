@@ -77,7 +77,8 @@ class OrderPaymentInfo(
     fun getToStoreValue(context: Context): String {
         return if (orderType in listOf(
                 com.shgardi.basecore.data.OrderType.FOOD,
-                com.shgardi.basecore.data.OrderType.Logistic
+                com.shgardi.basecore.data.OrderType.Logistic,
+                com.shgardi.basecore.data.OrderType.ShipmentServes
             )
         ) {
             if (paymentMethod == PaymentType.Cash)
@@ -198,6 +199,6 @@ class OrderPaymentInfo(
         "+ ".plus(userTips.toString()).plus(" ").plus(context.getString(R.string.rs))
 
     fun paymentTypeVisibility(): Boolean =
-        (orderType == OrderType.Logistic.type && paymentMethod == PaymentType.Cash && cashFromCustomer == 0.0f)
-
+        ((orderType == OrderType.Logistic.type || orderType == OrderType.ShipmentServes.type)
+                && paymentMethod == PaymentType.Cash && cashFromCustomer == 0.0f)
 }
