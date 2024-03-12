@@ -244,6 +244,8 @@ class UpdateVehicleFragment : BaseFragment<FragmentUpdateVechliBinding>(),
                 when (it.status) {
                     Status.SUCCESS -> {
                         hideDialogLoading()
+                        binding.toolbar.saveBtn.visibility = View.GONE
+                        binding.toolbar.saveBtn.isEnabled = false
                         DialogHandler.showDocumentsUpdateSuccessfullyDialog(requireContext())
                     }
 
