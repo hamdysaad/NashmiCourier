@@ -755,6 +755,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="label_store_name">Store name</string>
     <string name="label_customer_name">Customer name</string>
     <string name="the_delivery_amount_will_added_to_the_wallet">The Delivery Amount Will Added To The Wallet</string>
+    <string name="vehicle_information">Vehicle information</string>
+    <string name="please_update_your_profile">Please update your profile to avoid account suspension</string>
+    <string name="update">Update</string>
 
 </resources>
 
