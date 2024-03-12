@@ -8,7 +8,9 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.Window
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.DialogUpdateProfileAlertBinding
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.shgardi.basecore.utils.setSafeOnClickListener
 
 class UpdateProfileAlertDialog {
@@ -35,6 +37,7 @@ class UpdateProfileAlertDialog {
         binding.updateBtn.setSafeOnClickListener {
             dialog.dismiss()
             onAccept.invoke()
+            MainActivity.instance?.navController?.navigate(R.id.updateVehicleFragment)
         }
 
 

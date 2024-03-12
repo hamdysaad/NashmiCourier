@@ -29,7 +29,7 @@ class CourierProfileViewModel @Inject constructor(
         )
     }
 
-    private var user: User = profilePref.getUserInfo()
+     var user: User = profilePref.getUserInfo()
 
     fun refreshUserProfile() {
         viewModelScope.launch(exceptionHandler) {

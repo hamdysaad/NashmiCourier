@@ -636,7 +636,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="title_are_you_sure_reassigning">Are you sure you don\'t want to complete this order?</string>
 
 
-
     <!--    odrd-->
     <string name="msg_require_permissions">App will not function unless the following permissions are granted: %1$s</string>
     <string name="msg_provider_connection_error">Can\'t connect to Provider backend</string>
