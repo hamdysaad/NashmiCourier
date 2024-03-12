@@ -679,11 +679,12 @@ open class NewOrderProcessActivity :
         receiverLocation: OtherSideLocation
     ) {
         val chatOtherSideInfo = ChatInfo(
-            senderName = firstUserName?:"",
-            receiverName = secondUserName?:"",
-            receiverPhone = phoneNumber?:"",
+            senderName = firstUserName ?: "",
+            receiverName = secondUserName ?: "",
+            receiverPhone = phoneNumber ?: "",
             receiverLocation = receiverLocation
         )
         CourierChatActivity.start(this, orderId ?: "", orderType, chatOtherSideInfo)
     }
+
 }
