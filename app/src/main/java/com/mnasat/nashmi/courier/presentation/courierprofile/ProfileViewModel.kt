@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
@@ -209,11 +210,14 @@ class ProfileViewModel @Inject constructor(
         emit(vehicleInfoUseCase.updateCourierVehicleInfo(multipartBody))
     }
     private fun createMultipartBodyFromVehicleInfo(vehicleInfo: VehicleInfoSave): MultipartBody {
-        val builder = MultipartBody.Builder().setType(MultipartBody.FORM)
-        builder.addFormDataPart("VehicleNumber", vehicleInfo.vehicleNumber ?: "").addFormDataPart(
-                "VehicleTypeId", vehicleInfo.vehicleTypeId?.toInt().toString() ?: ""
-            ).addFormDataPart("IsHeavy", (vehicleInfo.isHeavy).toString())
 
+        val userId = profilePref.getUserInfo().id
+
+        val builder = MultipartBody.Builder().setType(MultipartBody.FORM)
+        builder.addFormDataPart("VehicleNumber", vehicleInfo.vehicleNumber ?: "")
+            .addFormDataPart("VehicleTypeId", vehicleInfo.vehicleTypeId?.toInt().toString() ?: "")
+            .addFormDataPart("UserId", userId ?: "")
+            .addFormDataPart("IsHeavy", (vehicleInfo.isHeavy).toString())
         vehicleInfo.vehicleBackImgUpload?.let { backImgUpload ->
             builder.addFormDataPart(
                 "VehicleBackImgUpload",
@@ -221,7 +225,6 @@ class ProfileViewModel @Inject constructor(
                 backImgUpload.asRequestBody(MultipartBody.FORM)
             )
         }
-
         vehicleInfo.vehicleFrontImgUpload?.let { frontImgUpload ->
             builder.addFormDataPart(
                 "VehicleFrontImgUpload",
