@@ -210,31 +210,24 @@ class ProfileViewModel @Inject constructor(
     }
     private fun createMultipartBodyFromVehicleInfo(vehicleInfo: VehicleInfoSave): MultipartBody {
         val builder = MultipartBody.Builder().setType(MultipartBody.FORM)
-        builder.addFormDataPart("vehicleNumber", vehicleInfo.vehicleNumber ?: "")
-            .addFormDataPart(
-                "vehicleTypeId",
-                vehicleInfo.vehicleTypeId?.toInt().toString() ?: ""
-            )
-            .addFormDataPart("isHeavy", (vehicleInfo.isHeavy).toString())
+        builder.addFormDataPart("VehicleNumber", vehicleInfo.vehicleNumber ?: "").addFormDataPart(
+                "VehicleTypeId", vehicleInfo.vehicleTypeId?.toInt().toString() ?: ""
+            ).addFormDataPart("IsHeavy", (vehicleInfo.isHeavy).toString())
 
         vehicleInfo.vehicleBackImgUpload?.let { backImgUpload ->
-            if (backImgUpload.name.isNotBlank()) {
-                builder.addFormDataPart(
-                    "vehicleBackImgUpload",
-                    backImgUpload.name,
-                    backImgUpload.asRequestBody(MultipartBody.FORM)
-                )
-            }
+            builder.addFormDataPart(
+                "VehicleBackImgUpload",
+                backImgUpload.name,
+                backImgUpload.asRequestBody(MultipartBody.FORM)
+            )
         }
 
         vehicleInfo.vehicleFrontImgUpload?.let { frontImgUpload ->
-            if (frontImgUpload.name.isNotBlank()) {
-                builder.addFormDataPart(
-                    "vehicleFrontImgUpload",
-                    frontImgUpload.name,
-                    frontImgUpload.asRequestBody(MultipartBody.FORM)
-                )
-            }
+            builder.addFormDataPart(
+                "VehicleFrontImgUpload",
+                frontImgUpload.name,
+                frontImgUpload.asRequestBody(MultipartBody.FORM)
+            )
         }
 
         return builder.build()
