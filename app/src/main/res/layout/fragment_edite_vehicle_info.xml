@@ -193,10 +193,10 @@
                             android:textStyle="bold"
                             app:hideLineWhenFilled="true"
                             app:itemCount="4"
-                            app:itemHeight="44dp"
+                            app:itemHeight="40dp"
                             app:itemRadius="5dp"
-                            app:itemSpacing="8dp"
-                            app:itemWidth="36dp"
+                            app:itemSpacing="6dp"
+                            app:itemWidth="32dp"
                             app:lineColor="@color/whitesmoke"
                             app:viewType="rectangle" />
 
@@ -224,10 +224,10 @@
                             android:textStyle="bold"
                             app:hideLineWhenFilled="true"
                             app:itemCount="3"
-                            app:itemHeight="44dp"
+                            app:itemHeight="40dp"
                             app:itemRadius="5dp"
-                            app:itemSpacing="8dp"
-                            app:itemWidth="36dp"
+                            app:itemSpacing="6dp"
+                            app:itemWidth="32dp"
                             app:lineColor="@color/whitesmoke"
                             app:viewType="rectangle" />
 
@@ -250,9 +250,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    tools:itemCount="4"
+                    tools:itemCount="3"
                     android:paddingBottom="10dp"
                     android:background="@color/white_smoke2"
+                    android:nestedScrollingEnabled="false"
                     tools:listitem="@layout/vehicle_document_item" />
 
             </LinearLayout>

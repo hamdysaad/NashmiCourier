@@ -164,7 +164,6 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
         val imageHandlerSelectionForIdCard = ImageHandlerSelection(this)
         val imageHandlerSelectionForDrivingLicence = ImageHandlerSelection(this)
         val imageHandlerSelectionForLivePhoto = ImageHandlerSelection(this)
-        val imageHandlerSelectionForVehicle = ImageHandlerSelection(this)
 
         documentList.add(
             EditDocumentItem(
@@ -188,14 +187,6 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
                 currentImage = imageIdentityURL + profilePref.getUserInfo().natilonalityWithProfileImage,
                 imageHandlerSelection = imageHandlerSelectionForLivePhoto,
                 editDocumentType = EditDocumentEnum.NatilonalityWithProfileImage.value
-            )
-        )
-        documentList.add(
-            EditDocumentItem(
-                title = getString(R.string.vehicle_registration),
-                currentImage = imageIdentityURL + profilePref.getUserInfo().vehicleRegistrationImageURL,
-                imageHandlerSelection = imageHandlerSelectionForVehicle,
-                editDocumentType = EditDocumentEnum.VehicleRegistrationImage.value
             )
         )
     }

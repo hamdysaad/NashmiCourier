@@ -264,9 +264,7 @@ class UpdateVehicleFragment : BaseFragment<FragmentUpdateVechliBinding>(),
     }
 
     private fun validate() {
-        binding.toolbar.saveBtn.visibility = View.GONE
         binding.toolbar.saveBtn.isEnabled = false
-
         lifecycleScope.launch {
             profileViewModel.updateVehicleInfo.collect { vehicleInfo ->
                 val vehicleTypeId = vehicleInfo.vehicleTypeId
