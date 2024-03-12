@@ -673,15 +673,15 @@ open class NewOrderProcessActivity :
     override fun openChat(
         orderId: String,
         orderType: Int,
-        firstUserName: String,
-        secondUserName: String,
-        phoneNumber: String,
+        firstUserName: String?,
+        secondUserName: String?,
+        phoneNumber: String?,
         receiverLocation: OtherSideLocation
     ) {
         val chatOtherSideInfo = ChatInfo(
-            senderName = firstUserName,
-            receiverName = secondUserName,
-            receiverPhone = phoneNumber,
+            senderName = firstUserName?:"",
+            receiverName = secondUserName?:"",
+            receiverPhone = phoneNumber?:"",
             receiverLocation = receiverLocation
         )
         CourierChatActivity.start(this, orderId ?: "", orderType, chatOtherSideInfo)

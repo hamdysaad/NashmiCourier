@@ -36,7 +36,8 @@ class GetCourierProfileUseCase @Inject constructor(
                     licenceNumber = user.licenseNumber ?: "",
                     gender = user.gender ?: "",
                     isEmailConfirmed = user.emailConfirmed,
-                    vehiclePictureUrl = user.vehicleRegistrationImageURL
+                    vehiclePictureUrl = user.vehicleRegistrationImageURL,
+                    vehicleTypeId =user.vehicleTypeId
                 ),
                 area = city.await().let { cityArea ->
                     CourierProfileUiState.CityAreaUiState(

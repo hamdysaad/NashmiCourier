@@ -5,5 +5,7 @@ enum class EditDocumentEnum (val value:Int){
     ProfileImage(2),
     VehicleRegistrationImage(3),
     NationalityImage(4),
-    LicenceImage(5)
+    LicenceImage(5),
+    VehicleFrontImage(6),
+    VehicleBackImage(7)
 }

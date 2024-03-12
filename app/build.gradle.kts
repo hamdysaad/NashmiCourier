@@ -16,6 +16,7 @@ plugins {
     id(Config.Plugins.hilt)
     id(Config.Plugins.kotlin_parcelize)
     id(Config.Plugins.google_secrets)
+    id("org.jetbrains.kotlin.android")
 //    id(Config.Plugins.artifactregistry).version("2.1.5")
 }
 
@@ -420,6 +421,8 @@ dependencies {
     implementation(Libraries.datatransport_back_cct)
     implementation(Libraries.datatransport_run_time)
     implementation(Libraries.places)
+    implementation("io.github.chaosleung:pinview:1.4.4")
+
 
 }
 
