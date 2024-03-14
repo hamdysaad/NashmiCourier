@@ -20,6 +20,9 @@ import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 @AndroidEntryPoint
 class DriverStatusFragment : BaseFragment<FragmentDriverStatusBinding>() {
@@ -57,7 +60,6 @@ class DriverStatusFragment : BaseFragment<FragmentDriverStatusBinding>() {
         if (driverStatus.isTempSuspended) prepareTimer(driverStatus.suspensionTime)
     }
 
-    @Synchronized
     private fun updateNotConnectedText(isOnline: Boolean, enabled: Boolean) {
         val textRes = when {
             isOnline && enabled.not() -> R.string.you_cant_do_that
@@ -122,7 +124,6 @@ class DriverStatusFragment : BaseFragment<FragmentDriverStatusBinding>() {
 
     private var timer: CountDownTimer? = null
 
-    @Synchronized
     private fun startTimer(suspensionTime: Long) {
         timer?.cancel()
         timer = object : CountDownTimer(suspensionTime, 1000 * 60L) {
@@ -158,10 +159,14 @@ class DriverStatusFragment : BaseFragment<FragmentDriverStatusBinding>() {
         }.start()
     }
 
-
-    @Synchronized
     private fun updateConnectionStatusText(text: String) {
-        binding.tvNotConnected.text = text
+        //Using mutex to protect changing in User status from multiple coroutines
+        val mutex = Mutex()
+        lifecycleScope.launch {
+            mutex.withLock {
+                binding.tvNotConnected.text = text
+            }
+        }
     }
 
 
