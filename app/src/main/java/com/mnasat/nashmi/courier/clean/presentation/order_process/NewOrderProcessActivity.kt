@@ -630,8 +630,11 @@ open class NewOrderProcessActivity :
     }
 
     private fun showRecipientInfoFragment(order: OrderModel?) {
-        if (order == null)
-            return
+        if (order == null) return
+
+        val orderType =  order.orderType ?: OrderType.Logistic
+        val orderStatus =  order.orderStatus ?: OrderStatus.SUBMITTED
+        val isCommunicationInfoDimmed = OrderModel.isUserInfoDimmed(orderType,orderStatus)
         supportFragmentManager.commit {
             setReorderingAllowed(true)
             val user = orderProcessViewModel.getOrderUserInfo()
@@ -639,31 +642,30 @@ open class NewOrderProcessActivity :
                 R.id.recipienContainerView,
                 RecipientInfoFragment.TAG,
                 RecipientInfoFragment.getBundle(
-                    orderId = order.id!!,
-                    orderType = order.orderType ?: OrderType.Logistic,
-                    firstRecipient = RecipientInfoFragmentArgument.User(
+                    orderId = order.id ?: "",
+                    orderType = orderType,
+                    customerInfo = RecipientInfoFragmentArgument.User(
                         label = getString(R.string.label_customer_name),
                         name = user.userName ?: "",
                         phone = user.userPhone ?: "",
-                        imageUrl = user.userImage.let {
-                            imageIdentityURL.plus(
-                                it
-                            )
-                        } ?: "",
-                        callIcon = R.drawable.ic_call_user
+                        isCommunicationInfoDimmed = isCommunicationInfoDimmed,
+                        imageUrl = user.userImage.let { imageIdentityURL.plus(it) },
+                        callIcon = R.drawable.ic_call_selector,
+
                     ),
-                    secondRecipient = RecipientInfoFragmentArgument.User(
+                    storeInfo = RecipientInfoFragmentArgument.User(
                         label = getString(R.string.label_store_name),
                         name = order.store?.fullName ?: "",
                         phone = order.store?.phoneNumber ?: "",
                         imageUrl = order.store?.profilePictureUrl.let { imageCatalogUrl.plus(it) },
-                        callIcon = R.drawable.ic_call_user
+                        callIcon = R.drawable.ic_call_selector,
+                        isCommunicationInfoDimmed = false
                     ),
                     senderType = UserType.DRIVER.typeId,
                     userLocation = OtherSideLocation(
                         order.dropOffLocation?.latitude ?: 0.0, order.dropOffLocation?.longitude
                     ),
-                    chatIcon = R.drawable.ic_chat_courer,
+                    chatIcon = R.drawable.ic_chat_selector,
                     countIcon = R.drawable.orange_oval_chat_message
                 )
             )
