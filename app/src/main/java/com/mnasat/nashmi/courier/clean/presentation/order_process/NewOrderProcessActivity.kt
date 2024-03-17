@@ -642,6 +642,7 @@ open class NewOrderProcessActivity :
                     orderId = order.id!!,
                     orderType = order.orderType ?: OrderType.Logistic,
                     firstRecipient = RecipientInfoFragmentArgument.User(
+                        id = order.buyerId,
                         label = getString(R.string.label_customer_name),
                         name = user.userName ?: "",
                         phone = user.userPhone ?: "",
@@ -653,6 +654,7 @@ open class NewOrderProcessActivity :
                         callIcon = R.drawable.ic_call_user
                     ),
                     secondRecipient = RecipientInfoFragmentArgument.User(
+                        id = order.store?.id,
                         label = getString(R.string.label_store_name),
                         name = order.store?.fullName ?: "",
                         phone = order.store?.phoneNumber ?: "",
