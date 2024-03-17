@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.calcDistanceBetweenTwoLocations
 import com.mnasat.nashmi.courier.presentation.utiles.isDriverInRange
 import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
+import com.shgardi.basecore.enums.OrderStatusEnum
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
 import java.io.Serializable
@@ -486,6 +487,20 @@ open class OrderModel(
 
     fun isFood(): Boolean {
         return orderType == OrderType.FOOD
+    }
+
+    fun isUserInfoDimmed(): Boolean {
+        val orderType = orderType ?: OrderType.FOOD
+        val orderStatus = orderStatus ?: OrderStatusEnum.SUBMITTED
+       return isUserInfoDimmed(orderType , orderStatus)
+    }
+
+
+    companion object{
+        fun isUserInfoDimmed(orderType: Int , orderStatus : Int): Boolean {
+            return orderType in listOf( OrderType.Logistic, OrderType.ShipmentServes , OrderType.FOOD)
+                    && orderStatus < OrderStatusEnum.Pickingup
+        }
     }
 }
 

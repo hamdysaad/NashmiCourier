@@ -6,7 +6,8 @@ class OrderUserInfo(
     var orderId : String? ,
     var userName : String? ,
     var userPhone : String? ,
-    var userImage : String?
+    var userImage : String?,
+    val isUserInfoDimmed : Boolean
 ){
     fun loadProfilePictureUrlPath() = imageIdentityURL.plus(userImage)
 }

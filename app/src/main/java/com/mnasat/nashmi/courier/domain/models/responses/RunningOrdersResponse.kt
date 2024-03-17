@@ -1,5 +1,9 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.shgardi.basecore.enums.OrderStatusEnum
+
 data class RunningOrdersResponse(
     var createdAt: String? = "",
     var dropOffLocation: PickupLocation? = PickupLocation(),
@@ -32,4 +36,11 @@ data class RunningOrdersResponse(
     var isNotifyArrivingToDropFor45minutes: Boolean? = false,
     var isNotifyArrivingToDropOff: Boolean? = false,
     var isNotifyArrivingToPackagePickup: Boolean? = false,
-)
+){
+    fun isUserInfoDimmed(): Boolean {
+        val orderType = orderType ?: OrderType.FOOD
+        val orderStatus = orderStatus ?: OrderStatusEnum.SUBMITTED
+        return  OrderModel.isUserInfoDimmed(orderType , orderStatus)
+    }
+
+}

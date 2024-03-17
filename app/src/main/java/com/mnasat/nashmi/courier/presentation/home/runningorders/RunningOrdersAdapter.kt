@@ -13,12 +13,14 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
+import com.example.recipient_info.RecipientInfoFragmentArgument
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemRunningOderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
@@ -38,66 +40,64 @@ class RunningOrdersAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        //update data
+
+        val item = getItem(position) ?: return
+        val orderStatus = item.orderStatus ?: OrderStatus.SUBMITTED
+        val orderType = item.orderType ?: OrderType.FOOD
+
         holder.apply {
-            getItem(position)
-            getItem(position)?.orderPaymentInfo?.controlVisibilityContainers(
+            item.orderPaymentInfo?.controlVisibilityContainers(
                 holder.binding.orderPaymentInfoContainer.cashFromUserContainer2,
                 holder.binding.orderPaymentInfoContainer.cashToStoreContainer2,
                 holder.binding.orderPaymentInfoContainer.estimatedCostContainer2
             )
 
-
-            tvStoreName.text = getOrderTitle(
-                getItem(position).pickup_Details, getItem(position).orderType ?: 0
-            ) ?: getItem(position).pickup_Details
-
-            var statusIndex = 0
-
-            //if (getItem(position).orderType == OrderType.SERVE)
+            tvStoreName.text = getOrderTitle(getItem(position).pickup_Details, orderType) ?: item.pickup_Details
 
 
-            if (getItem(position).orderType == OrderType.SERVE) {
+           val statusIndex = if (item.orderType == OrderType.SERVE) {
                 stepView.setStepsNumber(3)
-
-                if (getItem(position).orderStatus!! >= OrderStatus.DELIVERING) statusIndex =
-                    getItem(position).orderStatus!! - 3
-                else statusIndex = getItem(position).orderStatus!! - 2
+                if (orderStatus >= OrderStatus.DELIVERING)
+                    orderStatus - 3
+                else orderStatus - 2
             } else {
                 stepView.setStepsNumber(4)
-                statusIndex = getItem(position).orderStatus!! - 2
+                orderStatus - 2
             }
-
 
             stepView.go(statusIndex, true)
 
             val arr =
-                if (getItem(position).orderType == OrderType.SERVE) R.array.arr_order_service_steps else R.array.arr_order_steps
+                if (orderType == OrderType.SERVE)
+                    R.array.arr_order_service_steps
+                else R.array.arr_order_steps
             tvOrderState.text = mContext.resources.getStringArray(arr)[statusIndex - 1].toString()
 
 
-            val options =
-                RequestOptions().override(100, 100).placeholder(R.drawable.ic_avatar_person)
-            Glide.with(mContext).load(imageIdentityURL + getItem(position).profileImageURL)
+            val options = RequestOptions().override(100, 100).placeholder(R.drawable.ic_avatar_person)
+            Glide.with(mContext).load(imageIdentityURL + item.profileImageURL)
                 .apply(options).into(tvClientImage)
 
-            ibChatRunningOrder.visibility = if (getItem(position).orderType in listOf(
-                    OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT
-                )
-            ) View.GONE else View.VISIBLE
 
-            if (getItem(position).orderType == OrderType.INTEGRATION) ibChatRunningOrder.setImageResource(
-                R.drawable.new_iv_whatsapp
-            )
-            else ibChatRunningOrder.setImageResource(R.drawable.user_chat)
+
+
+            ibChatRunningOrder.visibility = if (orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT))
+                View.GONE else View.VISIBLE
+
+            if (orderType == OrderType.INTEGRATION)
+                ibChatRunningOrder.setImageResource(R.drawable.new_iv_whatsapp)
+            else ibChatRunningOrder.setImageResource(R.drawable.user_chat_selector)
+
+            ibChatRunningOrder.isEnabled = !OrderModel.isUserInfoDimmed(orderType, orderStatus)
+            ibCallRunningOrder.isEnabled = !OrderModel.isUserInfoDimmed(orderType, orderStatus)
+
 
             val binding = DataBindingUtil.bind<ItemRunningOderBinding>(holder.itemView)
-            binding?.orderPaymentInfo = getItem(position).orderPaymentInfo?.apply {
-                isOrderRunning = true
-            }
+            binding?.orderPaymentInfo =
+                item.orderPaymentInfo?.apply { isOrderRunning = true }
             binding?.orderUserInfo = getItem(position).orderUserInfo
 
-            val orderTypeTheme = OrderTypeTheme(getItem(position).orderType ?: OrderType.FOOD)
+            val orderTypeTheme = OrderTypeTheme(orderType)
             binding?.tvOrderType?.text = mContext.getString(orderTypeTheme.stringText)
             binding?.tvOrderType?.background =
                 AppCompatResources.getDrawable(mContext, orderTypeTheme.backGround)
@@ -139,11 +139,9 @@ class RunningOrdersAdapter(
                 DialogTipsHint().showDialog(root.context)
             }
         }
-
         holder.itemView.setOnClickListener {
             mListener.onClick(position)
         }
-
         //addChatMessage badges
         val unreadCountMessage = getItem(position).unReadMessageCount ?: 0
         holder.chatBadgeTV.isVisible = unreadCountMessage > 0
@@ -156,13 +154,11 @@ class RunningOrdersAdapter(
 
         internal var tvStoreName: TextView = binding.tvStoreNameRunningOrder
         internal var tvOrderState: TextView = binding.tvOrderStateRunningOrder
-        internal var ibChatRunningOrder: ImageView =
-            binding.frameDriverInfoOrderProcess.ibChatRunningOrder
-        internal var tvClientImage: ImageView =
-            binding.frameDriverInfoOrderProcess.ivClientImageRunningOrder
+        internal var ibChatRunningOrder: ImageView = binding.frameDriverInfoOrderProcess.ibChatRunningOrder
+        internal var ibCallRunningOrder: ImageView = binding.frameDriverInfoOrderProcess.ibCallRunningOrder
+        internal var tvClientImage: ImageView = binding.frameDriverInfoOrderProcess.ivClientImageRunningOrder
         internal var stepView: StepView = binding.stepViewRunningOrder
-        internal var chatBadgeTV: TextView =
-            binding.frameDriverInfoOrderProcess.tvNumberOfMessagesChatOrderProcess
+        internal var chatBadgeTV: TextView = binding.frameDriverInfoOrderProcess.tvNumberOfMessagesChatOrderProcess
     }
 
     private class DiffCallback : DiffUtil.ItemCallback<RunningOrdersResponse>() {

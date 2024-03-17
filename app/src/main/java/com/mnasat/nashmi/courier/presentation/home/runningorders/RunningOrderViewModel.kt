@@ -143,7 +143,6 @@ class RunningOrderViewModel @Inject constructor(
             messageBadgesCount.value = messagesChatMap
         }
     }
-
     private fun checkOrdersData(data: List<RunningOrdersResponse>?): List<RunningOrdersResponse> {
         data?.map {
             it.orderPaymentInfo =
@@ -160,7 +159,13 @@ class RunningOrderViewModel @Inject constructor(
                     deliveryType = it.deliveryType,
                 )
 
-            it.orderUserInfo = OrderUserInfo(it.id, it.name, it.phoneNumber, it.profileImageURL)
+            it.orderUserInfo = OrderUserInfo(
+                it.id,
+                it.name,
+                it.phoneNumber,
+                it.profileImageURL,
+                isUserInfoDimmed = it.isUserInfoDimmed()
+            )
         }
         return data ?: emptyList()
     }
