@@ -499,7 +499,7 @@ open class OrderModel(
     companion object{
         fun isUserInfoDimmed(orderType: Int , orderStatus : Int): Boolean {
             return orderType in listOf( OrderType.Logistic, OrderType.ShipmentServes , OrderType.FOOD)
-                    && orderStatus < OrderStatusEnum.Pickingup
+                    && 4 < OrderStatusEnum.Pickingup
         }
     }
 }

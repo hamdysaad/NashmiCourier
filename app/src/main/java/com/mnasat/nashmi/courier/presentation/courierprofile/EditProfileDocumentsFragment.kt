@@ -50,11 +50,16 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
         binding.rvDocuments.adapter = documentAdapter
         setActions()
         observeONLiveData()
-        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(
-            updateDocumentChangeListener,
-            IntentFilter(NotificationType.COURIER_DOCUMENTS_UPDATED)
-        )
+        registerBoradCast()
 
+    }
+
+    private fun registerBoradCast() {
+        LocalBroadcastManager.getInstance(requireContext())
+            .registerReceiver(
+                updateDocumentChangeListener,
+                IntentFilter(NotificationType.COURIER_DOCUMENTS_UPDATED),
+            )
     }
 
     private fun observeONLiveData() {

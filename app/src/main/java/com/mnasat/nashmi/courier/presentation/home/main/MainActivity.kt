@@ -889,9 +889,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private fun registerCurrentOrdersBroadcast(b: Boolean) {
         Timber.e("registerCurrentOrdersBroadcast $b")
         try {
-            if (b) registerReceiver(
-                refreshCurrentOrdersBroadcast, IntentFilter(refreshCurrentOrdersAction)
-            )
+            if (b)
+                LocalBroadcastManager.getInstance(this)
+                    .registerReceiver(refreshCurrentOrdersBroadcast, IntentFilter(refreshCurrentOrdersAction))
             else unregisterReceiver(refreshCurrentOrdersBroadcast)
 
         } catch (ex: Exception) {

@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.Observer
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.Navigation
 import com.mnasat.nashmi.courier.R
@@ -52,9 +53,9 @@ class SupportChatActivity : CourierAppBaseActivity<ActivitySupportChatBinding>()
     private fun registerBroadcastReceiver() {
         connectivityReceiver = ConnectivityReceiver()
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
-        registerReceiver(connectivityReceiver, filter)
+        LocalBroadcastManager.getInstance(this)
+            .registerReceiver(connectivityReceiver!!, filter)
         connectivityReceiver?.isConnect?.observe(this, Observer { isConnect ->
-
             if (isConnect) {
                 isNeedRefresh = isConnect
                 SnackbarUtils.showNoInternet(

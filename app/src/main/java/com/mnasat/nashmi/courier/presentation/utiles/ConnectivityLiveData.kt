@@ -12,6 +12,7 @@ import android.net.NetworkInfo
 import android.net.NetworkRequest
 import android.os.Build
 import androidx.lifecycle.LiveData
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 
 
 class ConnectivityLiveData(val context: Context) : LiveData<NetworkState>() {
@@ -29,14 +30,13 @@ class ConnectivityLiveData(val context: Context) : LiveData<NetworkState>() {
             when {
                 // for devices above Nougat
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.N -> connectivityManager.registerDefaultNetworkCallback(getConnectivityManagerCallback())
-
                 // for devices b/w Lollipop and Nougat
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP -> lollipopNetworkAvailableRequest()
-
                 //below lollipop
                 else -> {
                     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
-                        context.registerReceiver(networkReceiver, IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"))
+                        LocalBroadcastManager.getInstance(context)
+                            .registerReceiver(networkReceiver, IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"))
                     }
                 }
             }
