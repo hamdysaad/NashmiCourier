@@ -498,7 +498,7 @@ open class OrderModel(
 
     companion object{
         fun isUserInfoDimmed(orderType: Int , orderStatus : Int): Boolean {
-            return orderType in listOf( OrderType.Logistic, OrderType.ShipmentServes , OrderType.FOOD)
+            return orderType in listOf( OrderType.Logistic, OrderType.ShipmentServes)
                     && orderStatus < OrderStatusEnum.Pickingup
         }
     }
