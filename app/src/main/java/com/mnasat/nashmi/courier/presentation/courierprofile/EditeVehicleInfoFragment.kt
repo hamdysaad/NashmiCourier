@@ -1,44 +1,43 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
-import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
+import androidx.constraintlayout.widget.Group
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.enableSavedStateHandles
 import androidx.lifecycle.lifecycleScope
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
-import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.utils.ToastUtils
+import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.databinding.FragmentEditeVehicleInfoBinding
-import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
-import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
-import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
-import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
+import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import com.shgardi.authentication.presentation.completeprofile.courier.step4.CourierProfileVehicleViewModel
 import com.shgardi.authentication.presentation.completeprofile.courier.step4.VehicleTypeDialog
 import com.shgardi.authentication.presentation.completeprofile.courier.step4.VehicleTypeEnum
 import com.shgardi.basecore.data.VehicleInfo
+import com.shgardi.basecore.data.VehicleInfoSave
 import com.shgardi.basecore.data.toVehicleInfo
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.presentation.bases.BaseFragment
 import com.shgardi.basecore.utils.setSafeOnClickListener
 import com.shgardi.imageselector.ImageHandlerSelection
+import com.shgardi.imageselector.objects.ShgardiFileUtils
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.io.File
 import java.util.Locale
 import javax.inject.Inject
 
@@ -47,158 +46,41 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
 
     @Inject
     lateinit var profilePref: ProfilePref
-    var documentAdapter: CourierDocumentAdapter? = null
-    val documentList = ArrayList<EditDocumentItem>()
     private val profileViewModel by viewModels<ProfileViewModel>()
 
     private val viewModel: CourierProfileVehicleViewModel by activityViewModels()
 
-    @Inject
-    lateinit var generalConfigSingle: GeneralConfigSingle
-    private fun canEditDocument() = generalConfigSingle.getGeneralConfigModel().editDocuments()
     private var oldVehicleInfo:VehicleInfo?=null
-    private var selectedVehicle:VehicleInfo?=null
+    private var editeVehicle=VehicleInfoSave()
+    private var frontCarImageHandlerSelection: ImageHandlerSelection? = null
+    private var backCarImageHandlerSelection: ImageHandlerSelection? = null
 
     override val layoutRes: Int
         get() = R.layout.fragment_edite_vehicle_info
 
     override fun initUI(savedInstanceState: Bundle?) {
+        binding.lifecycleOwner = viewLifecycleOwner
         binding.toolbar.tvTitle.setText(R.string.vehicle_info)
-        observeONLiveData()
-        if (canEditDocument())
-            profileViewModel.getProfileDocuments()
-        documentAdapter = CourierDocumentAdapter(this@EditeVehicleInfoFragment, requireContext(), this, canEditDocument())
-        documentAdapter?.setDocumentsItems(documentList)
-        binding.rvDocuments.adapter = documentAdapter
         setActions()
-        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(
-            updateDocumentChangeListener,
-            IntentFilter(NotificationType.COURIER_DOCUMENTS_UPDATED)
-        )
         getVehicleType()
-        createDocumentList()
         enableHeavyVehicle()
         onSelectVehicleType()
         editeVehicleInfo()
         setPlateNumberHandlers()
+        setupImageSelectorHandlers()
+        clearImage()
     }
-
-    private fun observeONLiveData() {
-        profileViewModel.updateDocumentsLiveData.observe(viewLifecycleOwner) {
-            when (it.status) {
-                Status.LOADING -> showDialogLoading()
-                Status.SUCCESS -> {
-                    DialogHandler.showDocumentsUpdateSuccessfullyDialog(requireContext())
-                    hideDialogLoading()
-                    onShowSaveButton(false)
-                    onEnableSaveButton(false)
-                    clearRequestFiles()
-                }
-                Status.ERROR -> {
-                    ToastUtils.showErrorToast(requireActivity(), getString(R.string.anErrorOccured))
-                    hideDialogLoading()
-                }
-
-                else -> {}
-            }
-        }
-
-        profileViewModel.getDocumentsLiveData.observe(viewLifecycleOwner) {
-            when (it.status) {
-                Status.LOADING -> showDialogLoading()
-                Status.SUCCESS -> {
-                    hideDialogLoading()
-                    it.data?.map { document ->
-                        documentAdapter?.documents?.filter { it.editDocumentType == document.imageType }
-                            .takeIf { it?.isNotEmpty() ?: false }
-                            ?.get(0)
-                            ?.apply {
-                                editDocumentStatuesType = document.status
-                                updatedImage = imageIdentityURL + document.url
-                                if (document.status == EditDocumentStatuesEnum.Approved.value)
-                                    currentImage = imageIdentityURL + document.currentUrl
-                            }
-                    }
-                    documentAdapter?.notifyDataSetChanged()
-                }
-                Status.ERROR -> {
-                    ToastUtils.showErrorToast(requireActivity(), getString(R.string.anErrorOccured))
-                    hideDialogLoading()
-                }
-
-                else -> hideDialogLoading()
-
-            }
-        }
-        profileViewModel.documentsChangeStatuesLiveData.observe(viewLifecycleOwner) { statues ->
-            when (statues.first) {
-                EditDocumentStatuesEnum.Rejected.value -> DialogHandler.showUpdateDocumentsRejectedDialog(
-                    statues.second,
-                    requireContext()
-                )
-                EditDocumentStatuesEnum.Approved.value -> DialogHandler.showUpdateDocumentsApprovedDialog(
-                    requireContext()
-                )
-            }
-        }
-    }
-
     override fun onShowSaveButton(show: Boolean, checkOtherItems: Boolean) {
-        val showSave = documentAdapter?.documents?.filter { it.newImageSelected != null }.isNullOrEmpty()
-                || selectedVehicle?.vehicleTypeId == null
-                || selectedVehicle?.vehicleNumber == null
-                || selectedVehicle?.vehicleNumber.toString().length != 7
-
-        if (checkOtherItems) {
-            binding.toolbar.saveBtn.visibility = if (showSave) View.INVISIBLE else View.VISIBLE
-            return
-        }
-        if (showSave) onEnableSaveButton(false)
         binding.toolbar.saveBtn.visibility = if (show) View.VISIBLE else View.INVISIBLE
     }
-
 
     override fun onEnableSaveButton(enable: Boolean) {
         binding.toolbar.saveBtn.isEnabled = enable
     }
 
-    private fun createDocumentList() {
-        val imageHandlerSelectionForDrivingLicence = ImageHandlerSelection(this)
-        val imageHandlerSelectionForBackImage = ImageHandlerSelection(this)
-        val imageHandlerSelectionForFrontImage = ImageHandlerSelection(this)
-
-        documentList.add(
-            EditDocumentItem(
-                title = getString(R.string.front),
-                currentImage = imageIdentityURL + profilePref.getUserInfo().vehicleFrontImgUpload,
-                imageHandlerSelection = imageHandlerSelectionForFrontImage,
-                editDocumentType = EditDocumentEnum.VehicleFrontImage.value
-            )
-        )
-
-        documentList.add(
-            EditDocumentItem(
-                title = getString(R.string.back_car),
-                currentImage = imageIdentityURL + profilePref.getUserInfo().vehicleBackImgUpload,
-                imageHandlerSelection = imageHandlerSelectionForBackImage,
-                editDocumentType = EditDocumentEnum.VehicleBackImage .value
-            )
-        )
-
-        documentList.add(
-            EditDocumentItem(
-                title = getString(R.string.driving_liscence),
-                currentImage = imageIdentityURL + profilePref.getUserInfo().licenseNumberPicture,
-                imageHandlerSelection = imageHandlerSelectionForDrivingLicence,
-                editDocumentType = EditDocumentEnum.LicenceImage.value
-            )
-        )
-
-    }
-
     private fun setActions() {
         binding.toolbar.saveBtn.setOnClickListener {
-            DialogHandler.showConfirmSaveDocumentsDialog(requireContext()) {
+            DialogHandler.showConfirmSaveVehicleDialog(requireContext()) {
                 updateVehicleInfo()
             }
         }
@@ -208,27 +90,16 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
         }
     }
 
-    private val updateDocumentChangeListener = object : BroadcastReceiver() {
-        override fun onReceive(context: Context?, intent: Intent?) {
-            profileViewModel.getProfileDocuments()
-        }
-    }
-
-
     private fun getVehicleType(){
+        showDialogLoading()
         val userId = profilePref.getUserInfo().id?:return
         lifecycleScope.launch {
             val result = profileViewModel.getVehicleInfo(userId).first()
             when (result.status) {
-                Status.LOADING->showDialogLoading()
                 Status.SUCCESS -> {
                     hideDialogLoading()
                     this@EditeVehicleInfoFragment.oldVehicleInfo = result.data
-
                     setVehicleInfoUi(oldVehicleInfo!!)
-
-                    this@EditeVehicleInfoFragment.selectedVehicle = oldVehicleInfo
-
                     setSelectedVehicle(oldVehicleInfo)
                 }
                 else -> {
@@ -251,7 +122,29 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
         binding.firstPinView.setText(digits)
         binding.secondPinView.setText(nonDigits)
         binding.toggleSwitch.isChecked= vehicleInfo.isHeavy?:false
+
+        setImage(
+            imageIdentityURL + vehicleInfo.frontImage,
+            binding.vehiclePhoto.ivFrontCar,
+            requireContext(),
+            R.drawable.empty_document_placeholder
+        )
+        setImage(
+            imageIdentityURL + vehicleInfo.backImage,
+            binding.vehiclePhoto.ivBackCar,
+            requireContext(),
+            R.drawable.empty_document_placeholder
+        )
+
+        binding.vehiclePhoto.ivEditedFrontCard.setSafeOnClickListener {
+            frontCarImageHandlerSelection?.openPickupImageDialog()
+        }
+
+        binding.vehiclePhoto.ivEditedBackCard.setSafeOnClickListener {
+            backCarImageHandlerSelection?.openPickupImageDialog()
+        }
     }
+
     private fun extractDigitsAndNonDigits(input: String): Pair<String, String> {
         val digitRegex = Regex("\\d+")
         val nonDigitRegex = Regex("\\D+")
@@ -261,19 +154,34 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
 
         return Pair(digits, nonDigits)
     }
-    private fun editeVehicleInfo(){
-        binding.ivEditVehicleTypeCard.setOnClickListener{
+    private fun editeVehicleInfo() {
+        disableVehicleTypeCard()
+        binding.ivEditVehicleTypeCard.setOnClickListener {
             enableVehicleTypeCard()
         }
         binding.selectVehicleType.root.setSafeOnClickListener {
-            VehicleTypeDialog.show(childFragmentManager, selectedVehicle?.isHeavy?:false)
+            VehicleTypeDialog.show(childFragmentManager, editeVehicle.isHeavy ?: false)
         }
-
-        binding.firstPinView.isEnabled = false
-
-        binding.ivEditVehiclePlateCard.setOnClickListener{
+        disableVehiclePlateCard()
+        binding.ivEditVehiclePlateCard.setOnClickListener {
             enableVehiclePlateCard()
         }
+        val frontGroup = binding.vehiclePhoto.frontUpdateGroup
+        val editeFrontPin = binding.vehiclePhoto.ivEditFrontCard
+        val backGroup = binding.vehiclePhoto.backUpdateGroup
+        val editeBackPin = binding.vehiclePhoto.ivEditBackCard
+
+        disableEditedImage(frontGroup, editeFrontPin)
+        editeFrontPin.setOnClickListener {
+            enableEditedImage(frontGroup, editeFrontPin)
+        }
+
+        disableEditedImage(backGroup, editeBackPin)
+        editeBackPin.setOnClickListener {
+            enableEditedImage(backGroup, editeBackPin)
+        }
+
+
     }
     private fun enableVehicleTypeCard() {
         binding.ivEditVehicleTypeCard.visibility = View.GONE
@@ -294,26 +202,46 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
         binding.ivVehiclePlate.setTextColor(resources.getColor(R.color.subtitle))
         binding.ivVehiclePlate.textSize = 12f
         binding.firstPinView.isEnabled = true
+        binding.secondPinView.isEnabled = true
         binding.firstPinView.requestFocus()
+        binding.secondPinView.requestFocus()
     }
 
     private fun disableVehiclePlateCard() {
         binding.ivEditVehiclePlateCard.visibility = View.VISIBLE
         binding.ivVehiclePlate.setTextColor(resources.getColor(R.color.very_dark_grey))
         binding.ivVehiclePlate.textSize = 18f
-         binding.firstPinView.isEnabled = false
+        binding.firstPinView.isEnabled = false
+        binding.secondPinView.isEnabled = false
     }
-
+    private fun enableEditedImage(group: Group, editeBin:View) {
+        group.visibility = View.VISIBLE
+        editeBin.visibility = View.GONE
+    }
+    private fun disableEditedAllImage() {
+        with(binding.vehiclePhoto) {
+            frontUpdateGroup.visibility = View.GONE
+            ivEditFrontCard.visibility = View.VISIBLE
+            backUpdateGroup.visibility = View.GONE
+            ivEditBackCard.visibility = View.VISIBLE
+            closeFrontEdit.visibility = View.GONE
+            closeBackEdit.visibility = View.GONE
+        }
+    }
+    private fun disableEditedImage(group: Group, editeBin:View) {
+        group.visibility = View.GONE
+        editeBin.visibility = View.VISIBLE
+    }
     private fun enableHeavyVehicle() {
         binding.toggleSwitch.setOnCheckedChangeListener { _, isChecked ->
             setSelectedVehicle(null)
-            this.selectedVehicle = this.oldVehicleInfo?.copy(isHeavy =isChecked)
+            this.editeVehicle = this.editeVehicle.copy(isHeavy =isChecked)
         }
     }
     private fun onSelectVehicleType() {
         lifecycleScope.launch {
             binding.selectVehicleType.root.setSafeOnClickListener {
-                VehicleTypeDialog.show(childFragmentManager, selectedVehicle?.isHeavy?:false)
+                VehicleTypeDialog.show(childFragmentManager, editeVehicle.isHeavy?:false)
             }
         }
         viewModel.vehicleTypeSelected.observe(this) { vehicleType ->
@@ -321,10 +249,9 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
         }
     }
     private fun setSelectedVehicle(vehicleType: VehicleInfo?) {
-        this.selectedVehicle = this.selectedVehicle?.copy(
+        this.editeVehicle = this.editeVehicle.copy(
             vehicleTypeId = vehicleType?.vehicleTypeId,
             isHeavy = vehicleType?.isHeavy,
-            vehicleTypeInfo = vehicleType?.vehicleTypeInfo
         )
         if (vehicleType == null) {
             binding.selectVehicleType.vehicleIcon.visibility = View.GONE
@@ -344,7 +271,7 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
                     } else {
                         vehicleType.vehicleTypeInfo?.nameEn
                     }
-                if (selectedVehicle?.vehicleTypeId != oldVehicleInfo?.vehicleTypeId) {
+                if (editeVehicle.vehicleTypeId != oldVehicleInfo?.vehicleTypeId) {
                     onShowSaveButton(true)
                     onEnableSaveButton(true)
                 }
@@ -406,86 +333,141 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
         if (plateNumber == this.oldVehicleInfo?.vehicleNumber) {
             return
         } else {
-            this.selectedVehicle = this.selectedVehicle?.copy(vehicleNumber = plateNumber)
+            this.editeVehicle = this.editeVehicle.copy(vehicleNumber = plateNumber)
             onShowSaveButton(true)
             onEnableSaveButton(true)
         }
     }
     private fun updateVehicleInfo() {
         showDialogLoading()
-        val list = documentAdapter?.documents ?: return
-
-        val hasNewImages = list.any { it.newImageSelected != null }
-        val vehicleTypeChanged = selectedVehicle?.vehicleTypeId != oldVehicleInfo?.vehicleTypeId
-        val vehicleNumberChanged = selectedVehicle?.vehicleNumber != oldVehicleInfo?.vehicleNumber
-        val noNewImagesSelected = list.none { it.newImageSelected != null }
-
-        if (hasNewImages && (vehicleTypeChanged || vehicleNumberChanged)) {
             lifecycleScope.launch {
-                profileViewModel.updateCourierVehicleType(selectedVehicle!!).collect {
+                profileViewModel.updateCourierVehicleType(editeVehicle).collect {
                     when (it.status) {
                         Status.SUCCESS -> {
-                            profileViewModel.updateProfileDocuments(list)
-                            setVehicleInfoUi(selectedVehicle!!)
-                            disableVehicleTypeCard()
-                            disableVehiclePlateCard()
-                        }
-
-                        Status.ERROR -> {
-                            ToastUtils.showErrorToast(
-                                requireActivity(), getString(R.string.anErrorOccured)
-                            )
-                            profileViewModel.updateProfileDocuments(list)
-                        }
-
-                        else -> {}
-                    }
-                }
-            }
-        } else if ((vehicleTypeChanged || vehicleNumberChanged) && noNewImagesSelected) {
-            lifecycleScope.launch {
-                profileViewModel.updateCourierVehicleType(selectedVehicle!!).collect {
-                    when (it.status) {
-                        Status.SUCCESS -> {
-                            hideDialogLoading()
-                            DialogHandler.showDocumentsUpdateSuccessfullyDialog(requireContext())
                             onShowSaveButton(false)
                             onEnableSaveButton(false)
-                            setVehicleInfoUi(selectedVehicle!!)
                             disableVehicleTypeCard()
                             disableVehiclePlateCard()
+                            disableEditedAllImage()
+                            getVehicleType()
+                            hideDialogLoading()
                         }
 
                         Status.ERROR -> {
                             ToastUtils.showErrorToast(
                                 requireActivity(), getString(R.string.anErrorOccured)
                             )
-                            profileViewModel.updateProfileDocuments(list)
                         }
 
                         else -> {}
                     }
                 }
             }
-        } else if ((!vehicleTypeChanged || !vehicleNumberChanged) && hasNewImages) {
-            profileViewModel.updateProfileDocuments(list)
-
         }
+    private fun setupImageSelectorHandlers() {
+        frontCarImageHandlerSelection =
+            ImageHandlerSelection(fragment = this, onImageSelectedCallback = {
+                onVehicleFrontImageSelected(it?.file ?: return@ImageHandlerSelection)
+            })
 
+        backCarImageHandlerSelection =
+            ImageHandlerSelection(fragment = this, onImageSelectedCallback = {
+                onVehicleBackImageSelected(it?.file ?: return@ImageHandlerSelection)
+            })
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        LocalBroadcastManager
-            .getInstance(requireContext())
-            .unregisterReceiver(updateDocumentChangeListener)
+    private fun onVehicleFrontImageSelected(image: File?) {
+        onVehicleImageSelected(
+            image,
+            binding.vehiclePhoto.updateFrontText,
+            binding.vehiclePhoto.ivEditedFrontCard,
+            binding.vehiclePhoto.closeFrontEdit,
+            binding.vehiclePhoto.ivCameraEditedFrontCard
+        )
     }
 
-    private fun clearRequestFiles() {
-        documentAdapter?.documents?.map {
-            if (it.newImageSelected != null)
-                it.newImageSelected = null
+    private fun onVehicleBackImageSelected(image: File?) {
+        onVehicleImageSelected(
+            image,
+            binding.vehiclePhoto.updateBackText,
+            binding.vehiclePhoto.ivEditedBackCard,
+            binding.vehiclePhoto.closeBackEdit,
+            binding.vehiclePhoto.ivCameraEditedBackCard
+        )
+    }
+    private fun onVehicleImageSelected(image: File?, updateTextButton: TextView, imageView: AppCompatImageView, closeView: View, cameraImage:ImageView) {
+        image?.let {
+            if (ShgardiFileUtils.isValidCourierRegistrationFileSize(it)) {
+              updateTextButton.setText(R.string.retake_photo)
+                onShowSaveButton(true)
+                onEnableSaveButton(true)
+                updateVehicleImage(it, imageView)
+                cameraImage.visibility =View.GONE
+                closeView.visibility = View.VISIBLE
+
+                return
+            }
+        }
+        toast(getString(com.shgardi.authentication.R.string.error_message_large_image))
+    }
+    private fun updateVehicleImage(image: File, imageView: AppCompatImageView) {
+        val preparedImage = ShgardiFileUtils.prepareCourierRegistrationImage(requireContext(), image)
+        loadImageFile(imageView, preparedImage)
+        if (imageView == binding.vehiclePhoto.ivEditedFrontCard) {
+            this@EditeVehicleInfoFragment.editeVehicle =
+                this@EditeVehicleInfoFragment.editeVehicle.copy(vehicleFrontImgUpload = preparedImage)
+        } else {
+            this@EditeVehicleInfoFragment.editeVehicle =
+                this@EditeVehicleInfoFragment.editeVehicle.copy(vehicleBackImgUpload = preparedImage)
+        }
+    }
+    private fun loadImageFile(view: AppCompatImageView, imageFile: File) {
+        Glide.with(requireContext()).load(imageFile).into(view)
+    }
+
+    private fun clearImage() {
+        with(binding.vehiclePhoto) {
+            closeFrontEdit.setSafeOnClickListener {
+                clearVehicleImage(
+                    ivEditedFrontCard,
+                    frontUpdateGroup,
+                    ivEditFrontCard,
+                    closeFrontEdit,
+                    ivCameraEditedFrontCard,
+                    updateFrontText
+                )
+            }
+            closeBackEdit.setSafeOnClickListener {
+                clearVehicleImage(
+                    ivEditedBackCard,
+                    backUpdateGroup,
+                    ivEditBackCard,
+                    closeBackEdit,
+                    ivCameraEditedBackCard,
+                    updateBackText
+                )
+            }
         }
     }
 
+    private fun clearVehicleImage(
+        imageView: AppCompatImageView,
+        updateGroup: Group,
+        editImageView: ImageView,
+        closeView: View,
+        cameraImage:ImageView,
+        updateText:TextView
+    ) {
+        this@EditeVehicleInfoFragment.editeVehicle = this@EditeVehicleInfoFragment.editeVehicle.copy(
+            vehicleFrontImgUpload = if (imageView == binding.vehiclePhoto.ivEditedFrontCard) null else editeVehicle.vehicleFrontImgUpload,
+            vehicleBackImgUpload = if (imageView == binding.vehiclePhoto.ivEditedBackCard) null else editeVehicle.vehicleBackImgUpload
+        )
+        disableEditedImage(updateGroup,editImageView)
+        cameraImage.visibility =View.VISIBLE
+        imageView.setImageResource(R.drawable.gray1_border_bg)
+        closeView.visibility = View.GONE
+        updateText.setText(R.string.upload)
+        onEnableSaveButton(true)
+        onShowSaveButton(false)
+    }
 }

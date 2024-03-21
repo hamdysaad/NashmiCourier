@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
+        <import type="android.text.TextWatcher" />
     </data>
 
 
@@ -133,6 +133,7 @@
                     android:background="@drawable/curved_white_bg_10"
                     android:orientation="vertical">
 
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -166,6 +167,54 @@
                         android:src="@drawable/icon_edit"/>
                     </LinearLayout>
 
+<!--                    <LinearLayout-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="match_parent"-->
+<!--                        android:orientation="horizontal">-->
+
+<!--                        <EditText-->
+<!--                            android:id="@+id/editText1"-->
+<!--                            android:layout_width="wrap_content"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            android:layout_margin="10dp"-->
+<!--                            android:background="@color/whitesmoke"-->
+<!--                            android:hint="0"-->
+<!--                            android:inputType="number"-->
+<!--                            android:maxLength="1"-->
+<!--                            android:padding="10dp"-->
+<!--                            app:moveCursorToEnd="@{true}"-->
+<!--                            app:moveFocusOnEmpty="@{editText1}"-->
+<!--                            app:moveFocusOnFilled="@{editText2}" />-->
+
+<!--                        <EditText-->
+<!--                            android:id="@+id/editText2"-->
+<!--                            android:layout_width="wrap_content"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            android:layout_margin="10dp"-->
+<!--                            android:background="@color/whitesmoke"-->
+<!--                            android:hint="0"-->
+<!--                            android:inputType="number"-->
+<!--                            android:maxLength="1"-->
+<!--                            android:padding="10dp"-->
+<!--                            app:moveCursorToEnd="@{true}"-->
+<!--                            app:moveFocusOnEmpty="@{editText1}"-->
+<!--                            app:moveFocusOnFilled="@{editText3}" />-->
+
+<!--                        <EditText-->
+<!--                            android:id="@+id/editText3"-->
+<!--                            android:layout_width="wrap_content"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            android:layout_margin="10dp"-->
+<!--                            android:background="@color/whitesmoke"-->
+<!--                            android:hint="0"-->
+<!--                            android:inputType="number"-->
+<!--                            android:maxLength="1"-->
+<!--                            android:padding="10dp"-->
+<!--                            app:moveCursorToEnd="@{true}"-->
+<!--                            app:moveFocusOnEmpty="@{editText2}"-->
+<!--                            app:moveFocusOnFilled="@{null}" />-->
+
+<!--                    </LinearLayout>-->
                     <LinearLayout
                         android:id="@+id/pinLayout"
                         android:layout_width="match_parent"
@@ -211,7 +260,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="end"
-                            android:cursorVisible="false"
+                            android:cursorVisible="true"
                             android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYاىؤأبتثجحخدذرزسشصضطظعغفقكلمنهويءآإئة"
                             android:hint="@string/plate_text_hint"
                             android:itemBackground="@color/whitesmoke"
@@ -245,16 +294,11 @@
                     android:textColor="@color/black"
                     android:layout_marginTop="16dp"/>
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rv_documents"
+                <include
+                    android:id="@+id/vehicle_photo"
+                    layout="@layout/vehicle_document_item"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    tools:itemCount="3"
-                    android:paddingBottom="10dp"
-                    android:background="@color/white_smoke2"
-                    android:nestedScrollingEnabled="false"
-                    tools:listitem="@layout/vehicle_document_item" />
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
         </ScrollView>
