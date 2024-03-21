@@ -92,6 +92,7 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
 
     private fun getVehicleType(){
         showDialogLoading()
+
         val userId = profilePref.getUserInfo().id?:return
         lifecycleScope.launch {
             val result = profileViewModel.getVehicleInfo(userId).first()
