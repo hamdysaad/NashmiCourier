@@ -239,5 +239,4 @@ class ProfileViewModel @Inject constructor(
     fun updateVehicleInfo(vehicleInfo: VehicleInfoSave?){
         _updateVehicleInfo.value= vehicleInfo?: VehicleInfoSave()
     }
-
 }
