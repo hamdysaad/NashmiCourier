@@ -72,5 +72,10 @@ object DialogHandler {
             callback?.invoke()
         }
     }
+    fun showConfirmSaveVehicleDialog(context: Context, callback: (() -> Unit)? = null) {
+        ConfirmSaveVehicleInfo(context).showDialog {
+            callback?.invoke()
+        }
+    }
 
 }

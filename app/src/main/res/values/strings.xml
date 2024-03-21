@@ -419,6 +419,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="customer_name">Customer name</string>
     <string name="order_canceled">Order Cancelled </string>
     <string name="confirm_save_documents">Are you sure Documents image is correct?</string>
+    <string name="confirm_save_vehicle_info">Are you sure ?</string>
     <string name="document_pending">waiting for review </string>
     <string name="document_reject">" Update rejected"</string>
     <string name="update_will_review">your data will be reviewed</string>
