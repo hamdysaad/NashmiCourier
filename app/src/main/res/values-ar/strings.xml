@@ -446,6 +446,7 @@
     <string name="order_canceled">تم الغاء الطلب </string>
     <string name="update_will_review">ستتم مراجعه بياناتك</string>
     <string name="confirm_save_documents">هل انت متاكد من صحه بياناتك؟</string>
+    <string name="confirm_save_vehicle_info">هل انت متاكد؟</string>
     <string name="update_document_rejected">تم رفض تحديث الوثيقه .  من فضلك ادخل البيانات بشكل صحيح  </string>
     <string name="document_reject">"تم رفض الوثيقه "</string>
     <string name="document_pending">قيد المراجعة</string>

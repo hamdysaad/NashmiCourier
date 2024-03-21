@@ -47,7 +47,6 @@ class UpdateVehicleFragment : BaseFragment<FragmentUpdateVechliBinding>(),
     private var backCarImageHandlerSelection: ImageHandlerSelection? = null
 
     private var uploadedVehicle:VehicleInfoSave? = VehicleInfoSave()
-    private var imageFile:File?=null
 
 
     private val profileViewModel by viewModels<ProfileViewModel>()
@@ -227,7 +226,7 @@ class UpdateVehicleFragment : BaseFragment<FragmentUpdateVechliBinding>(),
 
     private fun setActions() {
         binding.toolbar.saveBtn.setOnClickListener {
-            DialogHandler.showConfirmSaveDocumentsDialog(requireContext()) {
+            DialogHandler.showConfirmSaveVehicleDialog(requireContext()) {
                 updateVehicleTypeInfo()
             }
         }
