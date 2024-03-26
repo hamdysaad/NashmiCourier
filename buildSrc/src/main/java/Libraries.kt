@@ -41,6 +41,12 @@ object Libraries {
     const val compose_foundation = "androidx.compose.foundation:foundation:${Versions.compose_version}"
     const val compose_system_ui_controller = "com.google.accompanist:accompanist-systemuicontroller:${Versions.compose_system_ui_controller}"
     const val compose_hilt = "androidx.hilt:hilt-navigation-compose:${Versions.compose_hilt}"
+
+    const val paging_runtime_no_ktx = "androidx.paging:paging-runtime:${Versions.paging}"
+    const val paging_common_no_ktx = "androidx.paging:paging-common:${Versions.paging}"
+    const val compose_paging = "androidx.paging:paging-compose:${Versions.paging_compose}"
+
+
     const val raamcosta_destination =
             "io.github.raamcosta.compose-destinations:core:${Versions.raamcostaVersion}"
     const val raamcosta_destination_ksp =
@@ -277,5 +283,7 @@ object Libraries {
             "com.github.Triggertrap:SeekArc:v1.1"
     const val RoundedProgressBar =
             "com.github.MackHartley:RoundedProgressBar:1.0"
+
+
 
 }
