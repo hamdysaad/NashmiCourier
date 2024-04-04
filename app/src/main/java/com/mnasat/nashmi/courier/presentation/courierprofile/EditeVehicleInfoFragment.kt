@@ -13,6 +13,7 @@ import androidx.appcompat.widget.AppCompatImageView
 import androidx.constraintlayout.widget.Group
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.enableSavedStateHandles
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.utils.ToastUtils
@@ -35,6 +36,7 @@ import com.shgardi.imageselector.ImageHandlerSelection
 import com.shgardi.imageselector.objects.ShgardiFileUtils
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.io.File
@@ -69,6 +71,7 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
         setPlateNumberHandlers()
         setupImageSelectorHandlers()
         clearImage()
+        updateVehiclePlateNumber()
     }
     override fun onShowSaveButton(show: Boolean, checkOtherItems: Boolean) {
         binding.toolbar.saveBtn.visibility = if (show) View.VISIBLE else View.INVISIBLE
@@ -315,12 +318,8 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
                     val keyPored = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
                     keyPored.hideSoftInputFromWindow(currentPinView.windowToken, 0)
                 }
-                if (binding.firstPinView.text?.length == 4 && binding.secondPinView.text?.length == 3) {
-                    val plateNumber = getPlateNumber()
-                    if(plateNumber.length == 7) {
-                        updateVehiclePlateNumber(plateNumber)
-                    }
-                }
+                val plateNumber = getPlateNumber()
+               profileViewModel.updateVehiclePlateNumber(plateNumber)
             }
         }
     }
@@ -329,15 +328,23 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
         val secondPinText = binding.secondPinView.text.toString().trim()
         return "$firstPinText$secondPinText"
     }
-    private fun updateVehiclePlateNumber(plateNumber: String) {
-        if (plateNumber == this.oldVehicleInfo?.vehicleNumber) {
-            return
-        } else {
-            this.editeVehicle = this.editeVehicle.copy(vehicleNumber = plateNumber)
-            onShowSaveButton(true)
-            onEnableSaveButton(true)
+    private fun updateVehiclePlateNumber() {
+        lifecycleScope.launch {
+            profileViewModel.vehiclePlateNumber.collect{
+                if (it == this@EditeVehicleInfoFragment.oldVehicleInfo?.vehicleNumber) {
+                    return@collect
+                } else if (it.length!=7){
+                    onEnableSaveButton(false)
+                }else {
+                    onShowSaveButton(true)
+                    onEnableSaveButton(true)
+                    this@EditeVehicleInfoFragment.editeVehicle =
+                        this@EditeVehicleInfoFragment.editeVehicle.copy(vehicleNumber = it)
+                }
+            }
         }
     }
+
     private fun updateVehicleInfo() {
         showDialogLoading()
             lifecycleScope.launch {
