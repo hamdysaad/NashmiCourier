@@ -57,6 +57,10 @@ class ProfileViewModel @Inject constructor(
     private val _updateVehicleInfo = MutableStateFlow(VehicleInfoSave())
     val updateVehicleInfo = _updateVehicleInfo.asStateFlow()
 
+    private val _vehiclePlateNumber = MutableStateFlow<String>("")
+    val vehiclePlateNumber = _vehiclePlateNumber.asStateFlow()
+
+
     init {
         getUserPref()
     }
@@ -238,5 +242,9 @@ class ProfileViewModel @Inject constructor(
 
     fun updateVehicleInfo(vehicleInfo: VehicleInfoSave?){
         _updateVehicleInfo.value= vehicleInfo?: VehicleInfoSave()
+    }
+
+    fun updateVehiclePlateNumber(string: String){
+        _vehiclePlateNumber.value= string?: ""
     }
 }
