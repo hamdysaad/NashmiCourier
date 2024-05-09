@@ -1,11 +1,9 @@
 object Config {
 
-
-
     object AppConfig {
         const val appId = "com.mnasat.nashmi.courier"
-        const val compileSdkVersion = 33
-        const val minSdkVersion = 21
+        const val compileSdkVersion = 34
+        const val minSdkVersion = 24
         const val ndkVersion = "23.1.7779620"
         const val versionCode = 211
         const val versionName = "4.75"
@@ -15,6 +13,7 @@ object Config {
         const val DevDimension = "dev"
         const val StageDimension = "stage"
         const val ProdDimension = "prod"
+        const val kotlinCompilerExtensionVersion = "1.4.7"
     }
 
     object Dependencies {
@@ -26,15 +25,15 @@ object Config {
         const val appGalleryConnect = "com.huawei.agconnect:agcp:${Versions.appGalleryConnect}"
         const val kotlin = "org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlin}"
         const val navigationSafeArgs =
-            "androidx.navigation:navigation-safe-args-gradle-plugin:${Versions.androidNavigation}"
+                "androidx.navigation:navigation-safe-args-gradle-plugin:${Versions.androidNavigation}"
         const val hilt = "com.google.dagger:hilt-android-gradle-plugin:${Versions.hiltVersion}"
-        const val google_services = "com.google.gms:google-services:${Versions.google_services}"
+        const val google_services = "com.google.gms:google-services:4.3.14"
         const val crashlytics =
-            "com.google.firebase:firebase-crashlytics-gradle:${Versions.crashlytics}"
+                "com.google.firebase:firebase-crashlytics-gradle:${Versions.crashlytics}"
         const val app_distribution =
-            "com.google.firebase:firebase-appdistribution-gradle:${Versions.app_distribution}"
+                "com.google.firebase:firebase-appdistribution-gradle:${Versions.app_distribution}"
         const val google_secrets =
-            "com.google.android.libraries.mapsplatform.secrets-gradle-plugin:secrets-gradle-plugin:${Versions.google_secrets}"
+                "com.google.android.libraries.mapsplatform.secrets-gradle-plugin:secrets-gradle-plugin:${Versions.google_secrets}"
     }
 
     object Plugins {
@@ -55,7 +54,7 @@ object Config {
         const val maven_publish = "maven-publish"
         const val checkDependencyUpdates = "name.remal.check-dependency-updates"
         const val artifactregistry = "com.google.cloud.artifactregistry.gradle-plugin"
-
+        const val ksp = "com.google.devtools.ksp"
     }
 
     object LocalModules {
@@ -100,7 +99,7 @@ object Config {
             const val wallet_transactions = ":BaseModules:baseFeatures:wallet:walletTransactions"
             const val money_transfer = ":BaseModules:baseFeatures:wallet:moneyTransfer"
             const val charge_wallet_with_code =
-                ":BaseModules:baseFeatures:wallet:chargeWalletWithCode"
+                    ":BaseModules:baseFeatures:wallet:chargeWalletWithCode"
             const val chargeWallet = ":BaseModules:baseFeatures:wallet:ChargeWallet"
             const val save_cards = ":BaseModules:baseFeatures:wallet:SavedCards"
             const val donation_lib = ":BaseModules:baseLibs:donationLib"

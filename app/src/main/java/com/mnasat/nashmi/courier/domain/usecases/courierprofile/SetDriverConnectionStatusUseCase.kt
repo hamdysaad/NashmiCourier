@@ -8,6 +8,8 @@ import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.shgardi.auth.data.repositories.AuthenticationRepository
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
@@ -17,56 +19,59 @@ class SetDriverConnectionStatusUseCase  @Inject constructor(
     @IoDispatcher private val dispatcher: CoroutineDispatcher
 ) {
 
-    @Synchronized
     suspend operator fun invoke(status: ChangeDriverStatusModel): NetworkResource<DriverStatusUiState.DriverStatus> {
-        return withContext(dispatcher) {
-
-            val userStatus = authenticationRepository.getUserStatus()
-
-            if (status.isOnline == false) {
-                //If we setting it offline, no need t check the current status
-                profileRelatedRepository.setDriverStatus(status).map {
-                    DriverStatusUiState.DriverStatus(
-                        isOn = it.isOnline ?: false,
-                        isActive = userStatus.data?.isActivated ?: false,
-                        isSuspended = userStatus.data?.isSuspended ?: false,
-                        isTempSuspended = userStatus.data?.suspend?.isTempSuspenden ?: false,
-                        suspensionTime = userStatus.data?.suspend?.suspendedTill ?: 0,
-                        reason = userStatus.data?.suspend?.reason ?: ""
-                    )
-                }
-            } else {
-                //else, check the user status first
-                //If the user is InActive or Suspended don't change the user status, else change it
-                if (userStatus.status == Status.SUCCESS) {
-                    if (userStatus.data?.isActivated == false) {
-                        NetworkResource.success(DriverStatusUiState.DriverStatus(isActive = false))
-                    } else if (userStatus.data?.isSuspended == true) {
-                        NetworkResource.success(
-                            DriverStatusUiState.DriverStatus(
-                                isActive = true,
-                                isSuspended = true,
-                                isTempSuspended = userStatus.data?.suspend?.isTempSuspenden
-                                    ?: false,
-                                suspensionTime = userStatus.data?.suspend?.suspendedTill ?: 0,
-                                reason = userStatus.data?.suspend?.reason?:""
-                            )
-                        )
-                    } else {
-                        profileRelatedRepository.setDriverStatus(status).map {
-                            DriverStatusUiState.DriverStatus(
+        val mutex = Mutex()
+        mutex.withLock {
+            return withContext(dispatcher) {
+                val userStatus = authenticationRepository.getUserStatus()
+                if (status.isOnline == false) {
+                    //If we setting it offline, no need t check the current status
+                    profileRelatedRepository.setDriverStatus(status).map {
+                        DriverStatusUiState.DriverStatus(
                                 isOn = it.isOnline ?: false,
                                 isActive = userStatus.data?.isActivated ?: false,
                                 isSuspended = userStatus.data?.isSuspended ?: false,
                                 isTempSuspended = userStatus.data?.suspend?.isTempSuspenden
-                                    ?: false,
+                                        ?: false,
                                 suspensionTime = userStatus.data?.suspend?.suspendedTill ?: 0,
                                 reason = userStatus.data?.suspend?.reason ?: ""
-                            )
-                        }
+                        )
                     }
                 } else {
-                    NetworkResource.error(userStatus.message)
+                    //else, check the user status first
+                    //If the user is InActive or Suspended don't change the user status, else change it
+                    if (userStatus.status == Status.SUCCESS) {
+                        if (userStatus.data?.isActivated == false) {
+                            NetworkResource.success(DriverStatusUiState.DriverStatus(isActive = false))
+                        } else if (userStatus.data?.isSuspended == true) {
+                            NetworkResource.success(
+                                    DriverStatusUiState.DriverStatus(
+                                            isActive = true,
+                                            isSuspended = true,
+                                            isTempSuspended = userStatus.data?.suspend?.isTempSuspenden
+                                                    ?: false,
+                                            suspensionTime = userStatus.data?.suspend?.suspendedTill
+                                                    ?: 0,
+                                            reason = userStatus.data?.suspend?.reason ?: ""
+                                    )
+                            )
+                        } else {
+                            profileRelatedRepository.setDriverStatus(status).map {
+                                DriverStatusUiState.DriverStatus(
+                                        isOn = it.isOnline ?: false,
+                                        isActive = userStatus.data?.isActivated ?: false,
+                                        isSuspended = userStatus.data?.isSuspended ?: false,
+                                        isTempSuspended = userStatus.data?.suspend?.isTempSuspenden
+                                                ?: false,
+                                        suspensionTime = userStatus.data?.suspend?.suspendedTill
+                                                ?: 0,
+                                        reason = userStatus.data?.suspend?.reason ?: ""
+                                )
+                            }
+                        }
+                    } else {
+                        NetworkResource.error(userStatus.message)
+                    }
                 }
             }
         }

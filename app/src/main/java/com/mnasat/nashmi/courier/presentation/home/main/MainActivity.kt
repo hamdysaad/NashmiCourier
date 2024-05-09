@@ -47,6 +47,7 @@ import com.mnasat.nashmi.courier.presentation.authentication.CourierActivatedDia
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.TempSuspensionDialogWrapper
 import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.UpdateProfileActivity
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
+import com.mnasat.nashmi.courier.presentation.dialog.UpdateProfileAlertDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.containers.progress.ProgressContainerHandler
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
@@ -357,6 +358,40 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
             return
         }
+        /* check if courier updated vehicle info */
+        if (!driverStatus.hasVehicleInfo){
+            showUpdateCourierProfileDialog()
+            return
+        }
+    }
+
+    private fun showUpdateCourierProfileDialog() {
+        val hasVehicleTimer = profilePref.getUserInfo().hasVehicleInfoTimer
+        if (hasVehicleTimer == 0.toLong()) {
+            handleProfileUpdateLogic()
+        } else {
+            val twentyFourHoursInMillis = 24 * 60 * 60 * 1000
+            if (System.currentTimeMillis() - hasVehicleTimer >= twentyFourHoursInMillis){
+                handleProfileUpdateLogic()
+            }
+        }
+    }
+
+    private fun handleProfileUpdateLogic() {
+        UpdateProfileAlertDialog().showDialog(this,
+            onAccept = {
+                profilePref.setUserInfo(
+                    profilePref.getUserInfo().copy(
+                        hasVehicleInfoTimer = System.currentTimeMillis()
+                    )
+                )
+            }, onDismiss = {
+                profilePref.setUserInfo(
+                    profilePref.getUserInfo().copy(
+                        hasVehicleInfoTimer = System.currentTimeMillis()
+                    )
+                )
+            })
     }
 
     private fun showIntro() {
@@ -854,9 +889,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
     private fun registerCurrentOrdersBroadcast(b: Boolean) {
         Timber.e("registerCurrentOrdersBroadcast $b")
         try {
-            if (b) registerReceiver(
-                refreshCurrentOrdersBroadcast, IntentFilter(refreshCurrentOrdersAction)
-            )
+            if (b)
+                LocalBroadcastManager.getInstance(this)
+                    .registerReceiver(refreshCurrentOrdersBroadcast, IntentFilter(refreshCurrentOrdersAction))
             else unregisterReceiver(refreshCurrentOrdersBroadcast)
 
         } catch (ex: Exception) {

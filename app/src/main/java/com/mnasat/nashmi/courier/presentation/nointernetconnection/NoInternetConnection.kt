@@ -8,6 +8,7 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.databinding.ActivityCourierNoInternetConnectionBinding
@@ -60,7 +61,8 @@ class NoInternetConnection : BaseActivity<ActivityCourierNoInternetConnectionBin
     private fun registerBroadcastReceiver() {
         connectivityReceiver = ConnectivityReceiver()
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
-        registerReceiver(connectivityReceiver, filter)
+        LocalBroadcastManager.getInstance(this)
+            .registerReceiver(connectivityReceiver, filter)
         connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
 
             if (!isConnect!!) {

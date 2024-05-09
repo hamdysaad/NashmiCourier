@@ -1,31 +1,48 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
+import android.util.Log
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
+import com.example.shgardilogger.presentation.network.NetworkStatus
 import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
 import com.mnasat.nashmi.courier.domain.models.responses.Image
 import com.mnasat.nashmi.courier.domain.models.responses.UpdateDocumentResponse
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.CourierVehicleInfoUseCas
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import com.shgardi.basecore.data.VehicleInfo
+import com.shgardi.basecore.data.VehicleInfoSave
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
+import com.shgardi.network.AppBaseResponse
 import com.shgardi.network.DataLayerError
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.deferred.CallDeferedDataLayer
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.launch
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.asRequestBody
 import retrofit2.Response
 import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
-    val updateProfileDocuments: UpdateProfileDocuments, val profilePref: ProfilePref
+    val updateProfileDocuments: UpdateProfileDocuments,
+    val profilePref: ProfilePref,
+    val vehicleInfoUseCase: CourierVehicleInfoUseCas
 ) : BaseViewModel() {
 
     val updateDocumentsLiveData: MutableLiveData<NetworkResource<UpdateDocumentResponse>> =
@@ -36,6 +53,12 @@ class ProfileViewModel @Inject constructor(
         MutableLiveData<Pair<Int, String>>()
 
     val profileDataLiveData: MutableLiveData<NetworkResource<User>> = MutableLiveData()
+
+    private val _updateVehicleInfo = MutableStateFlow(VehicleInfoSave())
+    val updateVehicleInfo = _updateVehicleInfo.asStateFlow()
+
+    private val _vehiclePlateNumber = MutableStateFlow<String>("")
+    val vehiclePlateNumber = _vehiclePlateNumber.asStateFlow()
 
 
     init {
@@ -177,5 +200,51 @@ class ProfileViewModel @Inject constructor(
 
         } catch (e: Exception) {
         }
+    }
+
+    suspend fun getVehicleInfo(userId: String)= flow {
+        emit(vehicleInfoUseCase.getCourierVehicleInfo(userId))
+    }
+    suspend fun updateCourierVehicleType(vehicleInfo: VehicleInfo) = flow {
+        emit(vehicleInfoUseCase.updateCourierVehicleInfo(vehicleInfo))
+    }
+
+    suspend fun updateCourierVehicleType(vehicleInfo: VehicleInfoSave) = flow {
+        val multipartBody = createMultipartBodyFromVehicleInfo(vehicleInfo)
+        emit(vehicleInfoUseCase.updateCourierVehicleInfo(multipartBody))
+    }
+    private fun createMultipartBodyFromVehicleInfo(vehicleInfo: VehicleInfoSave): MultipartBody {
+
+        val userId = profilePref.getUserInfo().id
+
+        val builder = MultipartBody.Builder().setType(MultipartBody.FORM)
+        builder.addFormDataPart("VehicleNumber", vehicleInfo.vehicleNumber ?: "")
+            .addFormDataPart("VehicleTypeId", vehicleInfo.vehicleTypeId?.toInt().toString() ?: "")
+            .addFormDataPart("UserId", userId ?: "")
+            .addFormDataPart("IsHeavy", (vehicleInfo.isHeavy).toString())
+        vehicleInfo.vehicleBackImgUpload?.let { backImgUpload ->
+            builder.addFormDataPart(
+                "VehicleBackImgUpload",
+                backImgUpload.name,
+                backImgUpload.asRequestBody(MultipartBody.FORM)
+            )
+        }
+        vehicleInfo.vehicleFrontImgUpload?.let { frontImgUpload ->
+            builder.addFormDataPart(
+                "VehicleFrontImgUpload",
+                frontImgUpload.name,
+                frontImgUpload.asRequestBody(MultipartBody.FORM)
+            )
+        }
+
+        return builder.build()
+    }
+
+    fun updateVehicleInfo(vehicleInfo: VehicleInfoSave?){
+        _updateVehicleInfo.value= vehicleInfo?: VehicleInfoSave()
+    }
+
+    fun updateVehiclePlateNumber(string: String){
+        _vehiclePlateNumber.value= string?: ""
     }
 }

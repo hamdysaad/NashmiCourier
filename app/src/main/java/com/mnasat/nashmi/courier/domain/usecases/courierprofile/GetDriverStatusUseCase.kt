@@ -13,11 +13,15 @@ import com.mnasat.nashmi.courier.presentation.utiles.launchActivityByPackage
 import com.shgardi.auth.data.repositories.AuthenticationRepository
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -72,7 +76,7 @@ class GetDriverStatusUseCase @Inject constructor(
         withContext(Dispatchers.Default) {
             Timber.e("loadDriverStatus _driverStatusState ${_driverStatusState.value} ")
             _driverStatusState.value = NetworkResource.loading()
-            val userStatusJob = async { authenticationRepository.getUserStatus() }
+            val userStatusJob = async { authenticationRepository.getCourierAccountStatus() }
             val driverStatusJob = async { profileRelatedRepository.getDriverStatus() }
             val runningOrdersJob = async { runningOrders.getRunningOrders() }
 
@@ -95,7 +99,8 @@ class GetDriverStatusUseCase @Inject constructor(
                     isWatchedIntro = userStatus.data?.isWatchedIntro ?: false,
                     suspensionTime = userStatus.data?.suspend?.suspendedTill ?: 0L,
                     reason = userStatus.data?.suspend?.reason ?: "",
-                    enabled = isEnabled(runningOrders.data, driverStatus.data?.isOnline)
+                    enabled = isEnabled(runningOrders.data, driverStatus.data?.isOnline),
+                    hasVehicleInfo = userStatus.data?.hasVehicleInfo ?: true
                 )
             )
 

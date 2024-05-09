@@ -16,6 +16,7 @@ plugins {
     id(Config.Plugins.hilt)
     id(Config.Plugins.kotlin_parcelize)
     id(Config.Plugins.google_secrets)
+    id("org.jetbrains.kotlin.android")
 //    id(Config.Plugins.artifactregistry).version("2.1.5")
 }
 
@@ -200,19 +201,6 @@ dependencies {
     androidTestImplementation(Libraries.test_uiautomator)
     androidTestImplementation(Libraries.test_intents)
 
-    //=================firebase=====================
-    implementation(platform(Libraries.firebase_bom))
-    implementation(Libraries.firebase_core)
-    implementation(Libraries.firebase_auth)
-//    implementation(Libraries.firebase_ui_auth)
-//    implementation(Libraries.firebase_crash)
-    implementation(Libraries.firebase_database)
-    implementation(Libraries.firebase_perf)
-    implementation(Libraries.firebase_links)
-    implementation(Libraries.firebase_config)
-    implementation(Libraries.firebase_crashlytics)
-    implementation(Libraries.firebase_analytics)
-    implementation(Libraries.firebase_inappmessaging)
 
     //=================navigation=====================
     api(Libraries.navigation_fragment)
@@ -420,6 +408,11 @@ dependencies {
     implementation(Libraries.datatransport_back_cct)
     implementation(Libraries.datatransport_run_time)
     implementation(Libraries.places)
+    implementation("io.github.chaosleung:pinview:1.4.4")
+
+    /*Play integrity*/
+    implementation (Libraries.play_integrity)
+
 
 }
 

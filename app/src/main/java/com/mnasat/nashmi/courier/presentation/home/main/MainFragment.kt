@@ -1,10 +1,12 @@
 package com.mnasat.nashmi.courier.presentation.home.main
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -18,6 +20,7 @@ import androidx.fragment.app.commit
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.Navigation
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
@@ -375,14 +378,16 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     }
 
     private fun registerRefreshNotificationsReceiver() {
-        requireContext().registerReceiver(
-            refreshNotificationsReceiver,
-            IntentFilter(AbstractNotificationsActivity.REFRESH_UNREAD_NOTIFICATIONS_COUNT_ACTION)
-        )
+        LocalBroadcastManager.getInstance(requireContext())
+            .registerReceiver(
+                refreshNotificationsReceiver,
+                IntentFilter(AbstractNotificationsActivity.REFRESH_UNREAD_NOTIFICATIONS_COUNT_ACTION),
+            )
     }
 
     private fun unregisterRefreshNotificationsReceiver() {
-        requireContext().unregisterReceiver(refreshNotificationsReceiver)
+        LocalBroadcastManager.getInstance(requireContext())
+            .unregisterReceiver(refreshNotificationsReceiver)
     }
 
     override fun onResume() {

@@ -71,5 +71,13 @@
         android:id="@+id/sideMenuFragment"
         android:name="com.mnasat.nashmi.courier.presentation.side_menu.SideMenuFragment"
         tools:layout="@layout/fragment_side_menu"/>
+    <fragment
+        android:id="@+id/editeVehicleInfoFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.courierprofile.EditeVehicleInfoFragment"
+        android:label="EditeVehicleInfoFragment" />
+    <fragment
+        android:id="@+id/updateVehicleFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.courierprofile.UpdateVehicleFragment"
+        android:label="UpdateVehicleFragment" />
 
 </navigation>

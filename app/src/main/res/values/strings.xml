@@ -340,6 +340,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="sign_out">Sign Out</string>
     <string name="you_are_sure_you_want_sign_out">You are sure you want Sign out ?</string>
     <string name="documents_info">Documents Info</string>
+    <string name="vehicle_info">Vehicle info</string>
     <string name="all_data_is_valid">All data is valid</string>
     <string name="address">Address</string>
     <string name="courier">Courier</string>
@@ -418,6 +419,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="customer_name">Customer name</string>
     <string name="order_canceled">Order Cancelled </string>
     <string name="confirm_save_documents">Are you sure Documents image is correct?</string>
+    <string name="confirm_save_vehicle_info">Are you sure ?</string>
     <string name="document_pending">waiting for review </string>
     <string name="document_reject">" Update rejected"</string>
     <string name="update_will_review">your data will be reviewed</string>
@@ -635,7 +637,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="title_are_you_sure_reassigning">Are you sure you don\'t want to complete this order?</string>
 
 
-
     <!--    odrd-->
     <string name="msg_require_permissions">App will not function unless the following permissions are granted: %1$s</string>
     <string name="msg_provider_connection_error">Can\'t connect to Provider backend</string>
@@ -754,6 +755,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="label_store_name">Store name</string>
     <string name="label_customer_name">Customer name</string>
     <string name="the_delivery_amount_will_added_to_the_wallet">The Delivery Amount Will Added To The Wallet</string>
+    <string name="vehicle_information">Vehicle information</string>
+    <string name="please_update_your_profile">Please update your profile to avoid account suspension</string>
+    <string name="update">Update</string>
 
 </resources>
 

@@ -39,3 +39,47 @@ include(":BaseModules:baseLibs:ShgardiLogger")
 include(":BaseModules:baseLibs:hyperpaySdkLib")
 include(":BaseModules:baseLibs:hypersdkdebug")
 include(":BaseModules:baseLibs:hypersdkdeploy")
+
+
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        // Configure the Maven repository address for the HMS Core SDK.
+        maven(url = "https://developer.huawei.com/repo/")
+        maven {
+            url = uri( "https://jitpack.io")
+            credentials {
+                username = "jp_g0om13tkheigjojbakuop6878r"
+            }
+        }
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven(url = "https://jitpack.io")
+        maven {
+            url = uri("https://jitpack.io")
+            credentials {
+                username = "jp_g0om13tkheigjojbakuop6878r"
+            }
+        }
+        // Configure the Maven repository address for the HMS Core SDK.
+        maven(url = "https://developer.huawei.com/repo/")
+        maven(url = "https://oss.sonatype.org/content/repositories/snapshots")
+
+        // Configure the Maven for the braze SDK.
+        maven(url = "https://appboy.github.io/appboy-android-sdk/sdk")
+
+        flatDir {
+            dirs("libs")
+        }
+    }
+}
+

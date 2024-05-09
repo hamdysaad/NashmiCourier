@@ -14,17 +14,18 @@ import com.mnasat.nashmi.courier.presentation.authentication.verifyemail.Courier
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
+import com.shgardi.basecore.pref.ProfilePref
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNewBinding>(),
     CourierProfileInterface {
-
 
     val viewModel by viewModels<CourierProfileViewModel>()
 
@@ -50,6 +51,15 @@ class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNe
 
     override fun onEditDocumentClicked() {
         MainActivity.instance?.navController?.navigate(R.id.editDocumentsFragment)
+    }
+
+    override fun onEditVehicleClicked() {
+          val vehicle = viewModel.user.vehicleTypeId
+        if (vehicle==0){
+            MainActivity.instance?.navController?.navigate(R.id.updateVehicleFragment)
+        }else{
+            MainActivity.instance?.navController?.navigate(R.id.editeVehicleInfoFragment)
+        }
     }
 
     override fun onEditEmailClicked() {
