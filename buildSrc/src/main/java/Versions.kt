@@ -1,6 +1,6 @@
 object Versions {
     const val gson = "2.10"
-    const val gradleVersion = "7.3.1"
+    const val gradleVersion = "7.4.2"
     const val appGalleryConnect = "1.6.3.300"
     const val kotlin = "1.8.21"
     const val google_services = "4.3.14"
@@ -57,7 +57,7 @@ object Versions {
     const val google_places = "2.7.0"
     const val paperonboarding = "1.1.3"
     const val photoView = "2.3.0"
-    const val android_core = "1.7.20"
+    const val android_core = "1.9.0"
     const val lifecycle_runtime = "2.6.0-alpha03"
     const val jsoup = "1.13.1"
     const val junit = "4.13.2"

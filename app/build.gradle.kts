@@ -201,19 +201,6 @@ dependencies {
     androidTestImplementation(Libraries.test_uiautomator)
     androidTestImplementation(Libraries.test_intents)
 
-    //=================firebase=====================
-    implementation(platform(Libraries.firebase_bom))
-    implementation(Libraries.firebase_core)
-    implementation(Libraries.firebase_auth)
-//    implementation(Libraries.firebase_ui_auth)
-//    implementation(Libraries.firebase_crash)
-    implementation(Libraries.firebase_database)
-    implementation(Libraries.firebase_perf)
-    implementation(Libraries.firebase_links)
-    implementation(Libraries.firebase_config)
-    implementation(Libraries.firebase_crashlytics)
-    implementation(Libraries.firebase_analytics)
-    implementation(Libraries.firebase_inappmessaging)
 
     //=================navigation=====================
     api(Libraries.navigation_fragment)
@@ -422,6 +409,9 @@ dependencies {
     implementation(Libraries.datatransport_run_time)
     implementation(Libraries.places)
     implementation("io.github.chaosleung:pinview:1.4.4")
+
+    /*Play integrity*/
+    implementation (Libraries.play_integrity)
 
 
 }

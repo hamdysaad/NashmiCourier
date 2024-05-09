@@ -64,7 +64,7 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
     override fun onCreate() {
         initShgardiLogger()
         super.onCreate()
-        FirebaseApp.initializeApp(this)
+        initFirebase()
         Timber.i("UpdateLocation, init from App class")
         NetworkModule.initNetworkModule(this)
         disableDarkMode()

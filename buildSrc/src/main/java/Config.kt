@@ -3,7 +3,7 @@ object Config {
     object AppConfig {
         const val appId = "com.mnasat.nashmi.courier"
         const val compileSdkVersion = 34
-        const val minSdkVersion = 21
+        const val minSdkVersion = 24
         const val ndkVersion = "23.1.7779620"
         const val versionCode = 200
         const val versionName = "4.64"
@@ -14,8 +14,6 @@ object Config {
         const val StageDimension = "stage"
         const val ProdDimension = "prod"
         const val kotlinCompilerExtensionVersion = "1.4.7"
-
-
     }
 
     object Dependencies {
@@ -29,7 +27,7 @@ object Config {
         const val navigationSafeArgs =
                 "androidx.navigation:navigation-safe-args-gradle-plugin:${Versions.androidNavigation}"
         const val hilt = "com.google.dagger:hilt-android-gradle-plugin:${Versions.hiltVersion}"
-        const val google_services = "com.google.gms:google-services:${Versions.google_services}"
+        const val google_services = "com.google.gms:google-services:4.3.14"
         const val crashlytics =
                 "com.google.firebase:firebase-crashlytics-gradle:${Versions.crashlytics}"
         const val app_distribution =

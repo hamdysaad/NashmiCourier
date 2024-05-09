@@ -1,5 +1,7 @@
 object Libraries {
 
+    const val play_integrity = "com.google.android.play:integrity:1.3.0"
+    const val firebase_app_check = "com.google.firebase:firebase-appcheck-playintegrity:17.1.2"
     const val fragment_ktx = "androidx.fragment:fragment-ktx:${Versions.fragment_ktx}"
     const val activity_ktx = "androidx.activity:activity-ktx:${Versions.activity_ktx}"
     const val services_location =
@@ -209,19 +211,19 @@ object Libraries {
     const val retrofit_coroutine_adapter =
             "com.jakewharton.retrofit:retrofit2-kotlin-coroutines-adapter:${Versions.retrofit_coroutine_adapter}"
 
-    const val firebase_bom = "com.google.firebase:firebase-bom:${Versions.firebase_bom}"
-    const val firebase_core = "com.google.firebase:firebase-core:21.1.1"
-    const val firebase_auth = "com.google.firebase:firebase-auth-ktx"
-    const val firebase_ui_auth = "com.firebaseui:firebase-ui-auth:${Versions.firebase_ui_auth}"
-    const val firebase_crash = "com.google.firebase:firebase-crash-ktx"
-    const val firebase_database = "com.google.firebase:firebase-database-ktx"
-    const val firebase_perf = "com.google.firebase:firebase-perf-ktx"
-    const val firebase_messaging = "com.google.firebase:firebase-messaging-ktx"
-    const val firebase_links = "com.google.firebase:firebase-dynamic-links-ktx"
-    const val firebase_config = "com.google.firebase:firebase-config-ktx"
-    const val firebase_crashlytics = "com.google.firebase:firebase-crashlytics-ktx"
-    const val firebase_analytics = "com.google.firebase:firebase-analytics-ktx"
-    const val firebase_inappmessaging = "com.google.firebase:firebase-inappmessaging-display-ktx"
+    const val firebase_bom = "com.google.firebase:firebase-bom:32.0.0"
+    const val firebase_core = "com.google.firebase:firebase-core"
+    const val firebase_auth = "com.google.firebase:firebase-auth"
+    const val firebase_ui_auth = "com.firebaseui:firebase-ui-auth"
+    const val firebase_crash = "com.google.firebase:firebase-crash"
+    const val firebase_database = "com.google.firebase:firebase-database"
+    const val firebase_perf = "com.google.firebase:firebase-perf"
+    const val firebase_messaging = "com.google.firebase:firebase-messaging"
+    const val firebase_links = "com.google.firebase:firebase-dynamic-links"
+    const val firebase_config = "com.google.firebase:firebase-config"
+    const val firebase_crashlytics = "com.google.firebase:firebase-crashlytics"
+    const val firebase_analytics = "com.google.firebase:firebase-analytics"
+    const val firebase_inappmessaging = "com.google.firebase:firebase-inappmessaging-display"
 
     const val kotlinx_coroutines =
             "org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.kotlinx_coroutines}"
