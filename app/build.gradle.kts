@@ -23,13 +23,6 @@ android {
             keyAlias = "user_debug_keystore"
             keyPassword = "user_debug_keystore"
         }
-        create("release") {
-            storeFile =
-                file("/Users/shgardii/StudioProjects/shgardi/shgardi_apps_keystores/courier_release_credentials/nashmi_courier_release_key.jks")
-            keyAlias = "nashmi_courier"
-            storePassword = "N@P@\$\$word"
-            keyPassword = "N@P@\$\$word"
-        }
     }
 
     compileSdk = Config.AppConfig.compileSdkVersion
@@ -52,7 +45,6 @@ android {
             isMinifyEnabled = false
             isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("release")
             manifestPlaceholders["crashlyticsCollectionEnabled"] = "true"
             applicationVariants.all {
                 outputs.all {
