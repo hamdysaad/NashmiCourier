@@ -1,10 +1,5 @@
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
 
-
-//repositories {
-//    maven (url = "artifactregistry://us-west2-maven.pkg.dev/gmp-artifacts/transportation")
-//}
-
 plugins {
     id(Config.Plugins.androidApplication)
     id(Config.Plugins.kotlinAndroid)
@@ -17,7 +12,6 @@ plugins {
     id(Config.Plugins.kotlin_parcelize)
     id(Config.Plugins.google_secrets)
     id("org.jetbrains.kotlin.android")
-//    id(Config.Plugins.artifactregistry).version("2.1.5")
 }
 
 android {
@@ -28,6 +22,13 @@ android {
             storePassword = "user_debug_keystore"
             keyAlias = "user_debug_keystore"
             keyPassword = "user_debug_keystore"
+        }
+        create("release") {
+            storeFile =
+                file("/Users/shgardii/StudioProjects/shgardi/shgardi_apps_keystores/courier_release_credentials/nashmi_courier_release_key.jks")
+            keyAlias = "nashmi_courier"
+            storePassword = "N@P@\$\$word"
+            keyPassword = "N@P@\$\$word"
         }
     }
 
@@ -47,9 +48,11 @@ android {
 
     buildTypes {
         getByName("release") {
+            manifestPlaceholders += mapOf()
             isMinifyEnabled = false
             isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("release")
             manifestPlaceholders["crashlyticsCollectionEnabled"] = "true"
             applicationVariants.all {
                 outputs.all {
@@ -413,16 +416,4 @@ dependencies {
     /*Play integrity*/
     implementation (Libraries.play_integrity)
 
-
 }
-
-
-//repositories {
-//    mavenCentral()
-//
-//    configurations {
-//        all {
-//            exclude(group = "com.google.android.gms", module = "play-services-maps")
-//        }
-//    }
-//}

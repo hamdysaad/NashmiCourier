@@ -11,9 +11,8 @@ import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
-import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
 import androidx.lifecycle.map
-import com.google.firebase.FirebaseApp
+import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
@@ -63,10 +62,10 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
 
     override fun onCreate() {
         initShgardiLogger()
+        NetworkModule.initNetworkModule(this)
         super.onCreate()
         initFirebase()
         Timber.i("UpdateLocation, init from App class")
-        NetworkModule.initNetworkModule(this)
         disableDarkMode()
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
@@ -235,6 +234,10 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
 
     override fun getContext(): Context {
         return this
+    }
+
+    override fun isDevRelease(): Boolean {
+        return  !getIsDebugBuild() &&  getBuildType() == FlavorType.DEV
     }
 
     fun Status.toSocketStatus(): SocketStatus {

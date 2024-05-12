@@ -7,7 +7,6 @@ import com.mnasat.nashmi.courier.data.remote.configrations.FinanceAPIConfig
 import com.mnasat.nashmi.courier.data.remote.configrations.PermitConfig
 import com.shgardi.basecore.App
 import com.shgardi.basecore.data.utils.DebugEnvPrefs
-import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.network.ApiServiceFactory
 import dagger.Module
 import dagger.Provides
@@ -32,25 +31,20 @@ object ApiDiModule {
 
     @Provides
     @Singleton
-    fun baseAsyncApiService(
-        app: App, authenticate: ShgardiAuthenticate
-    ): ApiServices {
-        return ApiServiceFactory.getService(CourierAppAPIConfig(app))
+    fun baseAsyncApiService(): ApiServices {
+        return ApiServiceFactory.getService(CourierAppAPIConfig())
     }
 
     @Provides
     @Singleton
-    fun basePermitService(
-        app: App, authenticate: ShgardiAuthenticate, debugEnvPrefs: DebugEnvPrefs
+    fun basePermitService( debugEnvPrefs: DebugEnvPrefs
     ): PermitService {
-        return ApiServiceFactory.getService(PermitConfig(app, debugEnvPrefs))
+        return ApiServiceFactory.getService(PermitConfig(debugEnvPrefs))
     }
 
     @Provides
     @Singleton
-    fun provideFinanceApiService(
-        app: App, shgardiAuthenticate: ShgardiAuthenticate
-    ): FinanceApiServices {
+    fun provideFinanceApiService(app: App): FinanceApiServices {
         return ApiServiceFactory.getService(FinanceAPIConfig(app))
     }
 
