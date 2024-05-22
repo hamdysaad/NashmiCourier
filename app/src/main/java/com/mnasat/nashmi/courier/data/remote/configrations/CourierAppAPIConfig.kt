@@ -1,16 +1,11 @@
 package com.mnasat.nashmi.courier.data.remote.configrations
 
-import android.content.Context
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.data.remote.ApiServices
-import com.shgardi.basecore.App
-import com.shgardi.network.APIConfig
+import com.shgardi.network.BaseApiServiceConfig
 import retrofit2.Retrofit
 
-open class CourierAppAPIConfig(
-    private val app: App,
-) : APIConfig<ApiServices>() {
-
+open class CourierAppAPIConfig() : BaseApiServiceConfig<ApiServices>() {
 
     override fun addRetrofitConfig(retrofitBuilder: Retrofit.Builder) {
         super.addRetrofitConfig(retrofitBuilder)
@@ -21,13 +16,4 @@ open class CourierAppAPIConfig(
         return ApiServices::class.java
     }
 
-    override fun getBaseUrl(): String {
-        return app.getBaseUrl()
-    }
-
-    override fun getContext(): Context? {
-        return app.applicationContext
-    }
-
-    override fun getIsDebugBuild(): Boolean = app.getIsDebugBuild()
 }

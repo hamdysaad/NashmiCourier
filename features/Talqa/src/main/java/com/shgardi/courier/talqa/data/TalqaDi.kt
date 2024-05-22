@@ -1,6 +1,5 @@
 package com.shgardi.courier.talqa.data
 
-import com.shgardi.basecore.App
 import com.shgardi.basecore.data.IoDispatcher
 import com.shgardi.courier.talqa.data.datasource.TalqaProgramDataSource
 import com.shgardi.courier.talqa.data.network.TalqaApiConfig
@@ -12,7 +11,6 @@ import dagger.Module
 import dagger.Provides
 import dagger.Reusable
 import dagger.hilt.InstallIn
-import dagger.hilt.android.components.ViewModelComponent
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineDispatcher
 
@@ -33,11 +31,8 @@ object TalqaDi {
 
     @Provides
     @Reusable
-    fun provideIntroService(
-        app: App
-    ): TalqaApiService {
-        return ApiServiceFactory.getService(TalqaApiConfig(app))
+    fun provideIntroService(): TalqaApiService {
+        return ApiServiceFactory.getService(TalqaApiConfig())
     }
-
 
 }
