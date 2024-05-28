@@ -25,6 +25,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
 import com.shgardi.auth.domain.RefreshTokenUseCase
 import com.shgardi.authentication.presentation.biometrics.BiometricsPref
+import com.shgardi.basecore.data.DeviceTypeEnum
 import com.shgardi.basecore.data.utils.FlavorType
 import com.shgardi.basecore.pref.SettingsPrefs
 import com.shgardi.basecore.pref.ShgardiAuthenticate
@@ -82,7 +83,7 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
     }
 
     private fun initShgardiLogger() {
-        if (com.example.shgardilogger.BuildConfig.DEBUG.not()) return
+        if (getIsDebugBuild().not()) return
         ShgardiLoggerHandler.getInstance().initHandler(applicationContext)
     }
 
@@ -240,6 +241,18 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
 
     override fun isDevRelease(): Boolean {
         return  !getIsDebugBuild() &&  getBuildType() == FlavorType.DEV
+    }
+
+    override fun getNetworkUserType(): Int {
+        return  getUserType().typeId
+    }
+
+    override fun getNetworkDeviceType(): Int {
+        return  if(isGmsAvailable()) DeviceTypeEnum.GMS.typeId else DeviceTypeEnum.HMS.typeId
+    }
+
+    override fun getUserTypeString(): String {
+        return   getUserType().typeName
     }
 
     fun Status.toSocketStatus(): SocketStatus {
