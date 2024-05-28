@@ -34,6 +34,8 @@ object Config {
                 "com.google.firebase:firebase-appdistribution-gradle:${Versions.app_distribution}"
         const val google_secrets =
                 "com.google.android.libraries.mapsplatform.secrets-gradle-plugin:secrets-gradle-plugin:${Versions.google_secrets}"
+
+        const val huawei_services = "com.huawei.agconnect:agcp:1.2.1.301"
     }
 
     object Plugins {
@@ -55,6 +57,7 @@ object Config {
         const val checkDependencyUpdates = "name.remal.check-dependency-updates"
         const val artifactregistry = "com.google.cloud.artifactregistry.gradle-plugin"
         const val ksp = "com.google.devtools.ksp"
+        const val huawei_agconnect = "com.huawei.agconnect"
     }
 
     object LocalModules {

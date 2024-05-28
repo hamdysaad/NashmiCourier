@@ -107,6 +107,8 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
         return mCurrentActivity
     }
 
+    override fun getHuaweiAppId(): String = "104175219"
+
     private val internetConnObserver = Observer<NetworkState> {
         if (!it.isConnected) {
             startActivity(

@@ -1,5 +1,6 @@
 object Libraries {
 
+    const val huawei_safetydetect = "com.huawei.hms:safetydetect:4.0.3.300"
     const val play_integrity = "com.google.android.play:integrity:1.3.0"
     const val firebase_app_check = "com.google.firebase:firebase-appcheck-playintegrity:17.1.2"
     const val fragment_ktx = "androidx.fragment:fragment-ktx:${Versions.fragment_ktx}"
