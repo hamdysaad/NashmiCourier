@@ -209,5 +209,8 @@ interface ApiServices {
     @POST(ApiUrlsConstants.UPDATE_DRIVER_LOCATION)
     suspend fun updateDriverLocation(@Body reassignBody: UpdateLocationAPIModel): AppBaseResponse
 
+    @POST(ApiUrlsConstants.DRIVER_ACCEPT_ORDER)
+    suspend fun driverAcceptOrder(@Body acceptOrderModel: AcceptOrderModel): AppBaseResponse
+
 
 }

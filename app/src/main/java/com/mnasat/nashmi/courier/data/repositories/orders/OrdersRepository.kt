@@ -8,6 +8,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.requests.CreateOrderCourierWaitingTimeRequestBody
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
+import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.GetRunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
@@ -31,10 +32,10 @@ interface OrdersRepository {
     suspend fun getHistoryOrderDetails(orderId: String): NetworkResource<HistoryOrderDetails?>
     suspend fun getRunningOrders(): NetworkResource<GetRunningOrdersResponse?>
     suspend fun getOrderQueue(request: OrderQueueRequest): NetworkResource<OrderQueueResponse?>
-    suspend fun acceptOrderSocket(
-        orderId: String,
-        coroutineContext: CoroutineContext = Dispatchers.Default
-    ): SocketResource<String>
+//    suspend fun acceptOrderSocket(
+//        orderId: String,
+//        coroutineContext: CoroutineContext = Dispatchers.Default
+//    ): SocketResource<String>
 
     fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<NetworkResource<OrderModel?>>
     fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<NetworkResource<Boolean?>>
@@ -80,4 +81,6 @@ interface OrdersRepository {
     suspend fun askUserToPayOrder(orderId: String): NetworkResource<Boolean?>
     suspend fun createOrderCourierWaitingTime(createOrderCourierWaitingTimeRequestBody: CreateOrderCourierWaitingTimeRequestBody): NetworkResource<AppBaseResponse?>
     suspend fun getCourierWaitingTime(): NetworkResource<CourierWaitingTimeResponse?>
+    suspend fun driverAcceptOrder(acceptOrderModel: AcceptOrderModel): NetworkResource<AppBaseResponse?>
+
 }

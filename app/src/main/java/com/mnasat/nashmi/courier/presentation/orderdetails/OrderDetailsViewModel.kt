@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.orderdetails
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.*
 import com.mnasat.nashmi.courier.domain.usecases.orders.accept_order.AcceptOrderState
@@ -157,7 +158,8 @@ class OrderDetailsViewModel @Inject constructor(
         val coroutineContext = Dispatchers.Default
         acceptOrderJop = viewModelScope.launch(coroutineContext) {
             _driverAcceptOrderState.value = AcceptOrderState.Loading
-            val acceptOrderState = driverAcceptOrderUseCase.invoke(orderDetails , coroutineContext)
+            val acceptOrderModel = AcceptOrderModel(orderId!!)
+            val acceptOrderState = driverAcceptOrderUseCase.invoke(orderDetails , acceptOrderModel)
             if(acceptOrderState !is AcceptOrderState.AcceptOrderSuccess) {
                 _driverAcceptOrderState.value = acceptOrderState
                 return@launch
