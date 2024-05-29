@@ -3,16 +3,25 @@ package com.mnasat.nashmi.courier.presentation.orderdetails
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsResponse
-import com.mnasat.nashmi.courier.domain.usecases.orders.*
+import com.mnasat.nashmi.courier.domain.usecases.orders.DriverAcceptOrderUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
+import com.mnasat.nashmi.courier.domain.usecases.orders.OrdersQueue
+import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.domain.usecases.orders.accept_order.AcceptOrderState
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellation
 import com.mnasat.nashmi.courier.domain.usecases.orders.order_cancellation.OrderCancellationStatus
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.DriverAcceptedOrderSocketListener
-import com.mnasat.nashmi.courier.presentation.models.*
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
+import com.mnasat.nashmi.courier.presentation.models.DeclineOrderModel
+import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
+import com.mnasat.nashmi.courier.presentation.models.ItemModel
+import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.utiles.DECLINE_ORDER
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
+import com.mnasat.nashmi.courier.presentation.utiles.Parser
+import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import com.shgardi.basecore.utils.SubjectObserver
 import com.shgardi.network.DataLayerError
 import com.shgardi.network.NetworkResource
@@ -20,9 +29,13 @@ import com.shgardi.network.deferred.CallDeferedDataLayer
 import com.shgardi.socket.SocketMethodObserver
 import com.shgardi.socket.SocketService
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.*
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 import retrofit2.Response
 import shgardi.order.chat.group.domain.UnreadMessagesObserver
@@ -150,7 +163,6 @@ class OrderDetailsViewModel @Inject constructor(
 
         if (orderModel.orderType == OrderType.FOOD.type)
             orderModel.orderItemWithAdditionsList = getCustomItems(orderModel.items)
-
     }
 
     /*ON DRIVER ACCEPT ORDER*/
@@ -158,14 +170,9 @@ class OrderDetailsViewModel @Inject constructor(
         val coroutineContext = Dispatchers.Default
         acceptOrderJop = viewModelScope.launch(coroutineContext) {
             _driverAcceptOrderState.value = AcceptOrderState.Loading
-            val acceptOrderModel = AcceptOrderModel(orderId!!)
-            val acceptOrderState = driverAcceptOrderUseCase.invoke(orderDetails , acceptOrderModel)
-            if(acceptOrderState !is AcceptOrderState.AcceptOrderSuccess) {
-                _driverAcceptOrderState.value = acceptOrderState
-                return@launch
-            }
+            val acceptOrderState = driverAcceptOrderUseCase.invoke(orderDetails)
             delay(30 * 1000)
-            _driverAcceptOrderState.value = AcceptOrderState.Error
+            _driverAcceptOrderState.value = acceptOrderState
         }
     }
 

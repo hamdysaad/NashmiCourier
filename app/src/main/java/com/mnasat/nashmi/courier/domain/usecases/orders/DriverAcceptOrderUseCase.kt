@@ -23,13 +23,12 @@ class DriverAcceptOrderUseCase @Inject constructor(
 ) {
 
 
-    suspend operator fun invoke(orderModel: OrderModel?, acceptOrderModel: AcceptOrderModel, coroutineContext: CoroutineContext = Dispatchers.Default) =
+    suspend operator fun invoke(orderModel: OrderModel?, coroutineContext: CoroutineContext = Dispatchers.Default) =
         withContext(coroutineContext) {
 
             val orderId = orderModel?.id
             if(orderId.isNullOrEmpty())
                 return@withContext AcceptOrderState.OrderNotFound
-
 
             val generalConfig = generalConfigSingle.getGeneralConfig(coroutineContext)
 
@@ -39,8 +38,7 @@ class DriverAcceptOrderUseCase @Inject constructor(
             val pickingUpLocation = orderModel.pickupLocation
                 ?: return@withContext AcceptOrderState.OrderPickupNotFound
 
-
-            val maxAcceptDistance = generalConfig?.getMaxAcceptDistance() ?: 5000
+            val maxAcceptDistance = generalConfig.getMaxAcceptDistance() ?: 5000
             val location2 = ShgardiLatLng(pickingUpLocation.latitude, pickingUpLocation.longitude)
             val isOrderInPickupRange = checkLocationInRangeUseCase(
                 driverLocation,
@@ -54,19 +52,19 @@ class DriverAcceptOrderUseCase @Inject constructor(
                 return@withContext AcceptOrderState.OrderNotInPickupRang
             }
 
-            val canAcceptOnlineWithNegativeBalance = generalConfig?.getCanAcceptOnlineWithNegativeBalance() ?: true
+            val canAcceptOnlineWithNegativeBalance = generalConfig.getCanAcceptOnlineWithNegativeBalance() ?: true
             val isOnline = orderModel.isPaymentOnline()
 
 
             /*Check Wallet balance greater than limit*/
             if (!(canAcceptOnlineWithNegativeBalance && isOnline)) {
-                val courierBalanceLimitToAcceptOrder = generalConfig?.getCourierBalanceLimitToAcceptOrder() ?: 0f
+                val courierBalanceLimitToAcceptOrder = generalConfig.getCourierBalanceLimitToAcceptOrder() ?: 0f
                 val walletBalance =  getAvailableWalletAmount.invoke().data ?: 0f
                  if(walletBalance < courierBalanceLimitToAcceptOrder)
                      return@withContext AcceptOrderState.CantGetWallet
             }
 
-            val acceptOrderResource = ordersRepository.driverAcceptOrder(acceptOrderModel)
+            val acceptOrderResource = ordersRepository.driverAcceptOrder(AcceptOrderModel(orderId))
 
             if(acceptOrderResource.status == Status.SUCCESS)
                 return@withContext AcceptOrderState.AcceptOrderSuccess(orderId)
