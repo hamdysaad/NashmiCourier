@@ -3,10 +3,11 @@ package com.mnasat.nashmi.courier.domain.usecases.orders
 import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
+import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
 import com.mnasat.nashmi.courier.domain.usecases.orders.accept_order.AcceptOrderState
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
-import com.shgardi.socket.SocketStatus
+import com.shgardi.network.Status
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import shgardi.lib.wallet.domain.use_case.WalletAmountUseCase
@@ -22,7 +23,7 @@ class DriverAcceptOrderUseCase @Inject constructor(
 ) {
 
 
-    suspend operator fun invoke(orderModel: OrderModel?, coroutineContext: CoroutineContext = Dispatchers.Default) =
+    suspend operator fun invoke(orderModel: OrderModel?, acceptOrderModel: AcceptOrderModel, coroutineContext: CoroutineContext = Dispatchers.Default) =
         withContext(coroutineContext) {
 
             val orderId = orderModel?.id
@@ -65,10 +66,9 @@ class DriverAcceptOrderUseCase @Inject constructor(
                      return@withContext AcceptOrderState.CantGetWallet
             }
 
-            /*Accept with socket*/
-            val acceptOrderResource = ordersRepository.acceptOrderSocket(orderId)
+            val acceptOrderResource = ordersRepository.driverAcceptOrder(acceptOrderModel)
 
-            if(acceptOrderResource.status == SocketStatus.SUCCESS)
+            if(acceptOrderResource.status == Status.SUCCESS)
                 return@withContext AcceptOrderState.AcceptOrderSuccess(orderId)
 
             AcceptOrderState.AcceptOrderError(acceptOrderResource)

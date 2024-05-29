@@ -37,6 +37,9 @@ object ApiUrlsConstants {
     const val CHECK_REASSIGN_DRIVER = "ordering/api/1/GeneralRequest/CheckReAssignDriver"
     const val CREATE_REASSIGN_REQUEST = "ordering/api/1/GeneralRequest/Save"
 
+    const val DRIVER_ACCEPT_ORDER = "ordering/api/1/Orders/Driver/AcceptOrder"
+
+
 
     ////////////// Payment    //////////////
     const val GET_AVAILABLE_CURRENCIES = "payments/api/1/Currency/GetActive"

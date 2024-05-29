@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders.accept_order
 
-import com.shgardi.socket.SocketResource
+import com.shgardi.network.AppBaseResponse
+import com.shgardi.network.NetworkResource
 
 sealed class AcceptOrderState
 {
@@ -13,6 +14,6 @@ sealed class AcceptOrderState
     object OrderNotFound : AcceptOrderState()
     object Error : AcceptOrderState()
     data class AcceptOrderSuccess(val orderId : String) : AcceptOrderState()
-    data class AcceptOrderError(val acceptOrderResource: SocketResource<String>) : AcceptOrderState()
+    data class AcceptOrderError(val acceptOrderResource: NetworkResource<AppBaseResponse?>) : AcceptOrderState()
 }
 

@@ -66,11 +66,11 @@ class OrdersRepositoryImpl @Inject constructor(
         }.run()
     }
 
-    override suspend fun acceptOrderSocket(orderId: String, coroutineContext: CoroutineContext) =
-        withContext(coroutineContext) {
-            val arg = AcceptOrderModel(orderId)
-            socketService.invoke(ACCEPT_ORDER_FROM_LIST_QUEUE, arg).map { orderId }
-        }
+//    override suspend fun acceptOrderSocket(orderId: String, coroutineContext: CoroutineContext) =
+//        withContext(coroutineContext) {
+//            val arg = AcceptOrderModel(orderId)
+//            socketService.invoke(ACCEPT_ORDER_FROM_LIST_QUEUE, arg).map { orderId }
+//        }
 
     override fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<NetworkResource<OrderModel?>> {
         return MutableLiveData<NetworkResource<OrderModel?>>().apply {
@@ -217,5 +217,8 @@ class OrdersRepositoryImpl @Inject constructor(
 
     override suspend fun getCourierWaitingTime(): NetworkResource<CourierWaitingTimeResponse?> =
         remoteDataLayerOf { apiService.getCourierWaitingTime() }.run()
+
+    override suspend fun driverAcceptOrder(acceptOrderModel: AcceptOrderModel):  NetworkResource<AppBaseResponse?> =
+        remoteDataLayerOf { apiService.driverAcceptOrder(acceptOrderModel) }.run()
 
 }

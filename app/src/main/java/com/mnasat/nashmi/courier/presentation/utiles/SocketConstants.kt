@@ -4,7 +4,7 @@ const val ISSUE_INVOICE = "IssueInvoice"
 
 const val DRIVER_CANCEL_ORDER = "DriverCancelOrder"
 const val ACCEPT_ORDER = "AcceptOrder"
-const val ACCEPT_ORDER_FROM_LIST_QUEUE = "AcceptOrderFromQueue"
+//const val ACCEPT_ORDER_FROM_LIST_QUEUE = "AcceptOrderFromQueue"
 const val DECLINE_ORDER = "DeclineOrder"
 
 /*Invocation methods*/
