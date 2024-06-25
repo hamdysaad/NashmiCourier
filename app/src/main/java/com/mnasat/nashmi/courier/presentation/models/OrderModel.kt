@@ -297,15 +297,18 @@ open class OrderModel(
     }
 
     fun hasStorePoint(): Boolean {
-        return  pickupLocation?.latitude != 0.0 && pickupLocation?.longitude != 0.0
-//        return orderType in listOf(
-//            OrderType.FOOD,
-//            OrderType.Logistic,
-//            OrderType.NORMAL,
-//            OrderType.PACKAGE,
-//            OrderType.QR,
-//            OrderType.ShipmentServes
-//        )
+        return orderType in listOf(
+            OrderType.FOOD,
+            OrderType.Logistic,
+            OrderType.NORMAL,
+            OrderType.PACKAGE,
+            OrderType.QR,
+            OrderType.ShipmentServes,
+            OrderType.INTEGRATION,
+            OrderType.SYSTEM_INTEGRATION,
+            OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+            OrderType.SYSTEM_INTEGRATION_SILENT,
+        )
     }
 
     fun canReassign(): Boolean {
