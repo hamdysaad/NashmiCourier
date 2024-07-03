@@ -39,9 +39,7 @@ class AssigningSingle @Inject constructor(
 
     private fun addOrder(orderId: String?) {
         orderId ?: return
-
         orders.clear()
-
         if (hasOrder(orderId)) return
         AssigningSound.play(orderId)
         orders.add(AssigningOrder().apply {
@@ -66,17 +64,14 @@ class AssigningSingle @Inject constructor(
 
     private fun launchCountingOrder() {
         orders.forEach {
-            if (it.status == AssigningOrderStatus.NOT_DISPLAYED) it.orderId?.let { it1 ->
-                launchOrder(
-                    it1
-                )
+            if (it.status == AssigningOrderStatus.NOT_DISPLAYED)
+                it.orderId?.let { it1 -> launchOrder(it1)
             }
         }
     }
 
     private fun launchOrder(orderId: String) {
         CoroutineScope(Dispatchers.Default).launch {
-            AssigningLog.str("newOrderLD" + " has order=" + hasOrder(orderId))
             if (getOrderStatus(orderId) == AssigningOrderStatus.DISPLAYED) return@launch
             if (getOrderStatus(orderId) == AssigningOrderStatus.TIME_OUT) return@launch
             if (shgardiAuthenticate.isLoggedIn().not()) return@launch
