@@ -36,7 +36,6 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.Bat
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.OrderProcessLauncher
-import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.CourierActivityMainBinding
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
@@ -69,6 +68,7 @@ import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.basecore.utils.AskNotificationPermission
+import com.shgardi.basenavigation.ChatNavigator
 import com.shgardi.gms_hms_location.base.DialogToOpenSetting
 import com.shgardi.intercom.initIntercomUserData
 import com.shgardi.intercom.logoutFromIntercom
@@ -137,6 +137,9 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
 
     @Inject
     lateinit var progressContainerHandler: ProgressContainerHandler
+
+    @Inject
+    lateinit var chatNavigator: ChatNavigator
 
     var user: User = User()
     lateinit var navOptions: NavOptions
@@ -408,15 +411,17 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
                     reason = driverStatus?.reason ?: "",
                     suspensionTime = driverStatus?.suspensionTime ?: 0L,
                     onContactUsClicked = {
-                        NavigationHandler.navigateToCustomerSupport(
-                            this@MainActivity,
-                            generalConfigSingle.getGeneralConfigModel().isUseIntercomeChat()
-                        )
+                        openChatSupport()
                     },
                     onTimerFinished = {
                         onSuspensionTimeFinished()
                     })
         }
+    }
+
+    private fun openChatSupport() {
+        chatNavigator.openChatSessions(this)
+
     }
 
     private fun onSuspensionTimeFinished() {

@@ -281,14 +281,8 @@
 
         <activity
             android:name=".presentation.tutorial.TutorialActivity"
-           
-
             android:theme="@style/activityTheme" />
 
-        <activity
-            android:name=".presentation.supportchat.SupportChatActivity"
-            android:exported="true"
-            />
         <activity
             android:name=".clean.presentation.order_process.CancellationOrderActivity"
             android:exported="true"
@@ -356,6 +350,7 @@
             android:exported="false"
             android:launchMode="singleTask"
             />
+        <activity android:name=".presentation.supportchat.CourierChatSessionsListActivity" />
     </application>
 
 </manifest>
