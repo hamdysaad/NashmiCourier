@@ -6,7 +6,9 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.commit
 import androidx.fragment.app.replace
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
@@ -97,16 +99,21 @@ open class HeatMapFragment : CourierLocationBaseFragment<FragmentHeatMapBinding>
     }
 
     private fun initOnMapReady(iMyMap: IShgardiMap) {
-        lifecycleScope.launchWhenResumed {
-            map = iMyMap
-            map?.uiSettingsIsRotateGesturesEnabled = false
-            map?.uiSettingsIsCompassEnabled(false)
-            initDetectCurrentLocation(iMyMap)
-            initHeadMap(iMyMap)
-            initPolygons(iMyMap)
-            initProgramPolygons(iMyMap)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED){
+                try {
+                    map = iMyMap
+                    map?.uiSettingsIsRotateGesturesEnabled = false
+                    map?.uiSettingsIsCompassEnabled(false)
+                    initDetectCurrentLocation(iMyMap)
+                    initHeadMap(iMyMap)
+                    initPolygons(iMyMap)
+                    initProgramPolygons(iMyMap)
+                }catch (ex : Exception){
+                    ex.printStackTrace()
+                }
+            }
         }
-
     }
 
     private fun initProgramPolygons(iMyMap: IShgardiMap) {

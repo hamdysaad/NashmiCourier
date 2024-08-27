@@ -11,7 +11,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
@@ -25,17 +24,26 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
 import com.mnasat.nashmi.courier.presentation.side_menu.listeners.SideMenuListeners
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.CREATE_AHLY_BANK_ACCOUNT_ONLINE
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.PERMIT_SHGARDI_APP
+import com.mnasat.nashmi.courier.presentation.utiles.ShgardiAnimationUtils
+import com.mnasat.nashmi.courier.presentation.utiles.VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
+import com.mnasat.nashmi.courier.presentation.utiles.openWebViewActivity
+import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import com.shgardi.basecore.data.StackHolderFeature
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.basecore.utils.setSafeOnClickListener
+import com.shgardi.basenavigation.ChatNavigator
 import com.shgardi.complaint.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
 import com.shgardi.courier.talqa.domain.StackHolderUseCase
 import com.shgardi.courier.talqa.presentation.TalqaProgramActivity
-import com.shgardi.courier.talqa.domain.TalqaRunningShiftHandler
 import com.shgardi.network.Status
 import com.shgardi.rating.presentation.review.UserReviewsActivity
 import dagger.hilt.android.AndroidEntryPoint
@@ -58,9 +66,10 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
 
     @Inject
     lateinit var profilePref: ProfilePref
-
     @Inject
     lateinit var stackHolderUseCase : StackHolderUseCase
+    @Inject
+    lateinit var chatNavigator: ChatNavigator
 
 
     //change lang
@@ -349,7 +358,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
         }
 
         binding.flFrag.tvSideSupportt.setOnClickListener {
-            NavigationHandler.navigateToCustomerSupport(requireActivity() , getGeneralConfigModel().isUseIntercomeChat())
+            openChatSupport()
         }
 
         binding.flFrag.tvSideRequest.setOnClickListener {
@@ -388,6 +397,11 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>(), Sid
         binding.flFrag.clTalqaProgram.setSafeOnClickListener {
             navigateToTalqaProgram()
         }
+    }
+
+    private fun openChatSupport() {
+        val context = context ?: return
+        chatNavigator.openChatSessions(context)
     }
 
     private fun navigateToTalqaProgram() {

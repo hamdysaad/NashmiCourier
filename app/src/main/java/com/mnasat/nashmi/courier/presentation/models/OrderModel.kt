@@ -296,7 +296,6 @@ open class OrderModel(
         return 4
     }
 
-
     fun hasStorePoint(): Boolean {
         return orderType in listOf(
             OrderType.FOOD,
@@ -304,7 +303,11 @@ open class OrderModel(
             OrderType.NORMAL,
             OrderType.PACKAGE,
             OrderType.QR,
-            OrderType.ShipmentServes
+            OrderType.ShipmentServes,
+            OrderType.INTEGRATION,
+            OrderType.SYSTEM_INTEGRATION,
+            OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+            OrderType.SYSTEM_INTEGRATION_SILENT,
         )
     }
 

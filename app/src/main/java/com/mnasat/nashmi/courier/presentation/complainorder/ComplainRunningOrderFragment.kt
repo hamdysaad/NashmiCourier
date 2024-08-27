@@ -13,17 +13,26 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
 import app.shgardi.generalconfig.GeneralConfigSingle
-import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.LayoutComplainOrderBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.dialog.ComplainCustomDialog
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_NUMBER
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_TYPE
+import com.mnasat.nashmi.courier.presentation.utiles.OrderType
+import com.mnasat.nashmi.courier.presentation.utiles.PHONE_NUMBER
+import com.mnasat.nashmi.courier.presentation.utiles.REQUEST_CALL_PERMISSIONS
+import com.mnasat.nashmi.courier.presentation.utiles.call
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.makeCallInFragment
 import com.shgardi.basecore.utils.callUs
+import com.shgardi.basenavigation.ChatNavigator
+import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -49,9 +58,10 @@ class ComplainRunningOrderFragment : CourierAppBaseAFragment<LayoutComplainOrder
     private var complainTitle = ""
     private var isValidDescription = false
     private var isValidReason = false
-
     @Inject
     lateinit var generalConfigSingle: GeneralConfigSingle
+    @Inject
+    lateinit var chatNavigator: ChatNavigator
 
 
     override val layoutRes: Int
@@ -119,17 +129,14 @@ class ComplainRunningOrderFragment : CourierAppBaseAFragment<LayoutComplainOrder
             }
 
             ibChat -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    NavigationHandler.navigateToCustomerSupport(requireActivity(), generalConfigSingle.getGeneralConfigModel().isUseIntercomeChat())
-                } else {
-                    Toast.makeText(
-                        activity,
-                        getString(R.string.no_internet_connection),
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+                openChatSupport()
             }
         }
+    }
+
+    private fun openChatSupport() {
+        val context = context ?: return
+        chatNavigator.openChatSessions(context)
     }
 
     override fun onRadioButtonItemClick(position: Int) {
