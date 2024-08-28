@@ -240,10 +240,6 @@ dependencies {
     //==============arch_lifecycle============
     implementation(Libraries.arch_lifecycle)
 
-    //==============arch_lifecycle============
-    implementation(Libraries.arch_lifecycle)
-
-
     //====================Convert Observable to LiveData===============
     implementation(Libraries.lifecycle_reactivestreams)
 
