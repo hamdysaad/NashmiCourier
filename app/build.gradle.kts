@@ -29,7 +29,7 @@ android {
 
     defaultConfig {
         multiDexEnabled = true
-        applicationId = Config.AppConfig.appId
+        applicationId = "com.mnasat.nashmi.courier"
         minSdk = Config.AppConfig.minSdkVersion
         targetSdk = Config.AppConfig.compileSdkVersion
         versionCode = Config.AppConfig.versionCode

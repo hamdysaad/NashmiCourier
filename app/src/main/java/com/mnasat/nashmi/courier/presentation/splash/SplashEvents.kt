@@ -15,6 +15,7 @@ sealed class SplashEvents : BaseEvent() {
     object GoToCompleteProfileScreen: SplashEvents()
     object GoToCreatePasswordScreen: SplashEvents()
     object OpenTutorialScreen: SplashEvents()
+    class Error(val throwable: Throwable?): SplashEvents()
 
 
 
