@@ -3,31 +3,25 @@ package com.mnasat.nashmi.courier.presentation.authentication.suspension
 import android.content.Context
 import android.content.Intent
 import app.shgardi.generalconfig.GeneralConfigSingle
-import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.shgardi.authentication.presentation.suspention.TempSuspendedActivity
+import com.shgardi.basenavigation.ChatNavigator
 import dagger.hilt.android.AndroidEntryPoint
-import io.intercom.android.sdk.Intercom
 import javax.inject.Inject
 
 @AndroidEntryPoint
 class CourierSuspensionActivity : TempSuspendedActivity() {
 
-    @Inject
-    lateinit var logoutManger: CourierLogoutManger
-
+    @Inject lateinit var logoutManger: CourierLogoutManger
+    @Inject lateinit var chatNavigator : ChatNavigator
 
     @Inject
     lateinit var generalConfigSingle: GeneralConfigSingle
 
     override fun onContactBtnClicked() {
-        if (!isLoggedIn)
-            Intercom.client().registerUnidentifiedUser()
-        NavigationHandler.navigateToCustomerSupport(
-            this,
-            generalConfigSingle.getGeneralConfigModel().isUseIntercomeChat()
-        )
+        if (!isLoggedIn)  return
+        chatNavigator.openChatSessions(this)
     }
 
     override fun onDoneBtnClicked() {

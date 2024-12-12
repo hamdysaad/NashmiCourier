@@ -50,6 +50,7 @@ import com.mnasat.nashmi.courier.visible
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.data.utils.images.imageCatalogUrl
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
+import com.shgardi.basenavigation.ChatNavigator
 import com.shgardi.rating.presentation.rate.RateOrderBottomSheetFragment
 import com.shgardi.rating.presentation.rate.RateOrderListener
 import com.shgardi.shgardimap.IShgardiMap
@@ -64,12 +65,16 @@ import shgardi.order.chat.group.presentation.ChatInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import timber.log.Timber
 import java.util.Locale
+import javax.inject.Inject
 
 @AndroidEntryPoint
 open class NewOrderProcessActivity :
     CourierLocationBaseActivity<ActivityFinalOrderProcessBinding>(),
     RecipientInfoChatInterface,
     NewConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
+
+    @Inject
+    lateinit var chatNavigator: ChatNavigator
 
     private var myOrderId: String? = null
     private var confirmOrderWasReadyDialogFragment: NewConfirmOrderWasReadyDialogFragment? = null
@@ -547,10 +552,7 @@ open class NewOrderProcessActivity :
     }
 
     fun navigateToCustomerSupport() = ClickUtills.canClick {
-        NavigationHandler.navigateToCustomerSupport(
-            this@NewOrderProcessActivity,
-            isUseIntercomeChat()
-        )
+        chatNavigator.openChatSessions(this)
     }
 
     fun reassign() = ClickUtills.canClick {
@@ -632,9 +634,9 @@ open class NewOrderProcessActivity :
     private fun showRecipientInfoFragment(order: OrderModel?) {
         if (order == null) return
 
-        val orderType =  order.orderType ?: OrderType.Logistic
-        val orderStatus =  order.orderStatus ?: OrderStatus.SUBMITTED
-        val isCommunicationInfoDimmed = OrderModel.isUserInfoDimmed(orderType,orderStatus)
+        val orderType = order.orderType ?: OrderType.Logistic
+        val orderStatus = order.orderStatus ?: OrderStatus.SUBMITTED
+        val isCommunicationInfoDimmed = OrderModel.isUserInfoDimmed(orderType, orderStatus)
         supportFragmentManager.commit {
             setReorderingAllowed(true)
             val user = orderProcessViewModel.getOrderUserInfo()
@@ -652,7 +654,7 @@ open class NewOrderProcessActivity :
                         imageUrl = user.userImage.let { imageIdentityURL.plus(it) },
                         callIcon = R.drawable.ic_call_selector,
 
-                    ),
+                        ),
                     secondRecipient = RecipientInfoFragmentArgument.User(
                         label = getString(R.string.label_store_name),
                         name = order.store?.fullName ?: "",

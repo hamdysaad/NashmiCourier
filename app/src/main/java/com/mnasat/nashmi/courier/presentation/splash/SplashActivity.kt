@@ -12,7 +12,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import base.shgardi.basestructure.data_layer.BasePushNotificationType.CHAT_SUPPORT_MESSAGE
-import base.shgardi.basestructure.presentation.dialogs.ForceUpdateDialog
 import base.shgardi.basestructure.presentation.dialogs.SimpleErrorWithRetryDialog
 import com.google.android.libraries.places.api.Places
 import com.mnasat.nashmi.courier.CommonPrefs
@@ -28,10 +27,10 @@ import com.mnasat.nashmi.courier.presentation.utiles.FCM_NOTIFICATION_TYPE
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.push_notification.Suspend
 import com.shgardi.authentication.presentation.AuthScreenName
-import com.shgardi.authentication.presentation.AuthenticationActivity
 import com.shgardi.basecore.App
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.presentation.bases.BaseActivity
+import com.shgardi.basecore.presentation.dialogs.ForceUpdateDialog
 import com.shgardi.basecore.presentation.utils.openExternalBrowser
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
@@ -47,9 +46,14 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     private var currentActivity: Activity? = null
     private val viewModel: SplashViewModel by viewModels()
 
-    @Inject lateinit var profilePref: ProfilePref
-    @Inject lateinit var logoutManger: CourierLogoutManger
-    @Inject lateinit var app: App
+    @Inject
+    lateinit var profilePref: ProfilePref
+
+    @Inject
+    lateinit var logoutManger: CourierLogoutManger
+
+    @Inject
+    lateinit var app: App
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -64,21 +68,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         get() = R.layout.activity_splash
 
     override fun initUI(savedInstanceState: Bundle?) {
-        val isDestroyed  =  currentActivity?.isDestroyed ?: true
-        if(currentActivity != null && !isDestroyed && isLoggedIn()) {
-            openHomeActivity()
-            finish()
-            return
-        }
         binding.slogan = CommonPrefs.getSlogan()
         getConfigThenPrepareApp()
         observeUiState()
         observeEvents()
         initGooglePlaces()
-    }
-
-    private fun isLoggedIn(): Boolean {
-       return viewModel.isLoggedIn()
     }
 
     private fun initGooglePlaces() {
@@ -90,16 +84,13 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state().collectLatest {
                     if (it.isError) {
-                        showErrorRetryDialog(it.errorMessage ?: getString(it.errorResId),
-                            onRetry = { checkShouldShowTutorial() })
+                        showErrorRetryDialog(
+                            it.errorMessage ?: getString(it.errorResId),
+                        ) { viewModel.start() }
                     }
                 }
             }
         }
-    }
-
-    private fun checkShouldShowTutorial() {
-        viewModel.checkShouldShowTutorials()
     }
 
     private fun observeEvents() {
@@ -113,8 +104,16 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                     is SplashEvents.GoToCompleteProfileScreen -> openCompleteProfileActivity()
                     is SplashEvents.GoToCreatePasswordScreen -> openCreatePasswordActivity()
                     is SplashEvents.GoToUserSuspendedScreen -> openSuspendActivity(
-                        event.reason, event.isTempSuspension, event.time
+                        event.reason,
+                        event.isTempSuspension,
+                        event.time
                     )
+
+                    is SplashEvents.Error -> showErrorRetryDialog(
+                        event.throwable?.message ?: getString(R.string.something_went_wrong)
+                    ) {
+                        viewModel.start()
+                    }
                 }
             }
         }
@@ -129,7 +128,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         ForceUpdateDialog.showDialog(this,
             isForceUpdate,
             { updateNow() },
-            { checkShouldShowTutorial() })
+            { viewModel.start(skipForceUpdate = true)}
+        )
     }
 
     private fun updateNow() {
@@ -153,7 +153,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
             }
             return
         }
-        viewModel.getGeneralConfig()
         viewModel.start()
     }
 
@@ -202,6 +201,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                 val sessionId = intent.getStringExtra("chatSessionId")
                 sessionId?.let { otherActivityIntent = ChatSupportActivity.getIntent(this, it) }
             }
+
             else -> {}
         }
         startActivity(mainActivityIntent)

@@ -6,8 +6,7 @@ import androidx.lifecycle.viewModelScope
 import app.shgardi.generalconfig.GeneralConfigSingle
 import base.shgardi.basestructure.domain.usecaes.common.CheckForUpdatesUseCase
 import base.shgardi.basestructure.utils.getVersionName
-import com.mnasat.nashmi.courier.CommonPrefs
-import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
+import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
 import com.shgardi.auth.domain.CheckSessionUseCase
 import com.shgardi.auth.domain.GetUserStatusUseCase
@@ -15,10 +14,10 @@ import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.pref.ShgardiAuthenticate
 import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.basecore.presentation.bases.BaseViewModel2
-import com.shgardi.network.Status
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -30,131 +29,31 @@ class SplashViewModel @Inject constructor(
     private val checkStatusUseCase: GetUserStatusUseCase,
     private val updateDriverLocationSingle: UpdateDriverLocationSingle,
     private val generalConfigSingle: GeneralConfigSingle,
-    private val shgardiAuthenticate: ShgardiAuthenticate
+    private val shgardiAuthenticate: ShgardiAuthenticate,
+    private val prepareSplashUseCase: PrepareSplashUseCase
 ) : BaseViewModel2<BaseUiState, SplashEvents>() {
 
 
     override fun state(): Flow<BaseUiState> {
         return state.filterIsInstance()
     }
+
     private val appVersion = context.getVersionName().toDoubleOrNull() ?: 0.0
 
     init {
         generalConfigSingle.init()
     }
 
-
-    fun start() {
-        checkForUpdates()
-    }
-
-    private fun checkForUpdates() {
-        viewModelScope.launch(exceptionHandler) {
-            updatesUseCase.invoke(UserType.DRIVER.typeId).collectLatest {
-                when (it.status) {
-                    Status.LOADING -> triggerLoadingState()
-                    Status.SUCCESS -> {
-                        it.data?.let { response ->
-                            val lastVersion = response.lastVersion.toDoubleOrNull() ?: 0.0
-                            val minimumSupportVersion =
-                                response.minimumSupportVersion.toDoubleOrNull() ?: 0.0
-                            if (appVersion < lastVersion) {
-                                triggerEvent(
-                                    SplashEvents.ShowNewUpdateDialog(appVersion < minimumSupportVersion)
-                                )
-                                return@collectLatest
-                            }
-                        }
-                        checkShouldShowTutorials()
-                    }
-                    else -> {
-                        checkShouldShowTutorials()
-                    }
-                }
-            }
-        }
-    }
-
-    fun checkShouldShowTutorials() {
-        if (MyPrefs.getTutorialState() != "displayed") {
-            triggerEvent(SplashEvents.OpenTutorialScreen)
-            return
-        }
-        checkCourierSession()
-    }
-
-
-    private fun checkCourierSession() {
-        viewModelScope.launch(exceptionHandler) {
-            checkSessionUseCase.invoke().collectLatest {
-                when (it.status) {
-                    Status.LOADING -> triggerLoadingState()
-                    Status.SUCCESS -> {
-                        if (it.data == true) {
-                            checkCourierStatus()
-                        } else {
-                            triggerEvent(SplashEvents.GoToLoginAndSignUpScreen)
-                        }
-                    }
-                    else -> triggerErrorState(it.message)
-                }
-            }
-        }
-    }
-
-    private fun checkCourierStatus() {
-        viewModelScope.launch(exceptionHandler) {
-            checkStatusUseCase.invoke().collectLatest {
-                when (it.status) {
-                    Status.LOADING -> triggerLoadingState()
-                    Status.SUCCESS -> {
-                        it.data?.let { response ->
-                            updateDriverLocationSingle.setIsDedicated(response.isDedicatedCourier)
-                            when {
-                                !response.isCompleted -> triggerEvent(SplashEvents.GoToCompleteProfileScreen)
-                                !response.hasPassword -> triggerEvent(SplashEvents.GoToCreatePasswordScreen)
-                                response.isSuspended -> triggerEvent(
-                                    SplashEvents.GoToUserSuspendedScreen(
-                                        response.suspend?.isTempSuspenden ?: false,
-                                        response.suspend?.suspendedTill ?: 0,
-                                        response.suspend?.reason ?: ""
-                                    )
-                                )
-                                else -> triggerEvent(SplashEvents.GoToMainScreen)
-                            }
-                        } ?: triggerEvent(SplashEvents.GoToMainScreen)
-                    }
-                    else -> triggerErrorState(it.message)
-                }
-            }
-        }
-    }
-
-    //TODO to be refactored
-    fun getGeneralConfig() {
+    fun start(skipForceUpdate : Boolean = false) {
         viewModelScope.launch {
-            generalConfigSingle.refreshGeneralConfigSuspended().let {
-                val slogan = it.getCourierAppSlogan()
-                CommonPrefs.setSlogan(slogan)
-            }
+            val event = prepareSplashUseCase.invoke(
+                appVersion = appVersion,
+                userType = UserType.DRIVER.typeId,
+                isDebug = BuildConfig.DEBUG,
+                skipCheckForUpdate = skipForceUpdate
+            )
+            triggerEvent(event)
         }
-
     }
-
-    fun isLoggedIn() = shgardiAuthenticate.isLoggedIn()
-
-//
-//    override val loadingUiState: BaseUiState
-//        get() = BaseUiState(isLoading = true)
-//
-//    override fun errorState(errorMessage: String?, errorResId: Int): BaseUiState {
-//        return BaseUiState(
-//            isError = true, errorResId = errorResId, errorMessage = errorMessage
-//        )
-//    }
-//
-//    override fun initialUiState(): BaseUiState {
-//        return BaseUiState()
-//    }
 
 }

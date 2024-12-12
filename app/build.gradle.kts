@@ -29,11 +29,11 @@ android {
 
     defaultConfig {
         multiDexEnabled = true
-        applicationId = Config.AppConfig.appId
+        applicationId = "com.mnasat.nashmi.courier"
         minSdk = Config.AppConfig.minSdkVersion
         targetSdk = Config.AppConfig.compileSdkVersion
-        versionCode = Config.AppConfig.versionCode
-        versionName = Config.AppConfig.versionName
+        versionCode = 219
+        versionName = "4.84"
         testInstrumentationRunner = Config.AppConfig.testRunner
         resourceConfigurations.add("en")
         resourceConfigurations.add("ar")
@@ -239,10 +239,6 @@ dependencies {
 
     //==============arch_lifecycle============
     implementation(Libraries.arch_lifecycle)
-
-    //==============arch_lifecycle============
-    implementation(Libraries.arch_lifecycle)
-
 
     //====================Convert Observable to LiveData===============
     implementation(Libraries.lifecycle_reactivestreams)

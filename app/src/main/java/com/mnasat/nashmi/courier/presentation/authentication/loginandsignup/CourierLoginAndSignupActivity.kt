@@ -5,10 +5,12 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
+import com.shgardi.authentication.databinding.ActivityAuthenticationBinding
 import com.shgardi.authentication.presentation.AuthScreenName
 import com.shgardi.authentication.presentation.LoginAndSignupActivity
 import com.shgardi.basecore.data.UserType
@@ -16,7 +18,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
+class CourierLoginAndSignupActivity : LoginAndSignupActivity<ActivityAuthenticationBinding>() {
 
     @Inject
     lateinit var updateDriverLocationSingle: UpdateDriverLocationSingle
@@ -30,6 +32,9 @@ class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
         if (intent.getBooleanExtra(OPEN_USER_UNSUSPENDED_DIALOG, false))
             UnSuspendDialog(this).showDialog { }
     }
+
+    override val layoutRes: Int
+        get() = R.layout.activity_authentication
 
     override fun goToMainScreen(withoutLogin: Boolean) {
         getUserProfileViewModel.getLocaleUserData {

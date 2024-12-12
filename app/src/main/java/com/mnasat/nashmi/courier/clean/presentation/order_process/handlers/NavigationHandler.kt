@@ -10,10 +10,8 @@ import com.mnasat.nashmi.courier.clean.presentation.complaint.ComplaintActivity
 import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
 import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.AttachInvoiceActivity
-import com.mnasat.nashmi.courier.presentation.models.LauncherType
-import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
+import com.mnasat.nashmi.courier.presentation.supportchat.CourierChatSessionsListActivity
 import com.mnasat.nashmi.courier.presentation.utiles.openWebViewActivity
-import com.shgardi.intercom.startIntercom
 import shgardi.order.chat.group.presentation.ChatInfo
 
 object NavigationHandler {
@@ -50,11 +48,8 @@ object NavigationHandler {
         )
     }
 
-    fun navigateToCustomerSupport(activity: Activity , useIntercomeChat : Boolean) {
-        if (useIntercomeChat) {
-            startIntercom()
-        } else
-            startSupportChat(activity, LauncherType.HOME_MENU)
+    fun navigateToCustomerSupport(activity: Activity) {
+        CourierChatSessionsListActivity.start(activity)
     }
 
     fun navigateToComplaintRunningOrder(
