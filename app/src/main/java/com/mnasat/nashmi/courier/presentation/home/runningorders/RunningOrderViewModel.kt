@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
 import com.mnasat.nashmi.courier.domain.usecases.orders.socket.ForceDriverAcceptedOrderSocketListener
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.shgardi.network.NetworkResource
 import com.shgardi.socket.SocketMethodObserver
@@ -164,7 +165,7 @@ class RunningOrderViewModel @Inject constructor(
                 it.name,
                 it.phoneNumber,
                 it.profileImageURL,
-                isUserInfoDimmed = it.isUserInfoDimmed()
+                isPhoneNumberDimmed = OrderModel.isPhoneNumberDimmed(it.orderType,it.orderStatus)
             )
         }
         return data ?: emptyList()

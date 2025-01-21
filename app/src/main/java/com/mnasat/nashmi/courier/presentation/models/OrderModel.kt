@@ -498,12 +498,16 @@ open class OrderModel(
        return isUserInfoDimmed(orderType , orderStatus)
     }
 
+    fun isPhoneNumberDimmed() = isPhoneNumberDimmed(orderType , orderStatus)
 
     companion object{
         fun isUserInfoDimmed(orderType: Int , orderStatus : Int): Boolean {
             return orderType in listOf( OrderType.Logistic, OrderType.ShipmentServes , OrderType.FOOD)
                     && orderStatus < OrderStatusEnum.Pickingup
         }
+
+        fun isPhoneNumberDimmed(orderType: Int? , orderStatus : Int?) = orderType in listOf(OrderType.FOOD) && ( orderStatus ?: OrderStatusEnum.SUBMITTED) <  OrderStatusEnum.Delivering
+
     }
 }
 
