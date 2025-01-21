@@ -93,9 +93,11 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="15dp"
             android:contentDescription="@null"
+            app:isEnabled="@{!model.isPhoneNumberDimmed}"
             android:onClick="@{(v)-> onCallClickListener.onClick(v)}"
             android:paddingBottom="5dp"
-            android:src="@drawable/ic_call"
+            android:src="@{model.isPhoneNumberDimmed ? @drawable/ic_call_dimmed : @drawable/ic_call}"
+            tools:src="@drawable/ic_call"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
             app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
