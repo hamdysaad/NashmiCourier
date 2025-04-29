@@ -17,4 +17,5 @@ object OrderType {
     const val Logistic = 16
     const val QR = 17
     const val ShipmentServes = 19
+    const val Rahal = 21
 }

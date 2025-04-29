@@ -308,6 +308,7 @@ open class OrderModel(
             OrderType.SYSTEM_INTEGRATION,
             OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
             OrderType.SYSTEM_INTEGRATION_SILENT,
+            OrderType.Rahal,
         )
     }
 
