@@ -10,6 +10,8 @@ import androidx.navigation.ui.setupWithNavController
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.navigation.ui.navigateUp
+import base.coreresource.BaseColors
+import base.coreresource.BaseDrawables
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.databinding.ActivityWithDrawBinding
 
@@ -61,11 +63,11 @@ class WithDrawActivity : BaseActivity<ActivityWithDrawBinding>() {
 
     private fun setupToolBar() {
         binding.toolbar.navigationIcon =
-            ResourcesCompat.getDrawable(resources, R.drawable.arrow_donate_back, null)
+            ResourcesCompat.getDrawable(resources, BaseDrawables.arrow_donate_back, null)
         binding.toolbar.setNavigationIconTint(
             ResourcesCompat.getColor(
                 resources,
-                R.color.black,
+                BaseColors.black,
                 null
             )
         )

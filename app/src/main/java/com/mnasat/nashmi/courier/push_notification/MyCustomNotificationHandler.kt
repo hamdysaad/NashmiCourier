@@ -13,9 +13,9 @@ import android.os.Build
 import android.os.Parcelable
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.example.shgardilogger.data.db.notification.NotificationModel
-import com.example.shgardilogger.data.db.notification.NotificationTypeEnum
-import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
+import app.shgardilogger.data.db.notification.NotificationModel
+import app.shgardilogger.data.db.notification.NotificationTypeEnum
+import app.shgardilogger.presentation.handler.ShgardiLoggerHandler
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.NashmiApplication
 import com.mnasat.nashmi.courier.getNotificationType
@@ -25,12 +25,12 @@ import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.shgardi.basecore.App
 import com.shgardi.basecore.push_notification.ShgardiRemoteMessages
-import com.shgardi.intercom.handlePush
 import kotlinx.android.parcel.Parcelize
 import shgardi.finance.wallet.presentation.WalletCourierActivity
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.shgardi.intercom.handlePush
 
 @Singleton
 class MyCustomNotificationHandler @Inject constructor(

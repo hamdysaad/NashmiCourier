@@ -7,6 +7,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
+import base.coreresource.BaseColors
 import com.shgardi.network.Status
 import com.shgardi.basecore.presentation.extensions.navigateSafe
 import com.mnasat.nashmi.courier.R
@@ -120,7 +121,7 @@ class RedeemPointsFragment : CourierAppBaseAFragment<FragmentRedeemPointsBinding
                 R.drawable.ic_error_redeem,
                 getString(R.string.error),
                 msg,
-                R.color.red
+                BaseColors.red
             )
         )
     }

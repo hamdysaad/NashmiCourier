@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.lifecycle.MutableLiveData
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.coreresource.BaseColors
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAllShiftsPremiumBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftsPremiumAdapter
@@ -60,7 +61,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
         if (vm.isEnableAddBtn()) binding?.btnAdd?.backgroundTintList =
             AppCompatResources.getColorStateList(
                 this,
-                R.color.outrageous_orange
+                BaseColors.outrageous_orange
             ) else binding?.btnAdd?.backgroundTintList =
             AppCompatResources.getColorStateList(
                 this,

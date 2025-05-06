@@ -12,7 +12,8 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.map
-import com.example.shgardilogger.presentation.handler.ShgardiLoggerHandler
+import app.shgardilogger.presentation.handler.ShgardiLoggerHandler
+import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
@@ -239,6 +240,23 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
         return this
     }
 
+    override fun getIsDebugBuild(): Boolean {
+       return BuildConfig.DEBUG
+    }
+
+    override fun getBaseUrl(): String {
+        return when (getFlavorType()) {
+            FlavorType.DEV.value -> "https://api-dev.shgardi.app/"
+            FlavorType.STAGING.value -> "https://api-stage.shgardi.app/"
+            FlavorType.PROD.value -> "https://api.shgardi.app/"
+            else -> "https://api.shgardi.app/"
+        }
+    }
+
+    override fun getSocketUrl(): String {
+        return getBaseUrl() + "socket"
+    }
+
     override fun isDevRelease(): Boolean {
         return  !getIsDebugBuild() &&  getBuildType() == FlavorType.DEV
     }
@@ -253,6 +271,10 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
 
     override fun getUserTypeString(): String {
         return   getUserType().typeName
+    }
+
+    override fun getTenantId(): String {
+        TODO("Not yet implemented")
     }
 
     fun Status.toSocketStatus(): SocketStatus {

@@ -10,6 +10,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import base.coreresource.BaseStrings
 import com.mnasat.nashmi.courier.R
 
 class CallHandler {
@@ -17,7 +18,7 @@ class CallHandler {
 
     private var onPermissionDenied: (() -> Unit)? = {
         context?.let {
-            doToast(it , it.getString(R.string.should_give_permission))
+            doToast(it , it.getString(BaseStrings.should_give_permission))
         }
     }
     private var phone: String? = null

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Parcelable
 import androidx.annotation.Keep
+import base.coreresource.BaseStrings
 import kotlinx.android.parcel.Parcelize
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.presentation.withdraw.bankaccount.ClaimType
@@ -38,7 +39,7 @@ data class ClaimResponse(
         }else {
             String.format(
                 context.getString(R.string.transaction_fee),
-                getFinalCommission().toString()).plus(" ").plus(context.getString(R.string.sar))
+                getFinalCommission().toString()).plus(" ").plus(context.getString(BaseStrings.sar))
         }
 
 

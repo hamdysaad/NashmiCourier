@@ -1,12 +1,12 @@
-import org.jetbrains.kotlin.kapt3.base.Kapt.kapt
-
 plugins {
     id(Config.Plugins.androidLibrary)
     id(Config.Plugins.jetbrainskotlinAndroid)
     id(Config.Plugins.kotlinAndroid)
     id(Config.Plugins.kotlinKapt)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.ksp)
     id(Config.Plugins.kotlin_parcelize)
-    id(Config.Plugins.hilt)
+
 }
 
 android {
@@ -29,12 +29,13 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = Config.sourceCompatibility
+        targetCompatibility = Config.targetCompatibility
     }
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = Config.jvmTarget
     }
+
 
 
     buildFeatures {
@@ -44,13 +45,13 @@ android {
 
 dependencies {
     //===================== Base module=====================
-    implementation( project("path" to Config.LocalModules.baseCore) )
-    implementation( project("path" to Config.LocalModules.baseNetwork))
+    implementation(project("path" to Config.LocalModules.baseCore))
+    implementation(project("path" to Config.LocalModules.baseNetwork))
 
 
     //=================hilt=================
-    implementation(Libraries.hilt_android)
-    kapt(Libraries.hilt_compiler)
+    api(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
 
     //=================Kotlin kts component=====================
     implementation(Libraries.fragment_ktx)

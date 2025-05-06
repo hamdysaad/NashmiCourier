@@ -4,7 +4,6 @@ import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.example.shgardilogger.presentation.network.NetworkStatus
 import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
 import com.mnasat.nashmi.courier.domain.models.responses.Image
 import com.mnasat.nashmi.courier.domain.models.responses.UpdateDocumentResponse

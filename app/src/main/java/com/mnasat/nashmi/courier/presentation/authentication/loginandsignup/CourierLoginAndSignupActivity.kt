@@ -5,11 +5,11 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
-import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
+import com.shgardi.authentication.R
 import com.shgardi.authentication.databinding.ActivityAuthenticationBinding
 import com.shgardi.authentication.presentation.AuthScreenName
 import com.shgardi.authentication.presentation.LoginAndSignupActivity

@@ -16,6 +16,8 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.enableSavedStateHandles
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import base.coreresource.BaseColors
+import base.coreresource.BaseStrings
 import base.shgardi.basestructure.utils.ToastUtils
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
@@ -202,7 +204,7 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
 
     private fun enableVehiclePlateCard() {
         binding.ivEditVehiclePlateCard.visibility = View.GONE
-        binding.ivVehiclePlate.setTextColor(resources.getColor(R.color.subtitle))
+        binding.ivVehiclePlate.setTextColor(resources.getColor(BaseColors.subtitle))
         binding.ivVehiclePlate.textSize = 12f
         binding.firstPinView.isEnabled = true
         binding.secondPinView.isEnabled = true
@@ -212,7 +214,7 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
 
     private fun disableVehiclePlateCard() {
         binding.ivEditVehiclePlateCard.visibility = View.VISIBLE
-        binding.ivVehiclePlate.setTextColor(resources.getColor(R.color.very_dark_grey))
+        binding.ivVehiclePlate.setTextColor(resources.getColor(BaseColors.very_dark_grey))
         binding.ivVehiclePlate.textSize = 18f
         binding.firstPinView.isEnabled = false
         binding.secondPinView.isEnabled = false
@@ -258,7 +260,7 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
         )
         if (vehicleType == null) {
             binding.selectVehicleType.vehicleIcon.visibility = View.GONE
-            binding.selectVehicleType.vehicleTypeText.setText(com.shgardi.authentication.R.string.vehicle_type)
+            binding.selectVehicleType.vehicleTypeText.setText(BaseStrings.vehicle_type)
             onEnableSaveButton(false)
         } else {
             vehicleType.let {
@@ -415,7 +417,7 @@ class EditeVehicleInfoFragment : BaseFragment<FragmentEditeVehicleInfoBinding>()
                 return
             }
         }
-        toast(getString(com.shgardi.authentication.R.string.error_message_large_image))
+        toast(getString(BaseStrings.error_message_large_image))
     }
     private fun updateVehicleImage(image: File, imageView: AppCompatImageView) {
         val preparedImage = ShgardiFileUtils.prepareCourierRegistrationImage(requireContext(), image)

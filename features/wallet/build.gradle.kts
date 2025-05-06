@@ -3,7 +3,8 @@ plugins {
     id(Config.Plugins.jetbrainskotlinAndroid)
     id(Config.Plugins.kotlinAndroid)
     id(Config.Plugins.kotlinKapt)
-    id(Config.Plugins.hilt)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.ksp)
     id(Config.Plugins.kotlin_parcelize)
     id(Config.Plugins.navigationSafeArgs)
 
@@ -28,13 +29,13 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = Config.sourceCompatibility
+        targetCompatibility = Config.targetCompatibility
+    }
+    kotlinOptions {
+        jvmTarget = Config.jvmTarget
     }
 
-    kotlinOptions {
-        jvmTarget = "1.8"
-    }
     buildFeatures {
         dataBinding = true
         viewBinding = true
@@ -44,6 +45,7 @@ android {
 dependencies {
 
     //===================== Base module=====================
+    implementation(project("path" to Config.LocalModules.baseCoreResource))
     implementation(project("path" to Config.LocalModules.baseCore))
     implementation(project("path" to Config.LocalModules.baseNetwork))
     implementation(project("path" to Config.LocalModules.baseAuth))
@@ -62,6 +64,6 @@ dependencies {
     implementation(Libraries.android_core)
 
     //=================hilt=================
-    implementation(Libraries.hilt_android)
-    kapt(Libraries.hilt_compiler)
+    api(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
 }

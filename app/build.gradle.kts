@@ -1,20 +1,24 @@
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
 
 plugins {
-    id(Config.Plugins.androidApplication)
-    id(Config.Plugins.kotlinAndroid)
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.hilt)
     id(Config.Plugins.kotlinKapt)
-    id(Config.Plugins.google_services)
+    alias(libs.plugins.ksp)
     id(Config.Plugins.crashlytics)
-    id(Config.Plugins.agconnect)
+    id(Config.Plugins.google_services)
+    id(Config.Plugins.app_distribution)
     id(Config.Plugins.navigationSafeArgs)
-    id(Config.Plugins.hilt)
     id(Config.Plugins.kotlin_parcelize)
     id(Config.Plugins.google_secrets)
-    id("org.jetbrains.kotlin.android")
+
 }
 
 android {
+
+    namespace = "com.mnasat.nashmi.courier"
 
     signingConfigs {
         getByName("debug") {
@@ -105,7 +109,20 @@ android {
     buildFeatures {
         dataBinding = true
         viewBinding = true
+        buildConfig = true
+
     }
+
+
+    compileOptions {
+        sourceCompatibility = Config.sourceCompatibility
+        targetCompatibility = Config.targetCompatibility
+    }
+
+    kotlinOptions {
+        jvmTarget = Config.jvmTarget
+    }
+
     ndkVersion = Config.AppConfig.ndkVersion
 
     lint {
@@ -155,6 +172,7 @@ dependencies {
     /*notifications*/
     implementation(project("path" to Config.LocalModules.baseFeature_notifications))
 
+    implementation(project("path" to Config.LocalModules.intercomModule))
     implementation(project("path" to Config.LocalModules.baseAuth))
     implementation(project("path" to Config.LocalModules.baseFeature_authentication))
     implementation(project("path" to Config.LocalModules.baseFeature_notifications))
@@ -327,7 +345,7 @@ dependencies {
 
 
     //=================google guava=================
-    implementation("com.google.guava:guava"){
+    implementation("com.google.guava:guava") {
         version {
             strictly("29.0-android")
         }
@@ -368,8 +386,8 @@ dependencies {
     implementation(Libraries.pie_chart)
 
     //=================hilt=================
-    implementation(Libraries.hilt_android)
-    kapt(Libraries.hilt_compiler)
+    api(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
     //=================hilt Work=================
     implementation(Libraries.hilt_work)
     kapt(Libraries.hilt_compiler_work)
@@ -402,6 +420,6 @@ dependencies {
     implementation("io.github.chaosleung:pinview:1.4.4")
 
     /*Play integrity*/
-    implementation (Libraries.play_integrity)
+    implementation(Libraries.play_integrity)
 
 }

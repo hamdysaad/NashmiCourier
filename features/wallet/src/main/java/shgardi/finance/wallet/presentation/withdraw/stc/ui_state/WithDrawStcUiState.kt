@@ -3,12 +3,16 @@ package shgardi.finance.wallet.presentation.withdraw.stc.ui_state
 import android.content.Context
 import androidx.databinding.Bindable
 import androidx.databinding.ObservableField
+import base.coreresource.BaseStrings
 import com.shgardi.auth.AuthenticationValidator
-import com.shgardi.basecore.pref.COUNTRY_CODE_SAUDI
 import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.basecore.utils.to2DigitDouble
 import shgardi.finance.wallet.BR
 import shgardi.finance.wallet.R
+import com.shgardi.basecore.utils.COUNTRY_CODE_SAUDI
+
+
+
 
 class WithDrawStcUiState(val context: Context) : BaseUiState() {
 
@@ -90,8 +94,8 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
             "(".plus(
                 String.format(
                     context.getString(R.string.the_transaction_fee_amount_is_1_15),
-                    totalFees.to2DigitDouble()
-                ).plus(" ").plus(if (this.isPercentage) "%" else context.getString(R.string.sar))
+                    totalFees.to2DigitDouble().toString()
+                ).plus(" ").plus(if (this.isPercentage) "%" else context.getString(BaseStrings.sar))
             ).plus(")")
         commissionValue = totalFees
     }
@@ -113,8 +117,8 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
     fun setUpAmountHint(): String {
         return String.format(
             context.getString(R.string.max_transaction_value),
-            minTransaction,
-            maxTransaction,
+            minTransaction.toString(),
+            maxTransaction.toString(),
         )
     }
 
@@ -122,7 +126,7 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
         transactionsAmountFees = "(".plus(
             String.format(
                 context.getString(R.string.withdrawal_fee), commission.toString()
-            ).plus(" ").plus(if (this.isPercentage) "%" else context.getString(R.string.sar))
+            ).plus(" ").plus(if (this.isPercentage) "%" else context.getString(BaseStrings.sar))
         ).plus(")")
     }
 
@@ -151,9 +155,9 @@ class WithDrawStcUiState(val context: Context) : BaseUiState() {
             ).first.isNotValid()
         ) {
             if (type == "phone")
-                phoneNumberFormat.set(context.getString(R.string.please_enter_a_valid_phone_number))
+                phoneNumberFormat.set(context.getString(BaseStrings.please_enter_a_valid_phone_number))
             else
-                confirmNumberChanged.set(context.getString(R.string.please_enter_a_valid_phone_number))
+                confirmNumberChanged.set(context.getString(BaseStrings.please_enter_a_valid_phone_number))
 
         } else {
             if (type == "phone")

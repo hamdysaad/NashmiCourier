@@ -5,7 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.mnasat.nashmi.courier.R
+import com.shgardi.authentication.R
 
 
 open class GenericSelectionAdapter(

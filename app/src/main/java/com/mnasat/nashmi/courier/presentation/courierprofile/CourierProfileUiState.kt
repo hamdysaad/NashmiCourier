@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.View
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import base.coreresource.BaseColors
 import com.mnasat.nashmi.courier.R
 
 //May be in the future when we refactor the courier profile fragment, we will add more to this ui state
@@ -39,7 +40,7 @@ data class CourierProfileUiState(
             @DrawableRes get() = if (isEmailConfirmed) R.drawable.ic_success else R.drawable.ic_claim_error
 
         val emailIconTint: Int
-            @ColorRes get() = if (isEmailConfirmed) R.color.colorLimeGreen else R.color.colorMostlyPureOrange
+            @ColorRes get() = if (isEmailConfirmed) BaseColors.colorLimeGreen else BaseColors.colorMostlyPureOrange
 
         fun getTranslatedGender(context: Context): String? {
             return when {

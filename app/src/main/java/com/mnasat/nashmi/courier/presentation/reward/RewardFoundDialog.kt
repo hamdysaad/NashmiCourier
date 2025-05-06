@@ -8,6 +8,7 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.Window
+import base.coreresource.BaseStyles
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.DialogRewardFoundBinding
 import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
@@ -47,7 +48,7 @@ object RewardFoundDialog {
                 )
                 window?.setGravity(Gravity.CENTER)
                 window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-                window?.setWindowAnimations(R.style.DialogAnimationSlideUp)
+                window?.setWindowAnimations(BaseStyles.DialogAnimationSlideUp)
             }
 
             if (dialog?.isShowing == false) dialog?.show()
