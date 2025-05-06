@@ -44,15 +44,19 @@ import timber.log.Timber
 import javax.inject.Inject
 
 @HiltAndroidApp
-class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
+class NashmiApplication : LifecycleApp(), SocketApp, AppNetwork,
     PolygonsGmsHms, ShgardiMapApp {
 
     private lateinit var connectivityLiveData: ConnectivityLiveData
 
-    @Inject lateinit var gmsHmsModule: GmsHmsModule
-    @Inject lateinit var socketConnectionUseCase: SocketConnectionUseCase
-    @Inject lateinit var refreshTokenUseCase: RefreshTokenUseCase
-    @Inject lateinit var authenticate: ShgardiAuthenticate
+    @Inject
+    lateinit var gmsHmsModule: GmsHmsModule
+    @Inject
+    lateinit var socketConnectionUseCase: SocketConnectionUseCase
+    @Inject
+    lateinit var refreshTokenUseCase: RefreshTokenUseCase
+    @Inject
+    lateinit var authenticate: ShgardiAuthenticate
 
 
     companion object {
@@ -88,7 +92,7 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
         ShgardiLoggerHandler.getInstance().initHandler(applicationContext)
     }
 
-    private fun disableDarkMode(){
+    private fun disableDarkMode() {
         SettingsPrefs.setDarkModeState(AppCompatDelegate.MODE_NIGHT_NO)
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
     }
@@ -160,9 +164,10 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
 
     override fun getSocketRefreshTokenInstance(): SocketRefreshToken {
         return object : SocketRefreshToken {
-            override suspend fun  checkCallRefreshToken(){
+            override suspend fun checkCallRefreshToken() {
                 refreshTokenUseCase.checkCallRefreshToken()
             }
+
             override suspend fun refreshToken(): SocketResource<SocketAuthData> {
                 return refreshTokenUseCase.refreshToken().let {
                     val data = it.data
@@ -210,7 +215,7 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
 
             override fun getOnAuthenticatedAbservable(): LiveData<Any>? {
                 return authenticate.getOnAuthenticatedAbservable().map {
-                    it.accessToken?:""
+                    it.accessToken ?: ""
                 }
             }
 
@@ -222,9 +227,10 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
 
     override fun getRefreshTokenInstance(): RefreshToken {
         return object : RefreshToken {
-            override suspend fun  checkCallRefreshToken(){
+            override suspend fun checkCallRefreshToken() {
                 refreshTokenUseCase.checkCallRefreshToken()
             }
+
             override suspend fun refreshToken(): NetworkResource<NetworkAuthData> {
                 return refreshTokenUseCase.refreshToken().let {
                     val data = it.data
@@ -241,7 +247,7 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
     }
 
     override fun getIsDebugBuild(): Boolean {
-       return BuildConfig.DEBUG
+        return BuildConfig.DEBUG
     }
 
     override fun getBaseUrl(): String {
@@ -258,24 +264,22 @@ class NashmiApplication : LifecycleApp() , SocketApp, AppNetwork,
     }
 
     override fun isDevRelease(): Boolean {
-        return  !getIsDebugBuild() &&  getBuildType() == FlavorType.DEV
+        return !getIsDebugBuild() && getBuildType() == FlavorType.DEV
     }
 
     override fun getNetworkUserType(): Int {
-        return  getUserType().typeId
+        return getUserType().typeId
     }
 
     override fun getNetworkDeviceType(): Int {
-        return  if(isGmsAvailable()) DeviceTypeEnum.GMS.typeId else DeviceTypeEnum.HMS.typeId
+        return if (isGmsAvailable()) DeviceTypeEnum.GMS.typeId else DeviceTypeEnum.HMS.typeId
     }
 
     override fun getUserTypeString(): String {
-        return   getUserType().typeName
+        return getUserType().typeName
     }
 
-    override fun getTenantId(): String {
-        TODO("Not yet implemented")
-    }
+    override fun getTenantId(): String = getTenantIdByCountryCode()
 
     fun Status.toSocketStatus(): SocketStatus {
         return when (this) {
