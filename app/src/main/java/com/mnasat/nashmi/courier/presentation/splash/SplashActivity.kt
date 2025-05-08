@@ -28,6 +28,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.push_notification.Suspend
 import com.shgardi.authentication.presentation.AuthScreenName
 import com.shgardi.basecore.App
+import com.shgardi.basecore.data.utils.localization.CountryDetector
+import com.shgardi.basecore.data.utils.localization.LocaleHelper
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.presentation.dialogs.ForceUpdateDialog
@@ -70,11 +72,27 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     override fun initUI(savedInstanceState: Bundle?) {
         binding.slogan = CommonPrefs.getSlogan()
         getConfigThenPrepareApp()
+        start()
         observeUiState()
         observeEvents()
         initGooglePlaces()
     }
 
+    private fun start() {
+
+        val context = this@SplashActivity
+        var country = LocaleHelper.getCountry(context)
+        Timber.e("start country:$country")
+        if (country.isEmpty()) {
+            country = CountryDetector(context).getCurrentCountry() ?: ""
+            Timber.e("start CountryDetector country:$country")
+            if (country.isNotEmpty()) {
+                LocaleHelper.setLocale(context, country = country)
+            }
+        }
+
+        viewModel.start()
+    }
     private fun initGooglePlaces() {
         Places.initialize(applicationContext, getString(R.string.google_maps_key))
     }
