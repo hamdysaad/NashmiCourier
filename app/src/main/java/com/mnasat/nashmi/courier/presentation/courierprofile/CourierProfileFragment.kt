@@ -6,6 +6,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import base.coreresource.BaseStrings
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
 import com.mnasat.nashmi.courier.presentation.authentication.changepassword.CourierChangePasswordActivity
@@ -84,7 +85,7 @@ class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNe
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collectLatest {
                     binding.user = it.user
-                    val areaInfoStr = "${getString(R.string.ksa)}, ${it.area.city}, ${it.area.area}"
+                    val areaInfoStr = "${getString(BaseStrings.ksa)}, ${it.area.city}, ${it.area.area}"
                     binding.tvAddress.text = areaInfoStr
                 }
             }

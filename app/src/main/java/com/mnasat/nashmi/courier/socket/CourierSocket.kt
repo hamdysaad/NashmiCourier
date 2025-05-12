@@ -2,9 +2,10 @@ package com.mnasat.nashmi.courier.socket
 
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.signalr.enums.SocketMethodListener
 import com.shgardi.socket.BaseSocket
+import com.shgardi.socket.SocketApp
 
 
-class CourierSocket private constructor() : BaseSocket() {
+class CourierSocket private constructor(socketApp: SocketApp) : BaseSocket(socketApp) {
 
     var receivedOrderCallback: ((Any?) -> Unit)? = null
     var forceAssignedCallback: ((Any?) -> Unit)? = null
@@ -86,8 +87,8 @@ class CourierSocket private constructor() : BaseSocket() {
         private var instance: CourierSocket? = null
 
         @Synchronized
-        fun getInstance(): CourierSocket = synchronized(this) {
-            instance ?: CourierSocket().let {
+        fun getInstance(socketApp: SocketApp): CourierSocket = synchronized(this) {
+            instance ?: CourierSocket(socketApp).let {
                 instance = it
                 it
             }

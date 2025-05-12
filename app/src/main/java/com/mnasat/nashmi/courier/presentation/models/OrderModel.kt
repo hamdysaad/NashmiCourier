@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Parcelable
 import androidx.annotation.Keep
 import app.shgardi.generalconfig.GeneralConfigSingle
+import base.coreresource.BaseStrings
 import base.shgardi.basestructure.gms_hms.ShgardiLatLng
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
@@ -320,7 +321,7 @@ open class OrderModel(
 
     open fun getOrderTitle(mContext: Context): String? {
         return when (orderType) {
-            OrderType.FOOD -> mContext.getText(R.string.shgardi_partner).toString().plus("-")
+            OrderType.FOOD -> mContext.getText(BaseStrings.shgardi_partner).toString().plus("-")
                 .plus(pickupLocationDetails)
 
             OrderType.PHARMACY -> mContext.getText(R.string.nearest_pharmacy).toString()

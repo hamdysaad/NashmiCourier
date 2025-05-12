@@ -9,6 +9,7 @@ import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
+import base.coreresource.BaseStrings
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.utils.isInternetConnected
 import com.shgardi.network.Status
@@ -174,7 +175,7 @@ class CreateBankAccountActivity : BaseActivity<ActivityCreateBankAccountBinding>
                     Status.ERROR -> {
                         hideDialogLoading()
                         showErrorMsgDialog(
-                            it.message ?: getString(R.string.anErrorOccured),
+                            it.message ?: getString(BaseStrings.anErrorOccured),
                         )
                     }
                     Status.LOADING -> showDialogLoading()
@@ -210,7 +211,7 @@ class CreateBankAccountActivity : BaseActivity<ActivityCreateBankAccountBinding>
 
     private fun validate(): Boolean {
         if (!isInternetConnected(this)) {
-            showErrorMsgDialog(getString(R.string.no_internet_connection))
+            showErrorMsgDialog(getString(BaseStrings.no_internet_connection))
             return false
         }
 

@@ -5,17 +5,20 @@ import android.view.Window
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
-import base.shgardi.basestructure.app_base.COUNTRY_CODE_EGYPT
-import base.shgardi.basestructure.app_base.COUNTRY_CODE_SAUDI
+import base.coreresource.BaseColors
 import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.RedeemWithPhoneDialogBinding
 import com.mnasat.nashmi.courier.presentation.dialog.BaseDialog
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs.ui_state.PhoneDialogUiState
 import com.mnasat.nashmi.courier.presentation.finance.loyalty.view_models.LoyaltyPointRedeemViewModel
-import com.shgardi.auth.presentation.CountryUiState
 import com.shgardi.auth.presentation.dialog.SelectCountryCodeDialog
+import com.shgardi.basecore.custom_views.country_code.CountryUiState
 import com.shgardi.basecore.presentation.extensions.navigateSafe
+import com.shgardi.basecore.utils.COUNTRY_CODE_BAHRIN
+import com.shgardi.basecore.utils.COUNTRY_CODE_EGYPT
+import com.shgardi.basecore.utils.COUNTRY_CODE_SAUDI
+import com.shgardi.basecore.utils.COUNTRY_CODE_UAE
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -54,12 +57,14 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
                         hideDialogLoading()
                         openRedeemSuccessDialog()
                     }
+
                     Status.ERROR -> {
                         hideDialogLoading()
                         openRedeemFailureDialog(
                             it.message ?: getString(R.string.redeemed_point_failure)
                         )
                     }
+
                     else -> {}
                 }
             }
@@ -86,7 +91,7 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
                 R.drawable.ic_error_redeem,
                 getString(R.string.error),
                 msg,
-                R.color.red
+                BaseColors.red
             )
         )
     }
@@ -107,25 +112,32 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
 
 
     private fun showCountrySelectedCountry() {
-
-        SelectCountryCodeDialog().showDialogFragment(
-            this.requireContext(),
+        SelectCountryCodeDialog.start(
+            requireActivity(),
             object : SelectCountryCodeDialog.CountryCodeListener {
-                override fun onChooseKSA() {
-                    countryUiState = CountryUiState.createKSAObject()
-                    binding.countryUiState = countryUiState
-                    phoneDialogUiState.inputPhonePrefix = binding.countryUiState?.countryCode
-                        ?: COUNTRY_CODE_SAUDI
-                }
+                override fun onChooseCountry(dialogCountryUiState: CountryUiState) {
+                    countryUiState = dialogCountryUiState
+                    binding.countryUiState = dialogCountryUiState
+                    when (countryUiState.countryCode) {
+                        COUNTRY_CODE_EGYPT -> phoneDialogUiState.inputPhonePrefix =
+                            binding.countryUiState?.countryCode
+                                ?: COUNTRY_CODE_EGYPT
 
-                override fun onChooseEG() {
-                    countryUiState = CountryUiState.createEGObject()
-                    binding.countryUiState = countryUiState
-                    phoneDialogUiState.inputPhonePrefix = binding.countryUiState?.countryCode
-                        ?: COUNTRY_CODE_EGYPT
+                        COUNTRY_CODE_SAUDI -> phoneDialogUiState.inputPhonePrefix =
+                            binding.countryUiState?.countryCode
+                                ?: COUNTRY_CODE_SAUDI
+
+                        COUNTRY_CODE_BAHRIN -> phoneDialogUiState.inputPhonePrefix =
+                            binding.countryUiState?.countryCode
+                                ?: COUNTRY_CODE_EGYPT
+
+                        COUNTRY_CODE_UAE -> phoneDialogUiState.inputPhonePrefix =
+                            binding.countryUiState?.countryCode
+                                ?: COUNTRY_CODE_UAE
+                    }
                 }
             },
-            countryUiState.countryCode
+            countryUiState
         )
     }
 

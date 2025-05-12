@@ -12,6 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import androidx.paging.LoadState
 import androidx.paging.PagingData
+import base.coreresource.BaseStrings
 import com.shgardi.basecore.presentation.bases.toolbar.BackToolbarActivity
 import com.shgardi.network.Status
 import dagger.hilt.android.AndroidEntryPoint
@@ -86,7 +87,7 @@ class BankAccountsActivity : BackToolbarActivity<ActivityBankAccountsBinding>(),
                     Status.ERROR -> {
                         hideDialogLoading()
                         showErrorMsgDialog(
-                            it.message ?: getString(R.string.anErrorOccured)
+                            it.message ?: getString(BaseStrings.anErrorOccured)
                         )
                     }
 

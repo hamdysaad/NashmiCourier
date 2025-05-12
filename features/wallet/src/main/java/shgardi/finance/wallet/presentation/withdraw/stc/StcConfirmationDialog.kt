@@ -5,6 +5,8 @@ import android.view.Gravity
 import android.view.Window
 import androidx.fragment.app.setFragmentResult
 import androidx.navigation.fragment.navArgs
+import base.coreresource.BaseStrings
+import base.coreresource.BaseStyles
 import com.shgardi.basecore.presentation.bases.BaseDialogNew
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.databinding.StcConfirmationDialogBinding
@@ -18,10 +20,10 @@ class StcConfirmationDialog : BaseDialogNew<StcConfirmationDialogBinding>() {
         binding.descTV.text = args.phoneNumber
 
         binding.tvTransferAmount.text = args.transactionAmount.toString()
-            .plus(requireActivity().getString(R.string.currency_unit))
+            .plus(requireActivity().getString(BaseStrings.currency_unit))
 
         binding.tvTransactionFees.text =
-            args.transactionFeesAmount.toString().plus(context?.getString(R.string.currency_unit))
+            args.transactionFeesAmount.toString().plus(context?.getString(BaseStrings.currency_unit))
 
         binding.tvTransactionVat.text = String.format(
             context?.getString(R.string.transaction_fees).orEmpty(),
@@ -30,7 +32,7 @@ class StcConfirmationDialog : BaseDialogNew<StcConfirmationDialogBinding>() {
 
         binding.tvFinalWithdrawalAmount.text =
             args.transactionAmount.plus(args.transactionFeesAmount).toString()
-                .plus(" ${requireActivity().getString(R.string.currency_unit)}")
+                .plus(" ${requireActivity().getString(BaseStrings.currency_unit)}")
 
 
     }
@@ -47,7 +49,7 @@ class StcConfirmationDialog : BaseDialogNew<StcConfirmationDialogBinding>() {
 
     override fun getLayoutId(): Int = R.layout.stc_confirmation_dialog
 
-    override fun getTheme(): Int = R.style.PauseBottomDialog
+    override fun getTheme(): Int = BaseStyles.PauseBottomDialog
 
     override fun updateLayoutParams() {
         val params = dialog!!.window!!.attributes

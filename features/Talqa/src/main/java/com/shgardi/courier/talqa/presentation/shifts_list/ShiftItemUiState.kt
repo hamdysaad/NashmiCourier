@@ -3,6 +3,7 @@ package com.shgardi.courier.talqa.presentation.shifts_list
 import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
+import base.coreresource.BaseColors
 import com.shgardi.base.utils.datetime.DateFormats
 import com.shgardi.base.utils.datetime.DateTimeUtils
 import com.shgardi.basecore.presentation.bases.BaseUiState
@@ -58,8 +59,8 @@ data class ShiftItemUiState(
     fun getShiftStatusColor(context: Context): Int{
         return when (shiftStatus) {
             TalqaShiftStatusEnum.SHIFT_ENDED.shiftState ->ContextCompat.getColor(context,R.color.subtitle)
-            TalqaShiftStatusEnum.DAYS_OFF.shiftState -> ContextCompat.getColor(context,R.color.sun_set)
-            else  ->  ContextCompat.getColor(context,R.color.medium_sea_green)
+            TalqaShiftStatusEnum.DAYS_OFF.shiftState -> ContextCompat.getColor(context,BaseColors.sun_set)
+            else  ->  ContextCompat.getColor(context,BaseColors.medium_sea_green)
         }
     }
 }

@@ -14,13 +14,13 @@ class BanksCustomFilter(internal var filterList: ArrayList<ActiveBankItem>, inte
         //CHECK CONSTRAINT VALIDITY
         if (constraint != null && constraint.isNotEmpty()) {
             //CHANGE TO UPPER
-            constraint = constraint.toString().toUpperCase()
+            constraint = constraint.toString().uppercase()
             //STORE OUR FILTERED PLAYERS
             val filteredCountries = ArrayList<ActiveBankItem>()
 
             for (i in filterList.indices) {
                 //CHECK
-                if (filterList[i].name?.toUpperCase()?.contains(constraint) == true) {
+                if (filterList[i].name?.uppercase()?.contains(constraint) == true) {
                     //ADD PLAYER TO FILTERED PLAYERS
                     filteredCountries.add(filterList[i])
                 }

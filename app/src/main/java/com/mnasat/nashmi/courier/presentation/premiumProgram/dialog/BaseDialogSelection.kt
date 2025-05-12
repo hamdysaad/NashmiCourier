@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.view.Window
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.coreresource.BaseStyles
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.DialogPremiumRegionSelectionBinding
@@ -38,7 +39,7 @@ abstract class BaseDialogSelection(val context: Context) {
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
         )
         window?.setGravity(Gravity.BOTTOM)
-        window?.setWindowAnimations(R.style.DialogAnimationSlideUp)
+        window?.setWindowAnimations(BaseStyles.DialogAnimationSlideUp)
 
         if (dialog?.isShowing == false) dialog?.show()
     }

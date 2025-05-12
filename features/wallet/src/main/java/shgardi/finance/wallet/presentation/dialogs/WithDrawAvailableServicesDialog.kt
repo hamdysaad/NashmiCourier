@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.coreresource.BaseDrawables
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.shgardi.basecore.presentation.extensions.showErrorMsgDialog
 import shgardi.finance.wallet.R
@@ -32,7 +33,7 @@ class WithDrawAvailableServicesDialog: BottomSheetDialogFragment() {
         binding = WithdrawServicesDialogBinding.inflate(layoutInflater)
         val builder = AlertDialog.Builder(context).setView(binding.root)
         val dialog = builder.create()
-        dialog.window?.decorView?.setBackgroundResource(R.drawable.white_cornered_bg_10dp)
+        dialog.window?.decorView?.setBackgroundResource(BaseDrawables.white_cornered_bg_10dp)
         dialog.window?.setGravity(Gravity.BOTTOM)
         dialog.setCancelable(true)
         dialog.setCanceledOnTouchOutside(true)
