@@ -27,6 +27,10 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
     private val args: RedeemWithPhoneDialogArgs by navArgs()
     var countryUiState: CountryUiState = CountryUiState.createKSAObject()
     lateinit var phoneDialogUiState: PhoneDialogUiState
+
+    private val selectCountryCodeDialog = SelectCountryCodeDialog()
+
+
     override fun setUpViews() {
         phoneDialogUiState = PhoneDialogUiState()
         phoneDialogUiState.context = requireContext()
@@ -112,7 +116,7 @@ class RedeemWithPhoneDialog : BaseDialog<RedeemWithPhoneDialogBinding>() {
 
 
     private fun showCountrySelectedCountry() {
-        SelectCountryCodeDialog.start(
+        selectCountryCodeDialog.showDialog(
             requireActivity(),
             object : SelectCountryCodeDialog.CountryCodeListener {
                 override fun onChooseCountry(dialogCountryUiState: CountryUiState) {
