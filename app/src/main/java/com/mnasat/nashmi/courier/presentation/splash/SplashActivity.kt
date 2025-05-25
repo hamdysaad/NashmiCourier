@@ -11,6 +11,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import base.coreresource.BaseColors
 import base.shgardi.basestructure.data_layer.BasePushNotificationType.CHAT_SUPPORT_MESSAGE
 import base.shgardi.basestructure.presentation.dialogs.SimpleErrorWithRetryDialog
 import com.google.android.libraries.places.api.Places
@@ -34,6 +35,7 @@ import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.presentation.dialogs.ForceUpdateDialog
 import com.shgardi.basecore.presentation.utils.openExternalBrowser
+import com.shgardi.basecore.utils.setSystemBarAppearance
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -76,6 +78,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         observeUiState()
         observeEvents()
         initGooglePlaces()
+        setSystemBarAppearance(BaseColors.white)
     }
 
     private fun start() {

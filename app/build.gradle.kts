@@ -39,8 +39,6 @@ android {
         versionCode = 219
         versionName = "4.84"
         testInstrumentationRunner = Config.AppConfig.testRunner
-        resourceConfigurations.add("en")
-        resourceConfigurations.add("ar")
     }
 
     buildTypes {

@@ -28,6 +28,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import app.shgardi.generalconfig.GeneralConfigSingle
+import base.coreresource.BaseColors
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
@@ -68,6 +69,7 @@ import com.shgardi.basecore.data.utils.images.imageIdentityURL
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.pref.User
 import com.shgardi.basecore.utils.AskNotificationPermission
+import com.shgardi.basecore.utils.setSystemBarAppearance
 import com.shgardi.basenavigation.ChatNavigator
 import com.shgardi.gms_hms_location.base.DialogToOpenSetting
 import com.shgardi.intercom.initIntercomUserData
@@ -189,6 +191,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         initArrivalNotifierSingle()
         onNewIntent(intent)
         initProgressContainerHandler()
+        setSystemBarAppearance(BaseColors.white)
     }
 
     private fun initProgressContainerHandler(){
