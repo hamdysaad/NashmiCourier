@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.tutorial
 import android.os.Bundle
 import androidx.core.view.isVisible
 import androidx.viewpager2.widget.ViewPager2
+import base.coreresource.BaseColors
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityTutorialBinding
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
@@ -11,6 +12,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs.setTutorialState
 import com.mnasat.nashmi.courier.presentation.utiles.TUTORIALS_BUNDLE
 import com.mnasat.nashmi.courier.presentation.utiles.enableFullScreen
 import com.shgardi.basecore.presentation.bases.BaseActivity
+import com.shgardi.basecore.utils.setSystemBarAppearance
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -63,10 +65,12 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(), TutorialInterf
         binding.tutorialInterface = this
         initViewPager()
         getTypeofTutorial()
-        enableFullScreen(this)
+//        enableFullScreen(this)
         if (supportActionBar != null) {
             supportActionBar!!.hide()
         }
+
+        setSystemBarAppearance(BaseColors.white)
     }
 
     override fun onNextClicked() {
