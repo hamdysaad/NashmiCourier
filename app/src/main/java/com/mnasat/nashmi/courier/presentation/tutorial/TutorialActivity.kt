@@ -10,7 +10,6 @@ import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.Cour
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_SETTING_TUTORIAL
 import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs.setTutorialState
 import com.mnasat.nashmi.courier.presentation.utiles.TUTORIALS_BUNDLE
-import com.mnasat.nashmi.courier.presentation.utiles.enableFullScreen
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.utils.setSystemBarAppearance
 import dagger.hilt.android.AndroidEntryPoint
@@ -65,12 +64,12 @@ class TutorialActivity : BaseActivity<ActivityTutorialBinding>(), TutorialInterf
         binding.tutorialInterface = this
         initViewPager()
         getTypeofTutorial()
-//        enableFullScreen(this)
-        if (supportActionBar != null) {
-            supportActionBar!!.hide()
-        }
+        setSystemBarAppearance(app.basecoreresource.R.color.white)
 
-        setSystemBarAppearance(BaseColors.white)
+//        enableFullScreen(this)
+//        if (supportActionBar != null) {
+//            supportActionBar!!.hide()
+//        }
     }
 
     override fun onNextClicked() {
