@@ -77,6 +77,7 @@ class UpdateDriverLocationSingle @Inject constructor(
     fun initLocationUpdate(activity: CourierLocationBaseActivity<*>) {
         this.activity = activity
         initJobs()
+        refreshGetCurrentLocation()
         initGetLocation {
             initOnDriverStateUpdate()
             CoroutineScope(Dispatchers.Main).launch {
@@ -215,6 +216,7 @@ class UpdateDriverLocationSingle @Inject constructor(
 
     private fun invokeUpdateLocation(location: Location? = lastLocation, forceInvoke: Boolean) {
         try {
+            initJobs()
             invokeUpdateLocationScope.launch {
                 invokeUpdateLocationAsync(location, forceInvoke)
             }
@@ -267,6 +269,7 @@ class UpdateDriverLocationSingle @Inject constructor(
             val isOnline = driverStatus.data?.isOn == true
             val isActive = driverStatus.data?.isActive == true
             val isSuspended = driverStatus.data?.isSuspended == true
+            setIsDedicated(driverStatus.data?.isDedicatedCourier ?: false)
             if (isOnline && isActive && !isSuspended) {
                 UpdateLocationLogger.log("Call updateLocation fun from refreshGetCurrentLocation")
                 updateLocation()

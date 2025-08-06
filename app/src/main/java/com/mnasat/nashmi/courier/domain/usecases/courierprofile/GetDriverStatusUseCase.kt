@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiState
 import com.mnasat.nashmi.courier.presentation.utiles.launchActivityByPackage
 import com.shgardi.auth.data.repositories.AuthenticationRepository
+import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
 import kotlinx.coroutines.CoroutineScope
@@ -32,6 +33,7 @@ class GetDriverStatusUseCase @Inject constructor(
     private val authenticationRepository: AuthenticationRepository,
     private val runningOrders: RunningOrders,
     private val setDriverConnectionStatus: SetDriverConnectionStatusUseCase,
+    private val profilePref: ProfilePref,
 ) {
 
 
@@ -90,6 +92,14 @@ class GetDriverStatusUseCase @Inject constructor(
             if (driverStatus.status != Status.SUCCESS)
                 return@withContext NetworkResource.error(driverStatus.message)
 
+
+            val  isDedicatedCourier = userStatus.data?.isDedicatedCourier ?: false
+            profilePref.setUserInfo(
+                profilePref.getUserInfo().copy(
+                    isDedicatedCourier = isDedicatedCourier
+                )
+            )
+
             _driverStatusState.value = NetworkResource.success(
                 DriverStatusUiState.DriverStatus(
                     isOn = driverStatus.data?.isOnline ?: false,
@@ -100,7 +110,8 @@ class GetDriverStatusUseCase @Inject constructor(
                     suspensionTime = userStatus.data?.suspend?.suspendedTill ?: 0L,
                     reason = userStatus.data?.suspend?.reason ?: "",
                     enabled = isEnabled(runningOrders.data, driverStatus.data?.isOnline),
-                    hasVehicleInfo = userStatus.data?.hasVehicleInfo ?: true
+                    hasVehicleInfo = userStatus.data?.hasVehicleInfo ?: true,
+                    isDedicatedCourier = isDedicatedCourier
                 )
             )
 
