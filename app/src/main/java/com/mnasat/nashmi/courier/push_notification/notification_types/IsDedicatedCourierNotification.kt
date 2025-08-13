@@ -10,8 +10,13 @@ class IsDedicatedCourierNotification(
     private val updateDriverLocationSingle: UpdateDriverLocationSingle
 ) : NotificationHandler {
     override fun handleNotification(context: Context, remoteMessage: ShgardiRemoteMessages) {
-        val isDedicated = remoteMessage.data["IsDedicatedCourier"].toBoolean()
-        updateDriverLocationSingle.setIsDedicated(isDedicated)
+
+        val isDedicated = remoteMessage.data.getOrDefault("IsDedicatedCourier" , null)?.toBoolean()
+        if(isDedicated == null){
+            updateDriverLocationSingle.refreshGetCurrentLocation()
+        }else
+            updateDriverLocationSingle.setIsDedicated(isDedicated)
+
         sendNotification(context ,remoteMessage)
     }
 }

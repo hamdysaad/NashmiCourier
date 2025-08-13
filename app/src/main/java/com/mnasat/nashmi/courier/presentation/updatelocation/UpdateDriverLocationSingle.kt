@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.presentation.updatelocation
 import android.location.Location
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
-import androidx.lifecycle.asLiveData
 import app.shgardi.generalconfig.GeneralConfigSingle
 import com.mnasat.nashmi.courier.clean.domain.useCases.base.CourierLocationBaseActivity
 import com.mnasat.nashmi.courier.data.location.LastLocationPref
@@ -26,6 +25,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -67,19 +67,48 @@ class UpdateDriverLocationSingle @Inject constructor(
                 longitude = it.longitude
             }))
         }
-        observeRunningOrders()
+
+        CoroutineScope(Dispatchers.IO).launch {
+            runningOrders.currentOrdersState.combine(getDriverStatusUseCase.driverStatusState) { runningOrders, driverStatus ->
+
+                UpdateLocationLogger.log("init currentOrdersState.combine(getDriverStatusUseCase.driverStatusState) runningOrders:$runningOrders, driverStatus:$driverStatus")
+                if(driverStatus.status != Status.LOADING){
+                    val orderLocationDateList = if (runningOrders.data?.isNotEmpty() == true) runningOrders.data?.map { it.orderLocationData() } else null
+                    requestParam.orderLocationData = orderLocationDateList
+                }
+
+                if (driverStatus.status != Status.LOADING){
+                    val status = driverStatus.data ?: return@combine
+                    val isActive = status.isActive
+                    val isSuspended = status.isSuspended || status.isTempSuspended
+                    setIsDedicated(driverStatus.data?.isDedicatedCourier ?: false)
+                    val isOn = status.isOn
+                    val enableUpdateLocation = isActive && !isSuspended && isOn
+                    enableUpdateLocation(enableUpdateLocation)
+                    if(enableUpdateLocation){
+                        invokeUpdateLocation(forceInvoke = true)
+                    }
+                }
+
+                if(runningOrders.status != Status.LOADING && driverStatus.status != Status.LOADING) {
+                    invokeUpdateLocation(forceInvoke = true)
+                }
+
+            }.collectLatest {}
+        }
     }
 
 
     private fun initJobs(){
         invokeUpdateLocationScope = CoroutineScope(Dispatchers.IO)
     }
+
+
     fun initLocationUpdate(activity: CourierLocationBaseActivity<*>) {
         this.activity = activity
         initJobs()
-        refreshGetCurrentLocation()
+//        refreshGetCurrentLocation()
         initGetLocation {
-            initOnDriverStateUpdate()
             CoroutineScope(Dispatchers.Main).launch {
                 observerRunningShift()
                 auth.getOnAuthenticatedAbservable().observeForever {
@@ -91,18 +120,6 @@ class UpdateDriverLocationSingle @Inject constructor(
                     } else
                         stopUpdateLocation()
                 }
-            }
-        }
-    }
-
-    private fun observeRunningOrders() {
-        CoroutineScope(Dispatchers.IO).launch {
-            runningOrders.currentOrdersState.collectLatest { it ->
-                if (it.status == Status.LOADING) return@collectLatest
-                val orderLocationDateList =
-                    if (it.data?.isNotEmpty() == true) it.data?.map { it.orderLocationData() } else null
-                requestParam.orderLocationData = orderLocationDateList
-                invokeUpdateLocation(forceInvoke = true)
             }
         }
     }
@@ -126,17 +143,19 @@ class UpdateDriverLocationSingle @Inject constructor(
     }
 
 
-    private fun initOnDriverStateUpdate() {
-        getDriverStatusUseCase.driverStatusState.asLiveData().observeForever {
-            if (it.status == Status.LOADING) return@observeForever
-            val status = it.data ?: return@observeForever
-            val isActive = status.isActive
-            val isSuspended = status.isSuspended || status.isTempSuspended
-            val isOn = status.isOn
-            val enableUpdateLocation = isActive && !isSuspended && isOn
-            enableUpdateLocation(enableUpdateLocation)
-        }
-    }
+//    private fun initOnDriverStateUpdate() {
+//        getDriverStatusUseCase.driverStatusState.asLiveData().observeForever {
+//            UpdateLocationLogger.log("initOnDriverStateUpdate observeForever:$it")
+//            if (it.status == Status.LOADING) return@observeForever
+//            val status = it.data ?: return@observeForever
+//            val isActive = status.isActive
+//            val isSuspended = status.isSuspended || status.isTempSuspended
+//            setIsDedicated(it.data?.isDedicatedCourier ?: false)
+//            val isOn = status.isOn
+//            val enableUpdateLocation = isActive && !isSuspended && isOn
+//            enableUpdateLocation(enableUpdateLocation)
+//        }
+//    }
 
     private fun stopUpdateLocation() {
         updateLocationJob?.cancel()
@@ -259,22 +278,10 @@ class UpdateDriverLocationSingle @Inject constructor(
         }
     }
 
-
     fun getLastLocation() = lastLocationLD.value?.data?.toShgardiLatLng()
 
-
     fun refreshGetCurrentLocation() {
-        CoroutineScope(Dispatchers.Default).launch {
-            val driverStatus = getDriverStatusUseCase.invoke()
-            val isOnline = driverStatus.data?.isOn == true
-            val isActive = driverStatus.data?.isActive == true
-            val isSuspended = driverStatus.data?.isSuspended == true
-            setIsDedicated(driverStatus.data?.isDedicatedCourier ?: false)
-            if (isOnline && isActive && !isSuspended) {
-                UpdateLocationLogger.log("Call updateLocation fun from refreshGetCurrentLocation")
-                updateLocation()
-            }
-        }
+        getDriverStatusUseCase.refresh()
     }
 
     fun setIsDedicated(isDedicatedCourier: Boolean) {
@@ -291,10 +298,10 @@ class UpdateDriverLocationSingle @Inject constructor(
             return@suspendCoroutine
         }
         var observer: Observer<NetworkResource<Location?>>? = null
-        observer = Observer<NetworkResource<Location?>> {
+        observer = Observer {
             if (it.status != Status.LOADING) {
                 observer?.let { it1 -> lastLocationLD.removeObserver(it1) }
-                continuation.resume(it?.data?.toShgardiLatLng())
+                continuation.resume(it.data?.toShgardiLatLng())
             }
         }
         CoroutineScope(Dispatchers.Main).launch { lastLocationLD.observeForever(observer) }
