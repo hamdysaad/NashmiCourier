@@ -1,7 +1,7 @@
 [submodule "BaseModules"]
 	path = BaseModules
 	url = https://github.com/Shgardi/ShgardiBase.git
-	branch = base/master/courier
+	branch = base/devbase
 
 [submodule "buildSrc"]
 	path = buildSrc
