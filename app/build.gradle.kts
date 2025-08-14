@@ -32,8 +32,8 @@ android {
         applicationId = "com.mnasat.nashmi.courier"
         minSdk = Config.AppConfig.minSdkVersion
         targetSdk = Config.AppConfig.compileSdkVersion
-        versionCode = 225
-        versionName = "4.90"
+        versionCode = 226
+        versionName = "4.91"
         testInstrumentationRunner = Config.AppConfig.testRunner
         resourceConfigurations.add("en")
         resourceConfigurations.add("ar")
