@@ -40,8 +40,11 @@ include(":BaseModules:baseLibs:hyperpaySdkLib")
 include(":BaseModules:baseLibs:hypersdkdebug")
 include(":BaseModules:baseLibs:hypersdkdeploy")
 include(":BaseModules:baseCoreResource")
+include(":BaseModules:baseCoreUi")
 
 
+
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 
 pluginManagement {
