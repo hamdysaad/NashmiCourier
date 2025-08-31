@@ -8,7 +8,7 @@ import androidx.annotation.LayoutRes
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.recyclerview.widget.RecyclerView
-import base.shgardi.basestructure.R
+import com.shgardi.basecore.R
 import com.shgardi.basecore.databinding.DefaultEmptyDataLayoutBinding
 import com.shgardi.basecore.databinding.DefaultErrorLayoutBinding
 import com.shgardi.basecore.presentation.interfaces.OnRetryClick

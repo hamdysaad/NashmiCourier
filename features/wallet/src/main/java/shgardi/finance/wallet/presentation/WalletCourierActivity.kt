@@ -11,6 +11,9 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import base.coreresource.BaseColors
+import base.coreresource.BaseDrawables
+import base.coreresource.BaseStrings
 import com.shgardi.basecore.data.UserType
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.presentation.utils.setupStatusBar
@@ -68,17 +71,17 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
 
     override fun onStart() {
         super.onStart()
-        setupStatusBar(R.color.shgardi_status_bar_color, this)
+        setupStatusBar(BaseColors.shgardi_status_bar_color, this)
     }
 
     private fun setupToolbar() {
         binding.toolbar.apply {
             navigationIcon =
-                    ResourcesCompat.getDrawable(resources, R.drawable.arrow_donate_back, null)
+                    ResourcesCompat.getDrawable(resources, BaseDrawables.arrow_donate_back, null)
             setNavigationIconTint(
                     ResourcesCompat.getColor(
                             resources,
-                            R.color.black,
+                        BaseColors.black,
                             null
                     )
             )
@@ -94,7 +97,7 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
                 when (it.status) {
                     Status.ERROR -> {
                         hideDialogLoading()
-                        showErrorMsgDialog(it.message ?: getString(R.string.anErrorOccured))
+                        showErrorMsgDialog(it.message ?: getString(BaseStrings.anErrorOccured))
                         binding.walletAmountProgress.visibility = View.GONE
                     }
 
@@ -116,7 +119,7 @@ class WalletCourierActivity : BaseActivity<ActivityWalletModuleBinding>(), Walle
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 withDrawViewModel.errorUiState().collectLatest {
-                    showErrorMsgDialog(it.errorMessage ?: getString(R.string.anErrorOccured))
+                    showErrorMsgDialog(it.errorMessage ?: getString(BaseStrings.anErrorOccured))
                     hideDialogLoading()
                 }
             }

@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.domain.claim_money
 
 import app.shgardi.generalconfig.GeneralConfig
 import app.shgardi.generalconfig.GeneralConfigSingle
+import base.coreresource.BaseStrings
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.usecases.orders.RunningOrders
@@ -28,7 +29,7 @@ class ClaimMoneyRequestImpl(
 
     override fun showCantWithdraw() {
         val context  = app.applicationContext
-        ToastUtils.showErrorToast(context , context.getString(R.string.cant_withdraw) )
+        ToastUtils.showErrorToast(context , context.getString(BaseStrings.cant_withdraw) )
     }
 
 }

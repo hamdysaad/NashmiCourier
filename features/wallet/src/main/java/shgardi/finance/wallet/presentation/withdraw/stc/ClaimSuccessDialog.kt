@@ -6,9 +6,12 @@ import android.view.Window
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.setFragmentResult
 import androidx.navigation.fragment.navArgs
+import base.coreresource.BaseColors
+import base.coreresource.BaseStyles
 import com.shgardi.basecore.presentation.bases.BaseDialogNew
 import com.shgardi.network.Status
 import shgardi.finance.wallet.R
+import base.coreresource.BaseCoreRes as BaseR
 import shgardi.finance.wallet.databinding.ClaimSuccessDialogBinding
 
 class ClaimSuccessDialog : BaseDialogNew<ClaimSuccessDialogBinding>() {
@@ -21,7 +24,7 @@ class ClaimSuccessDialog : BaseDialogNew<ClaimSuccessDialogBinding>() {
                 binding.tvStatus.setTextColor(
                     ContextCompat.getColor(
                         requireActivity(),
-                        R.color.black
+                        BaseColors.black
                     )
                 )
                 binding.tvStatus.text = requireActivity().getString(R.string.pending_request)
@@ -35,7 +38,7 @@ class ClaimSuccessDialog : BaseDialogNew<ClaimSuccessDialogBinding>() {
                 binding.tvStatus.setTextColor(
                     ContextCompat.getColor(
                         requireActivity(),
-                        R.color.red_new2
+                        BaseColors.red_new2
                     )
                 )
                 binding.tvStatus.text = requireActivity().getString(R.string.money_not_sent)
@@ -57,7 +60,7 @@ class ClaimSuccessDialog : BaseDialogNew<ClaimSuccessDialogBinding>() {
 
     override fun getLayoutId(): Int = R.layout.claim_success_dialog
 
-    override fun getTheme(): Int = R.style.PauseDialog
+    override fun getTheme(): Int = BaseStyles.PauseDialog
 
     override fun updateLayoutParams() {
         val params = dialog!!.window!!.attributes

@@ -60,8 +60,29 @@ import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
 import com.mnasat.nashmi.courier.presentation.updatelocation.premiumprogram.ProgramShiftAdapter
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.presentation.utiles.BatteryUtils
+import com.mnasat.nashmi.courier.presentation.utiles.CALL_US
+import com.mnasat.nashmi.courier.presentation.utiles.CallHandler
+import com.mnasat.nashmi.courier.presentation.utiles.DELIVERY_FEE_ORDER_INTEGRATION
+import com.mnasat.nashmi.courier.presentation.utiles.FCM_NOTIFICATION_TYPE
+import com.mnasat.nashmi.courier.presentation.utiles.IS_FCM_TOKEN_SENT
+import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
+import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_IS_FROM_QUEUE
+import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
+import com.mnasat.nashmi.courier.presentation.utiles.STATIC_URLS
+import com.mnasat.nashmi.courier.presentation.utiles.UPDATED_LOCATION_LAT
+import com.mnasat.nashmi.courier.presentation.utiles.UPDATED_LOCATION_LNG
+import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_LOCATION
+import com.mnasat.nashmi.courier.presentation.utiles.USER_TYPE
+import com.mnasat.nashmi.courier.presentation.utiles.cacheExpiration
+import com.mnasat.nashmi.courier.presentation.utiles.initFireBaseRemoteConfig
+import com.mnasat.nashmi.courier.presentation.utiles.restartApp
+import com.mnasat.nashmi.courier.presentation.utiles.toFloat2DigitString
 import com.mnasat.nashmi.courier.push_notification.Suspend
 import com.shgardi.authentication.presentation.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import com.shgardi.basecore.data.utils.images.imageIdentityURL
@@ -92,7 +113,7 @@ import shgardi.order.chat.group.presentation.ChatInfo
 import shgardi.order.chat.group.presentation.OtherSideLocation
 import shgardi.order.chat.support.presentation.chat_support.floatingmessage.FloatingMessageViewHandler
 import timber.log.Timber
-import java.util.*
+import java.util.Locale
 import javax.inject.Inject
 
 
@@ -189,6 +210,7 @@ open class MainActivity : CourierLocationBaseActivity<CourierActivityMainBinding
         initArrivalNotifierSingle()
         onNewIntent(intent)
         initProgressContainerHandler()
+//        setSystemBarAppearance(BaseColors.white)
     }
 
     private fun initProgressContainerHandler(){

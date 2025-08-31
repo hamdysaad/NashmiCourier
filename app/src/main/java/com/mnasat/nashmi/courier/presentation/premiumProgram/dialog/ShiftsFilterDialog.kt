@@ -8,6 +8,7 @@ import android.view.Window
 import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.GridLayoutManager
+import base.coreresource.BaseStyles
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.DialogShiftsFilterBinding
@@ -51,7 +52,7 @@ class ShiftsFilterDialog(val context: Context, var selectedFilter: Int?) {
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
         window?.setGravity(Gravity.BOTTOM)
-        window?.setWindowAnimations(R.style.DialogAnimationSlideUp)
+        window?.setWindowAnimations(BaseStyles.DialogAnimationSlideUp)
 
         refresh()
 

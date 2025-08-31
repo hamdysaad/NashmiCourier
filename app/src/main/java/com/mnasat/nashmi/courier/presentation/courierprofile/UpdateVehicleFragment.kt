@@ -13,6 +13,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import base.coreresource.BaseStrings
 import base.shgardi.basestructure.utils.ToastUtils
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
@@ -97,7 +98,7 @@ class UpdateVehicleFragment : BaseFragment<FragmentUpdateVechliBinding>(),
         profileViewModel.updateVehicleInfo(this@UpdateVehicleFragment.uploadedVehicle!!)
         if (vehicleType == null) {
             binding.selectVehicleType.vehicleIcon.visibility = View.GONE
-            binding.selectVehicleType.vehicleTypeText.setText(com.shgardi.authentication.R.string.vehicle_type)
+            binding.selectVehicleType.vehicleTypeText.setText(BaseStrings.vehicle_type)
         } else {
             vehicleType.let {
                 binding.selectVehicleType.vehicleIcon.visibility = View.VISIBLE
@@ -190,7 +191,7 @@ class UpdateVehicleFragment : BaseFragment<FragmentUpdateVechliBinding>(),
             })
             profileViewModel.updateVehicleInfo(this@UpdateVehicleFragment.uploadedVehicle!!)
         } else {
-            toast(getString(com.shgardi.authentication.R.string.error_message_large_image))
+            toast(getString(BaseStrings.error_message_large_image))
         }
     }
 
@@ -204,14 +205,14 @@ class UpdateVehicleFragment : BaseFragment<FragmentUpdateVechliBinding>(),
             })
             profileViewModel.updateVehicleInfo(this@UpdateVehicleFragment.uploadedVehicle!!)
         } else {
-            toast(getString(com.shgardi.authentication.R.string.error_message_large_image))
+            toast(getString(BaseStrings.error_message_large_image))
         }
     }
     private fun loadImageFile(view: AppCompatImageView, imageFile: File) {
         Glide.with(requireContext()).load(imageFile).into(view)
     }
     private fun changeBtnToRetake(button: Button) {
-        button.setText(com.shgardi.authentication.R.string.retake_photo)
+        button.setText(BaseStrings.retake_photo)
     }
 
     override fun onUploadFrontCarBtnClicked() {

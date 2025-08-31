@@ -3,12 +3,13 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty.redeem.dialogs.ui
 import android.content.Context
 import androidx.databinding.Bindable
 import androidx.databinding.ObservableField
+import base.coreresource.BaseStrings
 import base.shgardi.basestructure.BR
 import base.shgardi.basestructure.R
-import base.shgardi.basestructure.app_base.COUNTRY_CODE_EGYPT
-import base.shgardi.basestructure.app_base.COUNTRY_CODE_SAUDI
 import com.shgardi.auth.AuthenticationValidator
 import com.shgardi.basecore.presentation.bases.BaseUiState
+import com.shgardi.basecore.utils.COUNTRY_CODE_EGYPT
+import com.shgardi.basecore.utils.COUNTRY_CODE_SAUDI
 
 class PhoneDialogUiState : BaseUiState() {
     var phoneNumber: String? = null
@@ -32,7 +33,7 @@ class PhoneDialogUiState : BaseUiState() {
                 phoneNumber.toString()
             ).first.isNotValid()
         ) {
-            phoneNumberFormat.set(context.getString(R.string.please_enter_a_valid_phone_number))
+            phoneNumberFormat.set(context.getString(BaseStrings.please_enter_a_valid_phone_number))
         } else
             phoneNumberFormat.set(null)
         updateEnableSubmit()

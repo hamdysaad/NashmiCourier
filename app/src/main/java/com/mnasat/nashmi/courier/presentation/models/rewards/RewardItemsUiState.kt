@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.models.rewards
 
 import android.content.Context
 import android.view.View
+import base.coreresource.BaseColors
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItemDto
 import com.mnasat.nashmi.courier.domain.models.responses.RewardSegmentItem
@@ -79,7 +80,7 @@ data class CourierRewardItemUiState(
 
     fun getRewardStatuesBackground(): Int {
         return when (status) {
-            RewardStatues.EXPIRED.value -> R.color.dark_gray
+            RewardStatues.EXPIRED.value -> BaseColors.dark_gray
             RewardStatues.ACHIEVED.value -> R.color.honey_dew
             RewardStatues.TRANSFERRED.value -> R.color.honey_dew
             RewardStatues.IN_PROGRESS.value -> R.color.grain_yellow
@@ -99,8 +100,8 @@ data class CourierRewardItemUiState(
 
     fun getRewardStatuesIconTint(): Int {
         return when (status) {
-            RewardStatues.ACHIEVED.value -> R.color.medium_sea_green
-            RewardStatues.TRANSFERRED.value -> R.color.medium_sea_green
+            RewardStatues.ACHIEVED.value -> BaseColors.medium_sea_green
+            RewardStatues.TRANSFERRED.value -> BaseColors.medium_sea_green
             RewardStatues.IN_PROGRESS.value -> R.color.taupe
             else -> R.color.white
         }
@@ -232,7 +233,7 @@ fun getSegmentsUiState(driverRewardSegments: List<RewardSegmentItem>?): List<Rew
 private fun getRewardBackground(courierRewardItem: CourierRewardItemDto): Int {
     return if (courierRewardItem.status == RewardStatues.IN_PROGRESS.value) {
         if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) R.color.reward_blue
-        else R.color.cornsilk
+        else BaseColors.cornsilk
     } else R.color.Platinum_e6
 }
 
@@ -261,6 +262,6 @@ fun checkRewardStatuesColor(courierRewardItem: CourierRewardItemDto): Int {
     return when (courierRewardItem.status) {
         RewardStatues.EXPIRED.value -> R.color.red_new
         RewardStatues.ACHIEVED.value -> R.color.green
-        else -> R.color.outrageouse_orange
+        else -> BaseColors.outrageouse_orange
     }
 }

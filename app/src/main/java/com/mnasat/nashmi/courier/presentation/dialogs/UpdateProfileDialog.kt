@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.dialogs
 import android.app.Dialog
 import android.content.Context
 import android.view.*
+import base.coreresource.BaseStyles
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.DialogUpdateProfileBinding
 
@@ -47,7 +48,7 @@ object UpdateProfileDialog {
                 )
                 window?.setGravity(Gravity.BOTTOM)
                 //window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-                window?.setWindowAnimations(R.style.DialogAnimationSlideUp)
+                window?.setWindowAnimations(BaseStyles.DialogAnimationSlideUp)
             }
 
             if (dialog?.isShowing == false)

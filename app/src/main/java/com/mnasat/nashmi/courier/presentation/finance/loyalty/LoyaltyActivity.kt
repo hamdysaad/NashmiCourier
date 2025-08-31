@@ -8,6 +8,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupWithNavController
+import base.coreresource.BaseDrawables
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityLoyaltyBinding
@@ -48,7 +49,7 @@ class LoyaltyActivity : BaseActivity<ActivityLoyaltyBinding>() {
     private fun navChangeListener() {
         nav.addOnDestinationChangedListener { _, _, _ ->
             binding.toolbar.navigationIcon =
-                ResourcesCompat.getDrawable(resources, R.drawable.arrow_donate_back, null)
+                ResourcesCompat.getDrawable(resources, BaseDrawables.arrow_donate_back, null)
             binding.toolbar.setNavigationIconTint(
                 ResourcesCompat.getColor(
                     resources,

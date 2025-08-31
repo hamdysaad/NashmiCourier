@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import base.coreresource.BaseDrawables
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.NewConfirmOrderWasReadyDialogFragmentBinding
 import com.shgardi.network.Status
@@ -72,7 +73,7 @@ class NewConfirmOrderWasReadyDialogFragment : DialogFragment() {
                 selectedTime = uiState?.getModel()?.id
                 binding.btnConfirm.isEnabled = true
                 binding.btnConfirm.background = ContextCompat.getDrawable(
-                    requireActivity(), R.drawable.orange_cornered_bg_10dp
+                    requireActivity(), BaseDrawables.orange_cornered_bg_10dp
                 )
             }
         })

@@ -7,6 +7,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
+import base.coreresource.BaseColors
 import shgardi.finance.wallet.R
 import shgardi.finance.wallet.databinding.ItemCurrencyBinding
 import shgardi.finance.wallet.domain.models.CurrenciesResponse
@@ -56,7 +57,7 @@ class CurrencyAdapter(
         fun showSelected() {
             tvCurrencyTitle.setTextColor(
                 ContextCompat.getColor(
-                    mContext, R.color.yellow_orange
+                    mContext, BaseColors.yellow_orange
                 )
             )
             ivCurrencyImgChecked.setImageDrawable(

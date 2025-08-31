@@ -3,6 +3,7 @@ package com.shgardi.courier.talqa.presentation.runningshift.uistate
 import android.content.Context
 import android.view.View
 import androidx.core.content.ContextCompat
+import base.coreresource.BaseColors
 import com.shgardi.base.utils.exts.toDecimalPoints
 import com.shgardi.basecore.presentation.bases.BaseUiState
 import com.shgardi.basecore.utils.formatDecimal
@@ -55,7 +56,7 @@ internal data class ShiftUiState(
         fun getZoneStatusColor(context: Context): Int {
             return ContextCompat.getColor(
                 context,
-                if (isInZone) R.color.medium_sea_green else R.color.sun_set
+                if (isInZone) BaseColors.medium_sea_green else BaseColors.sun_set
             )
         }
     }

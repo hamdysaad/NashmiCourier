@@ -4,16 +4,18 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
+import base.coreresource.BaseColors
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
-import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.updatelocation.UpdateDriverLocationSingle
+import com.shgardi.authentication.R
 import com.shgardi.authentication.databinding.ActivityAuthenticationBinding
 import com.shgardi.authentication.presentation.AuthScreenName
 import com.shgardi.authentication.presentation.LoginAndSignupActivity
 import com.shgardi.basecore.data.UserType
+import com.shgardi.basecore.utils.setSystemBarAppearance
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -31,6 +33,8 @@ class CourierLoginAndSignupActivity : LoginAndSignupActivity<ActivityAuthenticat
         super.initUI(savedInstanceState)
         if (intent.getBooleanExtra(OPEN_USER_UNSUSPENDED_DIALOG, false))
             UnSuspendDialog(this).showDialog { }
+
+        setSystemBarAppearance(BaseColors.white)
     }
 
     override val layoutRes: Int

@@ -11,6 +11,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import base.coreresource.BaseColors
 import base.shgardi.basestructure.data_layer.BasePushNotificationType.CHAT_SUPPORT_MESSAGE
 import base.shgardi.basestructure.presentation.dialogs.SimpleErrorWithRetryDialog
 import com.google.android.libraries.places.api.Places
@@ -28,10 +29,13 @@ import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.push_notification.Suspend
 import com.shgardi.authentication.presentation.AuthScreenName
 import com.shgardi.basecore.App
+import com.shgardi.basecore.data.utils.localization.CountryDetector
+import com.shgardi.basecore.data.utils.localization.LocaleHelper
 import com.shgardi.basecore.pref.ProfilePref
 import com.shgardi.basecore.presentation.bases.BaseActivity
 import com.shgardi.basecore.presentation.dialogs.ForceUpdateDialog
 import com.shgardi.basecore.presentation.utils.openExternalBrowser
+import com.shgardi.basecore.utils.setSystemBarAppearance
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -70,11 +74,28 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     override fun initUI(savedInstanceState: Bundle?) {
         binding.slogan = CommonPrefs.getSlogan()
         getConfigThenPrepareApp()
+        start()
         observeUiState()
         observeEvents()
         initGooglePlaces()
+        setSystemBarAppearance(BaseColors.white)
     }
 
+    private fun start() {
+
+        val context = this@SplashActivity
+        var country = LocaleHelper.getCountry(context)
+        Timber.e("start country:$country")
+        if (country.isEmpty()) {
+            country = CountryDetector(context).getCurrentCountry() ?: ""
+            Timber.e("start CountryDetector country:$country")
+            if (country.isNotEmpty()) {
+                LocaleHelper.setLocale(context, country = country)
+            }
+        }
+
+        viewModel.start()
+    }
     private fun initGooglePlaces() {
         Places.initialize(applicationContext, getString(R.string.google_maps_key))
     }

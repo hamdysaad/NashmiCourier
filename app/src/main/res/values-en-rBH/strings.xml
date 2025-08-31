@@ -1,0 +1,763 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Shgardi Captain</string>
+    <string name="app_name2">Shgardi Captain</string>
+    <string name="google_maps_server_key_for_directions" translatable="false">AIzaSyARaBf1owyjXBkXNkZXiwby41rotF-Ay_4</string>
+    <string name="write_your_notes_about_nashmi">Write your own notes if about Nashmi if found</string>
+    <string name="rate_your_nashmi">Please rate customer you served</string>
+    <string name="tell_us_your_feedback">Tell us  your feedback</string>
+    <string name="change_langauge">العربية</string>
+    <string name="terms_and_conditions">Terms and condtions</string>
+    <string name="version_no">Version No.</string>
+    <string name="policy_of_privacy">Privacy Policy</string>
+    <string name="full_name">Full name</string>
+    <string name="email">Email</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="government">Region</string>
+    <string name="city">City</string>
+    <string name="zone">zone</string>
+    <string name="guaranteed_amount">Guaranteed Amount</string>
+    <string name="skip">Skip</string>
+    <string name="need_open_location">need open your location to can see the nearst places from you</string>
+    <string name="send">send</string>
+    <string name="btnSend">Send</string>
+    <string name="make_sure_there_is_connection">Make sure there is a connection</string>
+    <string name="no_internet_connection">No Internet connection</string>
+    <string name="internet_connected">Internet connected</string>
+    <string name="name_is_required">Name is required</string>
+    <string name="enter_valid_mail">Enter valid Email</string>
+    <string name="write_message">Write message</string>
+    <string name="close_order">Close order</string>
+    <string name="close">Close</string>
+    <string name="next">Next</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="phone_number">Phone number</string>
+    <string name="id_number">ID number</string>
+    <string name="incorrect_phone_number">Incorrect phone number</string>
+    <string name="connected">connected</string>
+    <string name="not_connected">Not connected</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="save">Save</string>
+    <string name="english">العربية</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="questions_and_answers">Questions and answers</string>
+    <string name="share_app">Share</string>
+    <string name="about_us">About us</string>
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="settings">Settings</string>
+    <string name="my_orders">My orders history</string>
+    <string name="personal_profile">Profile</string>
+    <string name="accept">Accept</string>
+    <string name="reject">Reject</string>
+    <string name="complete_shift">Complete</string>
+    <string name="reject_shift">Reject</string>
+    <string name="cancel_shift">Cancel</string>
+    <string name="timeout_shift">Time Out</string>
+    <string name="from">From</string>
+    <string name="to">To</string>
+    <string name="order_number">Order number</string>
+    <string name="user_action_typing">is typing</string>
+    <string name="km">Km</string>
+    <string name="on_way_to_client">On way to client</string>
+    <string name="change_status">Change Status</string>
+    <string name="cancel_order">Cancel order</string>
+    <string name="processed">Proceed</string>
+    <string name="order_accepted">Order Accepted</string>
+    <string name="logout">Logout</string>
+    <string name="select_image">Choose photo</string>
+    <string name="please_enable_gps">Please enable GPS</string>
+    <string name="no_internet">No internet connection</string>
+    <string name="update_btn">Update</string>
+    <string name="region">Region</string>
+    <string name="retry">Retry</string>
+    <string name="back">Back</string>
+    <string name="activate_location">Activate location</string>
+    <string name="are_you_sure_you_want_to_logout">Are you sure you want to logout?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="reissue_invoice">Reissue invoice</string>
+    <string name="call_us">Call us</string>
+    <string name="complains">Complains</string>
+    <string name="suggestions">Suggestions</string>
+    <string name="complain_address">Address</string>
+    <string name="write_your_comment_here">Write your comment here</string>
+    <string name="reorder">Reorder</string>
+    <string name="home">Home</string>
+    <string name="_0_300">0/300</string>
+    <string name="minimum_required_characters_are_three">Minimum required characters are three</string>
+    <string name="minimum_required_characters_are_fiften">Minimum required characters are fiften</string>
+    <string name="faq">FAQ</string>
+    <string name="location_information">Location information</string>
+    <string name="legal">Legal</string>
+    <string name="rate_app">Rate app</string>
+    <string name="live_support">Live support</string>
+    <string name="no_orders_avail">There are no current orders</string>
+    <string name="select_app_language">Select app language</string>
+    <string name="please_select_order_id">Please select order id</string>
+    <string name="thank_you_for_rating">Thank you for rating</string>
+    <string name="sar">BHD</string>
+    <string name="products">Products</string>
+    <string name="payment_type">Payment Type</string>
+    <string name="are_you_sure_you_want_to_change_the_status">Are you sure you want to change the status?</string>
+    <string name="confirmation_message">Confirmation message</string>
+    <string name="date">Date</string>
+    <string name="please_write_your_feedback">Please write your feedback</string>
+    <string name="you_must_complete_order">To logout you must complete your order</string>
+    <string name="order_submit">Submitted</string>
+    <string name="order_assiging">Assigning</string>
+    <string name="order_is_accepted">Accepted</string>
+    <string name="order_picking_up">Picking Up</string>
+    <string name="order_delivering">Delivering</string>
+    <string name="order_delivered">Delivered</string>
+    <string name="order_cancelled">Cancelled</string>
+    <string name="order_assigned">Assigned</string>
+    <string name="order_no_driver_found">No driver found</string>
+    <string name="order_cancelled_by_system">Cancelled By System</string>
+    <string name="order_cancelled_by_support">Cancelled By Support</string>
+    <string name="order_cancelled_by_partner">Cancelled By Partner</string>
+    <string name="notes">Notes</string>
+    <string name="note">Note</string>
+    <string name="delivery_value">Delivery value</string>
+    <string name="bill">Invoice</string>
+    <string name="change_status_customer">You can change status only when arriving at the customer</string>
+    <string name="signed_in_from_another_device">Signed in from another device</string>
+    <string name="order_assigned_to_another_driver">This order is assigned to another shqardi</string>
+    <string name="please_upload_invoice_image">You have to enter Invoice image</string>
+    <string name="details">Transactions details</string>
+    <string name="wallet_deposit">Wallet Deposit</string>
+    <string name="transaction_id">Transaction ID :</string>
+    <string name="recent_transaction">Recent transaction</string>
+    <string name="transaction_history">Transaction history</string>
+    <string name="wallet">Wallet</string>
+    <string name="currency_unit">BHD</string>
+    <string name="tutorial">Tutorial</string>
+    <string name="no_account_found">No Bank accounts are available</string>
+    <string name="add_your_account">Add bank account</string>
+    <string name="bank_account">Bank accounts</string>
+    <string name="delete">Delete</string>
+    <string name="bank_name">Bank name</string>
+    <string name="bank_name_">Bank name</string>
+    <string name="acc_no">Acc no.</string>
+    <string name="account_no">account num</string>
+    <string name="iban">IBAN</string>
+    <string name="min_10">Minimum characters must be 10</string>
+    <string name="bank_name_not_empty">Please select bank name</string>
+    <string name="max">Maximum characters are 100</string>
+    <string name="max_60">Maximum characters are 60</string>
+    <string name="shgardi_service">Shgardi service</string>
+    <string name="make_default">Make default</string>
+    <string name="extra_store">Extra store</string>
+    <string name="what_is_your_complaint">What is your Complaint?</string>
+    <string name="what_is_the_details_of_your_complain">What is the details of your complain?</string>
+    <string name="talk_to_a_customer_service">Talk to a customer service</string>
+    <string name="the_complaint_will_be_resolved_as_soon_as_possible">The complaint will be resolved as soon as possible</string>
+    <string name="the_complaint_number">The complaint Number</string>
+    <string name="submit">Submit</string>
+    <string name="select_complain_reason">Please select a complain reason</string>
+    <string name="minimum_destrcition">Minimum description is 15 characters</string>
+    <string name="nearby">Nearby</string>
+    <string name="highest_price">Highest price</string>
+    <string name="no_orders_now">There\'s no orders now</string>
+    <string name="orders_panel">Orders panel</string>
+    <string name="live_chat">Live chat</string>
+    <string name="sent_image" tools:ignore="ExtraTranslation">Sent Image</string>
+    <string name="sent_location">Sent location</string>
+    <string name="create_new_chat">Create new chat</string>
+    <string name="chat_with">Chat with</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
+    <string name="password">Password</string>
+    <string name="gender">Gender</string>
+    <string name="video_tutorial">Video tutorial</string>
+    <string name="swipe_to_cancel">Swipe to cancel</string>
+    <string name="hold_to_record">Hold to record</string>
+    <string name="request_compensation">Compensation Request</string>
+    <string name="compensation">Compensation</string>
+    <string name="add_request">Add Request</string>
+    <string name="no_compensation_requests">your orders numbers does not match with application policy</string>
+    <string name="accepted">Accepted</string>
+    <string name="pending">Pending</string>
+    <string name="rejected">Rejected</string>
+    <string name="other">Other</string>
+    <string name="with_delivery_fee">Delivery fee</string>
+    <string name="with_order_amount">Order amount</string>
+    <string name="choose_the_order_number">Choose the order number</string>
+    <string name="invoice_image">Invoice image</string>
+    <string name="store_image">Store image</string>
+    <string name="order_image">Order image</string>
+    <string name="upload_invoice_image">Upload Invoice image</string>
+    <string name="upload_store_image">Upload Store image</string>
+    <string name="upload_order_image">Upload Order image</string>
+    <string name="the_amount_of_request_compensation">The amount of the request compensation</string>
+    <string name="request_of_compensation_no">Request for Compensation No. 22222</string>
+    <string name="attached_images">Attached images</string>
+    <string name="compensation_policies">Compensation Policies</string>
+    <string name="dear_shgardi_your_request_for_compensation_has_been_submitted_in_application_no">Dear Shgardi, Your request for compensation has been submitted in application No.</string>
+    <string name="no_connection_error_message">Well…, there\'s no internet connection. Please, Check it and try again</string>
+    <string name="client_side_error_message">We couldn\'t get what you\'re looking for. Please, try again later</string>
+    <string name="server_side_error_message">Our servers are overloaded at the moment. Please, try again later</string>
+    <string name="api_query_limit_exceeded_error_message">The API query limit has been exceeded. Please, try again later</string>
+    <string name="unknown_host_exception_and_socket_timeout_exception_message">Please, check your internet connection and try again later</string>
+    <string name="ssl_handshake_exception_message">The network you\'re connected to is unsafe. Please, change it and try again later</string>
+    <string name="generic_exception_and_generic_error_message">An error occurred. Please, try again later</string>
+    <string name="compensation_no">Compensation No.</string>
+    <string name="unselected">UnSelected</string>
+    <string name="the_compensation_amount_is">The compensation amount is</string>
+    <string name="upload_images">Upload Images</string>
+    <string name="upload_at_least_one_image">Upload at least one image</string>
+    <string name="invoice_image_and_store_image_is_mandatory">Invoice Image and Order Image is Mandatory</string>
+    <string name="you_can_t_make_any_compensation_requests_now_because_your_orders_number_does_not_match_with_application_policy">You can’t make any compensation requests now because your orders number does not match with application policy</string>
+    <string name="this_order_has_compensation_already">This order has compensation already</string>
+    <string name="client">Client</string>
+    <string name="store">Store</string>
+    <string name="notification_sound">Notification sound</string>
+    <string name="you">You</string>
+    <string name="order_canceled_by_support">order canceled by support</string>
+    <string name="order_canceled_from_store">Order canceled from store</string>
+    <string name="digital_identity">Digital identity</string>
+    <string name="courier_name">Courier name</string>
+    <string name="ientity_number">Identity number</string>
+    <string name="status">Status</string>
+    <string name="shgardi">Shgardi</string>
+    <string name="this_app_is_authorized">Shgardi app is licensed by Bahrin Communications Authority</string>
+    <string name="show_id">Show digital ID to the security at checkpoints</string>
+    <string name="active">Active</string>
+    <string name="update_national_id">Please update your National ID from Profile</string>
+    <string name="map">Map</string>
+    <string name="running_order">Running Orders</string>
+    <string name="there_are_no_running_orders_now">There are no running orders now</string>
+    <string name="go_to_order_panel">Go to the order panel, accept orders and start delivery</string>
+    <string name="order_from_nearest_pharmacy">Go to nearest pharmacy</string>
+    <string name="order_from_nearest_gorcery">Go to nearest supermarket</string>
+    <string name="your_order_will_appear_here">Orders will appear here</string>
+    <string name="change_status_to_accept_order">Change the status to connected to receive orders</string>
+    <string name="inactive">Inactive</string>
+    <string name="money_withdraw">Money Withdrawal</string>
+    <string name="available_balance">Available Balance</string>
+    <string name="please_insert_the_amount_to_be_transferred">Please insert the amount to be transferred</string>
+    <string name="example_50_sar">example 50 BHD</string>
+    <string name="money_will_be_transferred_to_the_following_bank_account">Money will be transferred to the following account</string>
+    <string name="money_not_sent">Money transfer failed</string>
+    <string name="check_account_number">Please try again and check the account number</string>
+    <string name="SAR">BHD</string>
+    <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
+        <item>Accepted</item>
+        <item>@string/new_picking_up</item>
+        <item>On the way</item>
+        <item>Completed delivery</item>
+    </string-array>
+    <string-array name="btn_arr_order_steps">
+        <item>Change to Store arrived</item>
+        <item>Change to on the way</item>
+        <item>Change to completing the order</item>
+        <item>Completed delivery</item>
+    </string-array>
+    <string-array name="arr_order_service_steps">
+        <item>Accepted</item>
+        <item>On the way</item>
+        <item>Completing the order</item>
+        <item>Delivered</item>
+    </string-array>
+    <string-array name="btn_arr_order_service_steps">
+        <item>Accepted</item>
+        <item>Change to on the way</item>
+        <item>Change to completing the order</item>
+        <item>Completed delivery</item>
+    </string-array>
+    <string name="bank_currency">Currency</string>
+    <string name="new_picking_up">Store Arrived</string>
+    <string name="account_details_will_be_deleted">Account Details will be deleted</string>
+    <string name="amount_cannot_be_greater_than">Amount cannot be greater than</string>
+    <string name="not_enough_balance">Balance is not enough</string>
+    <string name="service_isnt_available_now">Service is not available now</string>
+    <string name="please_try_again_later">Please try again later</string>
+    <string name="please_select_currency">Please select currency item</string>
+    <string name="currency_is_not_supported">Current Currency is not supported</string>
+    <string name="user_details">Client Details</string>
+    <string name="user_name">Client Name:</string>
+    <string name="user_phone">User Phone:</string>
+    <string name="confirm_call_user">Call</string>
+    <string name="cancel_call">Cancel</string>
+    <string name="please_add_extra_reason">Please add Reason</string>
+    <string name="confirm_partner_order">before leaving, ask the store to confirm the order through the application so that you can complete the order.</string>
+    <string name="why_do_you_want_to_cancel_this_order">Why do you want to cancel this order?</string>
+    <string name="confirm_client_message">
+Ask the customer to confirm receiving the order</string>
+    <string name="location_determined_later">Location will be determined later by the user, after you accept the order, via a call or sending the location</string>
+    <string name="location_determined_later_merchant">The customer data and the delivery price will be updated upon arrival at the store</string>
+    <string name="client_pay_online">The customer paid for our electronics</string>
+    <string name="pay_online_message">The full amount of the order will be added to your wallet after confirmation of receipt</string>
+    <string name="support">support</string>
+    <string name="string_ok">Ok</string>
+    <string name="done">Done</string>
+    <string name="i_ban_must_be_letters_or_numbers">IBAN must contains letters or numbers.</string>
+    <string name="title_today">Today</string>
+    <string name="orderNotFound">Order not found</string>
+    <string name="NCB">NCB</string>
+    <string name="STC">STC</string>
+    <string name="location">Location</string>
+    <string name="ask_customer_to_pay">Ask customer to pay the order</string>
+    <string name="ask_customer_to_confirm_received">Ask confirmation of receiving the order</string>
+    <string name="anErrorOccured">An error occurred</string>
+    <string name="poorConnectionPleaseTryAgain">Poor connection, Do you want resend?</string>
+    <string name="withdraw_from">You can withdraw via</string>
+    <string name="confirm_phone_number">Confirm Phone Number</string>
+    <string name="withdrawal_amount">Withdraw amount</string>
+    <string name="please_enter_valid_phone_number">Please Enter Valid Phone Number</string>
+    <string name="phone_number_not_match">Phone number  not match</string>
+    <string name="you_cannot_receice_order_now">You can\'t accept this order as there is no enough balance in the wallet</string>
+    <string name="you_have_excede_limit_fess">You have exceeded the limit of fees.</string>
+    <string name="go_to_wallet">Go to wallet</string>
+    <string name="charge">Charge</string>
+    <string name="courierSchemaCallback" translatable="false">couriershgardicheckout</string>
+    <string name="order_on_way">Extra Order</string>
+    <string name="paid_with_cash2">Cash</string>
+    <string name="paid_with_wallet2">Wallet</string>
+    <string name="paid_with_elctronic_wallet">Electronic wallet</string>
+    <string name="paid_with_bank2">Online Payment</string>
+    <string name="nearest_pharmacy">Nearest Pharmacy</string>
+
+    <string name="billing_image">Invoice Image</string>
+    <string name="no_notes">There are no notes</string>
+    <string name="to_be_determined">To be determined</string>
+    <string name="without">Without</string>
+    <string name="add">Add</string>
+    <string name="paid">Paid</string>
+    <string name="finish_orders_then_withdraw">Please finish your orders then you can withdraw</string>
+    <string name="user">User</string>
+    <string name="api_limit_msg">"Wait for (%s seconds) to load "</string>
+    <string name="profile_update">Profile Update</string>
+    <string name="please_update_your_profile_to_avoid_account_suspension">Please update your profile to avoid account suspension</string>
+    <string name="congratulation">Congratulations</string>
+    <string name="id_card">ID Card</string>
+    <string name="retake_photo">Retake Photo</string>
+    <string name="upload">Upload</string>
+    <string name="driving_liscence">Driving License</string>
+    <string name="live_photo_with_your_id">Live Photo with your ID</string>
+    <string name="everything_seems_good">Everything seems good</string>
+    <string name="our_team_will_review_all_data_and_contact_you_if_there_is_a_problem_with_the_documents">Our team will review all data And contact you If there is a problem with the documents</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="you_are_sure_you_want_sign_out">You are sure you want Sign out ?</string>
+    <string name="documents_info">Documents Info</string>
+    <string name="vehicle_info">Vehicle info</string>
+    <string name="all_data_is_valid">All data is valid</string>
+    <string name="address">Address</string>
+    <string name="courier">Courier</string>
+    <string name="excellent">Excellent</string>
+    <string name="good">Good</string>
+    <string name="bad">Bad</string>
+    <string name="fair">Fair</string>
+    <string name="very_good">Very good</string>
+    <string name="order_price_exceed">You have exceeded the order price limit. </string>
+    <string name="user_activated">Congratulation, You are activated</string>
+    <string name="user_deactived_msg">Sorry!!,You are deactivated please contact with support</string>
+    <string name="order_price_range">Order Price Range</string>
+    <string name="less_than_100_sar">Less than 100</string>
+    <string name="_100_200_sar">100– 200</string>
+    <string name="_200_400_sar">200– 400</string>
+    <string name="more_than_400_sar">More than 400</string>
+    <string name="transaction_fee">Transaction fee %s</string>
+    <string name="no_transaction_fee">without any transaction fee</string>
+    <string name="the_transaction_fee_amount_is_1_15">The transaction fee amount is %s </string>
+    <string name="max_transaction_value">  amount from value %1$s to %2$s BHD</string>
+    <string name="transaction_fees">Transaction Fees (%s)</string>
+    <string name="confirm_withdrawal">Confirm withdrawal</string>
+    <string name="stc_wallet_no">Stc Wallet number</string>
+    <string name="how_open_bank_account"> How to open a bank Ahli account </string>
+    <string name="open_bank_account">Open a bank Ahli account </string>
+
+    <string name="driver_changed">The order details are changed, and you can’t proceed with it now.</string>
+    <string name="vehicle_registration">Vehicle Registration</string>
+    <string name="please_take_a_clear_photo_of_your_vehicle_registeration">Please take a clear photo of your Vehicle Registration</string>
+    <string name="please_take_a_clear_photo_driving_licience">please take a clear photo to driving licence</string>
+    <string name="paid_cash_to_store">Cash To Store </string>
+    <string name="you_have_to_pay">You have to pay \u0020 </string>
+    <string name="you_not_pay_to_store">\u0020 You don\'t  need to pay anything to the store </string>
+    <string name="wating_client_confirm_order">waiting client confirm Order</string>
+    <string name="ask_user_pay_order">Ask the customer to pay the order</string>
+    <string name="you_cant_do_that">You can\'t do this, You have running orders</string>
+    <string name="ready_for_receive_orders">Ready for receiving orders</string>
+    <string name="you_cant_receive_orders">You can\'t receive orders</string>
+    <string name="order_number__">Order No.#</string>
+    <string name="paid_electronic">Paid electronic</string>
+    <string name="paid_electronic_description">The customer has paid electronically, the full amount will be added to your wallet upon user confirmation.</string>
+    <string name="ask_store_confirm_order">Ask the store to confirm receiving the order</string>
+    <string name="attach_invoice_photo">Upload invoice image</string>
+    <string name="enter_invoice_price">Enter invoice price</string>
+    <string name="customer_profile">Customer Profile</string>
+    <string name="there_re_no_comments_yet">There\'re no comments yet!</string>
+    <string name="paid_cash_from_user">Cash From Customer</string>
+    <string name="delivery_fee">Delivery Fee</string>
+    <string name="payment_method">payment method</string>
+    <string name="user_profile">Customer Profile</string>
+    <string name="nothing">"Nothing "</string>
+    <string name="not_paid">unpaid</string>
+    <string name="electronic">Online</string>
+    <string name="order_details">Order Details</string>
+    <string name="items">"items "</string>
+    <string name="order_controllers">Order Controllers</string>
+    <string name="the_way_to_the_customer">Navigate to user</string>
+    <string name="order_detais">Order Details</string>
+    <string name="issue_invoice">Issue Invoice</string>
+    <string name="the_issue_invoice">Invoice</string>
+    <string name="rassign_order">Reassign Request</string>
+    <string name="the_way_to_the_store">Navigate to store</string>
+    <string name="customer_service">Customer Service</string>
+    <string name="make_a_complaint">Make a complaint</string>
+    <string name="have_a_problem">Have a problem?</string>
+    <string name="you_re_still_out_of_range">You\'re still out of store range</string>
+    <string name="invoice_issued_successfully">Invoice issued successfully</string>
+    <string name="sortby"> Sort By : </string>
+    <string name="nearest_supermarket"> Nearest Supermarket </string>
+    <string name="serve_you"> Serve you</string>
+    <string name="send_package">Send package</string>
+    <string name="cant_accept_for_wallet"> you can not accept orders, your wallet less than -100 BHD </string>
+    <string name="cancelation_order">Cancelation Order</string>
+    <string name="about_your_complaint">Tell us more about your complaint</string>
+    <string name="share_your_experience_details">Share details about your experience </string>
+    <string name="customer_name">Customer name</string>
+    <string name="order_canceled">Order Cancelled </string>
+    <string name="confirm_save_documents">Are you sure Documents image is correct?</string>
+    <string name="confirm_save_vehicle_info">Are you sure ?</string>
+    <string name="document_pending">waiting for review </string>
+    <string name="document_reject">" Update rejected"</string>
+    <string name="update_will_review">your data will be reviewed</string>
+    <string name="update_document_rejected">your updated Document is rejected  please insert the right information</string>
+    <string name="update_document_approved">"your uploaded document has been reviewed. successfully approved "</string>
+    <string name="current">Current</string>
+    <string name="select_bank">Select Bank name</string>
+    <string name="select_bank_currency">Select Currency</string>
+    <string name="pharmacy">Pharmacy</string>
+    <string name="service">Service</string>
+    <string name="supermarket">SuperMarket</string>
+    <string name="app_language">Application Language</string>
+    <string name="_package">package</string>
+    <string name="shgardi_partner_txt">Shgardi Partner</string>
+    <string name="_store">Store</string>
+    <string name="seconds_to_accept">Seconds to accept</string>
+
+    <string name="money">Financial transactions</string>
+    <string name="_support">Support</string>
+    <string name="side_support">Support</string>
+    <string name="welcome_reward">Welcome Reward</string>
+    <string name="daily_reward">Daily Reward</string>
+    <string name="more_info">More info</string>
+    <string name="rewards">Rewards</string>
+    <string name="order_reward_message_title">Complete  %1$s Orders within %2$s days And win %3$s BHD Awards Program  when you complete</string>
+    <string name="reward_congratulations">Congratulations \n  the transaction will be completed shortly</string>
+    <string name="valid_to">Valid Till</string>
+    <string name="expired">Expired</string>
+    <string name="transferred">Transferred</string>
+    <string name="achieved">Transaction will be transferred end of day</string>
+    <string name="_day">d</string>
+    <string name="_hour">h</string>
+    <string name="_mints">m</string>
+    <string name="welcome_to">Welcome to</string>
+    <string name="shgardi_welcome_reward">(Shgardi Welcome Reward)</string>
+    <string name="wallet_range">Please enter amount value between %1$s to %2$s BHD</string>
+    <string name="achieved_money">Achieved</string>
+    <string name="active_rewards">Active Reward</string>
+    <string name="pouch">Shgardi Pouch</string>
+    <string name="apply">Apply here</string>
+    <string name="apply_program">Apply</string>
+    <string name="apply_pouch">Courier pouch request</string>
+    <string name="no_reward_found">No Reward Available</string>
+    <string name="time">Time</string>
+    <string name="payment">Payment</string>
+    <string name="your_rate">Your Rating</string>
+    <string name="no_rate">No rate</string>
+    <string name="delivery_address">Delivery Address</string>
+    <string name="shgardi_user">Shgardi User</string>
+
+    <string name="unread_inbox_message_format">You have new %1$d message</string>
+    <string name="slash">/</string>
+    <string name="label_view_scanned_invoice">View Scanned Invoice</string>
+
+
+    <string name="premium_program">Madmon Program</string>
+    <string name="talqa_program">Talqa</string>
+    <string name="side_menu_label_reviews">Reviews</string>
+    <string name="terms_and_conditions2"><![CDATA[Terms & Conditions]]></string>
+    <string name="terms_and_conditions_content">Dear Couriers, Apply for a Madmon program and guarantee yourself a constant daily income.</string>
+    <string name="terms_and_conditions_content_2">To take advantage of any of our offers, you may need to meet certain requirements.</string>
+    <string name="terms_and_conditions_content_3">The guaranteed Madmon program reward will be deposited at the end of the day</string>
+    <string name="terms_and_conditions_content_4">If the courier meets the below criteria, he can join the program:</string>
+    <string name="achieved_word">Achieved</string>
+    <string name="failed_word">Failed</string>
+    <string name="accepted_transfer">Accepted transfer</string>
+    <string name="pending_transfer">Transfer pending</string>
+    <string name="sorry_you_not_meet_the_requirements">Sorry you do not meet the requirements</string>
+    <string name="premium_program_done_content">Your application has already submitted and pending for support team action</string>
+    <string name="minimum_hours">Minimum Hours</string>
+    <string name="maximum_hours">Maximum Hours</string>
+    <string name="title_order_history_fragment">Orders History</string>
+    <string name="label_rate_now">Rate now</string>
+    <string name="label_rate_user">Rate User</string>
+    <string name="the_video_not_available_now">This video not available now</string>
+    <string name="cant_apply_now">Sorry, Can\'t  apply now</string>
+    <string name="blocked">Blocked</string>
+    <string name="filter_by">Filter By</string>
+    <string name="accepted_orders">Accepted Orders</string>
+    <string name="reset">Reset</string>
+    <string name="newest_first">Newest</string>
+    <string name="oldest_fisrt">Oldest</string>
+    <string name="undefined">undefined</string>
+    <string name="no_programs_to_show">No Programs to show</string>
+    <string name="there_is_an_upcoming_shift">There is an upcoming premium shift starting from</string>
+    <string name="there_is_an_shift_start_now">Your shift has been started</string>
+    <string name="out_of_zone_notification">You\'re now out of your zone!</string>
+    <string name="till">till</string>
+    <string name="completed">Completed</string>
+    <string name="number_of_days_info">The number of days for this shift are (%1$s) days</string>
+    <string name="days">Days</string>
+    <string name="shift_info">Shift Info</string>
+    <string name="start_day">Start Day</string>
+    <string name="end_day">End Day</string>
+    <string name="in_zone">In Zone</string>
+    <string name="online">online</string>
+    <string name="offline">offline</string>
+    <string name="out_of_zone">Out of Zone</string>
+    <string name="warning_out_of_zone">Warning! Out of  Zone</string>
+    <string name="title_warning">Warning!</string>
+    <string name="active_2">Active</string>
+    <string name="shift_info_content_1">The price for each shift hour is different.</string>
+    <string name="shift_info_content_2">The conditions to get the full guarantee amount.</string>
+    <string name="shift_info_content_3">You must be online at least 90% of shift time.</string>
+    <string name="shift_info_content_4">You must accept at least 90% of received orders.</string>
+    <string name="shift_info_content_5">You must be inside your zone at least 90% of the shift time.</string>
+    <string name="shift_info_content_6">All percentage numbers got from general function configuration</string>
+    <string name="shift_info_content_7">Shift Info will be shown in case of <b>pending &amp; approved</b> requests only.</string>
+    <string name="courierDonationSchemaCallback" translatable="false">courierdonationschema</string>
+    <string name="primary_account">Primary</string>
+    <string name="balance_transfer">Balance transfer</string>
+    <string name="number_of_hours">Number of hours</string>
+    <string name="details_word">Details</string>
+    <string name="shift_days">Shift days</string>
+    <string name="date_applying">Date Applying</string>
+    <string name="day_word">Day</string>
+    <string name="_d">d</string>
+    <string name="amount">Amount</string>
+    <string name="shift">Shift</string>
+    <string name="suspended_shift">Suspend</string>
+    <string name="u_are_out_of_order_pickup_range">You are out of the order pickup range</string>
+    <string name="orders_amount">Orders amount</string>
+    <string name="zone_percentage">Zone Percentage</string>
+    <string name="availability_percentage">Availability Percentage</string>
+    <string name="orders">orders</string>
+    <string name="cant_get_location">Can\'t get your location, please enable your location</string>
+    <string name="STC_pay">STC Pay</string>
+    <string name="withdrawal_via">Withdraw via</string>
+    <string name="withdraw_balance">Balance available for withdrawal</string>
+    <string name="withdraw_from_stc">Withdraw from stc pay</string>
+    <string name="enter_phone_number">Enter your phone number</string>
+    <string name="withdrawal_fee"> Transaction fee %1$s  </string>
+    <string name="congratulationss">Congratulation</string>
+    <string name="text_activated">Your account is working normally now, Thank you for using Shgardi App</string>
+    <string name="rs">RS</string>
+    <string name="delivery_tips">Delivery Tips</string>
+    <string name="tips_dialog_hint">The order includes tips for you</string>
+    <string name="add_bank_account">Add bank account</string>
+    <string name="add_account_no">Account num</string>
+    <string name="okay_2">Okay</string>
+    <string name="pending_request">Pending Request</string>
+    <string name="money_valid_for_withdrawal">" Fund withdrawal request is pending "</string>
+    <string name="tranfer_amount">Transfer Amount</string>
+    <string name="citc">CITC Registration</string>
+    <string name="courier_charge_WalletSchema_Callback" translatable="false">curierchargewalletschemacallback</string>
+    <string name="total_included_vat">(Included of fees)</string>
+    <string name="order_reassigned_by_support">Order Reassigned By Support</string>
+    <string name="complaint_and_suggestion">Complaints and Suggestions</string>
+
+    <string name="compensation_to_wallet">Compensation To Wallet</string>
+    <string name="deduction_from_wallet">Deduction From Wallet</string>
+    <string name="tip">Tip</string>
+    <string name="your_profit">Your Profit</string>
+    <string name="will_be_determined">Will be determined</string>
+
+    <string name="register_now_and_increase_your_income">Register now and increase your income.</string>
+    <string name="make_money_in_your_spare_time">Make money in your spare time</string>
+    <string name="customer_service_is_available_seven_days_aweek">Customer service is available seven days a week</string>
+    <string name="helping_you_making_alot_of_income_in_the_fastest_time"> Helping you making a lot of income in the fastest time</string>
+    <string name="anErrorOccured_try_again">An Error Occured, Please try again</string>
+
+
+    <item name="tab_id_one" type="id" />
+    <item name="tab_id_two" type="id" />
+    <item name="tab_id_three" type="id" />
+
+    <string name="confirm_order_was_ready">The order was ready when you arrive at the store?</string>
+    <string name="title_enable_notifications">Enable notifications</string>
+    <string name="message_enable_notifications">Please enable the notifications Shgardi would like to send you notifications</string>
+    <string name="btn_settings">Settings</string>
+    <string name="btn_not_now">Not Now</string>
+    <string name="my_points">My points</string>
+    <string name="current_delivery_rate">Current delivery rate</string>
+    <string name="hund_preentage">100%</string>
+    <string name="badges">Badges</string>
+    <string name="history">History</string>
+    <string name="redeem">Redeem</string>
+    <string name="earned_points">Earned</string>
+    <string name="used_points">Used</string>
+    <string name="expired_points">Expired</string>
+    <string name="pts">PTS</string>
+    <string name="point_expired">Expired Points</string>
+    <string name="redeemed">Redeemed</string>
+    <string name="available_points">Available points</string>
+    <string name="available_exchange">Available to exchange</string>
+    <string name="earn_to_lock">Earn to Unlock</string>
+    <string name="redeem_now">Redeem Now</string>
+    <string name="redeemed_point_success">The amount is transferred successfully to your wallet</string>
+    <string name="redeemed_point_failure">Error transferring points\n please try again</string>
+    <string name="current_level">Current level</string>
+    <string name="cash_back">Cashback</string>
+    <string name="get_cashback">Get a cashback voucher from Shgardi </string>
+    <string name="enter_benfit">Enter beneficiary phone number</string>
+    <string name="redeem_point">Redeem Points</string>
+    <string name="cash">Cash</string>
+    <string name="redeem_with_cash">You can redeem available points with cash into your wallet .</string>
+    <string name="points">Points</string>
+    <string name="emptyAvailablePointsTitle">You don\'t have Earned points</string>
+    <string name="emptyUsedPointsTitle">You dont have any points Used yet.</string>
+    <string name="emptyExpiredPointsTitle">You dont have any points expired yet.</string>
+    <string name="redeemed_point_success_cashback">The voucher is transferred successfully to the user account</string>
+    <string name="error">Error</string>
+    <string name="successfully">Successfully</string>
+    <string name="order_pickup_location_not_found">The order pickup location not valid</string>
+    <string name="was_ready_description">How long have you been waiting at the restaurant?</string>
+    <string name="cancelled_by_shgardi">Cancelled by Shgardi</string>
+
+    <string name="history_order_status_suscessfull">Successful</string>
+    <string name="history_order_status_failed">Failed</string>
+    <string name="history_order_status_incomplete">Incomplete</string>
+    <string name="reassign_dialog_title">Why do you want to reassign the order to another Shgardi captain?</string>
+    <string name="title_request_been_processed">Your request has Been Processed</string>
+    <string name="title_request_has_been_applied">Thanks, your request has been submitted</string>
+    <string name="title_request_been_rejected">We’re sorry your request has been rejected!</string>
+    <string name="title_are_you_sure_reassigning">Are you sure you don\'t want to complete this order?</string>
+
+
+    <!--    odrd-->
+    <string name="msg_require_permissions">App will not function unless the following permissions are granted: %1$s</string>
+    <string name="msg_provider_connection_error">Can\'t connect to Provider backend</string>
+    <!-- Button label to retry to connect to the provider backend [CHAR_LIMIT=50] -->
+    <string name="button_retry">Retry</string>
+
+    <!-- Label for vehicle add on top bar [CHAR_LIMIT=50] -->
+    <string name="vehicle_id_label">Vehicle ID:</string>
+    <!--Label for Trip Match [CHAR_LIMIT=50] -->
+    <string name="trip_id_label" translatable="false">Trip Id: %1$s</string>
+    <!--Label for Next Trip Match [CHAR_LIMIT=50] -->
+    <string name="next_trip_id_label" translatable="false">Next Trip Id: %1$s</string>
+    <!-- Unset vehicle status label [CHAR_LIMIT=50] -->
+    <string name="unset_vehicle_id">unset vehicle</string>
+    <string name="vehicle_state">Vehicle State</string>
+
+    <!-- Button label to start a trip [CHAR_LIMIT=50] -->
+    <string name="button_start_trip">Start navigation</string>
+    <!-- Button label to indicate arrival at a pickup point [CHAR_LIMIT=50] -->
+    <string name="button_arrived_at_pickup">Arrived at pickup</string>
+    <!-- Button label to navigate to dropoff point [CHAR_LIMIT=50] -->
+    <string name="button_enroute_to_dropoff">Drive to dropoff</string>
+    <!-- Button label to complete a trip [CHAR_LIMIT=50] -->
+    <string name="button_trip_complete">Complete trip</string>
+    <!-- Button label to indicate arrival at an intermediate stop [CHAR_LIMIT=50] -->
+    <string name="button_arrived_at_intermediate_stop">Arrived at intermediate stop</string>
+    <!-- Button label to navigate to intermediate stop [CHAR_LIMIT=50] -->
+    <string name="button_enroute_to_intermediate_stop">Drive to intermediate stop</string>
+
+    <!-- Waiting for a trip to be assigned [CHAR_LIMIT=50] -->
+    <string name="status_idle">Waiting for trip</string>
+    <!-- Trip status unknown [CHAR_LIMIT=50] -->
+    <string name="status_unknown">No trip assigned</string>
+    <!-- Trip status new [CHAR_LIMIT=50] -->
+    <string name="status_new">New trip</string>
+    <!-- Trip status enroute to pickup [CHAR_LIMIT=50] -->
+    <string name="status_enroute_to_pickup">Picking up rider</string>
+    <!-- Trip status arrived at pickup [CHAR_LIMIT=50] -->
+    <string name="status_arrived_at_pickup">Arrived at pickup</string>
+    <!-- Trip status enroute to dropoff [CHAR_LIMIT=50] -->
+    <string name="status_enroute_to_dropoff">Dropping off rider</string>
+    <!-- Trip status enroute to intermediate stop [CHAR_LIMIT=50] -->
+    <string name="status_enroute_to_intermediate_location">Driving to intermediate stop</string>
+    <!-- Trip status arrived to intermediate stop [CHAR_LIMIT=50] -->
+    <string name="status_arrived_to_intermediate_location">Arrived at intermediate stop</string>
+
+    <!-- Trip status complete [CHAR_LIMIT=50] -->
+    <string name="status_complete">Trip complete</string>
+    <!-- Trip status canceled [CHAR_LIMIT=50] -->
+    <string name="status_canceled">Trip canceled</string>
+    <!-- The simulation has stopped [CHAR_LIMIT=50] -->
+    <string name="stop_simulation">Stop simulation</string>
+    <!-- Trip name is not available [CHAR_LIMIT=50] -->
+    <string name="no_trip_name">No Trip</string>
+
+    <string name="new_match">New Match:</string>
+    <string name="button_accept">Accept</string>
+    <string name="button_decline">Decline</string>
+
+    <string name="set_vehicle_info_title">Set Vehicle Info</string>
+    <string name="vehicle_id_text">Vehicle Id</string>
+    <string name="match_filter_text">Match Filter</string>
+    <string name="vehicle_type_text">Vehicle Type</string>
+    <string name="vehicle_capacity_text">Vehicle Capacity</string>
+    <string name="vehicle_type_info_text">(must change vehicle id to change vehicle type)</string>
+    <!-- Header for section where the supported trip types can be selected. [CHAR_LIMIT=NONE] -->
+    <string name="trip_type_text">Trip Type(s)</string>
+    <!-- Option for exclusive trip type. [CHAR_LIMIT=NONE] -->
+    <string name="trip_type_exclusive">Exclusive</string>
+    <!-- Option for shared trip type. [CHAR_LIMIT=NONE] -->
+    <string name="trip_type_shared">Shared</string>
+    <!-- Explanatory toast that prompts user to change the vehicle Id if new vehicle creation is required. [CHAR_LIMIT=NONE] -->
+    <string name="vehicle_info_modified">Changed unmodifiable vehicle attribute. Set different vehicleId for a new vehicle.</string>
+
+    <string name="trip_mark_complete">Mark Trip Complete</string>
+    <string name="trip_go_to_dropoff">Go to dropoff</string>
+    <string name="trip_mark_arrived_at_pickup">Mark Arrived at Pickup</string>
+    <string name="trip_cancel">Cancel Trip</string>
+    <!-- Label for a save button [CHAR_LIMIT=50] -->
+    <string name="save_label">Save</string>
+    <!-- Label for a cancel button [CHAR_LIMIT=50] -->
+    <string name="cancel_label">Cancel</string>
+
+    <!-- Key for driver app shared preferences. [CHAR_LIMIT=NONE] -->
+    <string name="shared_preference_key">demoappdriver</string>
+
+    <string name="maps_api_key">AIzaSyAcpXoDdHaECQJ5RAMNjkMPBCCeDP-rTKg</string>
+
+    <!-- Key for vehicle id on shared preferences. [CHAR_LIMIT=NONE] -->
+    <string name="vehicle_id_preference_key">vehicle_id</string>
+    <string name="get_help">Get Help?</string>
+    <string name="use_maps">Use Maps</string>
+    <string name="package_hint">The order is a package, the courier does not have to pay any amount, but rather receives the package after verifying its legal integrity and receiving the delivery amount.</string>
+    <string name="this_order_will_count_by_double_toward_your_reward">This order will count by double toward your reward</string>
+    <string name="socket_service_content">"Receiving orders "</string>
+
+    <string-array name="vehicle_types_array">
+        <item>Auto</item>
+        <item>Taxi</item>
+        <item>Truck</item>
+        <item>TwoWheeler</item>
+    </string-array>
+
+    <string-array name="vehicle_capacities_array">
+        <item> 1 </item>
+        <item> 2 </item>
+        <item> 3 </item>
+        <item> 4 </item>
+        <item> 5 </item>
+        <item> 6 </item>
+    </string-array>
+    <string name="method">Method:</string>
+    <string name="copoun">Coupon</string>
+    <string name="invalid_value">Invalid value</string>
+
+    <string name="label_store_name">Store name</string>
+    <string name="label_customer_name">Customer name</string>
+    <string name="the_delivery_amount_will_added_to_the_wallet">The Delivery Amount Will Added To The Wallet</string>
+    <string name="vehicle_information">Vehicle information</string>
+    <string name="please_update_your_profile">Please update your profile to avoid account suspension</string>
+    <string name="update">Update</string>
+
+</resources>
+

@@ -11,6 +11,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
+import base.coreresource.BaseColors
 import base.shgardi.basestructure.applyTextColor
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemPointAvailableToExchangeBinding
@@ -105,13 +106,13 @@ class ActivePointsSegmentsAdapter(val redeemPointsListeners: RedeemPointsListene
         }
 
         fun setSelectedSegment() {
-            itemLayoutBinding.tvAvailablePoints.applyTextColor(R.color.white_only)
-            itemLayoutBinding.tvOrderValue.applyTextColor(R.color.white_only)
-            itemLayoutBinding.tvPts.applyTextColor(R.color.white_only)
+            itemLayoutBinding.tvAvailablePoints.applyTextColor(BaseColors.white_only)
+            itemLayoutBinding.tvOrderValue.applyTextColor(BaseColors.white_only)
+            itemLayoutBinding.tvPts.applyTextColor(BaseColors.white_only)
             itemLayoutBinding.icRedeem.imageTintList = ColorStateList.valueOf(
                 ContextCompat.getColor(
                     context,
-                    R.color.white_only
+                    BaseColors.white_only
                 )
             )
             itemLayoutBinding.pointSegmentContainer.setBackgroundResource(R.drawable.light_sallmon_points_selected_dashed_cornered_bg_10dp)

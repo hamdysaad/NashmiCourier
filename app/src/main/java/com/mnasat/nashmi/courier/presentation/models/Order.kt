@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.models
 
 import android.content.Context
+import base.coreresource.BaseStrings
 import com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
@@ -155,7 +156,7 @@ class Order(
 
     fun getOrderTitle(mContext: Context): String? {
         return when (orderType) {
-            OrderType.FOOD -> mContext.getText(R.string.shgardi_partner).toString().plus("-")
+            OrderType.FOOD -> mContext.getText(BaseStrings.shgardi_partner).toString().plus("-")
                 .plus(pickupLocationDetails)
             OrderType.PHARMACY -> mContext.getText(R.string.nearest_pharmacy).toString()
             OrderType.GROCERY -> mContext.getText(R.string.nearest_supermarket).toString()
