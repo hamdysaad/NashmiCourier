@@ -1,6 +1,9 @@
 package com.mnasat.nashmi.courier.presentation.base
 
 import android.content.Context
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.databinding.ViewDataBinding
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
@@ -18,10 +21,23 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : BaseActivity<T>() {
             onDisconnected?.invoke()
             return
         }
-
         action?.invoke()
     }
 
+    override fun setActivityContentView(activity: AppCompatActivity) {
+        setupDecorFitsSystemWindows()
+        super.setActivityContentView(activity)
+    }
+
+    private fun setupDecorFitsSystemWindows(isEdgeToEdge : Boolean = false) {
+
+        // Opt out of edge-to-edge
+        WindowCompat.setDecorFitsSystemWindows(window, !isEdgeToEdge)
+        // Set dark icons if background is light
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.isAppearanceLightStatusBars = true
+        controller.isAppearanceLightNavigationBars = true
+    }
 
     override fun attachBase(base: Context?): Context? {
         return LocaleHelper.onAttach(base)

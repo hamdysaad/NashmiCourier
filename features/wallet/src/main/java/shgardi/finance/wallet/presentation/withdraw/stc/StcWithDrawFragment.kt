@@ -6,7 +6,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.shgardi.auth.presentation.CountryUiState
+import com.shgardi.basecore.custom_views.country_code.CountryUiState
 import com.shgardi.basecore.presentation.bases.NavigationBaseFragment
 import com.shgardi.basecore.presentation.extensions.navigateSafe
 import com.shgardi.network.Status

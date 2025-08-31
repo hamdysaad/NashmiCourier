@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.base
 import android.content.Context
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
+import base.coreresource.BaseStrings
 import base.shgardi.basestructure.R
 import com.shgardi.network.NetworkResource
 import com.shgardi.network.Status
@@ -20,7 +21,7 @@ abstract class AppBaseRVAdapter<T , BINDING : ViewDataBinding>(context: Context?
         get() = com.mnasat.nashmi.courier.R.layout.error_layout
 
     override val retryAgainText: String?
-        get() = context?.getString(R.string.mpos_retry_button)  ?: super.retryAgainText
+        get() = context?.getString(BaseStrings.mpos_retry_button)  ?: super.retryAgainText
 
     override fun bindErrorViewHolder(holder: BaseRVAdapter<* ,*>.ErrorItem, resource: NetworkResource<ArrayList<T>?>?) {
 

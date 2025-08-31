@@ -7,7 +7,7 @@
 
         <variable
             name="countryUiState"
-            type="com.shgardi.auth.presentation.CountryUiState" />
+            type="com.shgardi.basecore.custom_views.country_code.CountryUiState" />
 
         <variable
             name="dialogUiState"

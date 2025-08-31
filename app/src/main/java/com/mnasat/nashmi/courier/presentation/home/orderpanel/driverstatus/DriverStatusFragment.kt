@@ -10,6 +10,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import base.coreresource.BaseStrings
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentDriverStatusBinding
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
@@ -140,13 +141,13 @@ class DriverStatusFragment : BaseFragment<FragmentDriverStatusBinding>() {
                 val str = StringBuilder()
 
                 if (days < 10) str.append("0")
-                str.append(days.toString()).append(getString(R.string.day)).append(":")
+                str.append(days.toString()).append(getString(BaseStrings.day)).append(":")
 
                 if (hours < 10) str.append("0")
-                str.append(hours.toString()).append(getString(R.string.hour)).append(":")
+                str.append(hours.toString()).append(getString(BaseStrings.hour)).append(":")
 
                 if (minutes < 10) str.append("0")
-                str.append(minutes.toString()).append(getString(R.string.minute))
+                str.append(minutes.toString()).append(getString(BaseStrings.minute))
 
                 binding.tvTimer.text = str.toString()
             }

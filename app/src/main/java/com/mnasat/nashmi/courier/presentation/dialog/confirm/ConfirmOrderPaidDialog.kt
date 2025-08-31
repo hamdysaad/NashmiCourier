@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.dialog.confirm
 import android.content.Context
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import base.coreresource.BaseColors
 import com.mnasat.nashmi.courier.R
 
 
@@ -32,7 +33,7 @@ class ConfirmOrderPaidDialog(context: Context) : ConfirmDialogBase(context) {
             setTextColor(R.string.confirm)
             setText(R.string.confirm)
             backgroundTintList =
-                ContextCompat.getColorStateList(context, R.color.colorMostlyPureOrange);
+                ContextCompat.getColorStateList(context, BaseColors.colorMostlyPureOrange);
         }
     }
 

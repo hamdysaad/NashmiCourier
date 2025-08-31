@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import base.coreresource.BaseStrings
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
@@ -81,7 +82,7 @@ class PremiumProgramApplyActivity :
             hideDialogLoading()
 
             if (cities.isEmpty()) {
-                doToast(this, getString(R.string.no_result_found))
+                doToast(this, getString(BaseStrings.no_result_found))
                 return@getCities
             }
 
@@ -101,7 +102,7 @@ class PremiumProgramApplyActivity :
         vm.getZones(uiState.city?.id ?: return) { zones ->
             hideDialogLoading()
             if (zones.isEmpty()) {
-                doToast(this, getString(R.string.no_result_found))
+                doToast(this, getString(BaseStrings.no_result_found))
                 return@getZones
             }
             DialogPremiumRegionSelection(this).showDialog(zones) {

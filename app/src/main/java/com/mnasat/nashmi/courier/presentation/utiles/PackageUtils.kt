@@ -18,8 +18,8 @@ fun Context.getVersionCode(packageName: String = this.packageName): String {
 }
 
 fun Context.getVersionName(packageName: String = this.packageName): String {
-    return if (getPackageInfo(packageName) != null)
-        getPackageInfo(packageName)!!.versionName else ""
+    return (if (getPackageInfo(packageName) != null)
+        getPackageInfo(packageName)!!.versionName else "").toString()
 }
 
 fun Context.getPackageInfo(packageName: String = this.packageName): PackageInfo? {

@@ -13,6 +13,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.fragment.findNavController
 import androidx.paging.LoadState
 import androidx.paging.PagingData
+import base.coreresource.BaseStrings
 import com.shgardi.basecore.presentation.bases.NavigationBaseFragment
 import com.shgardi.basecore.presentation.extensions.showErrorMsgDialog
 import com.shgardi.basecore.presentation.extensions.showSuccessMsgDialog
@@ -99,7 +100,7 @@ class WithDrawSelectAccountsFragment :
                     Status.ERROR -> {
                         hideDialogLoading()
                         showErrorMsgDialog(
-                                it.message ?: getString(R.string.anErrorOccured)
+                                it.message ?: getString(BaseStrings.anErrorOccured)
                         )
                     }
 

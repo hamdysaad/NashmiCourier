@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.coreresource.BaseColors
 import com.shgardi.network.Status
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
@@ -51,7 +52,7 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
             binding?.btnApply?.backgroundTintList =
                 AppCompatResources.getColorStateList(
                     this,
-                    R.color.outrageous_orange
+                    BaseColors.outrageous_orange
                 ) else binding?.btnApply?.backgroundTintList =
             AppCompatResources.getColorStateList(
                 this,

@@ -12,6 +12,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.add
 import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
+import base.coreresource.BaseDrawables
 import com.example.recipient_info.RecipientInfoChatInterface
 import com.example.recipient_info.RecipientInfoFragment
 import com.example.recipient_info.RecipientInfoFragmentArgument
@@ -281,7 +282,8 @@ open class NewOrderProcessActivity :
         orderModel?.run {
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
             OrderMapper.mapOrderModelToUnratedOrderModel(orderModel!!)?.let {
-                RateOrderBottomSheetFragment.show(supportFragmentManager,
+                RateOrderBottomSheetFragment.show(
+                    supportFragmentManager,
                     false,
                     it,
                     object : RateOrderListener {
@@ -524,7 +526,8 @@ open class NewOrderProcessActivity :
     }
 
     private fun showConfirmDialogAndInvokeUpdateOrderStatus() {
-        changeDriverStatusCustomDialog.showDialog(this@NewOrderProcessActivity,
+        changeDriverStatusCustomDialog.showDialog(
+            this@NewOrderProcessActivity,
             object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
                 override fun changeStatus(id: Int) {
                     val status = orderProcessViewModel.orderModelLD.value?.getNextOrderStep(
@@ -652,7 +655,7 @@ open class NewOrderProcessActivity :
                         phone = user.userPhone ?: "",
                         isCommunicationInfoDimmed = isCommunicationInfoDimmed,
                         imageUrl = user.userImage.let { imageIdentityURL.plus(it) },
-                        callIcon = R.drawable.ic_call_selector,
+                        callIcon = BaseDrawables.ic_call_selector,
 
                         ),
                     secondRecipient = RecipientInfoFragmentArgument.User(
@@ -660,15 +663,15 @@ open class NewOrderProcessActivity :
                         name = order.store?.fullName ?: "",
                         phone = order.store?.phoneNumber ?: "",
                         imageUrl = order.store?.profilePictureUrl.let { imageCatalogUrl.plus(it) },
-                        callIcon = R.drawable.ic_call_selector,
+                        callIcon = BaseDrawables.ic_call_selector,
                         isCommunicationInfoDimmed = false
                     ),
                     senderType = UserType.DRIVER.typeId,
                     userLocation = OtherSideLocation(
                         order.dropOffLocation?.latitude ?: 0.0, order.dropOffLocation?.longitude
                     ),
-                    chatIcon = R.drawable.ic_chat_selector,
-                    countIcon = R.drawable.orange_oval_chat_message
+                    chatIcon = BaseDrawables.ic_chat_selector,
+                    countIcon = BaseDrawables.orange_oval_chat_message
                 )
             )
         }

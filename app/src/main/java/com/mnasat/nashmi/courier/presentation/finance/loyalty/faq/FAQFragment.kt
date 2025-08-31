@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.finance.loyalty.faq
 import android.view.View
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import base.coreresource.BaseColors
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.LoyaltyFragmentFaqBinding
 import com.shgardi.basecore.presentation.bases.NavigationBaseFragment
@@ -47,6 +48,6 @@ class FAQFragment : NavigationBaseFragment<LoyaltyFragmentFaqBinding>() {
 
     override fun onStart() {
         super.onStart()
-        setupStatusBar(R.color.shgardi_status_bar_color, requireActivity())
+        setupStatusBar(BaseColors.shgardi_status_bar_color, requireActivity())
     }
 }
